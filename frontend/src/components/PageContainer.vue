@@ -345,8 +345,8 @@ onBeforeUnmount(() => {
   .page-container-main {
     display: flex;
     flex: 1;
-    width: 60vw;
-    max-width: 900px;
+    width: 72vw;
+    max-width: 1080px;
     border: 1px solid var(--border-color-base);
     border-radius: 10px;
     background: var(--color-surface-0);

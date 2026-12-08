@@ -35,11 +35,11 @@ pnpm frontend:dev
 
 本次适配使用 `reference/刷题网站/js/questions.js` 的 1225 道题（计算机基础 24、信息 544、思政 569、线代 88），以及 `recite-data.js` 的 31 个知识点、124 条背诵内容。背诵区位于 `/recitation`，沿用现有主导航、页面框架和主题。
 
-执行 `pnpm db:migrate` 会通过事务导入题目和解析；题目使用 `sdut:` 编号、1001–1004 科目编号，在原有文化课分组下展示，不覆盖既有题库和用户记录。新环境或其他部署环境也需要运行此迁移后再启动后端。填空题按源资料的可接受答案判分，编程、SQL 和计算证明题展示参考解答后自评。
+执行 `pnpm db:migrate` 会通过事务导入题目和解析；题目使用 `sdut:` 编号、1001–1004 科目编号，在原有通识课分组下展示，不覆盖既有题库和用户记录。新环境或其他部署环境也需要运行此迁移后再启动后端。填空题按源资料的可接受答案判分，编程、SQL 和计算证明题展示参考解答后自评。
 
 `node scripts/import-reference.mjs` 可从参考文件重新生成题库种子和背诵内容；它只生成文件，不写数据库。已经执行过的数据库迁移不会因重新生成而再次导入，后续题库修订需要新增迁移。
 
-## 统一账号与学习记录
+## 磨磨号与学习记录
 
 账号认证已改用 Authing OIDC 授权码与 PKCE。本站不再提供旧版本的密码、身份证登录、密码找回、身份证绑定或旧账号导入，也不自动绑定旧身份。旧身份和旧会话无法访问新接口；原身份记录仅保留在数据库中，不再被读取或参与认证。迁移只新增 Authing 身份字段及作答记录表，不删除历史数据。账号须先在 Authing 中创建或注册，首次登录本站后自动建立独立学习档案。
 
@@ -53,11 +53,13 @@ PUBLIC_URL=https://your-study-site.example
 AUTHING_TOKEN_AUTH_METHOD=client_secret_post
 ```
 
-用户端 URL 自动取其域名并拼接 `/oidc/.well-known/openid-configuration`，实际认证、换码及公钥端点从发现文档读取。特殊部署可用 `AUTHING_ISSUER` 明确指定 Issuer。本站回调地址自动拼接为 `${PUBLIC_URL}/api/auth/callback`，需原样加入 Authing 应用的允许回调列表；授权类型启用 `authorization_code`，返回类型为 `code`，Scope 使用 `openid profile`，启用 S256 PKCE。ID Token 支持 Authing 默认的 HS256（仅在后端使用应用密钥验签）及 RS256（通过 JWKS 公钥验签），两类密钥分开处理。换码认证方式须与控制台一致，可选 `client_secret_post` 或 `client_secret_basic`。参考 [Authing 授权码与 PKCE 文档](https://docs.authing.cn/v2/federation/oidc/pkce/)。
+用户端 URL 自动取其域名并拼接 `/oidc/.well-known/openid-configuration`，实际认证、换码及公钥端点从发现文档读取。特殊部署可用 `AUTHING_ISSUER` 明确指定 Issuer。本站回调地址自动拼接为 `${PUBLIC_URL}/api/auth/callback`，需原样加入 Authing 应用的允许回调列表；授权类型启用 `authorization_code`，返回类型为 `code`，Scope 使用 `openid profile email phone`，启用 S256 PKCE。ID Token 支持 Authing 默认的 HS256（仅在后端使用应用密钥验签）及 RS256（通过 JWKS 公钥验签），两类密钥分开处理。换码认证方式须与控制台一致，可选 `client_secret_post` 或 `client_secret_basic`。参考 [Authing 授权码与 PKCE 文档](https://docs.authing.cn/v2/federation/oidc/pkce/)。
 
-本地联调推荐 `PUBLIC_URL=http://localhost:5173`，Authing 允许回调地址填写 `http://localhost:5173/api/auth/callback`。浏览器也从该前端地址发起登录，避免混用 localhost 和 127.0.0.1。开发代理会保留前端 Host；未填写 PUBLIC_URL 时，本地默认 API 端口会回跳 5173 前端。如果 Authing 已允许直接回调本地后端，可设置 `AUTHING_REDIRECT_URI=http://localhost:3000/api/auth/callback`，同时将 `PUBLIC_URL` 保持为 `http://localhost:5173`；认证完成或失败都会回到前端结果页。显式回调地址必须与前端使用相同域名及协议，端口可以不同。生产环境必须明确配置 `PUBLIC_URL`。反向代理应将 `/api` 转发给后端、其他路径回落到前端 `index.html`。回调使用浏览器绑定的短期 HttpOnly Cookie 和一次性票据，令牌不放在 URL 中。一次性登录状态与票据通过原子 Lua 脚本消费，兼容 Redis 6.0，不依赖 Redis 6.2 才提供的 `GETDEL`。退出会撤销本站当前设备会话，后续统一登录会重新要求认证。
+本地联调推荐 `PUBLIC_URL=http://localhost:5173`，Authing 允许回调地址填写 `http://localhost:5173/api/auth/callback`。浏览器也从该前端地址发起登录，避免混用 localhost 和 127.0.0.1。开发代理会保留前端 Host；未填写 PUBLIC_URL 时，本地默认 API 端口会回跳 5173 前端。如果 Authing 已允许直接回调本地后端，可设置 `AUTHING_REDIRECT_URI=http://localhost:3000/api/auth/callback`，同时将 `PUBLIC_URL` 保持为 `http://localhost:5173`；认证完成或失败都会回到前端结果页。显式回调地址必须与前端使用相同域名及协议，端口可以不同。生产环境必须明确配置 `PUBLIC_URL`。反向代理应将 `/api` 转发给后端、其他路径回落到前端 `index.html`。回调使用浏览器绑定的短期 HttpOnly Cookie 和一次性票据，令牌不放在 URL 中。一次性登录状态与票据通过原子 Lua 脚本消费，兼容 Redis 6.0，不依赖 Redis 6.2 才提供的 `GETDEL`。退出会撤销本站当前设备会话，后续使用磨磨号登录时会重新要求认证。
 
-执行 `pnpm db:migrate` 后启动新版后端。首次管理员通过 Authing 登录后，由数据库管理员按准确的 `auth_issuer` 与 `auth_subject` 将其 `permission` 设置为 10；本站不会根据昵称、邮箱或未经验证的角色自动授予权限。其他用户只可操作自己的学习记录。
+执行 `pnpm db:migrate` 后启动新版后端。账号显示迁移会增加 `users.account_label`（可空）；已有用户重新登录后更新。本站根据已验签 ID Token 及发现文档中的 UserInfo 端点获取 `email` / `phone_number`，并校验 UserInfo 的 `sub` 与 ID Token 一致。页面优先显示脱敏邮箱、其次脱敏手机号，均缺失时显示昵称；本站仅保存脱敏显示值，不以邮箱或手机号绑定账号。Authing 应用需允许 `email phone` Scope，参见 [Authing OIDC Scope 文档](https://docs.authing.cn/v2/guides/app-new/create-app/oidc-scope.html)。
+
+首次管理员通过 Authing 登录后，由数据库管理员按准确的 `auth_issuer` 与 `auth_subject` 将其 `permission` 设置为 10；本站不会根据昵称、邮箱或未经验证的角色自动授予权限。其他用户只可操作自己的学习记录。
 
 进度、错题和作答记录按账号隔离，访客记录独立保留。新增与删除先写本机队列，自动同步开启时补传；失败时保留队列，恢复网络、重新进入站点或手动刷新统计时重试。切换账号不会上传上一账号或访客的数据。客观题由后端判分，主观题保留自评标记；每次作答有独立编号，重复补传不重复计数。公开的旧用户统计接口已移除，统计只展示当前学习身份的数据。手动标记完成、历史完成记录和收藏数量不用于推算正确率。
 
@@ -77,13 +79,13 @@ AUTHING_TOKEN_AUTH_METHOD=client_secret_post
 
 本项目就是服务于 **福建船政交通职业学院** 的五年专学生，即需要参加转轨考试的同学。项目是一个 **刷题系统**。
 
-船政学院的转轨考考核时间一般在 4 月或 5 月；转轨考由文化课（300 分）+ 专业课（200 分）+ 实操（250 分）三个部分组成，前两者是客观题，后者由发放题目后中职学校自行组织、批改。
+船政学院的转轨考考核时间一般在 4 月或 5 月；转轨考由通识课（300 分）+ 专业课（200 分）+ 实操（250 分）三个部分组成，前两者是客观题，后者由发放题目后中职学校自行组织、批改。
 
 ## 开发目的
 
 船政学院有自己的转轨考练习中心，但功能不太符合我的需要，特别是卷子不能单独刷某科的题很讨厌。船政练习中心的进入流程是：
 
-- 打开练习中心网站 → 输入身份证号、选择专业课或者文化课 → 根据传入的信息自动生成一套试卷。
+- 打开练习中心网站 → 输入身份证号、选择专业课或者通识课 → 根据传入的信息自动生成一套试卷。
 
 生成的试卷的题目都是随机的，如果我刷新页面，每道大题里面的题目会变。没法反复刷题是最致命的，功能太单一，于是自己动手写了一个。
 

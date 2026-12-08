@@ -20,7 +20,7 @@ export class UpdatedQuestion {
   subject: number; // 被更新题目的科目（根据 course 和 subject 字段映射）
 
   @Column('int')
-  course: number; // 被更新题目属于哪个大类，文化课或专业课
+  course: number; // 被更新题目属于哪个大类，通识课或专业课
 
   @Column('bigint')
   updated_time: number; // 被更新题目的更新时间

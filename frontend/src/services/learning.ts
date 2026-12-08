@@ -38,7 +38,11 @@ export async function getAttempts(): Promise<PracticeAttempt[]> {
   return (await dbPromise).getAllFromIndex('practice_attempts', 'owner', owner)
 }
 export async function saveAttempt(attempt: PracticeAttempt) {
-  await (await dbPromise).put('practice_attempts', attempt)
+  // IndexedDB cannot clone Vue proxies, including nested answer arrays.
+  const answer = attempt.answer?.map((item) =>
+    Array.isArray(item) ? item.map((value) => value) : item,
+  ) as PracticeAttempt['answer']
+  await (await dbPromise).put('practice_attempts', { ...attempt, answer })
 }
 export async function syncAttempts() {
   const owner = studyScope()

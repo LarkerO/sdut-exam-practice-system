@@ -225,6 +225,7 @@
           </a>
         </div>
       </div>
+      <!--
       <div class="page-about-footer__acknowledgements">
         <div class="page-about-footer__info">
           感谢
@@ -235,7 +236,7 @@
           >
           有这个机会给我发挥
         </div>
-      </div>
+      </div>-->
     </div>
   </div>
 </template>

@@ -11,11 +11,7 @@ export default defineComponent({
     <div class="page-test-loading">
       <span class="material-icons">autorenew</span>
     </div>
-    <iframe
-      class="fjcpc-transfer-exam"
-      src="https://appzb.fjcpc.edu.cn/kszx-test32-app/#/login"
-      frameborder="0"
-    ></iframe>
+    <iframe class="fjcpc-transfer-exam" src="" frameborder="0"></iframe>
   </div>
 </template>
 

@@ -117,7 +117,7 @@ export default defineComponent({
         <div class="container-panel-header-countdown__value">
           {{ questionStore.isGetQuestionInfo ? '-' : getCulturalCount() }}
         </div>
-        <div class="container-panel-header-countdown__label">文化课题目数</div>
+        <div class="container-panel-header-countdown__label">通识课题目数</div>
       </div>
       <div class="container-panel-header-countdown">
         <div class="container-panel-header-countdown__value">
@@ -195,7 +195,13 @@ export default defineComponent({
         </div>
         <div class="container-panel-profile__inner">
           <div class="container-panel-profile__account">
-            {{ userStore.login.isLogged ? userStore.profile.uuid : '-' }}
+            {{
+              userStore.login.isLogged
+                ? userStore.profile.account_label ||
+                  userStore.profile.nick ||
+                  '磨磨号用户'
+                : '-'
+            }}
           </div>
           <div class="container-panel-profile__buttons">
             <div
@@ -214,7 +220,7 @@ export default defineComponent({
             </div>
           </div>
         </div>
-        <div class="container-panel-profile__detail">统一账号</div>
+        <div class="container-panel-profile__detail">磨磨号</div>
       </div>
       <div
         class="container-panel-profile-wrapper container-panel-profile-login"

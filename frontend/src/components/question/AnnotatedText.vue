@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { createEventId } from '@/utils/uuid'
+import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import {
   annotationVersion,
   readAnnotations,
@@ -12,6 +13,7 @@ const props = defineProps<{ entry: string; text: string }>()
 const user = useUserStore()
 const notify = useNotifyStore()
 const root = ref<HTMLElement>()
+const toolbarElement = ref<HTMLElement>()
 const toolbar = ref<{
   start: number
   end: number
@@ -47,7 +49,7 @@ const segments = computed(() => {
     return { start, text: props.text.slice(start, end), annotation }
   })
 })
-function select() {
+async function select() {
   const selection = window.getSelection()
   if (!selection?.rangeCount || selection.isCollapsed || !root.value) {
     toolbar.value = null
@@ -80,12 +82,27 @@ function select() {
     x: Math.max(8, Math.min(rect.left, window.innerWidth - 330)),
     y: Math.max(8, rect.top - 48),
   }
+  const currentToolbar = toolbar.value
+  await nextTick()
+  if (toolbar.value !== currentToolbar || !toolbarElement.value) return
+  const { offsetWidth: width, offsetHeight: height } = toolbarElement.value
+  currentToolbar.x = Math.max(
+    8,
+    Math.min(rect.left, window.innerWidth - width - 8),
+  )
+  currentToolbar.y = Math.max(
+    8,
+    Math.min(
+      rect.top >= height + 8 ? rect.top - height - 8 : rect.bottom + 8,
+      window.innerHeight - height - 8,
+    ),
+  )
 }
 function mark(kind: RecitationAnnotation['kind']) {
   if (!toolbar.value) return
   const { start, end } = toolbar.value
   saveAnnotation({
-    id: crypto.randomUUID(),
+    id: createEventId(),
     entry: props.entry,
     start,
     end,
@@ -182,44 +199,97 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', select))
     >
   </p>
   <Teleport to="body">
-    <div
-      v-if="toolbar"
-      class="fixed z-[100000] flex max-w-[calc(100vw-16px)] flex-wrap gap-1 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-1 shadow-sm"
-      :style="{ left: toolbar.x + 'px', top: toolbar.y + 'px' }"
-      role="toolbar"
-      aria-label="背诵文字标记"
-      @pointerdown.prevent
-    >
-      <UButton size="xs" color="neutral" variant="ghost" @click="copy"
-        >复制</UButton
+    <Transition name="annotation-toolbar">
+      <div
+        v-if="toolbar"
+        ref="toolbarElement"
+        class="fixed z-[100000] flex max-w-[calc(100vw-16px)] flex-wrap gap-1 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-1 shadow-sm"
+        :style="{ left: toolbar.x + 'px', top: toolbar.y + 'px' }"
+        role="toolbar"
+        aria-label="背诵文字标记"
+        @pointerdown.prevent
       >
-      <UButton size="xs" color="error" variant="soft" @click="mark('red')"
-        >红荧光</UButton
-      >
-      <UButton size="xs" color="info" variant="soft" @click="mark('blue')"
-        >蓝荧光</UButton
-      >
-      <UButton size="xs" color="warning" variant="soft" @click="mark('yellow')"
-        >黄荧光</UButton
-      >
-      <UButton size="xs" color="neutral" variant="soft" @click="mark('cloze')"
-        >挖空</UButton
-      >
-      <UButton size="xs" color="neutral" variant="ghost" @click="remove"
-        >清除标记</UButton
-      >
-    </div>
+        <UButton
+          icon="i-lucide-copy"
+          size="xs"
+          color="neutral"
+          variant="ghost"
+          @click="copy"
+          >复制</UButton
+        >
+        <UButton
+          icon="i-lucide-highlighter"
+          size="xs"
+          color="error"
+          variant="soft"
+          @click="mark('red')"
+          >红荧光</UButton
+        >
+        <UButton
+          icon="i-lucide-highlighter"
+          size="xs"
+          color="primary"
+          variant="soft"
+          @click="mark('blue')"
+          >蓝荧光</UButton
+        >
+        <UButton
+          icon="i-lucide-highlighter"
+          size="xs"
+          color="warning"
+          variant="soft"
+          @click="mark('yellow')"
+          >黄荧光</UButton
+        >
+        <UButton
+          icon="i-lucide-square-dashed"
+          size="xs"
+          color="neutral"
+          variant="soft"
+          @click="mark('cloze')"
+          >挖空</UButton
+        >
+        <UButton
+          icon="i-lucide-eraser"
+          size="xs"
+          color="neutral"
+          variant="ghost"
+          @click="remove"
+          >清除标记</UButton
+        >
+      </div>
+    </Transition>
   </Teleport>
 </template>
 <style scoped>
 .annotated-text {
   font-size: var(--study-font-size, 16px);
 }
+.annotation-toolbar-enter-active,
+.annotation-toolbar-leave-active {
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+.annotation-toolbar-enter-from,
+.annotation-toolbar-leave-to {
+  opacity: 0;
+  transform: translateY(5px) scale(0.98);
+}
+.annotation-toolbar-leave-active {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .annotation-toolbar-enter-active,
+  .annotation-toolbar-leave-active {
+    transition: none;
+  }
+}
 .mark-red {
   background: color-mix(in srgb, var(--ui-error) 25%, transparent);
 }
 .mark-blue {
-  background: color-mix(in srgb, var(--ui-info) 25%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 .mark-yellow {
   background: color-mix(in srgb, var(--ui-warning) 30%, transparent);

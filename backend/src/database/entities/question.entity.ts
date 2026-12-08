@@ -50,7 +50,7 @@ export class Question {
   subject: number; // 科目（根据 course 和 subject 字段映射）
 
   @Column('int')
-  course: number; // 属于哪个大类，文化课或专业课
+  course: number; // 属于哪个大类，通识课或专业课
 
   @Column('bigint')
   created_time: number; // 题目创建时间（源 API 的 cjsj 转换为 timestamp）

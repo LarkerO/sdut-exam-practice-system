@@ -10,6 +10,7 @@ import { ConfigService } from '@nestjs/config';
 export interface AuthenticatedUser {
   uuid: string;
   nick: string;
+  account_label: string | null;
   permission: number;
   last_login: Date;
   reg_date: Date;
@@ -80,9 +81,7 @@ export class TokenService {
       };
     });
   }
-  async validateAccessToken(
-    access_token: string,
-  ): Promise<{
+  async validateAccessToken(access_token: string): Promise<{
     valid: boolean;
     reason: string;
     message: string;
@@ -113,6 +112,7 @@ export class TokenService {
         result: {
           uuid: user.uuid,
           nick: user.nick,
+          account_label: user.account_label,
           permission: user.permission,
           last_login: user.last_login,
           reg_date: user.reg_date,

@@ -11,6 +11,9 @@ export class User {
   @Column({ type: 'varchar', length: 255, nullable: true })
   auth_subject: string | null;
 
+  @Column({ type: 'varchar', length: 320, nullable: true })
+  account_label: string | null;
+
   @Column({ type: 'varchar', length: 255 })
   nick: string; // 用户昵称
 

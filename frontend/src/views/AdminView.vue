@@ -111,7 +111,7 @@ const jobRows = computed<AdminTableRow[]>(() =>
   jobs.value.map((job) => ({
     id: job.id,
     status: job.status,
-    course: job.course === 2 ? '专业课' : '文化课',
+    course: job.course === 2 ? '专业课' : '通识课',
     subject: job.subject,
     times: job.times,
     created_at: job.created_at,
@@ -345,7 +345,7 @@ onUnmounted(() => {
             @update:model-value="saveRegistration"
           />
           <p class="text-sm text-(--color-base--subtle)">
-            用户首次通过统一登录后自动创建，账号在 Authing 中管理。
+            用户首次通过磨磨号登录后自动创建，账号在 Authing 中管理。
           </p>
         </template>
         <UButton v-else icon="i-lucide-play" @click="crawlModalOpen = true">
@@ -494,7 +494,7 @@ onUnmounted(() => {
             <USelect
               v-model="crawlForm.course"
               :items="[
-                { label: '文化课', value: 1 },
+                { label: '通识课', value: 1 },
                 { label: '专业课', value: 2 },
               ]"
               class="w-full"

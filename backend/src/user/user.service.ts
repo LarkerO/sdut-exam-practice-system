@@ -38,6 +38,7 @@ export class UserService {
           last_login: new Date(),
         });
       }
+      user.account_label = identity.accountLabel;
       user.last_login = new Date();
       user = await manager.save(user);
       return { user, created };

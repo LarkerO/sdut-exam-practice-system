@@ -27,7 +27,7 @@ export class ExportService {
   /**
    * 从数据库获取随机题目
    * @param count 要获取的题目数量
-   * @param courseType 课程类型(1:文化课, 2:专业课, 0:全部)
+   * @param courseType 课程类型(1:通识课, 2:专业课, 0:全部)
    * @param subjectType 科目类型(根据课程类型不同而不同, 0:全部)
    * @param includeImage 是否包含带图片的题目
    * @param questionType 题目类型(0:单选, 1:多选, 2:判断题, 8:阅读题, -1:全部)
@@ -89,15 +89,15 @@ export class ExportService {
 
     // 构建课程列表
     const courses = [
-      { id: 1, name: '文化课' },
+      { id: 1, name: '通识课' },
       { id: 2, name: '专业课' },
     ];
 
     // 构建科目列表
     const subjects = [
-      { courseId: 1, id: 0, name: '全部' }, // 文化课-全部科目
+      { courseId: 1, id: 0, name: '全部' }, // 通识课-全部科目
       { courseId: 2, id: 0, name: '全部' }, // 专业课-全部科目
-      // 文化课科目
+      // 通识课科目
       { courseId: 1, id: 1, name: '语文' },
       { courseId: 1, id: 2, name: '数学' },
       { courseId: 1, id: 3, name: '英语' },

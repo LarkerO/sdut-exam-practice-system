@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
+import { createEventId } from '@/utils/uuid'
+import { randomOrderKey } from '@/utils/randomOrder'
 import FontSizeControl from './FontSizeControl.vue'
 import QuestionTags from './QuestionTags.vue'
 import { getCatalog } from '@/services/learning'
@@ -91,13 +93,13 @@ const userSetting = ref<UserSetting>({
 })
 
 const courseItems = [
-  { label: '文化课', value: 1 },
+  { label: '通识课', value: 1 },
   { label: '专业课', value: 2 },
   { label: '错题', value: 3 },
 ]
 const wrongSubjectItems = [
   { label: '所有课程', value: -1 },
-  { label: '文化课', value: 1 },
+  { label: '通识课', value: 1 },
   { label: '专业课', value: 2 },
 ]
 const wrongSubject = ref<number | null>(null)
@@ -121,9 +123,11 @@ const sortColumnItems = computed(() =>
         { label: '出现概率', value: 'crawl_count' },
       ],
 )
+const randomSeed = createEventId()
 const orderItems = [
   { label: '升序', value: 'asc' },
   { label: '降序', value: 'desc' },
+  { label: '乱序', value: 'random' },
 ]
 const selectUi = {
   base: 'question-filter-select-trigger',
@@ -208,6 +212,7 @@ const readUserSetting = (): UserSetting | null => {
   return JSON.parse(response)
 }
 
+const showTagFilters = ref(true)
 const categories = ref<string[]>([])
 const knowledge = ref<string[]>([])
 
@@ -368,7 +373,13 @@ const getQuestions = async (params?: any, callback?: any) => {
         return
       }
 
-      if (userSetting.value.sort_column === 'wrong_time') {
+      if (userSetting.value.order === 'random') {
+        filteredItems.sort(
+          (a, b) =>
+            randomOrderKey(randomSeed, a.pid) -
+              randomOrderKey(randomSeed, b.pid) || a.pid.localeCompare(b.pid),
+        )
+      } else if (userSetting.value.sort_column === 'wrong_time') {
         filteredItems.sort((a, b) => {
           const timeA = dayjs(a.time || 0)
           const timeB = dayjs(b.time || 0)
@@ -513,6 +524,7 @@ const getQuestions = async (params?: any, callback?: any) => {
     return
   }
   const sendParams = {
+    random_seed: randomSeed,
     categories: categories.value.join('|'),
     knowledge: knowledge.value.join('|'),
     course: userSetting.value.course,
@@ -529,6 +541,8 @@ const getQuestions = async (params?: any, callback?: any) => {
       sendParams.course !== userSetting.value.course ||
       sendParams.subject !== userSetting.value.subject ||
       sendParams.type !== userSetting.value.type ||
+      sendParams.order !== userSetting.value.order ||
+      sendParams.sort_column !== userSetting.value.sort_column ||
       sendParams.categories !== categories.value.join('|') ||
       sendParams.knowledge !== knowledge.value.join('|')
     )
@@ -1132,6 +1146,21 @@ onBeforeUnmount(() => {
           class="question-render-tools__option"
           aria-label="题型"
         />
+        <UButton
+          icon="i-lucide-list-filter"
+          size="sm"
+          :color="showTagFilters ? 'primary' : 'neutral'"
+          :variant="showTagFilters ? 'soft' : 'ghost'"
+          :aria-expanded="showTagFilters"
+          aria-controls="question-tag-filters"
+          :aria-label="
+            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+          "
+          :title="
+            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+          "
+          @click="showTagFilters = !showTagFilters"
+        />
         <USelect
           v-model="userSetting.sort_column"
           :items="sortColumnItems"
@@ -1149,6 +1178,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <QuestionTags
+      id="question-tag-filters"
+      v-show="showTagFilters"
       :course="userSetting.course"
       :subject="userSetting.subject"
       :type="userSetting.type"
@@ -1183,7 +1214,7 @@ onBeforeUnmount(() => {
       <div
         class="question-render-info__id"
         @click="activeSheets"
-        v-tippy="{ appendTo: 'parent', content: '题目在船政系统里面的编号' }"
+        v-tippy="{ appendTo: 'parent', content: '' }"
       >
         {{ currentQuestion?.pid }}
         <span

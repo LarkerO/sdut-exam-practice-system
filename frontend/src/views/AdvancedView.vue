@@ -227,7 +227,7 @@ const saveNick = async () => {
       </div>
       <div class="page-advanced-basic__setting">
         <div class="page-advanced-basic__desc">
-          账号认证由统一登录管理，学习记录仅在当前账号内同步。
+          账号认证由磨磨号管理，学习记录仅在当前账号内同步。
         </div>
       </div>
       <div class="page-advanced-basic__setting">

@@ -1,3 +1,4 @@
+import { createEventId } from '@/utils/uuid'
 import { syncAnnotations } from '@/services/annotations'
 import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
@@ -51,7 +52,7 @@ const queue = (
       ...pending(owner).filter(
         (change) => change.kind !== kind || change.pid !== pid,
       ),
-      { id: crypto.randomUUID(), kind, pid, remove },
+      { id: createEventId(), kind, pid, remove },
     ]),
   )
 }
@@ -66,6 +67,7 @@ const defaultSettings = (): UserSettings => ({
 })
 const emptyProfile = () => ({
   nick: '',
+  account_label: '',
   uuid: '',
   profession_main_subject: -1,
   last_login: '',
@@ -382,7 +384,7 @@ export const useUserStore = defineStore('user', {
       try {
         await saveAttempt({
           owner: studyScope(),
-          event_id: crypto.randomUUID(),
+          event_id: createEventId(),
           pid: question.pid,
           answer,
           self_correct: question.type === 4 ? correct : undefined,
@@ -392,11 +394,15 @@ export const useUserStore = defineStore('user', {
           synced: false,
         })
         this.scheduleSync()
-      } catch {
-        useNotifyStore().addMessage(
-          'failed',
-          '本机作答记录未能保存，请检查浏览器存储空间',
-        )
+      } catch (error) {
+        const name = error instanceof Error ? error.name : ''
+        const message =
+          name === 'QuotaExceededError'
+            ? '本机作答记录未能保存，浏览器存储空间不足'
+            : name === 'SecurityError' || name === 'InvalidStateError'
+              ? '本机作答记录未能保存，请检查浏览器是否允许本站使用本地数据库'
+              : '本机作答记录未能保存，请刷新页面重试；若仍失败，请检查浏览器本地数据库是否可用'
+        useNotifyStore().addMessage('failed', message)
       }
     },
   },

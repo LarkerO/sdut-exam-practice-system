@@ -9,6 +9,7 @@ import {
 import * as jwt from 'jsonwebtoken';
 import { InjectRedis } from '@nestjs-modules/ioredis';
 import Redis from 'ioredis';
+import { accountLabel, OidcProfileClaims } from './oidc-profile';
 
 export type OidcFailureCode =
   | 'session_store_unavailable'
@@ -44,6 +45,7 @@ export interface OidcIdentity {
   issuer: string;
   subject: string;
   nickname: string;
+  accountLabel: string | null;
 }
 
 @Injectable()
@@ -188,7 +190,7 @@ export class OidcService {
       response_type: 'code',
       response_mode: 'query',
       prompt: 'login',
-      scope: 'openid profile',
+      scope: 'openid profile email phone',
       redirect_uri: transaction.redirectUri,
       state,
       nonce: transaction.nonce,
@@ -293,15 +295,35 @@ export class OidcService {
       (claims.azp && claims.azp !== process.env.AUTHING_CLIENT_ID)
     )
       throw new OidcError('id_token_invalid');
+    let profile: OidcProfileClaims = claims;
+    if (metadata.userinfo_endpoint && tokens.access_token) {
+      let userinfo: OidcProfileClaims | undefined;
+      try {
+        userinfo = await this.json<OidcProfileClaims>(
+          metadata.userinfo_endpoint,
+          {
+            headers: { Authorization: `Bearer ${tokens.access_token}` },
+          },
+        );
+      } catch {
+        // Optional display information must not prevent a valid login.
+      }
+      if (userinfo) {
+        if (userinfo.sub !== claims.sub)
+          throw new OidcError('id_token_invalid');
+        profile = { ...claims, ...userinfo };
+      }
+    }
     return {
       identity: {
         issuer: metadata.issuer,
         subject: claims.sub,
+        accountLabel: accountLabel(profile),
         nickname:
-          typeof claims.nickname === 'string'
-            ? claims.nickname.slice(0, 100)
-            : typeof claims.preferred_username === 'string'
-              ? claims.preferred_username.slice(0, 100)
+          typeof profile.nickname === 'string'
+            ? profile.nickname.slice(0, 100)
+            : typeof profile.preferred_username === 'string'
+              ? profile.preferred_username.slice(0, 100)
               : '同学',
       },
       returnTo: transaction.returnTo,

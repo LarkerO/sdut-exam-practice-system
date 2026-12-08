@@ -339,12 +339,13 @@ export class QuestionService {
     subject: number,
     type: number = -1,
     sortColumn: string = 'pid',
-    order: 'ASC' | 'DESC' = 'ASC',
+    order: 'ASC' | 'DESC' | 'RANDOM' = 'ASC',
     nextPagePid?: string,
     prevPagePid?: string,
     index: number = 0,
     categories: string[] = [],
     knowledge: string[] = [],
+    randomSeed: string = 'default',
   ): Promise<{
     sequence: string[];
     questions: Question[];
@@ -379,8 +380,19 @@ export class QuestionService {
       baseQueryBuilder.andWhere('question.knowledge_label IN (:...knowledge)', {
         knowledge,
       });
+    if (order === 'RANDOM') {
+      // A seeded hash is stable across pages; RANDOM() would reshuffle every request.
+      baseQueryBuilder
+        .addSelect('MD5(question.pid || :randomSeed)', 'random_order')
+        .setParameter('randomSeed', randomSeed)
+        .orderBy('random_order', 'ASC')
+        .addOrderBy('question.pid', 'ASC');
+    } else {
+      baseQueryBuilder
+        .orderBy(`question.${sortColumn}`, order)
+        .addOrderBy('question.pid', order);
+    }
     const sequence = await baseQueryBuilder
-      .orderBy(`question.${sortColumn}`, order)
       .getMany()
       .then((results) => results.map((item) => item.pid));
 

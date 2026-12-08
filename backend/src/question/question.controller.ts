@@ -38,10 +38,11 @@ export class QuestionController {
     @Query('sort_column') sortColumn: string = 'pid',
     @Query('next_pid') queryNextPid?: string,
     @Query('prev_pid') queryPrevPid?: string,
-    @Query('order') order: 'asc' | 'desc' = 'asc',
+    @Query('order') order: 'asc' | 'desc' | 'random' = 'asc',
     @Query('index') index?: string,
     @Query('categories') categories?: string,
     @Query('knowledge') knowledge?: string,
+    @Query('random_seed') randomSeed?: string,
   ) {
     const courseNumber = parseInt(course, 10);
     const subjectNumber = parseInt(subject, 10);
@@ -57,7 +58,14 @@ export class QuestionController {
       );
     }
 
-    const sortOrder = order.toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
+    const sortOrder =
+      order === 'random'
+        ? 'RANDOM'
+        : order.toUpperCase() === 'DESC'
+          ? 'DESC'
+          : 'ASC';
+    const seed =
+      typeof randomSeed === 'string' ? randomSeed.slice(0, 64) : 'default';
 
     const { questions, nextPid, prevPid, stat, sequence } =
       await this.questionService.getPracticeQuestions(
@@ -71,6 +79,7 @@ export class QuestionController {
         !queryNextPid && !queryPrevPid ? indexNumber : 0,
         categories?.split('|').filter(Boolean).slice(0, 100),
         knowledge?.split('|').filter(Boolean).slice(0, 100),
+        seed,
       );
 
     if (questions.length === 0) {

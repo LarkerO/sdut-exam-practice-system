@@ -73,7 +73,7 @@ const openLoginCard = () => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">需要登录才能刷题吗？</div>
           <div class="page-guide-desc__subtitle">
-            不登录也能做题，访客记录保存在当前浏览器。通过统一登录后，可在多台设备间同步账号的学习记录。
+            不登录也能做题，访客记录保存在当前浏览器。通过磨磨号登录后，可在多台设备间同步账号的学习记录。
           </div>
         </div>
       </div>

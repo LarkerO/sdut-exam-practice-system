@@ -77,7 +77,7 @@ export const useQuestionStore = defineStore('question', {
     },
     renderQuestionCourse(course: number) {
       if (course === 1) {
-        return '文化基础'
+        return '通识基础'
       } else if (course === 2) {
         return '专业基础'
       }

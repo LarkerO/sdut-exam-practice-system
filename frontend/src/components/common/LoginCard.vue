@@ -38,13 +38,13 @@ onMounted(async () => {
       />
     </div>
     <p class="text-sm leading-7 text-(--color-base--subtle)">
-      通过统一账号登录后，可在不同设备同步做题进度、错题和作答记录。
+      通过磨磨号登录后，可在不同设备同步做题进度、错题和作答记录。
     </p>
     <p
       v-if="!loading && !configured"
       class="text-sm text-(--color-base--subtle)"
     >
-      {{ error || '统一登录暂未开放，请先使用访客模式学习。' }}
+      {{ error || '磨磨号暂未开放，请先使用访客模式学习。' }}
     </p>
     <UButton
       color="primary"
@@ -54,7 +54,7 @@ onMounted(async () => {
       :disabled="!configured || loading"
       icon="i-lucide-log-in"
       @click="auth.startLogin()"
-      >前往统一登录</UButton
+      >前往磨磨号</UButton
     >
     <UButton color="neutral" variant="ghost" block @click="cards.closeAllCard()"
       >继续以访客身份学习</UButton

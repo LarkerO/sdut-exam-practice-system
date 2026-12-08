@@ -7,6 +7,7 @@ import units from '@/content/recitation.json'
 
 const route = useRoute()
 const router = useRouter()
+const directoryOpen = ref(true)
 const keyword = ref('')
 const subject = ref('全部科目')
 const subjects = ['全部科目', ...new Set(units.map((unit) => unit.subject))]
@@ -96,16 +97,39 @@ const back = () => router.push({ name: 'recitation' })
       </p>
     </template>
     <template v-else>
-      <UButton
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-arrow-left"
-        class="mb-4"
-        @click="back"
-        >返回背诵目录</UButton
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <UButton
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-arrow-left"
+          @click="back"
+          >返回背诵目录</UButton
+        >
+        <UButton
+          color="neutral"
+          variant="ghost"
+          :icon="
+            directoryOpen
+              ? 'i-lucide-panel-left-close'
+              : 'i-lucide-panel-left-open'
+          "
+          :aria-expanded="directoryOpen"
+          aria-controls="recitation-directory"
+          @click="directoryOpen = !directoryOpen"
+          >{{ directoryOpen ? '收起目录' : '展开目录' }}</UButton
+        >
+      </div>
+      <div
+        class="grid min-w-0 gap-5"
+        :class="
+          directoryOpen ? 'lg:grid-cols-[180px_minmax(0,1fr)]' : 'grid-cols-1'
+        "
       >
-      <div class="grid min-w-0 gap-5 lg:grid-cols-[180px_minmax(0,1fr)]">
-        <aside class="min-w-0 space-y-3">
+        <aside
+          v-show="directoryOpen"
+          id="recitation-directory"
+          class="min-w-0 space-y-3"
+        >
           <USelect
             :model-value="selectedUnit.id"
             :items="
@@ -167,6 +191,7 @@ const back = () => router.push({ name: 'recitation' })
             <UButton
               color="neutral"
               variant="outline"
+              icon="i-lucide-chevron-left"
               :disabled="selectedEntry === 0"
               @click="selectedEntry--"
               >上一条</UButton
@@ -177,6 +202,7 @@ const back = () => router.push({ name: 'recitation' })
             <UButton
               color="neutral"
               variant="outline"
+              trailing-icon="i-lucide-chevron-right"
               :disabled="selectedEntry === selectedUnit.entries.length - 1"
               @click="selectedEntry++"
               >下一条</UButton

@@ -88,7 +88,7 @@ const prevPage = () => {
 const getCourseLabel = (courseId: number) => {
   switch (courseId) {
     case 1:
-      return '文化基础'
+      return '通识基础'
     case 2:
       return '专业基础'
     default:
@@ -157,7 +157,7 @@ onMounted(() => {
           v-model="searchParams.course"
           :items="[
             { label: '所有课程', value: -1 },
-            { label: '文化基础', value: 1 },
+            { label: '通识基础', value: 1 },
             { label: '专业基础', value: 2 },
           ]"
           @update:model-value="searchQuestions"

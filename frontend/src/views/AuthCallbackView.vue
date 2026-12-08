@@ -9,9 +9,8 @@ const error = ref('')
 onMounted(async () => {
   if (route.query.error) {
     const messages: Record<string, string> = {
-      configuration:
-        '统一登录配置有误，请检查本站前端地址和 Authing 应用配置。',
-      provider_unavailable: '暂时无法连接统一登录服务，请稍后重试。',
+      configuration: '磨磨号配置有误，请检查本站前端地址和 Authing 应用配置。',
+      provider_unavailable: '暂时无法连接磨磨号服务，请稍后重试。',
       session_store_unavailable:
         '本站登录状态存储暂不可用，请检查 Redis 服务后重新登录。',
       callback_processing:
@@ -31,14 +30,13 @@ onMounted(async () => {
         'Authing 返回 unauthorized_client，请检查应用是否启用授权码模式及当前用户的访问权限。',
       authorization_response_type:
         'Authing 不支持当前返回类型，请在应用中启用 code。',
-      authorization_login_required:
-        'Authing 要求重新认证，请再次前往统一登录。',
+      authorization_login_required: 'Authing 要求重新认证，请再次前往磨磨号。',
       authorization_consent_required:
         'Authing 要求用户同意授权，请检查应用的授权同意设置。',
       authorization_interaction_required:
-        'Authing 要求完成额外验证，请在统一登录页面完成认证。',
+        'Authing 要求完成额外验证，请在磨磨号页面完成认证。',
       authorization_failed:
-        'Authing 返回了授权错误，本站尚未收到有效授权码。请检查统一登录应用配置。',
+        'Authing 返回了授权错误，本站尚未收到有效授权码。请检查磨磨号应用配置。',
       state_expired:
         '本次登录已过期或已处理，请从本站重新登录，不要刷新旧回调链接。',
       browser_mismatch:
