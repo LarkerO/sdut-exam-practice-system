@@ -1,574 +1,222 @@
-// src/user/user.controller.ts
-
 import { Controller, Get, Post, Req, UseGuards, Body } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, In } from 'typeorm';
 import { Request } from 'express';
-
 import { ApiResponseUtil } from '../common/api.response';
 import { UserService } from './user.service';
-import { TokenService } from '../auth/token.service';
-import { CryptoUtil } from '../common/crypto.util';
 import { TokenGuard } from '../auth/token.guard';
-import { RedisCacheService } from '../redis/redis.service';
-
-import { User } from '../database/entities/user.entity';
+import { AuthenticatedUser } from '../auth/token.service';
 import { UserSetting } from '../database/entities/user_setting.entity';
 import { DoneQuestion } from '../database/entities/done_question.entity';
 import { StarQuestion } from '../database/entities/star_question.entity';
 import { Question } from '../database/entities/question.entity';
-import { RequestInfo } from '../database/entities/request_info.entity';
 
+interface ProgressInput {
+  pid: string[];
+  type?: 'delete';
+}
 @Controller('user')
+@UseGuards(TokenGuard)
 export class UserController {
   constructor(
-    private readonly userService: UserService,
-    private readonly tokenService: TokenService,
-    private readonly cryptoUtil: CryptoUtil,
-    private readonly redisCacheService: RedisCacheService,
-    @InjectRepository(User)
-    private readonly userRepository: Repository<User>,
+    private readonly users: UserService,
     @InjectRepository(UserSetting)
-    private readonly userSettingRepository: Repository<UserSetting>,
+    private readonly settings: Repository<UserSetting>,
     @InjectRepository(DoneQuestion)
-    private readonly doneQuestionRepository: Repository<DoneQuestion>,
+    private readonly done: Repository<DoneQuestion>,
     @InjectRepository(StarQuestion)
-    private readonly starQuestionRepository: Repository<StarQuestion>,
+    private readonly stars: Repository<StarQuestion>,
     @InjectRepository(Question)
-    private readonly questionRepository: Repository<Question>,
-    @InjectRepository(RequestInfo)
-    private readonly requestInfoRepository: Repository<RequestInfo>,
+    private readonly questions: Repository<Question>,
   ) {}
-
-  @UseGuards(TokenGuard)
   @Get('profile')
-  async userProfile(@Req() req: Request) {
-    const userInfo: any = req.user;
-
-    let modifiedIdNumber = null;
-    let modifiedName = null;
-
-    if (userInfo.id_number) {
-      modifiedIdNumber =
-        userInfo.id_number.substring(0, 6) +
-        '***********' +
-        userInfo.id_number.substring(17);
-    }
-
-    if (userInfo.name) {
-      modifiedName =
-        userInfo.name.length > 1
-          ? userInfo.name[0] + '*'.repeat(userInfo.name.length - 1)
-          : userInfo.name;
-    }
-
-    const modifiedLastLogin = new Date(userInfo.last_login).getTime();
-    const modifiedRegDate = new Date(userInfo.reg_date).getTime();
-
-    const modifiedUserInfo = {
-      ...userInfo,
-      name: modifiedName,
-      id_number: modifiedIdNumber,
-      last_login: modifiedLastLogin,
-      reg_date: modifiedRegDate,
-    };
-
-    const culturalCourseCount = await this.doneQuestionRepository.count({
-      where: { user: userInfo.uuid, course: 1 },
-    });
-
-    let professionCourseCount = 0;
-
-    professionCourseCount = await this.doneQuestionRepository.count({
-      where: {
-        user: userInfo.uuid,
-        course: 2,
-        subject: userInfo.profession_main_subject,
-      },
-    });
-
-    const culturalTotal = await this.questionRepository.count({
-      where: { course: 1 },
-    });
-
-    const professionTotal = await this.questionRepository.count({
-      where: { course: 2, subject: userInfo.profession_main_subject },
-    });
-
-    const userProgress = {
-      current: culturalCourseCount + professionCourseCount,
-      total: culturalTotal + professionTotal,
-    };
-
+  async profile(@Req() request: Request) {
+    const user = request.user as AuthenticatedUser;
+    const current = await this.done
+      .createQueryBuilder('d')
+      .innerJoin(Question, 'q', 'q.pid=d.pid AND q.status=true')
+      .where('d.user=:uuid', { uuid: user.uuid })
+      .getCount();
+    const total = await this.questions.countBy({ status: true });
     return ApiResponseUtil.success(200, {
-      ...modifiedUserInfo,
-      user_progress: userProgress,
+      ...user,
+      last_login: new Date(user.last_login).getTime(),
+      reg_date: new Date(user.reg_date).getTime(),
+      user_progress: { current, total },
     });
   }
-
-  @UseGuards(TokenGuard)
-  @Post('sync')
-  async syncIdNumber(@Req() req: Request, @Body() body: any) {
-    try {
-      const user: any = req.user;
-      const encryptedIdNumber = body.id_number;
-      const uuid = user.uuid;
-
-      const decryptedIdNumber =
-        await this.cryptoUtil.decryptWithSM2(encryptedIdNumber);
-
-      const syncResult = await this.userService.syncIdNumberInfo(
-        uuid,
-        decryptedIdNumber,
-      );
-
-      if (syncResult.status === 'success') {
-        return ApiResponseUtil.success(200, {
-          message: '同步成功',
-          data: syncResult.info,
-        });
-      } else {
-        return ApiResponseUtil.error(400, 'sync_failed', syncResult.messages);
-      }
-    } catch (error) {
-      return ApiResponseUtil.error(
-        500,
-        'internal_error',
-        `同步失败: ${error.message}`,
-      );
-    }
-  }
-
-  @UseGuards(TokenGuard)
   @Post('nick')
-  async changeNick(@Req() req: Request, @Body() body: any) {
-    const user: any = req.user;
-    const newNick = body.nick;
-
-    if (!newNick) {
-      return ApiResponseUtil.error(400, 'nick_required', '必须提供新昵称');
-    }
-
-    if (newNick.length > 250) {
+  async nick(@Req() request: Request, @Body() body: { nick?: string }) {
+    if (
+      typeof body.nick !== 'string' ||
+      !body.nick.trim() ||
+      body.nick.length > 100
+    )
       return ApiResponseUtil.error(
         400,
-        'nick_too_long',
-        '昵称长度不能超过250个字符',
+        'invalid_nick',
+        '昵称须为 1–100 个字符',
       );
-    }
-
-    if (/^\d+$/.test(newNick)) {
-      return ApiResponseUtil.error(
-        400,
-        'nick_invalid',
-        '昵称不能是纯数字，请使用包含字母的组合',
-      );
-    }
-
-    const existingUser = await this.userService.findByNick(newNick);
-    if (existingUser && existingUser.uuid !== user.uuid) {
-      return ApiResponseUtil.error(
-        409,
-        'nick_exists',
-        '该昵称已被占用，请更换其他昵称',
-      );
-    }
-
-    try {
-      await this.userService.updateNick(user.uuid, newNick);
-      return ApiResponseUtil.success(200, {
-        message: '昵称修改成功',
-        nick: newNick,
-      });
-    } catch (error) {
-      return ApiResponseUtil.error(
-        500,
-        'internal_error',
-        `昵称更新失败: ${error.message}`,
-      );
-    }
+    await this.users.updateNick(
+      (request.user as AuthenticatedUser).uuid,
+      body.nick.trim(),
+    );
+    return ApiResponseUtil.success(200, { nick: body.nick.trim() });
   }
-
-  @UseGuards(TokenGuard)
   @Get('progress')
-  async getProgress(@Req() req: Request) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-
-    const doneQuestions = await this.doneQuestionRepository.find({
-      where: { user: userUuid },
+  async progress(@Req() request: Request) {
+    const records = await this.done.findBy({
+      user: (request.user as AuthenticatedUser).uuid,
     });
-
-    if (!doneQuestions.length) {
-      return ApiResponseUtil.success(200, []);
-    }
-
-    const progressData = doneQuestions.map((question) => ({
-      pid: question.pid,
-      course: question.course,
-      subject: question.subject,
-      type: question.type,
-      time: question.done_time,
-    }));
-
-    return ApiResponseUtil.success(200, progressData);
-  }
-
-  @UseGuards(TokenGuard)
-  @Post('progress')
-  async saveProgress(
-    @Req() req: Request,
-    @Body() body: { pid: string[]; type?: string },
-  ) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-    const { pid, type } = body;
-
-    if (!pid.length) {
-      return ApiResponseUtil.success(200, []);
-    }
-
-    const existingDoneQuestions = await this.doneQuestionRepository.find({
-      where: { user: userUuid, pid: In(pid) },
-    });
-
-    const existingPids = existingDoneQuestions.map((question) => question.pid);
-
-    if (type === 'delete') {
-      await this.doneQuestionRepository.delete({
-        user: userUuid,
-        pid: In(pid),
-      });
-
-      return ApiResponseUtil.success(200, 'Progress deleted successfully');
-    }
-
-    const newPids = pid.filter(
-      (pidNumber) => !existingPids.includes(pidNumber),
+    return ApiResponseUtil.success(
+      200,
+      records.map((item) => ({
+        pid: item.pid,
+        course: item.course,
+        subject: item.subject,
+        type: item.type,
+        time: String(item.done_time),
+      })),
     );
-
-    await Promise.all(
-      newPids.map(async (pidNumber) => {
-        const question = await this.questionRepository.findOne({
-          where: { pid: pidNumber },
-        });
-
-        if (question) {
-          await this.doneQuestionRepository.save({
-            user: userUuid,
-            pid: question.pid,
-            course: question.course,
-            subject: question.subject,
-            type: question.type,
-            done_time: Date.now(),
-          });
-        }
-
-        await this.questionRepository.update(
-          { pid: question.pid },
-          { done_count: () => 'done_count + 1' },
-        );
-      }),
-    );
-
-    return ApiResponseUtil.success(200, 'Progress saved successfully');
   }
-
-  @UseGuards(TokenGuard)
   @Get('star')
-  async getStar(@Req() req: Request) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-
-    const starQuestions = await this.starQuestionRepository.find({
-      where: { user: userUuid },
+  async star(@Req() request: Request) {
+    const records = await this.stars.findBy({
+      user: (request.user as AuthenticatedUser).uuid,
+      folder: 'wrong',
     });
-
-    if (!starQuestions.length) {
-      return ApiResponseUtil.success(200, []);
-    }
-
-    const starData = starQuestions.map((question) => ({
-      pid: question.pid,
-      course: question.course,
-      subject: question.subject,
-      type: question.type,
-      time: question.stared_time,
-    }));
-
-    return ApiResponseUtil.success(200, starData);
-  }
-
-  @UseGuards(TokenGuard)
-  @Post('star')
-  async saveStar(
-    @Req() req: Request,
-    @Body() body: { pid: string[]; type?: string },
-  ) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-    const { pid, type } = body;
-
-    if (!pid.length) {
-      return ApiResponseUtil.success(200, []);
-    }
-
-    const existingStarQuestions = await this.starQuestionRepository.find({
-      where: { user: userUuid, pid: In(pid) },
-    });
-
-    const existingPids = existingStarQuestions.map((question) => question.pid);
-
-    if (type === 'delete') {
-      await this.starQuestionRepository.delete({
-        user: userUuid,
-        pid: In(pid),
-      });
-
-      return ApiResponseUtil.success(
-        200,
-        'Starred questions deleted successfully',
-      );
-    }
-
-    const newPids = pid.filter(
-      (pidNumber) => !existingPids.includes(pidNumber),
+    return ApiResponseUtil.success(
+      200,
+      records.map((item) => ({
+        pid: item.pid,
+        course: item.course,
+        subject: item.subject,
+        type: item.type,
+        time: String(item.stared_time),
+      })),
     );
-
-    await Promise.all(
-      newPids.map(async (pidNumber) => {
-        const question = await this.questionRepository.findOne({
-          where: { pid: pidNumber },
-        });
-
-        if (question) {
-          await this.starQuestionRepository.save({
-            user: userUuid,
-            pid: question.pid,
-            course: question.course,
-            subject: question.subject,
-            type: question.type,
-            stared_time: Date.now(),
+  }
+  private valid(body: ProgressInput): boolean {
+    return (
+      !!body &&
+      Array.isArray(body.pid) &&
+      body.pid.length <= 2000 &&
+      body.pid.every(
+        (pid) => typeof pid === 'string' && pid.length > 0 && pid.length <= 255,
+      ) &&
+      (body.type === undefined || body.type === 'delete')
+    );
+  }
+  @Post('progress')
+  async saveProgress(@Req() request: Request, @Body() body: ProgressInput) {
+    return this.save(request, body, false);
+  }
+  @Post('star')
+  async saveStar(@Req() request: Request, @Body() body: ProgressInput) {
+    return this.save(request, body, true);
+  }
+  private async save(request: Request, body: ProgressInput, star: boolean) {
+    if (!this.valid(body))
+      return ApiResponseUtil.error(
+        400,
+        'invalid_progress',
+        '题目编号列表不合法',
+      );
+    const user = (request.user as AuthenticatedUser).uuid;
+    const pids = [...new Set(body.pid)];
+    if (!pids.length) return ApiResponseUtil.success(200, { saved: 0 });
+    await this.questions.manager.transaction(async (manager) => {
+      await manager.query(
+        'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+        ['progress:' + user],
+      );
+      if (body.type === 'delete') {
+        if (star)
+          await manager.delete(StarQuestion, {
+            user,
+            pid: In(pids),
             folder: 'wrong',
           });
-
-          await this.questionRepository.update(
-            { pid: question.pid },
-            { incorrect_count: () => 'incorrect_count + 1' },
-          );
-        }
-      }),
-    );
-
-    return ApiResponseUtil.success(200, 'Starred questions saved successfully');
+        else await manager.delete(DoneQuestion, { user, pid: In(pids) });
+        return;
+      }
+      const existing = star
+        ? await manager.findBy(StarQuestion, {
+            user,
+            pid: In(pids),
+            folder: 'wrong',
+          })
+        : await manager.findBy(DoneQuestion, { user, pid: In(pids) });
+      const known = new Set(existing.map((item) => item.pid));
+      const questions = await manager.findBy(Question, {
+        pid: In(pids),
+        status: true,
+      });
+      const records = questions
+        .filter((question) => !known.has(question.pid))
+        .map((question) => ({
+          user,
+          pid: question.pid,
+          course: question.course,
+          subject: question.subject,
+          type: question.type,
+        }));
+      if (!records.length) return;
+      if (star)
+        await manager.insert(
+          StarQuestion,
+          records.map((record) => ({
+            ...record,
+            folder: 'wrong',
+            stared_time: Date.now(),
+          })),
+        );
+      else
+        await manager.insert(
+          DoneQuestion,
+          records.map((record) => ({ ...record, done_time: Date.now() })),
+        );
+    });
+    return ApiResponseUtil.success(200, { saved: true });
   }
-
-  @UseGuards(TokenGuard)
   @Get('setting')
-  async getSetting(@Req() req: Request) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-
-    const userSettingTemplate =
-      await this.userService.userSettingTemplate(userUuid);
-
-    let userUniqueSetting = await this.userSettingRepository.findOne({
-      where: { user: userUuid },
-    });
-
-    if (!userUniqueSetting) {
-      userUniqueSetting = await this.userSettingRepository.save({
-        user: userUuid,
-        setting: {},
-        last_modified: new Date(),
-      });
-    }
-
-    const queryResult = userUniqueSetting.setting ?? {};
-    Object.keys(queryResult).forEach((key) => {
-      if (key in userSettingTemplate) {
-        userSettingTemplate[key] = queryResult[key];
-      }
-    });
-
-    return ApiResponseUtil.success(200, userSettingTemplate);
-  }
-
-  @UseGuards(TokenGuard)
-  @Post('setting')
-  async saveSetting(@Req() req: Request, @Body() body: object) {
-    const userInfo: any = req.user;
-    const userUuid = userInfo.uuid;
-
-    const userSettingTemplate =
-      await this.userService.userSettingTemplate(userUuid);
-    const existingSetting = await this.userSettingRepository.findOne({
-      where: { user: userUuid },
-    });
-
-    const mergedSettings = { ...(existingSetting?.setting || {}), ...body };
-
-    const updatedSettings = {};
-    Object.keys(mergedSettings).forEach((key) => {
+  async setting(@Req() request: Request) {
+    const user = (request.user as AuthenticatedUser).uuid;
+    const template = await this.users.userSettingTemplate(user);
+    const stored = await this.settings.findOneBy({ user });
+    const setting = { ...template };
+    for (const key of Object.keys(template))
       if (
-        key in userSettingTemplate &&
-        mergedSettings[key] !== userSettingTemplate[key]
-      ) {
-        updatedSettings[key] = mergedSettings[key];
-      }
-    });
-
-    if (Object.keys(updatedSettings).length === 0) {
-      await this.userSettingRepository.update(
-        { user: userUuid },
-        { setting: {} },
-      );
-    } else {
-      await this.userSettingRepository.save({
-        user: userUuid,
-        setting: updatedSettings,
-        last_modified: new Date(),
-      });
-    }
-
-    return ApiResponseUtil.success(200, 'User setting saved successfully');
+        stored?.setting &&
+        typeof stored.setting[key] === typeof template[key]
+      )
+        setting[key] = stored.setting[key];
+    return ApiResponseUtil.success(200, setting);
   }
-
-  @Get('stat')
-  async getStat() {
-    const course1Count = await this.questionRepository.count({
-      where: { course: 1 },
-    });
-
-    const qb = this.userRepository.createQueryBuilder('user');
-    qb.leftJoin('user_settings', 'userSetting', 'user.uuid = userSetting.user');
-
-    qb.leftJoin(
-      `(SELECT "user", COUNT(*) AS done_count FROM done_questions GROUP BY "user")`,
-      'dq',
-      'dq."user" = user.uuid',
-    );
-
-    qb.leftJoin(
-      `(SELECT "user", COUNT(*) AS wrong_count FROM star_questions WHERE folder = 'wrong' GROUP BY "user")`,
-      'sq',
-      'sq."user" = user.uuid',
-    );
-
-    qb.addSelect(
-      `(SELECT COUNT(*) FROM questions q WHERE q.course = 2 AND q.subject = user.profession_main_subject) + :course1Count`,
-      'total_questions_count',
-    ).setParameter('course1Count', course1Count);
-
-    qb.addSelect('user.uuid', 'uuid')
-      .addSelect('user.id_number', 'id_number')
-      .addSelect('user.name', 'name')
-      .addSelect('user.nick', 'nick')
-      .addSelect('user.profession', 'profession')
-      .addSelect('user.school', 'school')
-      .addSelect('user.profession_main_subject', 'main_profession_subject')
-      .addSelect('user.last_login', 'last_login')
-      .addSelect('user.reg_date', 'reg_date')
-      .addSelect('userSetting.setting', 'userSetting_setting')
-      .addSelect('dq.done_count', 'done_questions_count')
-      .addSelect('sq.wrong_count', 'star_questions_count');
-
-    qb.groupBy('user.uuid');
-    qb.addGroupBy('userSetting.setting');
-    qb.addGroupBy('dq.done_count');
-    qb.addGroupBy('sq.wrong_count');
-    qb.orderBy('user.reg_date', 'ASC');
-
-    const usersWithStats = await qb.getRawMany();
-
-    const userStats: any[] = [];
-    for (const user of usersWithStats) {
-      const {
-        uuid,
-        id_number,
-        name: encryptedName,
-        nick,
-        profession,
-        school,
-        main_profession_subject,
-        last_login,
-        reg_date,
-        done_questions_count,
-        total_questions_count,
-        star_questions_count,
-      } = user;
-
-      let modifiedName = null;
-      const userSetting = user.userSetting_setting
-        ? typeof user.userSetting_setting === 'string'
-          ? JSON.parse(user.userSetting_setting)
-          : user.userSetting_setting
-        : {};
-
-      const showUserStat = userSetting?.show_user_stat ?? true;
-      const showName = userSetting?.show_name ?? 'id_number';
-
-      if (id_number && showUserStat && showName === 'id_number') {
-        try {
-          const cacheKey = `user:${uuid}:decryptedName`;
-          let decryptedName = await this.redisCacheService.get(cacheKey);
-
-          if (!decryptedName) {
-            const [encryptedPart, key] = encryptedName.split('$');
-            decryptedName = this.cryptoUtil.aesDecrypt(encryptedPart, key);
-            await this.redisCacheService.set(
-              cacheKey,
-              decryptedName,
-              60 * 60 * 24 * 14,
-            );
-          }
-
-          modifiedName =
-            decryptedName.length > 1
-              ? decryptedName[0] + '*'.repeat(decryptedName.length - 1)
-              : decryptedName;
-        } catch (error) {
-          modifiedName = null;
-          console.error('Failed to decrypt name:', error);
-        }
+  @Post('setting')
+  async saveSetting(
+    @Req() request: Request,
+    @Body() body: Record<string, unknown>,
+  ) {
+    const user = (request.user as AuthenticatedUser).uuid;
+    const template = await this.users.userSettingTemplate(user);
+    if (!body || Array.isArray(body))
+      return ApiResponseUtil.error(400, 'invalid_setting', '设置不合法');
+    const previous = await this.settings.findOneBy({ user });
+    const setting = { ...(previous?.setting || {}) };
+    for (const key of Object.keys(template))
+      if (key in body) {
+        if (typeof body[key] !== typeof template[key])
+          return ApiResponseUtil.error(
+            400,
+            'invalid_setting',
+            '设置类型不合法',
+          );
+        setting[key] = body[key];
       }
-
-      const userStatEntry = {
-        uuid,
-        name: id_number
-          ? showUserStat && showName === 'id_number'
-            ? modifiedName
-            : null
-          : null,
-        nick: showUserStat ? (nick ? nick : null) : null,
-        profession: id_number ? profession : null,
-        school: id_number ? school : null,
-        main_profession_subject,
-        last_login: new Date(last_login).getTime(),
-        reg_date: new Date(reg_date).getTime(),
-        user_progress: {
-          current: parseInt(done_questions_count ? done_questions_count : 0),
-          total: parseInt(total_questions_count ? total_questions_count : 0),
-        },
-        wrong_count: parseInt(star_questions_count ? star_questions_count : 0),
-      };
-
-      userStats.push(userStatEntry);
-    }
-
-    const userCount = await this.userRepository.count();
-    const professionSubjects = await this.requestInfoRepository
-      .createQueryBuilder('requestInfo')
-      .select('subject')
-      .where('course = :course', { course: 2 })
-      .distinct(true)
-      .getRawMany();
-
-    const professionCount = professionSubjects.length;
-
-    return ApiResponseUtil.success(200, {
-      user_stat: userStats,
-      overview: { user_count: userCount, profession_count: professionCount },
-    });
+    setting.show_name = 'nick';
+    setting.show_user_stat = false;
+    await this.settings.save({ user, setting, last_modified: new Date() });
+    return ApiResponseUtil.success(200, { saved: true });
   }
 }

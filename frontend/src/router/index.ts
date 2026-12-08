@@ -26,6 +26,11 @@ const router = createRouter({
       props: true,
     },
     {
+      path: '/recitation',
+      name: 'recitation',
+      component: () => import('../views/RecitationView.vue'),
+    },
+    {
       path: '/search',
       name: 'search',
       component: () => import('../views/SearchView.vue'),
@@ -56,6 +61,11 @@ const router = createRouter({
       component: () => import('../views/FAQView.vue'),
     },
     {
+      path: '/auth/callback',
+      name: 'authCallback',
+      component: () => import('../views/AuthCallbackView.vue'),
+    },
+    {
       path: '/advanced',
       name: 'advanced',
       component: () => import('../views/AdvancedView.vue'),
@@ -83,11 +93,6 @@ const router = createRouter({
       path: '/about',
       name: 'adout',
       component: () => import('../views/AboutView.vue'),
-    },
-    {
-      path: '/debug',
-      name: 'debug',
-      component: () => import('../views/DebugView.vue'),
     },
     {
       path: '/:pathMatch(.*)*',

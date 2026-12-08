@@ -13,6 +13,27 @@ export class Question {
   @Column('text')
   content: string; // 题目内容（源 API 的 tg 字段）
 
+  @Column('text', { nullable: true })
+  category: string | null;
+
+  @Column('text', { nullable: true })
+  explanation: string | null;
+
+  @Column('text', { nullable: true })
+  solution_code: string | null;
+
+  @Column('text', { nullable: true })
+  method: string | null;
+
+  @Column('text', { nullable: true })
+  pitfall: string | null;
+
+  @Column('text', { nullable: true })
+  knowledge_label: string | null;
+
+  @Column('int', { nullable: true })
+  difficulty: number | null;
+
   @Column('int')
   type: number; // 题目类型（源 API 的 dtlx 字段）
 

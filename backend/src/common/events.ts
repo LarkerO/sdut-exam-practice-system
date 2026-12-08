@@ -1,0 +1,53 @@
+import { Global, Injectable, Module } from '@nestjs/common';
+
+export interface PracticeRecordedEvent {
+  userUuid: string;
+  attemptId: string;
+  pid: string;
+  correct: boolean;
+}
+export interface AccountAuthenticatedEvent {
+  userUuid: string;
+  created: boolean;
+}
+export interface RecitationAnnotatedEvent {
+  userUuid: string;
+  annotationId: string;
+}
+interface ApplicationEvents {
+  'recitation.annotated': RecitationAnnotatedEvent;
+  'practice.recorded': PracticeRecordedEvent;
+  'account.authenticated': AccountAuthenticatedEvent;
+}
+
+@Injectable()
+export class EventBus {
+  private listeners = new Map<
+    keyof ApplicationEvents,
+    Set<(payload: unknown) => Promise<void>>
+  >();
+  subscribe<K extends keyof ApplicationEvents>(
+    event: K,
+    listener: (payload: ApplicationEvents[K]) => Promise<void>,
+  ): () => void {
+    const listeners = this.listeners.get(event) || new Set();
+    const callback = listener as (payload: unknown) => Promise<void>;
+    listeners.add(callback);
+    this.listeners.set(event, listeners);
+    return () => listeners.delete(callback);
+  }
+  async publish<K extends keyof ApplicationEvents>(
+    event: K,
+    payload: ApplicationEvents[K],
+  ): Promise<void> {
+    await Promise.all(
+      [...(this.listeners.get(event) || [])].map((listener) =>
+        listener(payload),
+      ),
+    );
+  }
+}
+
+@Global()
+@Module({ providers: [EventBus], exports: [EventBus] })
+export class EventsModule {}

@@ -1,23 +1,12 @@
-// src/auth/auth.module
-
 import { Module } from '@nestjs/common';
 import { AuthController } from './auth.controller';
-import { UserService } from '../user/user.service';
+import { OidcService } from './oidc.service';
 import { TokenModule } from './token.module';
-import { CryptoModule } from '../common/crypto.module';
-import { TypeOrmModule } from '@nestjs/typeorm';
-
-import { User } from '../database/entities/user.entity';
-import { UserSetting } from '../database/entities/user_setting.entity';
-import { RequestInfo } from '../database/entities/request_info.entity';
-
+import { UserModule } from '../user/user.module';
+import { RedisModule } from '../redis/redis.module';
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([User, UserSetting, RequestInfo]),
-    TokenModule,
-    CryptoModule,
-  ],
+  imports: [TokenModule, UserModule, RedisModule],
   controllers: [AuthController],
-  providers: [UserService],
+  providers: [OidcService],
 })
 export class AuthModule {}

@@ -25,6 +25,20 @@ export class QuestionService {
     private updatedQuestionRepository: Repository<UpdatedQuestion>,
   ) {}
 
+  getCatalog() {
+    return this.questionsRepository.find({
+      where: { status: true },
+      select: [
+        'pid',
+        'course',
+        'subject',
+        'type',
+        'category',
+        'knowledge_label',
+      ],
+    });
+  }
+
   // 获取单个题目
   async getQuestionByPid(pid: string): Promise<Question> {
     return await this.questionsRepository.findOne({ where: { pid } });
@@ -258,44 +272,27 @@ export class QuestionService {
       return questionTypes;
     };
 
-    const culturalLessonStat = [
-      {
-        subject: 1,
-        id: 'chinese',
-        name: '语文',
-        count: await this.questionsRepository.count({
-          where: { course: 1, subject: 1 },
-        }),
-        question_types: await getQuestionTypes(1, 1),
-      },
-      {
-        subject: 2,
-        id: 'math',
-        name: '数学',
-        count: await this.questionsRepository.count({
-          where: { course: 1, subject: 2 },
-        }),
-        question_types: await getQuestionTypes(1, 2),
-      },
-      {
-        subject: 3,
-        id: 'english',
-        name: '英语',
-        count: await this.questionsRepository.count({
-          where: { course: 1, subject: 3 },
-        }),
-        question_types: await getQuestionTypes(1, 3),
-      },
-      {
-        subject: 4,
-        id: 'politics',
-        name: '政治',
-        count: await this.questionsRepository.count({
-          where: { course: 1, subject: 4 },
-        }),
-        question_types: await getQuestionTypes(1, 4),
-      },
+    const culturalSubjects = [
+      { subject: 1, id: 'chinese', name: '语文' },
+      { subject: 2, id: 'math', name: '数学' },
+      { subject: 3, id: 'english', name: '英语' },
+      { subject: 4, id: 'politics', name: '政治' },
+      { subject: 1001, id: 'sdut-computer', name: '计算机基础' },
+      { subject: 1002, id: 'sdut-information', name: '信息' },
+      { subject: 1003, id: 'sdut-politics', name: '思政' },
+      { subject: 1004, id: 'sdut-linear-algebra', name: '线代' },
     ];
+    const culturalLessonStat = (
+      await Promise.all(
+        culturalSubjects.map(async (lesson) => ({
+          ...lesson,
+          count: await this.questionsRepository.count({
+            where: { course: 1, subject: lesson.subject },
+          }),
+          question_types: await getQuestionTypes(1, lesson.subject),
+        })),
+      )
+    ).filter((lesson) => lesson.count > 0);
 
     const professionLessons = await this.requestInfoRepository.find({
       where: { course: 2 },
@@ -346,6 +343,8 @@ export class QuestionService {
     nextPagePid?: string,
     prevPagePid?: string,
     index: number = 0,
+    categories: string[] = [],
+    knowledge: string[] = [],
   ): Promise<{
     sequence: string[];
     questions: Question[];
@@ -371,6 +370,15 @@ export class QuestionService {
     sortColumn =
       sortColumn !== 'pid' && sortColumn !== 'crawl_count' ? 'pid' : sortColumn;
 
+    baseQueryBuilder.andWhere('question.status = true');
+    if (categories.length)
+      baseQueryBuilder.andWhere('question.category IN (:...categories)', {
+        categories,
+      });
+    if (knowledge.length)
+      baseQueryBuilder.andWhere('question.knowledge_label IN (:...knowledge)', {
+        knowledge,
+      });
     const sequence = await baseQueryBuilder
       .orderBy(`question.${sortColumn}`, order)
       .getMany()

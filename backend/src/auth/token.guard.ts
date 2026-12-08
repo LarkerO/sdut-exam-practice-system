@@ -45,6 +45,19 @@ export class TokenGuard implements CanActivate {
       }
     }
 
+    if (
+      request.headers['x-study-user'] &&
+      request.headers['x-study-user'] !== result.result?.uuid
+    ) {
+      throw new HttpException(
+        ApiResponseUtil.error(
+          403,
+          'account_changed',
+          '账号已切换，请刷新后重试',
+        ),
+        HttpStatus.OK,
+      );
+    }
     request.user = result.result;
     return true;
   }

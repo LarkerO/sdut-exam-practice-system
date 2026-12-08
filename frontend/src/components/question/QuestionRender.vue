@@ -1,6 +1,11 @@
 <script lang="ts" setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
+import FontSizeControl from './FontSizeControl.vue'
+import QuestionTags from './QuestionTags.vue'
+import { getCatalog } from '@/services/learning'
+import QuestionExplanation from './QuestionExplanation.vue'
+import WrittenAnswer from './WrittenAnswer.vue'
 import * as _ from 'lodash-es'
 
 import { get, post } from '@/api/api'
@@ -42,6 +47,13 @@ interface Question {
   unique_code: string
   pid: string
   content: string
+  category?: string
+  knowledge_label?: string
+  method?: string
+  pitfall?: string
+  difficulty?: number
+  explanation?: string
+  solution_code?: string
   type: number
   options: Option[]
   sub_options: Option[] | null
@@ -94,6 +106,8 @@ const questionTypeItems = [
   { label: '单选题', value: 0 },
   { label: '多选题', value: 1 },
   { label: '判断题', value: 2 },
+  { label: '填空题', value: 3 },
+  { label: '主观题', value: 4 },
   { label: '阅读题', value: 8 },
 ]
 const sortColumnItems = computed(() =>
@@ -115,14 +129,23 @@ const selectUi = {
   base: 'question-filter-select-trigger',
   content: 'question-filter-select-content',
 }
-const subjectItems = computed(() => [
-  { label: '所有科目', value: -1 },
-  ...questionStore.questionInfo[
-    userSetting.value.course === 1 || wrongSubject.value === 1
-      ? 'cultural_lesson'
-      : 'profession_lesson'
-  ].map((subject) => ({ label: subject.name, value: subject.subject })),
-])
+const subjectItems = computed(() => {
+  const info = questionStore.questionInfo
+  const course =
+    userSetting.value.course === 3
+      ? wrongSubject.value
+      : userSetting.value.course
+  const subjects =
+    course === 1
+      ? info.cultural_lesson
+      : course === 2
+        ? info.profession_lesson
+        : [...info.cultural_lesson, ...info.profession_lesson]
+  return subjects.map((subject) => ({
+    label: subject.name,
+    value: subject.subject,
+  }))
+})
 
 const lastUserSetting = ref<UserSetting>({
   course: 1,
@@ -185,11 +208,31 @@ const readUserSetting = (): UserSetting | null => {
   return JSON.parse(response)
 }
 
+const categories = ref<string[]>([])
+const knowledge = ref<string[]>([])
+
 const savedSetting = readUserSetting()
 
 if (savedSetting !== null) {
   userSetting.value = savedSetting
 }
+
+watch(
+  subjectItems,
+  (items) => {
+    if (
+      items.length &&
+      !items.some((item) => item.value === userSetting.value.subject)
+    )
+      userSetting.value.subject = items[0].value
+  },
+  { immediate: true },
+)
+watch([categories, knowledge], () => {
+  questions.value = []
+  currentId.value = 1
+  debouncedGetQuestions()
+})
 
 const updateDone = async () => {
   if (!currentQuestion.value) {
@@ -207,7 +250,7 @@ const updateDone = async () => {
       currentQuestion.value.pid,
       currentQuestion.value.course,
       currentQuestion.value.subject,
-      currentQuestion.value.course,
+      currentQuestion.value.type,
     )
   }
 
@@ -297,6 +340,22 @@ const getQuestions = async (params?: any, callback?: any) => {
         filteredItems = filteredItems.filter(
           (item) => item.type === userSetting.value.type,
         )
+      }
+
+      if (categories.value.length || knowledge.value.length) {
+        const catalog = await getCatalog()
+        const allowed = new Set(
+          catalog
+            .filter(
+              (item) =>
+                (!categories.value.length ||
+                  categories.value.includes(item.category ?? '')) &&
+                (!knowledge.value.length ||
+                  knowledge.value.includes(item.knowledge_label ?? '')),
+            )
+            .map((item) => item.pid),
+        )
+        filteredItems = filteredItems.filter((item) => allowed.has(item.pid))
       }
 
       if (filteredItems.length === 0) {
@@ -449,7 +508,13 @@ const getQuestions = async (params?: any, callback?: any) => {
     }
   }
 
+  if (userSetting.value.subject < 1) {
+    isLoadQuestion.value = false
+    return
+  }
   const sendParams = {
+    categories: categories.value.join('|'),
+    knowledge: knowledge.value.join('|'),
     course: userSetting.value.course,
     subject: userSetting.value.subject,
     type: userSetting.value.type,
@@ -460,20 +525,26 @@ const getQuestions = async (params?: any, callback?: any) => {
 
   try {
     const response: any = await get('/question/practice', sendParams)
+    if (
+      sendParams.course !== userSetting.value.course ||
+      sendParams.subject !== userSetting.value.subject ||
+      sendParams.type !== userSetting.value.type ||
+      sendParams.categories !== categories.value.join('|') ||
+      sendParams.knowledge !== knowledge.value.join('|')
+    )
+      return
 
     if (response.data.data.questions.length === 0) {
-      notifyStore.addMessage(
-        'failed',
-        `有没有可能，${renderQuestionSubject(userSetting.value.course, questionsInfo.value.subject) ?? '它'}根本就没有${renderQuestionType(userSetting.value.type) ?? '这个'}`,
-      )
-      userSetting.value = lastUserSetting.value
-      setTimeout(() => {
-        getQuestions()
-      }, 3000)
-    } else {
-      saveUserSetting()
-      addQuestion(response.data.data.questions)
+      questions.value = []
+      sequence.value = []
+      questionsInfo.value = response.data.data.stat
+      nextPid.value = null
+      prevPid.value = null
+      isLoadQuestion.value = false
+      return
     }
+    saveUserSetting()
+    addQuestion(response.data.data.questions)
 
     sequence.value = response.data.data.sequence
     questionsInfo.value = response.data.data.stat
@@ -594,6 +665,8 @@ const resetQuestionComplete = () => {
   showAnswer.value = false
   userChoice.value = []
 }
+
+watch(() => currentQuestion.value?.pid, resetQuestionComplete)
 
 const prevQuestion = () => {
   resetQuestionComplete()
@@ -904,9 +977,19 @@ const renderAnswerNumber = (
   }
 }
 
-const checkAnswer = () => {
+const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
+  if (showAnswer.value) return
   showAnswer.value = true
-  isAnswerCorrect.value = checkAnswerCorrect() ? true : false
+  isAnswerCorrect.value =
+    typeof correct === 'boolean' ? correct : checkAnswerCorrect()
+
+  if (currentQuestion.value) {
+    void userStore.recordAttempt(
+      currentQuestion.value,
+      isAnswerCorrect.value,
+      writtenAnswer || userChoice.value,
+    )
+  }
 
   if (!isDone.value && userStore.setting.auto_save_progress) {
     updateDone()
@@ -929,7 +1012,7 @@ watch(
   () => JSON.parse(JSON.stringify(userSetting.value)),
   (newVal, oldVal) => {
     if (newVal.course !== oldVal.course) {
-      userSetting.value.subject = -1
+      userSetting.value.subject = subjectItems.value[0]?.value ?? -1
       userSetting.value.type = -1
     }
 
@@ -944,6 +1027,8 @@ watch(
 )
 
 const handleKeydown = (event: KeyboardEvent) => {
+  const target = event.target as HTMLElement | null
+  if (target?.closest('input, textarea, [contenteditable="true"]')) return
   const cardStore = useCardStore()
   if (!cardStore.isViewContainerOn()) {
     switch (event.key) {
@@ -1015,6 +1100,61 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
+    <div class="question-render-tools">
+      <div class="question-render-tools__options">
+        <USelect
+          v-model="userSetting.course"
+          :items="courseItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="课程类型"
+        />
+        <USelect
+          v-if="userSetting.course === 3"
+          v-model="wrongSubject"
+          :items="wrongSubjectItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="错题课程"
+        />
+        <USelect
+          v-model="userSetting.subject"
+          v-if="!questionStore.isGetQuestionInfo"
+          :items="subjectItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="科目"
+        />
+        <USelect
+          v-model="userSetting.type"
+          :items="questionTypeItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="题型"
+        />
+        <USelect
+          v-model="userSetting.sort_column"
+          :items="sortColumnItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="排序列"
+        />
+        <USelect
+          v-model="userSetting.order"
+          :items="orderItems"
+          :ui="selectUi"
+          class="question-render-tools__option"
+          aria-label="排序方式"
+        />
+      </div>
+    </div>
+    <QuestionTags
+      :course="userSetting.course"
+      :subject="userSetting.subject"
+      :type="userSetting.type"
+      v-model:categories="categories"
+      v-model:knowledge="knowledge"
+    />
     <div
       class="question-render-info"
       v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
@@ -1046,6 +1186,13 @@ onBeforeUnmount(() => {
         v-tippy="{ appendTo: 'parent', content: '题目在船政系统里面的编号' }"
       >
         {{ currentQuestion?.pid }}
+        <span
+          v-if="currentQuestion?.difficulty"
+          class="ml-2 text-(--color-primary)"
+          :title="`难度 ${currentQuestion.difficulty} / 5（参考估算）`"
+          >{{ '★'.repeat(currentQuestion.difficulty)
+          }}{{ '☆'.repeat(5 - currentQuestion.difficulty) }}</span
+        >
       </div>
       <div
         class="question-render-info__sheets"
@@ -1080,12 +1227,36 @@ onBeforeUnmount(() => {
           v-if="isLoadQuestion && questions.length > 0"
         >
           {{ minIndex }} ~ {{ maxIndex
-          }}<span class="material-icons">autorenew</span>
+          }}<span v-if="isLoadQuestion" class="material-icons">autorenew</span>
+          <p v-else class="text-sm text-(--color-base--subtle)">
+            没有匹配的题目，请调整科目、题型或标签。
+          </p>
         </div>
         <div class="question-type">
           {{ renderQuestionType(currentQuestion?.type ?? 0) }}
         </div>
+        <p
+          v-if="currentQuestion.category"
+          class="mb-2 text-sm text-(--color-base--subtle)"
+        >
+          {{ currentQuestion.category }}
+        </p>
         <div class="question-content" v-html="currentQuestion?.content"></div>
+        <WrittenAnswer
+          v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
+          :key="currentQuestion.pid"
+          :question="currentQuestion"
+          @graded="checkAnswer"
+        />
+        <UButton
+          v-if="
+            showAnswer &&
+            (currentQuestion.type === 3 || currentQuestion.type === 4)
+          "
+          class="mt-4"
+          @click="nextQuestion"
+          >下一题</UButton
+        >
         <div
           class="question-options"
           v-if="currentQuestion && currentQuestion.options"
@@ -1165,9 +1336,20 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
+        <QuestionExplanation
+          v-if="
+            showAnswer &&
+            currentQuestion.type !== 3 &&
+            currentQuestion.type !== 4
+          "
+          :question="currentQuestion"
+        />
       </div>
       <div class="question-render-loading" v-else>
-        <span class="material-icons">autorenew</span>
+        <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
+        <p v-else class="text-sm text-(--color-base--subtle)">
+          没有匹配的题目，请调整科目、题型或标签。
+        </p>
       </div>
     </div>
     <div class="question-render-tools">
@@ -1250,7 +1432,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <UButton
-          @click="checkAnswer"
+          @click="checkAnswer()"
           v-if="!showAnswer"
           color="primary"
           variant="solid"
@@ -1275,56 +1457,8 @@ onBeforeUnmount(() => {
           下一题
         </UButton>
       </div>
-      <div class="question-render-tools__options">
-        <USelect
-          v-model="userSetting.course"
-          :items="courseItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="课程类型"
-        />
-        <USelect
-          v-if="userSetting.course === 3"
-          v-model="wrongSubject"
-          :items="wrongSubjectItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="错题课程"
-        />
-        <USelect
-          v-model="userSetting.subject"
-          v-if="
-            (userSetting.course !== 3 && !questionStore.isGetQuestionInfo) ||
-            wrongSubject !== -1
-          "
-          :items="subjectItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="科目"
-        />
-        <USelect
-          v-model="userSetting.type"
-          :items="questionTypeItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="题型"
-        />
-        <USelect
-          v-model="userSetting.sort_column"
-          :items="sortColumnItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="排序列"
-        />
-        <USelect
-          v-model="userSetting.order"
-          :items="orderItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="排序方式"
-        />
-      </div>
       <div class="question-render-tools__buttons">
+        <FontSizeControl />
         <div
           class="question-render-tools__value"
           content="正确率"
@@ -1376,6 +1510,13 @@ onBeforeUnmount(() => {
           <div class="question-tools-info__pid">
             <div class="question-tools-info__value">
               {{ currentQuestion?.pid }}
+              <span
+                v-if="currentQuestion?.difficulty"
+                class="ml-2 text-(--color-primary)"
+                :title="`难度 ${currentQuestion.difficulty} / 5（参考估算）`"
+                >{{ '★'.repeat(currentQuestion.difficulty)
+                }}{{ '☆'.repeat(5 - currentQuestion.difficulty) }}</span
+              >
             </div>
             <div class="question-tools-info__label">题目编号</div>
             <div class="question-tools-info__tags">
@@ -1625,6 +1766,9 @@ onBeforeUnmount(() => {
   }
 
   .question-render-questions {
+    font-size: var(--study-font-size, 16px);
+    min-height: 0;
+    flex: 1;
     height: 100%;
     position: relative;
     overflow-y: auto;
@@ -1755,6 +1899,7 @@ onBeforeUnmount(() => {
   }
 
   .question-render-tools {
+    flex-shrink: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;

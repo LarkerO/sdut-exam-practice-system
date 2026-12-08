@@ -87,6 +87,13 @@ export const useQuestionStore = defineStore('question', {
         return this.renderQuestionCourse(course)
       }
 
+      const lessons =
+        course === 1
+          ? this.questionInfo.cultural_lesson
+          : this.questionInfo.profession_lesson
+      const lesson = lessons.find((item) => item.subject === subject)
+      if (lesson) return lesson.name
+
       if (course === 1) {
         switch (subject) {
           case 1:
@@ -114,6 +121,10 @@ export const useQuestionStore = defineStore('question', {
           return '多选题'
         case 2:
           return '判断题'
+        case 3:
+          return '填空题'
+        case 4:
+          return '主观题'
         case 8:
           return '阅读题'
       }

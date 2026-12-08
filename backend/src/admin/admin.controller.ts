@@ -12,7 +12,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Request } from 'express';
 import { Repository } from 'typeorm';
 import { ApiResponseUtil } from '../common/api.response';
-import { CryptoUtil } from '../common/crypto.util';
 import config, {
   isRegistrationEnabled,
   setRegistrationEnabled,
@@ -43,7 +42,6 @@ const crawlJobs = new Map<string, CrawlJob>();
 export class AdminController {
   constructor(
     private readonly tokenService: TokenService,
-    private readonly cryptoUtil: CryptoUtil,
     private readonly questionService: QuestionService,
     private readonly userService: UserService,
     @InjectRepository(RequestInfo)
@@ -63,33 +61,14 @@ export class AdminController {
     }
   }
 
-  private decrypt(value: string | null): string | null {
-    if (!value) return null;
-    const [encrypted, key] = value.split('$');
-    try {
-      return encrypted && key
-        ? this.cryptoUtil.aesDecrypt(encrypted, key)
-        : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private serializeUser(user: User, includeIdNumber = false) {
-    const name = this.decrypt(user.name);
+  private serializeUser(user: User) {
     return {
       uuid: user.uuid,
       nick: user.nick,
-      ...(includeIdNumber ? { id_number: this.decrypt(user.id_number) } : {}),
-      name: name
-        ? `${name[0]}${'*'.repeat(Math.max(name.length - 1, 0))}`
-        : null,
-      school: user.school,
-      profession: user.profession,
-      profession_main_subject: user.profession_main_subject,
       permission: user.permission,
       last_login: user.last_login,
       reg_date: user.reg_date,
+      provider: 'Authing',
     };
   }
 
@@ -236,46 +215,8 @@ export class AdminController {
       return ApiResponseUtil.error(403, 'permission_denied', '权限不足');
     const user = await this.userService.findUserByUuid(id);
     return user
-      ? ApiResponseUtil.success(200, this.serializeUser(user, true))
+      ? ApiResponseUtil.success(200, this.serializeUser(user))
       : ApiResponseUtil.error(404, 'not_found', '用户不存在');
-  }
-
-  @Post('users')
-  async createUser(@Req() req: Request, @Body() body: any) {
-    if (!(await this.requireAdmin(req)))
-      return ApiResponseUtil.error(403, 'permission_denied', '权限不足');
-    if (!body.nick?.trim())
-      return ApiResponseUtil.error(400, 'invalid_params', '昵称不能为空');
-    if (await this.userService.findByNick(body.nick.trim()))
-      return ApiResponseUtil.error(409, 'duplicate', '昵称已存在');
-    const password = body.password || 'empty';
-    if (password !== 'empty' && !/^\d{6}$/.test(password))
-      return ApiResponseUtil.error(
-        400,
-        'password_illegal',
-        '密码必须是六位数字或 empty',
-      );
-    const user = await this.userService.createUser(
-      null,
-      body.nick.trim(),
-      null,
-      password,
-      null,
-      null,
-      1,
-    );
-    if (body.permission !== undefined)
-      await this.userService.updateUserPermission(
-        user.uuid,
-        Number(body.permission),
-      );
-    return ApiResponseUtil.success(
-      201,
-      this.serializeUser({
-        ...user,
-        permission: Number(body.permission || 0),
-      } as User),
-    );
   }
 
   @Put('users/:id')
@@ -286,16 +227,6 @@ export class AdminController {
   ) {
     if (!(await this.requireAdmin(req)))
       return ApiResponseUtil.error(403, 'permission_denied', '权限不足');
-    if (
-      body.password !== undefined &&
-      body.password !== 'empty' &&
-      !/^\d{6}$/.test(body.password)
-    )
-      return ApiResponseUtil.error(
-        400,
-        'password_illegal',
-        '密码必须是六位数字或 empty',
-      );
     try {
       return ApiResponseUtil.success(
         200,

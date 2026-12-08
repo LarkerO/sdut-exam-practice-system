@@ -21,10 +21,6 @@ interface Subject {
 interface AdminUser {
   uuid: string
   nick: string
-  name: string | null
-  id_number?: string | null
-  school: string | null
-  profession: string | null
   permission: number
   reg_date: string
   last_login: string
@@ -68,7 +64,7 @@ const subjectForm = ref({
   profession_name: '',
   id_number: '',
 })
-const userForm = ref({ nick: '', password: '', permission: 0 })
+const userForm = ref({ nick: '', permission: 0 })
 const crawlForm = ref({ course: 1, subject: 1, times: 1 })
 let pollTimer: number | undefined
 
@@ -88,10 +84,8 @@ const subjectColumns: AdminTableColumn[] = [
   { key: 'profession_id', label: '英文 ID' },
 ]
 const userColumns: AdminTableColumn[] = [
-  { key: 'name', label: '姓名', maxLength: 12 },
+  { key: 'name', label: '昵称', maxLength: 12 },
   { key: 'nick', label: '昵称', maxLength: 12 },
-  { key: 'school', label: '学校' },
-  { key: 'profession', label: '专业' },
   { key: 'permission', label: '权限' },
 ]
 const jobColumns: AdminTableColumn[] = [
@@ -110,8 +104,6 @@ const userRows = computed<AdminTableRow[]>(() =>
     uuid: user.uuid,
     name: userDisplayName(user),
     nick: user.nick || '—',
-    school: user.school || '—',
-    profession: user.profession || '—',
     permission: user.permission,
   })),
 )
@@ -133,8 +125,7 @@ const jobRows = computed<AdminTableRow[]>(() =>
 
 const responseData = (response: any) => response.data?.data
 const showError = (message: string) => notifyStore.addMessage('failed', message)
-const userDisplayName = (user: AdminUser) =>
-  user.name || user.nick || '未设置昵称'
+const userDisplayName = (user: AdminUser) => user.nick || '未设置昵称'
 const findSubject = (row: AdminTableRow) =>
   subjects.value.find((subject) => subject.request_uuid === row.request_uuid)
 const findUser = (row: AdminTableRow) =>
@@ -246,7 +237,6 @@ const openUser = async (user?: AdminUser) => {
   userIdentityFailed.value = false
   userForm.value = {
     nick: user?.nick || '',
-    password: '',
     permission: user?.permission || 0,
   }
   userModalOpen.value = true
@@ -273,7 +263,6 @@ const saveUser = async () => {
     const payload = {
       nick: userForm.value.nick,
       permission: userForm.value.permission,
-      ...(userForm.value.password ? { password: userForm.value.password } : {}),
     }
     if (selectedUser.value)
       await put(
@@ -281,7 +270,7 @@ const saveUser = async () => {
         payload,
         tokenConfig(),
       )
-    else await post('/admin/users', payload, tokenConfig())
+
     userModalOpen.value = false
     await loadData()
     notifyStore.addMessage('success', '用户保存成功')
@@ -355,9 +344,9 @@ onUnmounted(() => {
             label="开放注册"
             @update:model-value="saveRegistration"
           />
-          <UButton icon="i-lucide-user-plus" @click="openUser()">
-            新增用户
-          </UButton>
+          <p class="text-sm text-(--color-base--subtle)">
+            用户首次通过统一登录后自动创建，账号在 Authing 中管理。
+          </p>
         </template>
         <UButton v-else icon="i-lucide-play" @click="crawlModalOpen = true">
           开始爬取
@@ -478,10 +467,7 @@ onUnmounted(() => {
         </div>
       </template>
     </UModal>
-    <UModal
-      v-model:open="userModalOpen"
-      :title="selectedUser ? '编辑用户' : '新增用户'"
-    >
+    <UModal v-model:open="userModalOpen" title="编辑用户">
       <template #body>
         <div class="modal-form">
           <UFormField label="昵称" class="w-full">
@@ -489,27 +475,6 @@ onUnmounted(() => {
           </UFormField>
           <UFormField v-if="selectedUser" label="UUID" class="w-full">
             <UInput :model-value="selectedUser.uuid" readonly class="w-full" />
-          </UFormField>
-          <UFormField v-if="selectedUser" label="身份证" class="w-full">
-            <UInput
-              :model-value="
-                userIdentityLoading
-                  ? '加载中…'
-                  : userIdentityFailed
-                    ? '加载失败'
-                    : selectedUser.id_number || '未绑定'
-              "
-              readonly
-              class="w-full"
-            />
-          </UFormField>
-          <UFormField label="密码" class="w-full">
-            <UInput
-              v-model="userForm.password"
-              placeholder="留空表示不修改"
-              type="password"
-              class="w-full"
-            />
           </UFormField>
           <UFormField label="权限等级" class="w-full">
             <UInput

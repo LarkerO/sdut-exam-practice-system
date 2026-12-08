@@ -5,20 +5,14 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   uuid: string; // 生成的 UUID 主键
 
+  @Column('text', { nullable: true })
+  auth_issuer: string | null;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  auth_subject: string | null;
+
   @Column({ type: 'varchar', length: 255 })
   nick: string; // 用户昵称
-
-  @Column({ type: 'varchar', length: 255 })
-  identifier: string; // 用于查找数据的唯一标识符
-
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  id_number: string | null; // 身份证号
-
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  name: string | null; // 真实姓名（AES）
-
-  @Column({ type: 'varchar', length: 255 })
-  password: string; // 登录密码（AES）
 
   @Column({ type: 'varchar', length: 100, nullable: true })
   school: string | null; // 学校

@@ -104,6 +104,10 @@ const getTypeLabel = (typeId: number) => {
       return '多选题'
     case 2:
       return '判断题'
+    case 3:
+      return '填空题'
+    case 4:
+      return '主观题'
     case 8:
       return '阅读题'
     default:

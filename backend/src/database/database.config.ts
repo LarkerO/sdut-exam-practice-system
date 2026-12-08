@@ -1,7 +1,7 @@
 import { DataSourceOptions } from 'typeorm';
 import config from '../config/config';
 import { DoneQuestion } from './entities/done_question.entity';
-import { LoginKey } from './entities/login_key.entity';
+import { PracticeAttempt } from './entities/practice_attempt.entity';
 import { Question } from './entities/question.entity';
 import { RequestInfo } from './entities/request_info.entity';
 import { RequestLog } from './entities/request_log.entity';
@@ -15,7 +15,7 @@ export const entities = [
   User,
   UserSetting,
   Token,
-  LoginKey,
+  PracticeAttempt,
   RequestInfo,
   RequestLog,
   Question,

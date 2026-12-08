@@ -2,13 +2,11 @@
 import { defineComponent } from 'vue'
 import { useCardStore } from '@/stores/card'
 import LoginCard from './common/LoginCard.vue'
-import AuthCard from './common/AuthCard.vue'
 
 export default defineComponent({
   name: 'PageViewContainer',
   components: {
     LoginCard,
-    AuthCard,
   },
   setup() {
     const cardStore = useCardStore()
@@ -26,9 +24,6 @@ export default defineComponent({
   >
     <Transition name="login">
       <LoginCard v-if="cardStore.showLoginCard" />
-    </Transition>
-    <Transition name="auth">
-      <AuthCard v-if="cardStore.showAuthCard" />
     </Transition>
   </div>
 </template>

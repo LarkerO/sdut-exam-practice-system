@@ -1,7 +1,8 @@
 // src/app.module
 
 import { Module } from '@nestjs/common';
-import { CommandModule } from 'nestjs-command';
+import { EventsModule } from './common/events';
+import { LearningModule } from './learning/learning.module';
 
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -17,13 +18,12 @@ import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { QuestionModule } from './question/question.module';
-import { CryptoModule } from './common/crypto.module';
-import { MigrateService } from './migrate/migrate.service';
 import { HealthController } from './health.controller';
 
 @Module({
   imports: [
-    CommandModule,
+    EventsModule,
+    LearningModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: [
@@ -43,10 +43,8 @@ import { HealthController } from './health.controller';
     UserModule,
     QuestionModule,
     AdminModule,
-    CryptoModule,
     ExportModule,
   ],
   controllers: [HealthController],
-  providers: [MigrateService],
 })
 export class AppModule {}

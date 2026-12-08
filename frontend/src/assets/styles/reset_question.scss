@@ -14,7 +14,7 @@
         &,
         span {
           color: var(--color-base) !important;
-          font-size: 16px !important;
+          font-size: var(--study-font-size, 16px) !important;
           font-family: var(--font-family-base) !important;
           letter-spacing: 0 !important;
           background: transparent !important;

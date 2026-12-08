@@ -1,285 +1,206 @@
-// src/auth/auth.controller
-
-import { pinyin as pinyinPro } from 'pinyin-pro';
-
-import { Controller, Get, Post, Body } from '@nestjs/common';
-import { CryptoUtil } from '../common/crypto.util';
+import { Controller, Get, Post, Body, Req, Res, Logger } from '@nestjs/common';
+import { Request, Response } from 'express';
 import { ApiResponseUtil } from '../common/api.response';
-import { verifyIdNumber } from '../api/api';
+import { OidcService, OidcError } from './oidc.service';
 import { TokenService } from './token.service';
 import { UserService } from '../user/user.service';
 
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { RequestInfo } from '../database/entities/request_info.entity';
-import { isRegistrationEnabled } from '../config/config';
+const cookie = (request: Request, name: string): string => {
+  const value = request.headers.cookie
+    ?.split(';')
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(name + '='));
+  return value?.slice(name.length + 1) || '';
+};
 
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+  private redirectFrontend(
+    request: Request,
+    response: Response,
+    query: Record<string, string>,
+    origin?: string,
+  ) {
+    try {
+      const site =
+        origin ||
+        this.oidc.siteUrl(request.protocol + '://' + request.get('host'));
+      const target = new URL('/auth/callback', site);
+      target.search = new URLSearchParams(query).toString();
+      return response.redirect(target.toString());
+    } catch {
+      return response
+        .status(503)
+        .json(
+          ApiResponseUtil.error(
+            503,
+            'oidc_configuration',
+            '请将 PUBLIC_URL 配置为本站前端地址',
+          ),
+        );
+    }
+  }
   constructor(
-    private readonly cryptoUtil: CryptoUtil,
-    private readonly tokenService: TokenService,
-    private readonly userService: UserService,
-
-    @InjectRepository(RequestInfo)
-    private readonly requestInfoRepository: Repository<RequestInfo>,
+    private readonly oidc: OidcService,
+    private readonly tokens: TokenService,
+    private readonly users: UserService,
   ) {}
-
-  @Get('login')
-  async publicKey() {
-    const publicKey = await this.cryptoUtil.getPublicKey();
+  @Get('config')
+  config() {
     return ApiResponseUtil.success(200, {
-      public_key: publicKey,
+      configured: this.oidc.configured,
+      provider: 'Authing',
     });
   }
-
-  @Post('login')
-  async login(@Body() body) {
-    const generateNick = (name: string): string => {
-      if (!name) return 'User';
-
-      const namePinyin = pinyinPro(name, {
-        toneType: 'none',
-      });
-
-      return namePinyin.replace(/\s/g, '');
-    };
-
-    const { nick, id_number, password } = body;
-
-    if (!isRegistrationEnabled()) {
-      const existingUser = id_number
-        ? await this.userService.findByIdNumber(
-            await this.cryptoUtil.decryptWithSM2(id_number),
-          )
-        : await this.userService.findByNick(nick);
-      if (!existingUser) {
-        return ApiResponseUtil.error(
-          403,
-          'registration_closed',
-          '暂未开放注册',
-        );
-      }
-    }
-
-    if (nick && /^\d+$/.test(nick)) {
-      return ApiResponseUtil.error(
-        400,
-        'nick_invalid',
-        '昵称不能是纯数字，请使用包含字母的组合',
+  @Get('login')
+  async login(@Req() request: Request, @Res() response: Response) {
+    response.setHeader('Cache-Control', 'no-store');
+    try {
+      const site = this.oidc.siteUrl(
+        request.protocol + '://' + request.get('host'),
       );
+      const requestHost = new URL(
+        request.protocol + '://' + request.get('host'),
+      ).hostname;
+      const siteHost = new URL(site).hostname;
+      if (
+        ['localhost', '127.0.0.1', '[::1]'].includes(requestHost) &&
+        ['localhost', '127.0.0.1', '[::1]'].includes(siteHost) &&
+        requestHost !== siteHost
+      ) {
+        const canonical = new URL('/api/auth/login', site);
+        if (typeof request.query.return_to === 'string')
+          canonical.searchParams.set('return_to', request.query.return_to);
+        return response.redirect(canonical.toString());
+      }
+      const result = await this.oidc.begin(
+        site,
+        typeof request.query.return_to === 'string'
+          ? request.query.return_to
+          : '/',
+      );
+      response.cookie('oidc_binding', result.binding, {
+        httpOnly: true,
+        secure: site.startsWith('https:'),
+        sameSite: 'lax',
+        path: '/api/auth',
+        maxAge: 600000,
+      });
+      return response.redirect(result.url);
+    } catch (error) {
+      const code =
+        error instanceof OidcError ? error.code : 'provider_unavailable';
+      this.logger.warn(`OIDC login failed: ${code}`);
+      return this.redirectFrontend(request, response, { error: code });
     }
-
-    if (!id_number && !nick) {
+  }
+  @Get('callback')
+  async callback(@Req() request: Request, @Res() response: Response) {
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    let failure = 'invalid_callback';
+    const binding = cookie(request, 'oidc_binding');
+    response.clearCookie('oidc_binding', { path: '/api/auth' });
+    try {
+      if (typeof request.query.error === 'string') {
+        const providerErrors: Record<string, string> = {
+          access_denied: 'authorization_denied',
+          invalid_request: 'authorization_invalid_request',
+          invalid_scope: 'authorization_invalid_scope',
+          unauthorized_client: 'authorization_client_denied',
+          unsupported_response_type: 'authorization_response_type',
+          login_required: 'authorization_login_required',
+          consent_required: 'authorization_consent_required',
+          interaction_required: 'authorization_interaction_required',
+          server_error: 'provider_unavailable',
+          temporarily_unavailable: 'provider_unavailable',
+        };
+        failure = providerErrors[request.query.error] || 'authorization_failed';
+        throw new Error('Provider rejected authorization');
+      }
+      if (typeof request.query.code !== 'string' || !request.query.code) {
+        failure = 'callback_missing_code';
+        throw new Error('Missing authorization code');
+      }
+      if (typeof request.query.state !== 'string' || !request.query.state) {
+        failure = 'callback_missing_state';
+        throw new Error('Missing authorization state');
+      }
+      failure = 'callback_processing';
+      const result = await this.oidc.complete(
+        request.query.code,
+        request.query.state,
+        binding,
+      );
+      failure = 'account_failed';
+      const user = await this.users.authenticateOidc(result.identity);
+      failure = 'session_failed';
+      const ticket = await this.oidc.createTicket(
+        await this.tokens.generateTokens(user.uuid),
+      );
+      const site = result.frontendOrigin;
+      response.cookie('oidc_ticket', ticket, {
+        httpOnly: true,
+        secure: site.startsWith('https:'),
+        sameSite: 'lax',
+        path: '/api/auth/session',
+        maxAge: 60000,
+      });
+      return this.redirectFrontend(
+        request,
+        response,
+        { return_to: result.returnTo },
+        result.frontendOrigin,
+      );
+    } catch (error) {
+      const code = error instanceof OidcError ? error.code : failure;
+      // Only a fixed diagnostic code is logged; never log codes, tokens or provider responses.
+      this.logger.warn(`OIDC callback failed: ${code}`);
+      return this.redirectFrontend(request, response, { error: code });
+    }
+  }
+  @Post('session')
+  async session(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    response.setHeader('Cache-Control', 'no-store');
+    const ticket = cookie(request, 'oidc_ticket');
+    response.clearCookie('oidc_ticket', { path: '/api/auth/session' });
+    try {
+      return ApiResponseUtil.success(
+        200,
+        await this.oidc.consumeTicket(ticket),
+      );
+    } catch {
+      return ApiResponseUtil.error(401, 'login_expired', '登录已失效，请重试');
+    }
+  }
+  @Post('refresh')
+  async refresh(@Body() body: { refresh_token?: string }) {
+    try {
+      if (
+        typeof body.refresh_token !== 'string' ||
+        body.refresh_token.length > 100
+      )
+        throw new Error('Invalid refresh token');
+      return ApiResponseUtil.success(
+        200,
+        await this.tokens.refreshTokens(body.refresh_token),
+      );
+    } catch {
       return ApiResponseUtil.error(
         401,
-        'unauthorized',
-        '需要传入id_number或nick',
+        'login_expired',
+        '登录已失效，请重新登录',
       );
-    }
-
-    const safePassword = password || 'empty';
-
-    try {
-      let decryptedIdNumber: string | null = null;
-      let decryptedPassword: string = safePassword;
-
-      if (id_number) {
-        decryptedIdNumber = await this.cryptoUtil.decryptWithSM2(id_number);
-        decryptedPassword =
-          safePassword === 'empty'
-            ? 'empty'
-            : await this.cryptoUtil.decryptWithSM2(safePassword);
-      } else {
-        decryptedPassword = await this.cryptoUtil.decryptWithSM2(safePassword);
-      }
-
-      let existingUser;
-
-      if (id_number) {
-        existingUser = await this.userService.findByIdNumber(decryptedIdNumber);
-      } else {
-        existingUser = await this.userService.findByNick(nick);
-      }
-
-      if (existingUser) {
-        if (!existingUser.nick) {
-          const generatedNick = generateNick(
-            (() => {
-              const [encryptedName, nameKey] = existingUser.name.split('$');
-              const decryptedName = this.cryptoUtil.aesDecrypt(
-                encryptedName,
-                nameKey,
-              );
-              return decryptedName;
-            })(),
-          );
-          await this.userService.updateNick(existingUser.uuid, generatedNick);
-          existingUser.nick = generatedNick;
-        }
-
-        if (
-          !(await this.userService.checkPassword(
-            id_number ? decryptedIdNumber : nick,
-            decryptedPassword,
-          ))
-        ) {
-          return ApiResponseUtil.error(403, 'password_incorrect', '密码错误');
-        }
-
-        const tokens = await this.tokenService.generateTokens(
-          existingUser.uuid,
-        );
-        await this.tokenService.updateLastLogin(existingUser.uuid);
-        return ApiResponseUtil.success(200, { type: 'login', tokens });
-      }
-
-      if (id_number) {
-        const apiResponse = await verifyIdNumber(decryptedIdNumber);
-
-        if (apiResponse?.data?.outmap?.err === '身份证错误！') {
-          return ApiResponseUtil.error(404, 'no_detected', '身份证不合法');
-        }
-
-        if (apiResponse?.data?.outmap?.err === 'success') {
-          const userInfo = apiResponse.data.outmap.xs;
-          const requestInfo = await this.requestInfoRepository.findOne({
-            where: { profession_name: userInfo.zy },
-          });
-
-          const mainSubject = requestInfo ? requestInfo.subject : 0;
-
-          const newUser = await this.userService.createUser(
-            decryptedIdNumber,
-            generateNick(userInfo.xm),
-            userInfo.xm,
-            decryptedPassword,
-            userInfo.xx,
-            userInfo.zy,
-            mainSubject,
-          );
-
-          const tokens = await this.tokenService.generateTokens(newUser.uuid);
-          return ApiResponseUtil.success(200, { type: 'register', tokens });
-        } else {
-          return ApiResponseUtil.error(
-            500,
-            'unexpected_error',
-            '身份证验证失败',
-          );
-        }
-      } else {
-        const existingNickUser = await this.userService.findByNick(nick);
-        if (existingNickUser) {
-          return ApiResponseUtil.error(
-            409,
-            'nick_exists',
-            '该昵称已被占用，请更换其他昵称',
-          );
-        }
-
-        if (nick.length > 250) {
-          return ApiResponseUtil.error(
-            400,
-            'nick_too_long',
-            '昵称长度不能超过250个字符',
-          );
-        }
-
-        const newUser = await this.userService.createUser(
-          null,
-          nick,
-          null,
-          decryptedPassword,
-          null,
-          null,
-          1,
-        );
-
-        const tokens = await this.tokenService.generateTokens(newUser.uuid);
-        return ApiResponseUtil.success(200, { type: 'register', tokens });
-      }
-    } catch (err) {
-      return ApiResponseUtil.error(500, 'unexpected_error', err.message);
     }
   }
-
-  @Post('reset')
-  async resetPassword(@Body() body) {
-    const { id_number, realname, new_password } = body;
-
-    if (!id_number || !realname) {
-      return ApiResponseUtil.error(401, 'unauthorized', '需要传入参数');
-    }
-
-    const safePassword = new_password || 'empty';
-
-    try {
-      const decryptedIdNumber = await this.cryptoUtil.decryptWithSM2(id_number);
-      const decryptedRealName = await this.cryptoUtil.decryptWithSM2(realname);
-
-      const existingUser = await this.userService.findByIdNumberAndName(
-        decryptedIdNumber,
-        decryptedRealName,
-      );
-
-      if (!existingUser) {
-        return ApiResponseUtil.error(
-          404,
-          'user_not_found',
-          '用户不存在或信息不匹配',
-        );
-      }
-
-      const plaintextPassword =
-        safePassword === 'empty'
-          ? 'empty'
-          : await this.cryptoUtil.decryptWithSM2(safePassword);
-
-      if (
-        plaintextPassword !== 'empty' &&
-        !/^[0-9]{6}$/.test(plaintextPassword)
-      ) {
-        return ApiResponseUtil.error(500, 'password_illegal', '密码不合法');
-      }
-
-      const updateSuccess = await this.userService.updatePassword(
-        existingUser.uuid,
-        plaintextPassword,
-      );
-
-      if (!updateSuccess) {
-        return ApiResponseUtil.error(
-          404,
-          'user_not_found',
-          '无法更新密码，用户未找到',
-        );
-      }
-
-      return ApiResponseUtil.success(200, 'Password reset successfully');
-    } catch (err) {
-      return ApiResponseUtil.error(500, 'unexpected_error', err.message);
-    }
-  }
-
-  @Post('refresh')
-  async refresh(@Body() body) {
-    const { refresh_token } = body;
-
-    if (!refresh_token) {
-      return ApiResponseUtil.error(
-        400,
-        'lack_refresh_token',
-        '需要传入 Refresh Token',
-      );
-    }
-
-    try {
-      const newTokens = await this.tokenService.refreshTokens(refresh_token);
-
-      return ApiResponseUtil.success(200, newTokens);
-    } catch (err) {
-      return ApiResponseUtil.error(401, 'Unauthorized', err.message);
-    }
+  @Post('logout')
+  async logout(@Req() request: Request) {
+    const token = request.headers.authorization?.split(' ')[1];
+    if (token) await this.tokens.revoke(token);
+    return ApiResponseUtil.success(200, { logged_out: true });
   }
 }

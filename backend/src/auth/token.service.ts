@@ -1,256 +1,132 @@
-// src/auth/token.service
-
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { randomBytes } from 'node:crypto';
+import * as jwt from 'jsonwebtoken';
 import { Token } from '../database/entities/token.entity';
 import { User } from '../database/entities/user.entity';
-import * as jwt from 'jsonwebtoken';
-import { v4 as uuidv4 } from 'uuid';
-import { CryptoUtil } from '../common/crypto.util';
-import { UserService } from '../user/user.service';
 import { ConfigService } from '@nestjs/config';
 
+export interface AuthenticatedUser {
+  uuid: string;
+  nick: string;
+  permission: number;
+  last_login: Date;
+  reg_date: Date;
+  profession_main_subject: number;
+}
 @Injectable()
 export class TokenService {
   constructor(
-    @InjectRepository(Token)
-    private readonly tokenRepository: Repository<Token>,
-
-    @InjectRepository(User)
-    private readonly userRepository: Repository<User>,
-
-    private readonly userService: UserService,
-    private readonly cryptoUtil: CryptoUtil,
-    private readonly configService: ConfigService,
+    @InjectRepository(Token) private readonly tokens: Repository<Token>,
+    @InjectRepository(User) private readonly users: Repository<User>,
+    private readonly config: ConfigService,
   ) {}
-
-  // 生成新的 access_token 和 refresh_token
-  async generateTokens(userUuid: string): Promise<{
-    access_token: string;
-    refresh_token: string;
-  }> {
-    const MAX_TOKEN = 5;
-    const existingTokens = await this.tokenRepository.find({
-      where: { user: userUuid },
-    });
-
-    if (existingTokens.length >= MAX_TOKEN) {
-      const oldestToken = existingTokens.sort(
-        (a, b) => a.access_token_expiry - b.access_token_expiry,
-      )[0];
-
-      await this.tokenRepository.remove(oldestToken);
-    }
-
-    const access_token_expiry = Date.now() + 60 * 60 * 1000; // 1小时
-    const refresh_token_expiry = Date.now() + 7 * 24 * 60 * 60 * 1000; // 7天
-
-    const user = await this.userRepository.findOne({
-      where: { uuid: userUuid },
-    });
-
-    if (!user) {
-      throw new Error('用户不存在，无法生成 Token');
-    }
-
-    const access_token = jwt.sign(
-      {
-        exp: access_token_expiry,
-        permission: user.permission,
-        uuid: userUuid,
-      },
-      this.configService.getOrThrow<string>('jwt.secret'),
-      { algorithm: 'HS256' },
-    );
-
-    const refresh_token = uuidv4();
-
-    const newToken = new Token();
-    newToken.user = userUuid;
-    newToken.access_token = access_token;
-    newToken.refresh_token = refresh_token;
-    newToken.access_token_expiry = access_token_expiry;
-    newToken.refresh_token_expiry = refresh_token_expiry;
-
-    await this.tokenRepository.save(newToken);
-
-    return { access_token, refresh_token };
+  private credentials(user: User) {
+    const access_token_expiry = Date.now() + 3600000;
+    const refresh_token_expiry = Date.now() + 7 * 86400000;
+    return {
+      access_token: jwt.sign(
+        { uuid: user.uuid },
+        this.config.getOrThrow<string>('jwt.secret'),
+        {
+          algorithm: 'HS256',
+          expiresIn: '1h',
+          issuer: 'study-system',
+          audience: 'study-api',
+        },
+      ),
+      refresh_token: randomBytes(48).toString('base64url'),
+      access_token_expiry,
+      refresh_token_expiry,
+    };
   }
-
-  // 根据 refresh_token 生成新的 access_token 和 refresh_token
-  async refreshTokens(
-    refresh_token: string,
-  ): Promise<{ access_token: string; refresh_token: string }> {
-    const token = await this.tokenRepository.findOne({
-      where: { refresh_token },
+  async generateTokens(uuid: string) {
+    return this.tokens.manager.transaction(async (manager) => {
+      const user = await manager.findOne(User, {
+        where: { uuid },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!user?.auth_subject) throw new Error('Authing account required');
+      const previous = await manager.find(Token, {
+        where: { user: uuid },
+        order: { access_token_expiry: 'ASC' },
+      });
+      if (previous.length >= 5)
+        await manager.remove(Token, previous.slice(0, previous.length - 4));
+      const credentials = this.credentials(user);
+      await manager.save(Token, { user: uuid, ...credentials });
+      return {
+        access_token: credentials.access_token,
+        refresh_token: credentials.refresh_token,
+      };
     });
-
-    if (!token || Date.now() > token.refresh_token_expiry) {
-      throw new Error('Refresh Token 不合法或已过期');
-    }
-
-    const newTokens = await this.generateTokens(token.user);
-
-    token.access_token = newTokens.access_token;
-    token.refresh_token = newTokens.refresh_token;
-    token.access_token_expiry = Date.now() + 60 * 60 * 1000;
-    token.refresh_token_expiry = Date.now() + 7 * 24 * 60 * 60 * 1000;
-
-    await this.tokenRepository.save(token);
-
-    return newTokens;
   }
-
-  // 验证 Token
-  async validateAccessToken(access_token: string): Promise<{
+  async refreshTokens(refresh_token: string) {
+    return this.tokens.manager.transaction(async (manager) => {
+      const token = await manager.findOne(Token, {
+        where: { refresh_token },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!token || Date.now() > Number(token.refresh_token_expiry))
+        throw new Error('Session expired');
+      const user = await manager.findOneBy(User, { uuid: token.user });
+      if (!user?.auth_subject) throw new Error('Account not available');
+      const credentials = this.credentials(user);
+      await manager.update(Token, token.uuid, credentials);
+      return {
+        access_token: credentials.access_token,
+        refresh_token: credentials.refresh_token,
+      };
+    });
+  }
+  async validateAccessToken(
+    access_token: string,
+  ): Promise<{
     valid: boolean;
     reason: string;
     message: string;
-    result?: {
-      uuid: string;
-      nick: string | null;
-      id_number: string | null;
-      name: string | null;
-      school: string | null;
-      profession: string | null;
-      profession_main_subject: number;
-      last_login: Date;
-      reg_date: Date;
-      permission: number;
-    };
+    result?: AuthenticatedUser;
   }> {
-    const token = await this.tokenRepository.findOne({
-      where: { access_token },
-    });
-
-    if (!token) {
-      return { valid: false, reason: 'not_exist', message: 'Token 不存在' };
-    }
-
-    if (Date.now() > token.access_token_expiry) {
-      return {
-        valid: false,
-        reason: 'expiry',
-        message: 'Token 已过期',
-      };
-    }
-
     try {
-      const decoded = jwt.verify(
+      const token = await this.tokens.findOneBy({ access_token });
+      if (!token)
+        return { valid: false, reason: 'not_exist', message: '登录已失效' };
+      if (Date.now() > Number(token.access_token_expiry))
+        return { valid: false, reason: 'expiry', message: '登录已过期' };
+      const claims = jwt.verify(
         access_token,
-        this.configService.getOrThrow<string>('jwt.secret'),
+        this.config.getOrThrow<string>('jwt.secret'),
         {
           algorithms: ['HS256'],
+          issuer: 'study-system',
+          audience: 'study-api',
         },
-      );
-      const { uuid } = decoded as { uuid: string };
-
-      const user = await this.userService.findUserByUuid(uuid);
-
-      if (!user) {
-        return {
-          valid: false,
-          reason: 'not_exist',
-          message: '用户不存在',
-        };
-      }
-
-      let encryptedIdNumber: string,
-        idNumberKey: string,
-        decryptedIdNumber: string;
-
-      if (user.id_number) {
-        [encryptedIdNumber, idNumberKey] = user.id_number.split('$');
-        decryptedIdNumber = this.cryptoUtil.aesDecrypt(
-          encryptedIdNumber,
-          idNumberKey,
-        );
-      }
-
-      let encryptedName: string, nameKey: string, decryptedName: string;
-
-      if (user.name) {
-        [encryptedName, nameKey] = user.name.split('$');
-        decryptedName = this.cryptoUtil.aesDecrypt(encryptedName, nameKey);
-      }
-
-      await this.updateLastLogin(user.uuid);
-
+      ) as jwt.JwtPayload;
+      const user = await this.users.findOneBy({ uuid: token.user });
+      if (!user?.auth_subject || claims.uuid !== user.uuid)
+        throw new Error('Account not available');
       return {
         valid: true,
         reason: 'success',
-        message: 'Token 有效',
+        message: '登录有效',
         result: {
           uuid: user.uuid,
-          nick: user.nick || null,
-          id_number: decryptedIdNumber || null,
-          name: decryptedName || null,
-          school: user.school || null,
-          profession: user.profession || null,
-          profession_main_subject: user.profession_main_subject,
+          nick: user.nick,
+          permission: user.permission,
           last_login: user.last_login,
           reg_date: user.reg_date,
-          permission: user.permission,
+          profession_main_subject: user.profession_main_subject,
         },
       };
-    } catch (err) {
-      console.log(err);
-
-      return {
-        valid: false,
-        reason: 'unexpected_error',
-        message: err.message,
-      };
-    }
-  }
-
-  // 更新用户的 last_login 字段
-  async updateLastLogin(uuid: string): Promise<void> {
-    await this.userRepository.update(uuid, { last_login: new Date() });
-  }
-
-  // 根据 token 返回用户权限
-  async getPermissionFromToken(access_token: string): Promise<number> {
-    const token = await this.tokenRepository.findOne({
-      where: { access_token },
-    });
-
-    if (!token) {
-      throw new Error('Token 不存在');
-    }
-
-    if (Date.now() > token.access_token_expiry) {
-      throw new Error('Token 已过期');
-    }
-
-    try {
-      const decoded = jwt.verify(
-        access_token,
-        this.configService.getOrThrow<string>('jwt.secret'),
-        {
-          algorithms: ['HS256'],
-        },
-      );
-      const { permission } = decoded as { permission: number }; // 提取权限
-
-      return permission; // 返回用户权限
     } catch {
-      throw new Error('Token 无效');
+      return { valid: false, reason: 'not_exist', message: '登录已失效' };
     }
   }
-
-  // 清除已过期的 token
-  async cleanupExpiredTokens(): Promise<void> {
-    const expiredTokens = await this.tokenRepository
-      .createQueryBuilder()
-      .where('access_token_expiry < :now OR refresh_token_expiry < :now', {
-        now: Date.now(),
-      })
-      .getMany();
-
-    for (const token of expiredTokens) {
-      await this.tokenRepository.remove(token);
-    }
+  async getPermissionFromToken(token: string): Promise<number> {
+    return (await this.validateAccessToken(token)).result?.permission ?? -1;
+  }
+  async revoke(access_token: string): Promise<void> {
+    await this.tokens.delete({ access_token });
   }
 }

@@ -36,11 +36,11 @@ export default defineComponent({
       this.cardStore.showLoginCard = true
       this.cardStore.mobileShowPanel = false
     },
-    userLogout(): void {
+    async userLogout(): Promise<void> {
       this.notifyStore.addMessage('success', '即将登出')
       this.cardStore.mobileShowPanel = false
       setTimeout(() => {
-        this.userStore.userLogout()
+        void this.userStore.userLogout()
         this.notifyStore.addMessage(
           'success',
           `已登出（${dayjs().format('YYYY-MM-DD HH:mm:ss')}）`,
@@ -146,12 +146,12 @@ export default defineComponent({
           {{ examCountdown() }}
         </div>
         <div class="container-panel-header-countdown__label">
-          离转轨考还有几天
+          离放寒假还有几天
           <span
             class="material-icons"
             v-if="isExamTimeTrust()"
             v-tippy="{
-              content: '考试时间为推算，船政公布考试时间后会自动更新。',
+              content: '你可以提前跑路~',
             }"
             >info</span
           >
@@ -188,45 +188,14 @@ export default defineComponent({
         class="container-panel-profile-wrapper container-panel-profile-info"
         :class="{ blur: !userStore.login.isLogged || authStore.isLoading }"
       >
-        <div
-          class="container-panel-profile__greeting"
-          v-if="
-            userStore.profile.name &&
-            userStore.setting.show_name === 'id_number'
-          "
-        >
+        <div class="container-panel-profile__greeting">
           {{
-            userStore.login.isLogged && userStore.profile.name.length > 0
-              ? `${userStore.profile.name[0]}同学，你好。`
-              : '-'
-          }}
-        </div>
-        <div class="container-panel-profile__greeting" v-else>
-          {{
-            userStore.login.isLogged && userStore.profile.nick.length > 0
-              ? `${userStore.profile.nick}，你好。`
-              : '-'
+            userStore.login.isLogged ? `${userStore.profile.nick}，你好。` : '-'
           }}
         </div>
         <div class="container-panel-profile__inner">
-          <div
-            class="container-panel-profile__account"
-            v-if="userStore.profile.id_number"
-          >
-            {{
-              userStore.login.isLogged && userStore.profile.id_number.length > 0
-                ? userStore.setting.show_name === 'id_number'
-                  ? userStore.profile.id_number
-                  : `${userStore.profile.id_number[0]}*****************`
-                : '-'
-            }}
-          </div>
-          <div class="container-panel-profile__account" v-else>
-            {{
-              userStore.login.isLogged && userStore.profile.uuid.length > 0
-                ? userStore.profile.uuid
-                : '-'
-            }}
+          <div class="container-panel-profile__account">
+            {{ userStore.login.isLogged ? userStore.profile.uuid : '-' }}
           </div>
           <div class="container-panel-profile__buttons">
             <div
@@ -245,19 +214,7 @@ export default defineComponent({
             </div>
           </div>
         </div>
-        <div
-          class="container-panel-profile__detail"
-          v-if="userStore.profile.profession && userStore.profile.school"
-        >
-          {{
-            userStore.login.isLogged &&
-            userStore.profile.profession.length > 0 &&
-            userStore.profile.school.length > 0
-              ? `${userStore.profile.profession}（${userStore.profile.school}）`
-              : '-'
-          }}
-        </div>
-        <div class="container-panel-profile__detail" v-else>注册用户</div>
+        <div class="container-panel-profile__detail">统一账号</div>
       </div>
       <div
         class="container-panel-profile-wrapper container-panel-profile-login"

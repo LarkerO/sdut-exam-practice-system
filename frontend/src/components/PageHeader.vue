@@ -30,7 +30,7 @@ applyTheme(isDarkMode.value)
   >
     <div class="page-menu-wrapper">
       <div class="page-menu-title" @click="showMobilePanel">
-        计大船政转轨考の刷题系统3.1
+        沙梨期末磨磨の刷题系统3.1
       </div>
       <div class="page-menu-list">
         <UButton
@@ -44,19 +44,16 @@ applyTheme(isDarkMode.value)
         />
         <div class="page-menu-link">
           <a
-            href="https://www.fjcpc.edu.cn/"
+            href="https://www.sdut.edu.cn/"
             target="_blank"
-            v-tippy="{ content: '船政官网' }"
+            v-tippy="{ content: '沙梨官网' }"
           >
-            <img
-              src="../assets/images/logo/fjcpc_logo.png"
-              alt="福建船政交通职业学院"
-            />
+            <img src="../assets/images/logo/SDUT_logo.png" alt="山东理工大学" />
           </a>
         </div>
         <div class="page-menu-link">
           <a
-            href="https://github.com/AurLemon/fjcpc-transfer-exam-practice-system"
+            href="https://github.com/LarkerO/sdut-exam-practice-system"
             target="_blank"
             v-tippy="{ content: '项目 GitHub 仓库' }"
           >

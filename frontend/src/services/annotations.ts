@@ -1,0 +1,65 @@
+import { ref } from 'vue'
+import { get, post, type ApiEnvelope } from '@/api/api'
+import { studyScope } from '@/idb/idb'
+
+export interface RecitationAnnotation {
+  id: string
+  entry: string
+  start: number
+  end: number
+  text: string
+  kind: 'red' | 'blue' | 'yellow' | 'cloze'
+  deleted: boolean
+  updated_at: number
+  synced?: boolean
+}
+export const annotationVersion = ref(0)
+const key = (owner: string) => 'recitation_annotations:' + owner
+export function readAnnotations(owner = studyScope()): RecitationAnnotation[] {
+  try {
+    return JSON.parse(localStorage.getItem(key(owner)) || '[]')
+  } catch {
+    return []
+  }
+}
+export function saveAnnotation(annotation: RecitationAnnotation) {
+  const items = readAnnotations().filter((item) => item.id !== annotation.id)
+  localStorage.setItem(
+    key(studyScope()),
+    JSON.stringify([...items, { ...annotation, synced: false }]),
+  )
+  annotationVersion.value++
+}
+const syncing = new Map<string, Promise<void>>()
+export function syncAnnotations(): Promise<void> {
+  const owner = studyScope()
+  if (owner === 'guest') return Promise.resolve()
+  if (syncing.has(owner)) return syncing.get(owner)!
+  const task = (async () => {
+    const config = { headers: { 'X-Study-User': owner } }
+    for (const item of readAnnotations(owner).filter((item) => !item.synced)) {
+      if (owner !== studyScope()) return
+      await post('/learning/annotations', item, config)
+      const items = readAnnotations(owner)
+      const current = items.find((value) => value.id === item.id)
+      if (current?.updated_at === item.updated_at) current.synced = true
+      localStorage.setItem(key(owner), JSON.stringify(items))
+    }
+    const response = await get<ApiEnvelope<RecitationAnnotation[]>>(
+      '/learning/annotations',
+      undefined,
+      config,
+    )
+    if (owner !== studyScope()) return
+    const items = new Map(readAnnotations(owner).map((item) => [item.id, item]))
+    for (const remote of response.data.data) {
+      const local = items.get(remote.id)
+      if (!local || remote.updated_at > local.updated_at)
+        items.set(remote.id, { ...remote, synced: true })
+    }
+    localStorage.setItem(key(owner), JSON.stringify([...items.values()]))
+    annotationVersion.value++
+  })().finally(() => syncing.delete(owner))
+  syncing.set(owner, task)
+  return task
+}

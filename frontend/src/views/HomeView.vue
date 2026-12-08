@@ -23,7 +23,7 @@ const openLoginCard = () => {
             >题库</span
           >的第三方刷题系统
         </div>
-        <div class="page-guide-subtitle">船政转轨考刷题系统</div>
+        <div class="page-guide-subtitle">沙梨期末磨磨刷题系统</div>
       </div>
       <div class="page-guide-poster">
         <img
@@ -33,13 +33,12 @@ const openLoginCard = () => {
       </div>
     </div>
     <div class="page-guide-content">
-      <div class="page-guide-content__subtitle">
-        计应 3+2 自 2023 年开始已无招生，2025 年后已无维护的必要。
-      </div>
+      <div class="page-guide-content__subtitle">本项目所有题目均来源于群内</div>
       <div class="page-guide-content__title">
-        <b>本项目已归档</b>，目前只作为站长的作品集展示。
+        <b>本项目题库仅供参考</b>，切莫考前一两天才速成。
       </div>
     </div>
+    <!--
     <div class="page-guide-desc">
       <div class="page-guide-desc__block">
         <div class="page-guide-desc__icon material-icons">developer_board</div>
@@ -56,9 +55,7 @@ const openLoginCard = () => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">你这安全吗？</div>
           <div class="page-guide-desc__subtitle">
-            尽量哦，不放心可以审查仓库源代码，数据库存储的都是 AES
-            加密后的姓名和身份证，登录传输的过程采用 SM2
-            算法加密后传输，重要的数据都是加密的。
+            登录时会跳转到统一认证页面，本站不接收账号密码或身份证号。学习记录按账号独立保存。
           </div>
         </div>
       </div>
@@ -74,9 +71,9 @@ const openLoginCard = () => {
       <div class="page-guide-desc__block">
         <div class="page-guide-desc__icon material-icons">login</div>
         <div class="page-guide-desc__text">
-          <div class="page-guide-desc__title">一定要身份证登录吗？</div>
+          <div class="page-guide-desc__title">需要登录才能刷题吗？</div>
           <div class="page-guide-desc__subtitle">
-            不登录也能做题，但是数据只保存在浏览器。不管有没有登录的直接打开，没注册的会默认注册。担心身份证泄露的可以用昵称登录。
+            不登录也能做题，访客记录保存在当前浏览器。通过统一登录后，可在多台设备间同步账号的学习记录。
           </div>
         </div>
       </div>
@@ -99,20 +96,20 @@ const openLoginCard = () => {
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
     <div class="page-guide-statement">
       <div class="material-icons">warning</div>
       <div class="context">
-        项目仅在 2024 与 2025 年内使用，目前已归档，有需要可联系开发者邮箱<span
+        如您认为本项目题库影响到您的利益，有需要可联系开发者邮箱<span
           class="email"
-          >2115386831@qq.com</span
+          >33577753408@qq.com</span
         >。
       </div>
     </div>
     <div class="page-guide-guide">
       <div class="page-guide-login">
         <div class="page-guide-guide__title">
-          船政系统里有账号？可以登录看看
+          登录同步学习记录，电脑上没刷完的题，手机继续刷！
         </div>
         <div class="page-guide-guide__container">
           <UButton

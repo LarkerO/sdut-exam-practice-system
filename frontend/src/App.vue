@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, onBeforeUnmount } from 'vue'
 import UApp from '@nuxt/ui/components/App.vue'
 import PageHeader from './components/PageHeader.vue'
 import PageContainer from './components/PageContainer.vue'
@@ -13,31 +14,29 @@ const authStore = useAuthStore()
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
 
-const REQUEST_DURATION = 60000
-
-const init = (async () => {
-  try {
-    if (await userStore.readLogin()) {
-      await Promise.all([
-        authStore.getUserProfile(),
-        userStore.fetchUserProgress(),
-        userStore.fetchStarProgress(),
-      ])
-    }
-
-    if (!userStore.login.isLogged) {
-      userStore.setting = authStore.readUserSetting() || userStore.setting
-    } else {
-      await authStore.getUserSetting()
-    }
-
-    await questionStore.getQuestionInfo(async () => {
-      userStore.updateProgressCount()
-    })
-  } catch (error) {
-    console.error('Initialization error:', error)
-  }
-})()
+const sync = () => {
+  void authStore.initialize().catch(() => {})
+}
+const handleStorage = (event: StorageEvent) => {
+  if (event.key === 'study_user') location.reload()
+}
+let syncTimer: number | undefined
+onMounted(async () => {
+  await questionStore.getQuestionInfo()
+  if (!location.pathname.startsWith('/auth/callback'))
+    await authStore.initialize().catch(() => {})
+  await userStore.updateProgressCount()
+  window.addEventListener('online', sync)
+  window.addEventListener('storage', handleStorage)
+  syncTimer = window.setInterval(() => {
+    if (userStore.readLogin()) void userStore.syncAll().catch(() => {})
+  }, 60000)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('online', sync)
+  window.removeEventListener('storage', handleStorage)
+  window.clearInterval(syncTimer)
+})
 </script>
 
 <template>

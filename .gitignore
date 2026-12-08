@@ -65,3 +65,6 @@ public/
 
 # Deployment builder
 /.dist-tmp
+
+# Reference source (local only)
+/reference/

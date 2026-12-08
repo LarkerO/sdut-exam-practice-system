@@ -8,6 +8,14 @@ import { ApiResponseUtil } from '../common/api.response';
 export class QuestionController {
   constructor(private readonly questionService: QuestionService) {}
 
+  @Get('catalog')
+  async catalog() {
+    return ApiResponseUtil.success(
+      200,
+      await this.questionService.getCatalog(),
+    );
+  }
+
   @Get('all')
   async getQuestions(
     @Query('course') course: number,
@@ -32,6 +40,8 @@ export class QuestionController {
     @Query('prev_pid') queryPrevPid?: string,
     @Query('order') order: 'asc' | 'desc' = 'asc',
     @Query('index') index?: string,
+    @Query('categories') categories?: string,
+    @Query('knowledge') knowledge?: string,
   ) {
     const courseNumber = parseInt(course, 10);
     const subjectNumber = parseInt(subject, 10);
@@ -39,7 +49,7 @@ export class QuestionController {
     const startIndex = index ? parseInt(index, 10) : 0;
     const indexNumber = startIndex - 1 > 0 ? startIndex - 1 : 0;
 
-    if (isNaN(courseNumber) || isNaN(subjectNumber)) {
+    if (isNaN(courseNumber) || isNaN(subjectNumber) || subjectNumber < 1) {
       return ApiResponseUtil.error(
         400,
         'invalid_params',
@@ -59,6 +69,8 @@ export class QuestionController {
         queryNextPid,
         queryPrevPid,
         !queryNextPid && !queryPrevPid ? indexNumber : 0,
+        categories?.split('|').filter(Boolean).slice(0, 100),
+        knowledge?.split('|').filter(Boolean).slice(0, 100),
       );
 
     if (questions.length === 0) {

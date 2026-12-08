@@ -1,0 +1,80 @@
+import { get, post, type ApiEnvelope } from '@/api/api'
+import { dbPromise, studyScope } from '@/idb/idb'
+
+export interface CatalogQuestion {
+  pid: string
+  course: number
+  subject: number
+  type: number
+  category: string | null
+  knowledge_label?: string | null
+}
+export interface PracticeAttempt {
+  owner: string
+  event_id: string
+  pid: string
+  answer?: string[] | string[][]
+  self_correct?: boolean
+  correct: boolean
+  self_assessed: boolean
+  answered_at: number
+  synced: boolean
+}
+export async function getCatalog(): Promise<CatalogQuestion[]> {
+  try {
+    const response =
+      await get<ApiEnvelope<CatalogQuestion[]>>('/question/catalog')
+    const catalog: CatalogQuestion[] = response.data.data
+    localStorage.setItem('question_catalog', JSON.stringify(catalog))
+    return catalog
+  } catch (error) {
+    const cached = localStorage.getItem('question_catalog')
+    if (cached) return JSON.parse(cached)
+    throw error
+  }
+}
+export async function getAttempts(): Promise<PracticeAttempt[]> {
+  const owner = studyScope()
+  return (await dbPromise).getAllFromIndex('practice_attempts', 'owner', owner)
+}
+export async function saveAttempt(attempt: PracticeAttempt) {
+  await (await dbPromise).put('practice_attempts', attempt)
+}
+export async function syncAttempts() {
+  const owner = studyScope()
+  if (owner === 'guest') return
+  const identityConfig = { headers: { 'X-Study-User': owner } }
+  for (const attempt of await getAttempts()) {
+    if (owner !== studyScope()) return
+    if (attempt.synced) continue
+    await post(
+      '/learning/attempts',
+      {
+        event_id: attempt.event_id,
+        pid: attempt.pid,
+        answer: attempt.answer,
+        self_correct: attempt.self_correct,
+        answered_at: attempt.answered_at,
+      },
+      identityConfig,
+    )
+    await saveAttempt({ ...attempt, synced: true })
+  }
+  const response = await get<ApiEnvelope<PracticeAttempt[]>>(
+    '/learning/attempts',
+    undefined,
+    identityConfig,
+  )
+  if (owner !== studyScope()) return
+  const db = await dbPromise
+  const tx = db.transaction('practice_attempts', 'readwrite')
+  for (const attempt of response.data.data) {
+    await tx.store.put({
+      ...attempt,
+      answered_at: Number(attempt.answered_at),
+      owner,
+      synced: true,
+    })
+  }
+  await tx.done
+}

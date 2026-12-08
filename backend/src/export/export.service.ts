@@ -102,6 +102,10 @@ export class ExportService {
       { courseId: 1, id: 2, name: '数学' },
       { courseId: 1, id: 3, name: '英语' },
       { courseId: 1, id: 4, name: '政治' },
+      { courseId: 1, id: 1001, name: '计算机基础' },
+      { courseId: 1, id: 1002, name: '信息' },
+      { courseId: 1, id: 1003, name: '思政' },
+      { courseId: 1, id: 1004, name: '线代' },
     ];
 
     // 添加专业课科目
@@ -308,6 +312,13 @@ export class ExportService {
    * @returns 正确答案字符串
    */
   private getCorrectAnswerLabel(question: Question, options: any[]): string {
+    if (question.type === 3 || question.type === 4) {
+      return (
+        (question.answer as string[]).join(' / ') ||
+        question.solution_code ||
+        ''
+      );
+    }
     if (!question.answer) return '';
 
     // 判断题特殊处理
@@ -605,6 +616,10 @@ export class ExportService {
         return '多选题';
       case 2:
         return '判断题';
+      case 3:
+        return '填空题';
+      case 4:
+        return '主观题';
       case 8:
         return '阅读题';
       default:

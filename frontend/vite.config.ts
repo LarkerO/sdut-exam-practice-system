@@ -5,7 +5,6 @@ import process from 'node:process'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
-import VueDevTools from 'vite-plugin-vue-devtools'
 import Markdown from 'vite-plugin-md'
 import tailwindcss from '@tailwindcss/vite'
 import ui from '@nuxt/ui/vite'
@@ -31,7 +30,8 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:3000',
-        changeOrigin: true,
+        // Keep the browser origin for OIDC redirect URI and cookie routing.
+        changeOrigin: false,
       },
     },
   },
@@ -139,7 +139,6 @@ export default defineConfig({
         },
       },
     }),
-    VueDevTools(),
     tailwindcss(),
     {
       ...inject({

@@ -14,36 +14,18 @@ const cardStore = useCardStore()
       <div class="page-footer-project__link">
         <a href="https://beian.miit.gov.cn/" target="_blank">
           <img src="../assets/images/beian_miit.png" width="16" height="16" />
-          闽ICP备2023007345号-3
+          桂ICP备2025072992号-1
         </a>
-        <a
-          href="https://appzb.fjcpc.edu.cn/kszx-test32/#/login"
-          target="_blank"
-        >
-          <img
-            src="../assets/images/logo/fjcpc_logo.png"
-            width="16"
-            height="16"
-          />
-          船政转轨考练习中心
-        </a>
-        <a
-          href="https://appzb.fjcpc.edu.cn/kszx-test32-app/#/login"
-          target="_blank"
-        >
-          <img
-            src="../assets/images/logo/fjcpc_logo.png"
-            width="16"
-            height="16"
-          />
-          船政转轨考练习中心（移动端）
+        <a href="https://beian.miit.gov.cn/" target="_blank">
+          <img src="../assets/images/beian_mps.png" width="16" height="16" />
+          桂公网安备45100002000510号
         </a>
       </div>
     </div>
     <div class="page-footer-copyright">
       ©
       {{ dayjs().year() > 2024 ? `2024 - ${dayjs().year()}` : 2024 }}
-      AurLemon. Built with Vue.js and NestJS. Licensed under the MIT License.
+      BG7QVU. Built with Vue.js and NestJS. Licensed under the MIT License.
     </div>
   </footer>
 </template>

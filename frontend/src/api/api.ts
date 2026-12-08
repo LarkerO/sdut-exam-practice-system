@@ -1,7 +1,8 @@
 // src/api/api.ts
 
 import axios from 'axios'
-import type { AxiosResponse } from 'axios'
+import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios'
+import { useAuthStore } from '@/stores/auth'
 
 // 定义请求参数的类型
 interface Params {
@@ -26,6 +27,40 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token && !config.url?.startsWith('/auth/refresh'))
+    config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+apiClient.interceptors.response.use(async (response) => {
+  const config = response.config as InternalAxiosRequestConfig & {
+    retryAuth?: boolean
+  }
+  if (response.data?.code >= 400 && !config.url?.startsWith('/auth/')) {
+    const type = response.data.data?.type
+    if (
+      ['expiry_token', 'token_not_exist', 'lack_token'].includes(type) &&
+      !config.retryAuth &&
+      localStorage.getItem('refresh_token')
+    ) {
+      config.retryAuth = true
+      await useAuthStore().refreshTokenAndRetry()
+      config.headers.Authorization = `Bearer ${localStorage.getItem('token')}`
+      return apiClient.request(config)
+    }
+    if (['expiry_token', 'token_not_exist', 'lack_token'].includes(type))
+      useAuthStore().clearSession()
+    throw new Error('请求未完成，请稍后重试')
+  }
+  return response
+})
+
+export interface ApiEnvelope<T> {
+  code: number
+  data: T
+}
 
 // 定义泛型类型的 API 响应
 type ApiResponse<T> = Promise<AxiosResponse<T>>
@@ -88,28 +123,4 @@ export const del = <T>(
   config?: AxiosConfig,
 ): ApiResponse<T> => {
   return apiClient.delete<T>(url, { params, ...config })
-}
-
-/**
- * 异步获取公钥。如果获取失败，将返回 null。
- *
- * @returns {Promise<string | null>} 返回公钥的 Promise。如果请求成功，返回公钥字符串；如果失败，返回 null。
- *
- * @example
- * const publicKey = await getPublicKey();
- * if (publicKey !== null) {
- *     console.log('Received public key:', publicKey);
- *     // 后续操作
- * } else {
- *     console.error('Failed to fetch public key');
- * }
- */
-export const getPublicKey = async (): Promise<string | null> => {
-  try {
-    const keyResponse: any = await get('/auth/login')
-    const publicKey = keyResponse.data.data.public_key
-    return publicKey
-  } catch (err) {
-    return null
-  }
 }

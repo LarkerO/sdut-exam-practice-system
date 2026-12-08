@@ -2,14 +2,12 @@
   <div class="page-container-slide page-about">
     <div class="page-container-title">关于</div>
     <div class="page-about-github">
-      <div class="page-about-github__name">
-        FJCPC Transfer Exam Practice System
-      </div>
-      <div class="page-about-github__desc">给需要转轨考的朋友准备的喵</div>
+      <div class="page-about-github__name">沙梨期末磨磨</div>
+      <div class="page-about-github__desc">给需要期末防挂科的朋友准备的喵</div>
       <div class="page-about-github__links">
         <a
           class="page-about-github__link"
-          href="https://github.com/AurLemon/fjcpc-transfer-exam-practice-system"
+          href="https://github.com/LarkerO/sdut-exam-practice-system"
           v-tippy="{ content: '项目 GitHub 仓库' }"
         >
           <img src="../assets/images/logo/GitHub_logo.svg" />
@@ -18,19 +16,53 @@
     </div>
     <div class="page-about-content">
       <div class="page-about-block">
-        <p>
-          本人（开发者 &
-          站长）是船政学院2021级的“3+2”学生，24年4月底时在转轨考的练习系统做卷子的时候，第一次进去就被震撼到了，发现不管是界面还是性能都挺烂的，合理怀疑是找了个大学生做的，所以就想着能不能自己再做一个刷题的东西出来？于是就开始做了。
-        </p>
-        <p>
-          那会我发在班群里让大家用了下发现还可以，虽然赶进度写的很水但也是第一次写出来的东西能给身边人用，十分的有成就感啊！现在（24年8月）暑假，快开学的时候，打算拿新东西重写一下，顺便加点功能。如果你能用得到的话非常谢谢你的支持🤝❤。虽然站点仅供技术学习，但如果有什么技术问题或者交流都可以找我喵。
-        </p>
+        <p>欢迎使用</p>
+        <p>太急了没空写细节喵，</p>
       </div>
     </div>
     <div class="page-about-footer">
       <div class="page-about-footer__contact">
         <div class="page-about-footer__title">项目开发者</div>
         <div class="page-about-footer__wrapper">
+          <a href="https://bg7qvu.top" target="_blank">
+            <div class="page-about-footer__user">
+              <div class="page-about-footer__avatar">
+                <img src="../assets/images/logo/Larker_logo.png" />
+              </div>
+              <div
+                class="page-about-footer__name"
+                v-tippy="{ content: '我！' }"
+              >
+                Larker
+              </div>
+              <div
+                class="page-about-footer__id"
+                v-tippy="{ content: 'MC 的 ID 也是这个' }"
+              >
+                larker_package
+              </div>
+            </div>
+            <div class="page-about-footer__whereru">
+              <div class="page-about-footer__iamhere">
+                <a
+                  href="https://space.bilibili.com/78654395"
+                  target="_blank"
+                  v-tippy="{ content: 'B 站' }"
+                >
+                  <img src="../assets/images/logo/bilibili_logo.svg" />
+                </a>
+              </div>
+              <div class="page-about-footer__iamhere">
+                <a
+                  href="https://github.com/LarkerO"
+                  target="_blank"
+                  v-tippy="{ content: 'GitHub' }"
+                >
+                  <img src="../assets/images/logo/GitHub_logo.svg" />
+                </a>
+              </div>
+            </div>
+          </a>
           <a href="https://aurlemon.top" target="_blank">
             <div class="page-about-footer__user">
               <div class="page-about-footer__avatar">
@@ -38,7 +70,7 @@
               </div>
               <div
                 class="page-about-footer__name"
-                v-tippy="{ content: '别信，船政好不到哪去' }"
+                v-tippy="{ content: '我朋友！' }"
               >
                 柠檬
               </div>

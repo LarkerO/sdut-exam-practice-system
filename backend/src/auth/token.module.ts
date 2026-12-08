@@ -1,19 +1,10 @@
-// src/auth/token.module.ts
-
-import { Module, forwardRef } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Token } from '../database/entities/token.entity';
-import { TokenService } from './token.service';
 import { User } from '../database/entities/user.entity';
-import { UserModule } from '../user/user.module';
-import { CryptoModule } from '../common/crypto.module';
-
+import { TokenService } from './token.service';
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Token, User]),
-    forwardRef(() => UserModule),
-    CryptoModule,
-  ],
+  imports: [TypeOrmModule.forFeature([Token, User])],
   providers: [TokenService],
   exports: [TokenService],
 })

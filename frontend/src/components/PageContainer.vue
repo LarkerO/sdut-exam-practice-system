@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
 import { useCardStore } from '@/stores/card'
@@ -11,6 +11,24 @@ const cardStore = useCardStore()
 const userStore = useUserStore()
 
 const route = useRoute()
+const sidebarHidden = ref(
+  localStorage.getItem('study_sidebar_hidden') === 'true',
+)
+watch(
+  () => route.path,
+  (path) => {
+    sidebarHidden.value =
+      path.startsWith('/recitation') ||
+      localStorage.getItem('study_sidebar_hidden') === 'true'
+    cardStore.mobileShowPanel = false
+  },
+  { immediate: true },
+)
+function toggleSidebar() {
+  sidebarHidden.value = !sidebarHidden.value
+  localStorage.setItem('study_sidebar_hidden', String(sidebarHidden.value))
+  cardStore.mobileShowPanel = false
+}
 
 const isViewActive = computed(() => {
   return route.path.startsWith('/view')
@@ -29,6 +47,7 @@ const showFocusMode = () => {
 }
 
 const openDashboard = () => {
+  sidebarHidden.value = false
   cardStore.mobileShowPanel = !cardStore.mobileShowPanel
 }
 
@@ -58,7 +77,20 @@ onBeforeUnmount(() => {
     :class="{ 'focus-mode': cardStore.questionFocusMode }"
     :style="{ '--viewport-height': viewportHeight + 'px' }"
   >
-    <ContainerPanel />
+    <ContainerPanel v-show="!sidebarHidden" />
+    <UButton
+      class="sidebar-toggle"
+      color="neutral"
+      variant="soft"
+      size="xs"
+      :icon="
+        sidebarHidden ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'
+      "
+      :aria-label="sidebarHidden ? '显示题数和登录面板' : '隐藏题数和登录面板'"
+      :aria-expanded="!sidebarHidden"
+      @click="toggleSidebar"
+      >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
+    >
     <div class="page-container-main">
       <div class="page-container-main-tools">
         <router-link
@@ -79,6 +111,12 @@ onBeforeUnmount(() => {
           :class="{ active: isViewActive }"
           :active-class="'active'"
           >看题</router-link
+        >
+        <router-link
+          to="/recitation"
+          class="page-container-main-tools__button"
+          :active-class="'active'"
+          >背诵区</router-link
         >
         <router-link
           to="/search"
@@ -135,12 +173,6 @@ onBeforeUnmount(() => {
           class="page-container-main-tools__button"
           :active-class="'active'"
           >关于</router-link
-        >
-        <router-link
-          to="/debug"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >调试</router-link
         >
       </div>
       <div class="page-container-main-wrapper">
@@ -277,6 +309,13 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use '@/assets/styles/media_screen.scss' as screen;
 @use '@/assets/styles/focus_mode.scss' as focus;
+
+.sidebar-toggle {
+  position: absolute;
+  left: 0;
+  bottom: -30px;
+  z-index: 10;
+}
 
 .page-container {
   --container-height: 78vh;

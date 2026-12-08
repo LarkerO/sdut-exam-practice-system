@@ -1,15 +1,28 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { studyScope } from '@/idb/idb'
 import dayjs from 'dayjs'
 
-import { get, post, getPublicKey } from '@/api/api'
-import { sm2Encrypt } from '@/utils/crypto'
+import { post } from '@/api/api'
 import { useAuthStore } from '@/stores/auth'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import { useCardStore } from '@/stores/card'
 import { useNotifyStore } from '@/stores/notify'
 
+const confirmClear = ref(false)
+const clearing = ref(false)
+async function clearLocalRecords() {
+  clearing.value = true
+  try {
+    await userStore.clearLocalRecords()
+    location.reload()
+  } catch {
+    notifyStore.addMessage('failed', '清除未完成，请重试')
+  } finally {
+    clearing.value = false
+  }
+}
 const authStore = useAuthStore()
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
@@ -21,8 +34,6 @@ const userSettingMap: Record<number, string> = {
   1: 'auto_sync_data', // 自动同步数据
   2: 'auto_save_progress', // 自动更新进度
   3: 'auto_star_question', // 自动保存错题
-  4: 'show_user_stat', // 允许向其他人展示做题进度
-  5: 'show_name', // 对外展示的姓名 'id_number' 或 'nick'
 }
 
 const changeMainSubject = async (mainSubject: number): Promise<void> => {
@@ -30,87 +41,25 @@ const changeMainSubject = async (mainSubject: number): Promise<void> => {
   await authStore.saveUserSetting({ user_main_profession_subject: mainSubject })
 }
 
-const changeSetting = (mapIndex: number, value: any) => {
-  if (userStore.login.isLogged && !userStore.login.refreshing) {
+const changeSetting = async (mapIndex: number, value: boolean) => {
+  try {
     const key = userSettingMap[mapIndex]
-    authStore.saveUserSetting({ [key]: value })
-  } else {
-    userStore.setting[userSettingMap[mapIndex]] = value
-    if (!authStore.readUserSetting()) {
+    if (mapIndex === 1 && value)
+      localStorage.removeItem('study_sync_paused:' + studyScope())
+    if (userStore.login.isLogged)
+      await authStore.saveUserSetting({ [key]: value })
+    else {
+      userStore.setting[key] = value
       authStore.setUserSetting()
     }
-    authStore.setUserSetting()
+    if (mapIndex === 1 && value) await userStore.syncAll()
+  } catch {
+    notifyStore.addMessage('failed', '设置或同步暂未完成，请稍后重试')
   }
 }
 
 const formatTimestamp = (timestamp: string): string => {
   return dayjs(Number(timestamp)).format('YYYY-MM-DD HH:mm:ss')
-}
-
-const resetPassword = () => {
-  cardStore.closeAllCard()
-  cardStore.showAuthCard = true
-}
-
-const isSyncAccount = ref<boolean>(false)
-const isSyncLoading = ref<boolean>(false)
-const account = ref('')
-const status = ref('')
-
-const syncAccountStatus = () => {
-  isSyncAccount.value = !isSyncAccount.value
-}
-
-const syncIdNumber = async () => {
-  isSyncLoading.value = true
-  status.value = '加载中'
-
-  try {
-    if (!account.value) {
-      status.value = '请输入身份证号'
-      return
-    }
-
-    const publicKey = await getPublicKey()
-    if (!publicKey) {
-      status.value = '获取公钥失败，请重试'
-      return
-    }
-
-    const encryptedIdNumber = sm2Encrypt(account.value, publicKey)
-    if (!encryptedIdNumber) {
-      status.value = '加密失败，请检查输入'
-      return
-    }
-
-    const response: any = await post(
-      '/user/sync',
-      {
-        id_number: encryptedIdNumber,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${authStore.readToken()}`,
-        },
-      },
-    )
-
-    if (response.data.code === 200) {
-      status.value = '同步成功'
-      await authStore.getUserProfile()
-      account.value = ''
-    } else {
-      status.value = `同步失败：${response.message || '未知错误'}`
-    }
-  } catch (error: any) {
-    status.value = `同步失败：${error.message || '网络错误'}`
-  } finally {
-    setTimeout(() => {
-      isSyncLoading.value = false
-      isSyncAccount.value = false
-      status.value = ''
-    }, 3000)
-  }
 }
 
 const isEditNick = ref<boolean>(false)
@@ -149,8 +98,6 @@ const saveNick = async () => {
       notifyStore.addMessage('success', '昵称修改成功')
       await authStore.getUserProfile()
     } else {
-      console.log(response.data)
-
       notifyStore.addMessage(
         'failed',
         `修改失败：${response.data.data.message || '未知错误'}`,
@@ -173,22 +120,7 @@ const saveNick = async () => {
       v-if="userStore.login.isLogged && !userStore.login.refreshing"
     >
       <div class="page-advanced-user__info">
-        <div
-          class="page-advanced-user__wrapper"
-          v-if="userStore.profile.name && userStore.profile.id_number"
-        >
-          <div class="page-advanced-user__name">
-            {{ userStore.profile.name }}
-          </div>
-          <div class="page-advanced-user__id">
-            {{ userStore.profile.id_number }}
-          </div>
-        </div>
-        <div
-          class="page-advanced-user__wrapper"
-          v-else
-          :class="{ nick: userStore.profile.nick }"
-        >
+        <div class="page-advanced-user__wrapper nick">
           <div class="page-advanced-user__name">
             {{ userStore.profile.nick }}
           </div>
@@ -208,16 +140,45 @@ const saveNick = async () => {
             formatTimestamp(userStore.profile.last_login)
           }}</span>
         </div>
-        <div
-          class="page-advanced-user__resetpw page-advanced-user__tag"
-          @click="resetPassword"
-        >
-          重置密码
-        </div>
       </div>
     </div>
     <div class="page-advanced-basic">
-      <div class="page-advanced-basic__mainsubject">
+      <div class="mb-6 space-y-3">
+        <div class="page-advanced-basic__name">本地学习记录</div>
+        <p class="text-sm text-(--color-base--subtle)">
+          清除本浏览器所有账号与游客的进度、收藏、作答和背诵标记，并关闭当前账号自动同步。云端记录保留，重新开启同步会恢复云端记录。
+        </p>
+        <UButton
+          v-if="!confirmClear"
+          color="neutral"
+          variant="outline"
+          @click="confirmClear = true"
+          >清除本地记录</UButton
+        >
+        <div v-else class="flex flex-wrap items-center gap-2">
+          <span class="text-sm text-(--color-base--subtle)"
+            >未同步记录清除后无法恢复，确认清除？</span
+          >
+          <UButton
+            color="error"
+            variant="soft"
+            :loading="clearing"
+            @click="clearLocalRecords"
+            >确认清除</UButton
+          >
+          <UButton
+            color="neutral"
+            variant="ghost"
+            :disabled="clearing"
+            @click="confirmClear = false"
+            >取消</UButton
+          >
+        </div>
+      </div>
+      <div
+        class="page-advanced-basic__mainsubject"
+        v-if="questionStore.questionInfo.profession_lesson.length"
+      >
         <div class="page-advanced-basic__name">切换主专业课</div>
         <div
           class="page-advanced-basic__subject"
@@ -264,108 +225,9 @@ const saveNick = async () => {
           />
         </div>
       </div>
-      <div
-        class="page-advanced-basic__idnumber"
-        v-if="userStore.login.isLogged"
-      >
-        <div class="page-advanced-basic__name">
-          船政转轨练习系统对应的身份证
-          <div
-            class="page-advanced-basic__tags"
-            v-if="!userStore.profile.id_number"
-          >
-            <div
-              class="page-advanced-basic__tag add"
-              @click="syncAccountStatus"
-              v-if="!isSyncAccount"
-            >
-              新增
-            </div>
-            <div
-              class="page-advanced-basic__tag cancel"
-              @click="syncAccountStatus"
-              v-if="isSyncAccount && !isSyncLoading"
-            >
-              取消
-            </div>
-            <div
-              class="page-advanced-basic__tag sync"
-              @click="syncIdNumber"
-              v-if="isSyncAccount && !isSyncLoading"
-            >
-              同步
-            </div>
-            <div
-              class="page-advanced-basic__tag status"
-              v-if="isSyncAccount && isSyncLoading"
-            >
-              {{ status }}
-            </div>
-          </div>
-        </div>
-        <div class="page-advanced-basic__wrapper" v-if="!isSyncAccount">
-          {{ userStore.profile.id_number ? userStore.profile.id_number : '无' }}
-        </div>
-        <div class="page-advanced-basic__wrapper" v-else>
-          <UInput
-            v-model="account"
-            type="text"
-            placeholder="请输入身份证号"
-            class="page-advanced-basic__input"
-          />
-        </div>
-      </div>
-      <div
-        class="page-advanced-basic__setting"
-        v-if="userStore.login.isLogged && !userStore.login.refreshing"
-      >
-        <div
-          class="page-advanced-basic__button material-icons"
-          @click="changeSetting(4, !userStore.setting.show_user_stat)"
-        >
-          {{
-            userStore.setting.show_user_stat
-              ? 'check_circle'
-              : 'check_circle_outline'
-          }}
-        </div>
-        <div class="page-advanced-basic__title">公开用户数据</div>
+      <div class="page-advanced-basic__setting">
         <div class="page-advanced-basic__desc">
-          如果勾选，你的数据会在统计页面被其它用户看到👁👁。
-        </div>
-      </div>
-      <div
-        class="page-advanced-basic__setting"
-        v-if="
-          userStore.login.isLogged &&
-          !userStore.login.refreshing &&
-          userStore.setting.show_user_stat
-        "
-      >
-        <div
-          class="page-advanced-basic__button material-icons"
-          @click="
-            changeSetting(
-              5,
-              userStore.setting.show_name === 'id_number'
-                ? 'nick'
-                : 'id_number',
-            )
-          "
-        >
-          {{
-            userStore.setting.show_name === 'id_number'
-              ? 'remove_red_eye'
-              : 'interests'
-          }}
-        </div>
-        <div class="page-advanced-basic__title">
-          当前对外展示的为：{{
-            userStore.setting.show_name === 'id_number' ? '真实数据' : '昵称'
-          }}
-        </div>
-        <div class="page-advanced-basic__desc">
-          点击后切换对外展示的名称，可以自由切换为真实数据或昵称。
+          账号认证由统一登录管理，学习记录仅在当前账号内同步。
         </div>
       </div>
       <div class="page-advanced-basic__setting">

@@ -1,233 +1,274 @@
-// src/stores/user.ts
-
+import { syncAnnotations } from '@/services/annotations'
 import { defineStore } from 'pinia'
-import { get, post } from '@/api/api'
-
+import { get, post, type ApiEnvelope } from '@/api/api'
 import {
   getUserProgress,
   setUserProgress,
-  checkQuestionExists,
-  getProgressCount,
-  isProgressEmpty,
+  type ProgressData,
 } from '@/idb/user_progress.db'
 import {
   setStarProgress,
-  checkStarExists,
-  addItemToFolder,
-  removeItemFromFolder,
   getFolderContent,
+  type StarItem,
 } from '@/idb/star_questions.db'
-
+import { studyScope, dbPromise } from '@/idb/idb'
+import { getCatalog, saveAttempt, syncAttempts } from '@/services/learning'
 import { useAuthStore } from './auth'
 import { useQuestionStore } from './question'
 import { useNotifyStore } from './notify'
-
-export interface StarItem {
-  pid: string
-  course: number
-  subject: number
-  time: string
-  type: number
-}
-
-export interface ProgressData {
-  pid: string
-  course: number
-  subject: number
-  time: string
-  type: number
-}
-
+export type { ProgressData, StarItem }
 export interface StarProgressData {
   folderName: string
   items: StarItem[]
 }
-
 export interface UserSettings {
   user_main_profession_subject: number
   auto_sync_data: boolean
   auto_save_progress: boolean
   auto_star_question: boolean
   show_user_stat: boolean
-  show_name: 'id_number' | 'name'
+  show_name: string
   [key: string]: number | boolean | string
 }
+interface PendingChange {
+  id: string
+  kind: 'progress' | 'star'
+  pid: string
+  remove: boolean
+}
+const pendingKey = (owner = studyScope()) => 'study_pending:' + owner
+const pending = (owner = studyScope()): PendingChange[] =>
+  JSON.parse(localStorage.getItem(pendingKey(owner)) || '[]')
+const queue = (
+  kind: PendingChange['kind'],
+  pid: string,
+  remove: boolean,
+  owner = studyScope(),
+) => {
+  localStorage.setItem(
+    pendingKey(owner),
+    JSON.stringify([
+      ...pending(owner).filter(
+        (change) => change.kind !== kind || change.pid !== pid,
+      ),
+      { id: crypto.randomUUID(), kind, pid, remove },
+    ]),
+  )
+}
+const synchronizing = new Map<string, Promise<void>>()
+const defaultSettings = (): UserSettings => ({
+  user_main_profession_subject: -1,
+  auto_sync_data: true,
+  auto_save_progress: true,
+  auto_star_question: true,
+  show_user_stat: false,
+  show_name: 'nick',
+})
+const emptyProfile = () => ({
+  nick: '',
+  uuid: '',
+  profession_main_subject: -1,
+  last_login: '',
+  reg_date: '',
+  permission: 0,
+  user_progress: { current: 0, total: 0 },
+})
 
+export type UserProfile = ReturnType<typeof emptyProfile>
 export const useUserStore = defineStore('user', {
   state: () => ({
-    login: {
-      isLogged: false,
-      refreshing: false,
-      isResetPassword: false,
-    },
-    profile: {
-      nick: '',
-      uuid: '',
-      name: '',
-      id_number: '',
-      school: '',
-      profession: '',
-      profession_main_subject: 1,
-      last_login: '',
-      reg_date: '',
-      permission: 1,
-      user_progress: {
-        current: 0,
-        total: 0,
-      },
-    },
-    setting: {
-      user_main_profession_subject: 1,
-      auto_sync_data: true,
-      auto_save_progress: true,
-      auto_star_question: true,
-      show_user_stat: true,
-      show_name: 'id_number',
-    } as UserSettings,
+    login: { isLogged: false, refreshing: false },
+    profile: emptyProfile(),
+    setting: defaultSettings(),
+    syncState: 'idle' as 'idle' | 'syncing' | 'error',
+    lastSynced: 0,
+    syncVersion: 0,
   }),
   actions: {
-    setLogin(status: boolean = true) {
-      localStorage.setItem('isLogged', JSON.stringify(status))
+    async clearLocalRecords() {
+      localStorage.setItem('study_sync_paused:' + studyScope(), 'true')
+      this.setting.auto_sync_data = false
+      useAuthStore().setUserSetting()
+      await Promise.allSettled([...synchronizing.values()])
+      const db = await dbPromise
+      const tx = db.transaction(
+        ['user_progress', 'star_questions', 'practice_attempts', 'questions'],
+        'readwrite',
+      )
+      for (const store of [
+        'user_progress',
+        'star_questions',
+        'practice_attempts',
+        'questions',
+      ])
+        await tx.objectStore(store).clear()
+      await tx.done
+      for (const key of Object.keys(localStorage)) {
+        if (
+          key.startsWith('study_pending:') ||
+          key.startsWith('recitation_annotations:') ||
+          [
+            'question_catalog',
+            'user_setting',
+            'view_user_setting',
+            'view_render_mode',
+          ].includes(key)
+        )
+          localStorage.removeItem(key)
+      }
+      await this.updateProgressCount()
+    },
+    defaultSettings,
+    emptyProfile,
+    setLogin(status = true) {
+      this.login.isLogged = status
     },
     readLogin() {
-      const authStore: any = useAuthStore()
-
-      if (
-        authStore.readToken() !== null &&
-        authStore.readRefreshToken() !== null
-      ) {
-        return true
-      }
-      return false
+      return this.login.isLogged && Boolean(useAuthStore().readToken())
     },
-    userLogout() {
-      const authStore = useAuthStore()
-      this.login.isLogged = false
-      authStore.deleteToken()
-      authStore.deleteRefreshToken()
-      this.resetProfile()
+    async userLogout() {
+      try {
+        if (useAuthStore().readToken()) await post('/auth/logout', {})
+      } catch {
+        // Local sign-out must still complete when the connection is unavailable.
+      } finally {
+        useAuthStore().clearSession()
+        await this.updateProgressCount()
+      }
     },
     resetProfile() {
-      this.profile.uuid = ''
-      this.profile.name = ''
-      this.profile.id_number = ''
-      this.profile.school = ''
-      this.profile.profession = ''
-      this.profile.last_login = ''
-      this.profile.reg_date = ''
+      this.profile = emptyProfile()
+    },
+    async syncAll() {
+      if (!this.readLogin() || !this.setting.auto_sync_data) return
+      const owner = studyScope()
+      if (synchronizing.has(owner)) return synchronizing.get(owner)
+      const identityConfig = { headers: { 'X-Study-User': owner } }
+      const revision = this.syncVersion
+      const task = (async () => {
+        this.syncState = 'syncing'
+        try {
+          while (pending().length) {
+            if (owner !== studyScope()) return
+            const changes = pending()
+            for (const kind of ['progress', 'star'] as const)
+              for (const remove of [false, true]) {
+                const group = changes.filter(
+                  (change) => change.kind === kind && change.remove === remove,
+                )
+                for (let index = 0; index < group.length; index += 1000) {
+                  const batch = group.slice(index, index + 1000)
+                  await post(
+                    '/user/' + kind,
+                    {
+                      pid: batch.map((change) => change.pid),
+                      ...(remove ? { type: 'delete' } : {}),
+                    },
+                    identityConfig,
+                  )
+                  if (owner !== studyScope()) return
+                  const sent = new Set(batch.map((change) => change.id))
+                  localStorage.setItem(
+                    pendingKey(),
+                    JSON.stringify(
+                      pending().filter((change) => !sent.has(change.id)),
+                    ),
+                  )
+                }
+              }
+          }
+          await syncAttempts()
+          await syncAnnotations()
+          const [progress, stars] = await Promise.all([
+            get<ApiEnvelope<ProgressData[]>>(
+              '/user/progress',
+              undefined,
+              identityConfig,
+            ),
+            get<ApiEnvelope<StarItem[]>>(
+              '/user/star',
+              undefined,
+              identityConfig,
+            ),
+          ])
+          if (owner !== studyScope()) return
+          // Don't overwrite edits made while the network requests were in flight.
+          const localProgress = await getUserProgress()
+          const localStars = await getFolderContent()
+          const overlay = <T extends { pid: string }>(
+            remote: T[],
+            local: T[],
+            kind: PendingChange['kind'],
+          ) => {
+            const items = new Map(remote.map((item) => [item.pid, item]))
+            for (const change of pending().filter(
+              (item) => item.kind === kind,
+            )) {
+              if (change.remove) items.delete(change.pid)
+              else {
+                const item = local.find((item) => item.pid === change.pid)
+                if (item) items.set(item.pid, item)
+              }
+            }
+            return [...items.values()]
+          }
+          await setUserProgress(
+            overlay(progress.data.data, localProgress, 'progress'),
+            owner,
+          )
+          await setStarProgress(
+            {
+              folderName: 'wrong',
+              items: overlay(stars.data.data, localStars, 'star'),
+            },
+            owner,
+          )
+          await this.updateProgressCount()
+          this.lastSynced = Date.now()
+          this.syncState = 'idle'
+        } catch {
+          if (owner === studyScope()) this.syncState = 'error'
+          throw new Error('同步暂未完成，本机记录会在恢复连接后补传')
+        } finally {
+          synchronizing.delete(owner)
+          if (
+            owner === studyScope() &&
+            this.syncState !== 'error' &&
+            revision !== this.syncVersion
+          )
+            this.scheduleSync()
+        }
+      })()
+      synchronizing.set(owner, task)
+      return task
+    },
+    scheduleSync() {
+      this.syncVersion++
+      if (this.readLogin() && this.setting.auto_sync_data)
+        void this.syncAll().catch(() => {})
     },
     async fetchUserProgress() {
-      const userStore = useUserStore()
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const token = authStore.readToken()
-
-      try {
-        const response: any = await get('/user/progress', undefined, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        })
-
-        if (response.data.code === 200) {
-          const data = response.data.data
-          let currentData: ProgressData[] = []
-
-          if (userStore.setting.auto_sync_data) {
-            currentData = await this.getAllProgress()
-
-            if (!currentData) {
-              currentData = []
-            }
-
-            if (currentData.length > data.length) {
-              const localPids = currentData.map((item) => item.pid)
-              const serverPids = data.map((item: ProgressData) => item.pid)
-              const extraPids = localPids.filter(
-                (pid) => !serverPids.includes(pid),
-              )
-
-              await this.addProgressByArray(extraPids)
-
-              await this.fetchUserProgress()
-            }
-          }
-
-          await setUserProgress(data)
-        } else {
-          if (response.data.data.type === 'expiry_token') {
-            await authStore.refreshTokenAndRetry()
-            this.fetchUserProgress()
-          } else if (
-            response.data.data.type === 'token_not_exist' &&
-            !this.login.refreshing
-          ) {
-            this.login.isLogged = false
-          }
-        }
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - fetchUserProgress(). Details: ',
-          err,
-        )
-        notifyStore.addMessage('failed', `获取用户进度时出现异常（${err}）`)
-      }
+      await this.syncAll()
     },
-    async isProgress(pid: string): Promise<boolean> {
-      try {
-        const exists = await checkQuestionExists(pid)
-
-        if (exists) {
-          return true
-        } else {
-          return false
-        }
-      } catch (err) {
-        console.error('Catch error in UserStore - isProgress(). Details: ', err)
-        return false
-      }
+    async fetchStarProgress() {
+      await this.syncAll()
     },
-    async getAllProgress() {
-      try {
-        const data = await getUserProgress()
-        return data
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - getAllProgress(). Details: ',
-          err,
-        )
-        return []
-      }
+    async isProgress(pid: string) {
+      return (await getUserProgress()).some((item) => item.pid === pid)
+    },
+    getAllProgress() {
+      return getUserProgress()
     },
     async isProgressEmpty() {
-      try {
-        const data = await isProgressEmpty()
-        return data
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - getAllProgress(). Details: ',
-          err,
-        )
-        return []
-      }
+      return !(await getUserProgress()).length
     },
     async getProgressSubject(course: number, subject: number, type: number) {
-      try {
-        const progress = await getUserProgress()
-        const filteredProgress = progress.filter(
-          (item) =>
-            item.course === course &&
-            (subject === -1 || item.subject === subject) &&
-            (type === -1 || item.type === type),
-        )
-        return filteredProgress
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - getProgressSubject(). Details: ',
-          err,
-        )
-        return []
-      }
+      return (await getUserProgress()).filter(
+        (item) =>
+          item.course === course &&
+          (subject === -1 || item.subject === subject) &&
+          (type === -1 || item.type === type),
+      )
     },
     async addProgress(
       pid: string,
@@ -235,398 +276,127 @@ export const useUserStore = defineStore('user', {
       subject: number,
       type: number,
     ) {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const userStore = useUserStore()
-      const token = authStore.readToken()
-      const pidArray = [pid]
-      this.profile.user_progress.current++
-
-      try {
-        let currentProgress = await getUserProgress()
-
-        if (!Array.isArray(currentProgress)) {
-          currentProgress = []
-        }
-
-        if (userStore.readLogin()) {
-          const response: any = await post(
-            '/user/progress',
-            { pid: pidArray },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
-          )
-
-          if (response.data.code === 200) {
-            const serverProgress = await getUserProgress()
-
-            if (!serverProgress.some((item) => item.pid === pid)) {
-              const updatedProgress = [
-                ...serverProgress,
-                { pid, course, subject, type, time: Date.now().toString() },
-              ]
-              await setUserProgress(updatedProgress)
-            }
-            return true
-          } else {
-            if (response.data.data.type === 'expiry_token') {
-              await authStore.refreshTokenAndRetry()
-              await this.addProgress(pid, course, subject, type)
-            } else if (response.data.data.type === 'token_not_exist') {
-              return false
-            } else {
-              return false
-            }
-          }
-        } else {
-          if (!currentProgress.some((item) => item.pid === pid)) {
-            const updatedProgress = [
-              ...currentProgress,
-              { pid, course, subject, type, time: Date.now().toString() },
-            ]
-            await setUserProgress(updatedProgress)
-          }
-          return true
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `添加用户进度时异常（${err}）`)
-        console.error(
-          'Catch error in UserStore - addProgress(). Details: ',
-          err,
+      const owner = studyScope()
+      const items = await getUserProgress()
+      if (owner !== studyScope()) return false
+      if (!items.some((item) => item.pid === pid))
+        await setUserProgress(
+          [...items, { pid, course, subject, type, time: String(Date.now()) }],
+          owner,
         )
-        return false
-      }
+      queue('progress', pid, false, owner)
+      await this.updateProgressCount()
+      this.scheduleSync()
+      return true
     },
-    async addProgressByArray(pidArray: string[]) {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const userStore = useUserStore()
-      const token = authStore.readToken()
-      this.profile.user_progress.current += pidArray.length
-
-      try {
-        let currentProgress = await getUserProgress()
-
-        if (!Array.isArray(currentProgress)) {
-          currentProgress = []
-        }
-
-        if (userStore.readLogin()) {
-          const response: any = await post(
-            '/user/progress',
-            { pid: pidArray },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
+    async addProgressByArray(pids: string[]) {
+      const catalog = await getCatalog()
+      for (const pid of new Set(pids)) {
+        const question = catalog.find((question) => question.pid === pid)
+        if (question)
+          await this.addProgress(
+            pid,
+            question.course,
+            question.subject,
+            question.type,
           )
-
-          if (response.data.code === 200) {
-            const serverProgress = await getUserProgress()
-
-            const newProgress = pidArray
-              .filter((pid) => !serverProgress.some((item) => item.pid === pid))
-              .map((pid) => ({
-                pid,
-                course: null,
-                subject: null,
-                type: null,
-                time: Date.now().toString(),
-              }))
-
-            const updatedProgress: any = [...serverProgress, ...newProgress]
-            await setUserProgress(updatedProgress)
-            return true
-          } else {
-            if (response.data.data.type === 'expiry_token') {
-              await authStore.refreshTokenAndRetry()
-              await this.addProgressByArray(pidArray)
-            } else if (response.data.data.type === 'token_not_exist') {
-              return false
-            } else {
-              return false
-            }
-          }
-        } else {
-          const newProgress = pidArray
-            .filter((pid) => !currentProgress.some((item) => item.pid === pid))
-            .map((pid) => ({
-              pid,
-              course: null,
-              subject: null,
-              type: null,
-              time: Date.now().toString(),
-            }))
-
-          const updatedProgress: any = [...currentProgress, ...newProgress]
-          await setUserProgress(updatedProgress)
-          return true
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `添加用户进度时异常（${err}）`)
-        console.error(
-          'Catch error in UserStore - addProgressByArray(). Details: ',
-          err,
-        )
-        return false
       }
+      return true
     },
-    async deleteProgress(pid: string): Promise<boolean> {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const userStore = useUserStore()
-      const token = authStore.readToken()
-
-      const pidArray = [pid]
-      const type = 'delete'
-      this.profile.user_progress.current--
-
-      try {
-        let currentProgress = await getUserProgress()
-
-        if (!Array.isArray(currentProgress)) {
-          currentProgress = []
-        }
-
-        if (userStore.readLogin()) {
-          const response: any = await post(
-            '/user/progress',
-            { pid: pidArray, type },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
-          )
-
-          if (response.data.code === 200) {
-            const updatedProgress = currentProgress.filter(
-              (item) => item.pid !== pid,
-            )
-
-            await setUserProgress(updatedProgress)
-            return true
-          } else {
-            if (response.data.data.type === 'expiry_token') {
-              await authStore.refreshTokenAndRetry()
-              return await this.deleteProgress(pid)
-            } else if (response.data.data.type === 'token_not_exist') {
-              return false
-            } else {
-              return false
-            }
-          }
-        } else {
-          const updatedProgress = currentProgress.filter(
-            (item) => item.pid !== pid,
-          )
-
-          await setUserProgress(updatedProgress)
-          return true
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `删除用户进度时服务器异常（${err}）`)
-        console.error('Catch error in UserStore - deleteStar(). Details: ', err)
-        return false
-      }
+    async deleteProgress(pid: string) {
+      const owner = studyScope()
+      const items = await getUserProgress()
+      await setUserProgress(
+        items.filter((item) => item.pid !== pid),
+        owner,
+      )
+      queue('progress', pid, true, owner)
+      await this.updateProgressCount()
+      this.scheduleSync()
+      return true
     },
     async updateProgressCount() {
-      const questionStore = useQuestionStore()
-      this.profile.user_progress.current = await getProgressCount()
-      this.profile.user_progress.total =
-        questionStore.getCulturalCount() + questionStore.getProfessionCount()
+      const question = useQuestionStore()
+      this.profile.user_progress = {
+        current: (await getUserProgress()).length,
+        total: question.getCulturalCount() + question.getProfessionCount(),
+      }
     },
-    async fetchStarProgress() {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const token = authStore.readToken()
-
-      try {
-        const response: any = await get('/user/star', undefined, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        })
-
-        if (response.data.code === 200) {
-          const starItems = response.data.data
-
-          const starProgressData: StarProgressData = {
+    async isStar(pid: string) {
+      return (await getFolderContent()).some((item) => item.pid === pid)
+    },
+    async addStar(pid: string, course: number, subject: number, type: number) {
+      const owner = studyScope()
+      const items = await getFolderContent()
+      if (owner !== studyScope()) return false
+      if (!items.some((item) => item.pid === pid))
+        await setStarProgress(
+          {
             folderName: 'wrong',
-            items: starItems,
-          }
-
-          await setStarProgress(starProgressData)
-        } else {
-          if (response.data.data.type === 'expiry_token') {
-            await authStore.refreshTokenAndRetry()
-            await this.fetchStarProgress()
-          } else if (
-            response.data.data.type === 'token_not_exist' &&
-            !this.login.refreshing
-          ) {
-            this.login.isLogged = false
-          }
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `获取收藏数据时异常（${err}）`)
-        console.error(
-          'Catch error in UserStore - fetchStarProgress(). Details: ',
-          err,
+            items: [
+              ...items,
+              { pid, course, subject, type, time: String(Date.now()) },
+            ],
+          },
+          owner,
         )
-        console.log(err)
-      }
+      queue('star', pid, false, owner)
+      this.scheduleSync()
+      return true
     },
-    async isStar(pid: string): Promise<boolean> {
-      try {
-        const exists = await checkStarExists(pid)
-        return exists
-      } catch (err) {
-        console.error('Catch error in UserStore - isStar(). Details: ', err)
-        return false
-      }
+    async deleteStar(pid: string) {
+      const owner = studyScope()
+      const items = await getFolderContent()
+      await setStarProgress(
+        {
+          folderName: 'wrong',
+          items: items.filter((item) => item.pid !== pid),
+        },
+        owner,
+      )
+      queue('star', pid, true, owner)
+      this.scheduleSync()
+      return true
     },
-    async addStar(
-      pid: string,
-      course: number,
-      subject: number,
-      type: number,
-    ): Promise<boolean> {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const userStore = useUserStore()
-      const token = authStore.readToken()
-
-      const starItem: StarItem = {
-        pid,
-        course,
-        subject,
-        type,
-        time: new Date().toISOString(),
-      }
-
-      try {
-        if (userStore.readLogin()) {
-          const response: any = await post(
-            '/user/star',
-            { pid: [pid] },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
-          )
-
-          if (response.data.code === 200) {
-            const exists = await checkStarExists(pid, 'wrong')
-            if (!exists) {
-              await addItemToFolder(starItem, 'wrong')
-            }
-            return true
-          } else {
-            if (response.data.data.type === 'expiry_token') {
-              await authStore.refreshTokenAndRetry()
-              return await this.addStar(pid, course, subject, type)
-            } else if (response.data.data.type === 'token_not_exist') {
-              return false
-            } else {
-              return false
-            }
-          }
-        } else {
-          const exists = await checkStarExists(pid, 'wrong')
-          if (!exists) {
-            await addItemToFolder(starItem, 'wrong')
-          }
-          return true
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `添加收藏时服务器异常（${err}）`)
-        console.error('Catch error in UserStore - addStar(). Details: ', err)
-        return false
-      }
-    },
-    async deleteStar(pid: string): Promise<boolean> {
-      const authStore = useAuthStore()
-      const notifyStore = useNotifyStore()
-      const userStore = useUserStore()
-      const token = authStore.readToken()
-
-      const pidArray = [pid]
-      const type = 'delete'
-
-      try {
-        if (userStore.readLogin()) {
-          const response: any = await post(
-            '/user/star',
-            { type: type, pid: pidArray },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            },
-          )
-
-          if (response.data.code === 200) {
-            await removeItemFromFolder(pid, 'wrong')
-            return true
-          } else {
-            if (response.data.data.type === 'expiry_token') {
-              await authStore.refreshTokenAndRetry()
-              return await this.deleteStar(pid)
-            } else if (response.data.data.type === 'token_not_exist') {
-              return false
-            } else {
-              return false
-            }
-          }
-        } else {
-          await removeItemFromFolder(pid, 'wrong')
-          return true
-        }
-      } catch (err) {
-        notifyStore.addMessage('failed', `删除收藏时服务器异常（${err}）`)
-        console.error('Catch error in UserStore - deleteStar(). Details: ', err)
-        return false
-      }
-    },
-    async getFolderContent(folderName: string = 'wrong'): Promise<StarItem[]> {
-      try {
-        const folderContent = await getFolderContent(folderName)
-        return folderContent
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - getFolderContent(). Details: ',
-          err,
-        )
-        return []
-      }
+    getFolderContent(folderName = 'wrong') {
+      return getFolderContent(folderName)
     },
     async getStarSubject(
       course: number,
       subject: number,
       type: number,
-      folderName: string = 'wrong',
+      folderName = 'wrong',
+    ) {
+      return (await getFolderContent(folderName)).filter(
+        (item) =>
+          item.course === course &&
+          (subject === -1 || item.subject === subject) &&
+          (type === -1 || item.type === type),
+      )
+    },
+    async recordAttempt(
+      question: { pid: string; type: number },
+      correct: boolean,
+      answer: string[] | string[][],
     ) {
       try {
-        const starContent = await getFolderContent(folderName)
-        const filteredStars = starContent.filter(
-          (item) =>
-            item.course === course &&
-            (subject === -1 || item.subject === subject) &&
-            (type === -1 || item.type === type),
+        await saveAttempt({
+          owner: studyScope(),
+          event_id: crypto.randomUUID(),
+          pid: question.pid,
+          answer,
+          self_correct: question.type === 4 ? correct : undefined,
+          correct,
+          self_assessed: question.type === 4,
+          answered_at: Date.now(),
+          synced: false,
+        })
+        this.scheduleSync()
+      } catch {
+        useNotifyStore().addMessage(
+          'failed',
+          '本机作答记录未能保存，请检查浏览器存储空间',
         )
-        return filteredStars
-      } catch (err) {
-        console.error(
-          'Catch error in UserStore - getStarSubject(). Details: ',
-          err,
-        )
-        return []
       }
     },
   },
