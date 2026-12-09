@@ -2,6 +2,9 @@ import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
 import { useUserStore, type UserSettings, type UserProfile } from './user'
 import { studyScope } from '@/idb/idb'
+import { useNotifyStore } from './notify'
+import { withBrowserLock } from '@/utils/browser-lock'
+import { recordsChanged } from '@/services/study-changes'
 
 interface SessionTokens {
   access_token: string
@@ -58,7 +61,9 @@ export const useAuthStore = defineStore('auth', {
       localStorage.removeItem('setting:' + studyScope())
     },
     async getUserSetting() {
+      const owner = studyScope()
       const response = await get<ApiEnvelope<UserSettings>>('/user/setting')
+      if (owner !== studyScope()) return
       useUserStore().setting = {
         ...useUserStore().defaultSettings(),
         ...response.data.data,
@@ -73,32 +78,54 @@ export const useAuthStore = defineStore('auth', {
     },
     async getUserProfile() {
       const response = await get<ApiEnvelope<UserProfile>>('/user/profile')
+      if (
+        response.config.headers.Authorization !== `Bearer ${this.readToken()}`
+      )
+        throw new Error('登录状态已变化，请重试')
       const user = useUserStore()
       const profile = response.data.data
       user.profile = { ...user.emptyProfile(), ...profile }
       localStorage.setItem('study_user', profile.uuid)
       user.login.isLogged = true
+      recordsChanged()
     },
-    async refreshTokenAndRetry() {
+    async refreshTokenAndRetry(failedAccessToken?: string) {
       if (refreshing) return refreshing
+      const previousRefreshToken = this.readRefreshToken()
       this.isTokenRefreshing = true
-      refreshing = (async () => {
-        try {
-          const response = await post<ApiEnvelope<SessionTokens>>(
-            '/auth/refresh',
-            { refresh_token: this.readRefreshToken() },
-          )
-          if (response.data.code !== 200) throw new Error('登录已失效')
-          this.setToken(response.data.data.access_token)
-          this.setRefreshToken(response.data.data.refresh_token)
-        } catch {
-          this.clearSession()
-          throw new Error('登录已失效，请重新登录')
-        } finally {
-          this.isTokenRefreshing = false
-          refreshing = null
+      refreshing = withBrowserLock('study-auth-refresh', async () => {
+        // Another tab, or an earlier response, may already have rotated it.
+        if (
+          this.readRefreshToken() !== previousRefreshToken ||
+          (failedAccessToken && this.readToken() !== failedAccessToken)
+        ) {
+          if (!this.readToken()) throw new Error('登录已失效，请重新登录')
+          this.token = this.readToken() || ''
+          this.refreshToken = this.readRefreshToken() || ''
+          return
         }
-      })()
+        if (!previousRefreshToken) throw new Error('登录已失效，请重新登录')
+        const response = await post<ApiEnvelope<SessionTokens>>(
+          '/auth/refresh',
+          { refresh_token: previousRefreshToken },
+        )
+        // A logout or account switch while this request ran wins.
+        if (this.readRefreshToken() !== previousRefreshToken)
+          throw new Error('登录状态已变化，请重试')
+        if (response.data.code !== 200) {
+          if (response.data.code === 401) this.clearSession()
+          throw new Error(
+            response.data.code === 401
+              ? '登录已失效，请重新登录'
+              : '登录服务暂不可用，请稍后重试',
+          )
+        }
+        this.setToken(response.data.data.access_token)
+        this.setRefreshToken(response.data.data.refresh_token)
+      }).finally(() => {
+        this.isTokenRefreshing = false
+        refreshing = null
+      })
       return refreshing
     },
     clearSession() {
@@ -109,6 +136,7 @@ export const useAuthStore = defineStore('auth', {
       user.login.isLogged = false
       user.resetProfile()
       user.setting = this.readUserSetting() || user.defaultSettings()
+      recordsChanged()
     },
     async initialize() {
       if (initializing) return initializing
@@ -123,18 +151,26 @@ export const useAuthStore = defineStore('auth', {
               useUserStore().setting =
                 this.readUserSetting() || useUserStore().defaultSettings()
             }
-            await useUserStore()
+            void useUserStore()
               .syncAll()
-              .catch(() => {})
+              .catch(() => {
+                useNotifyStore().addMessage(
+                  'failed',
+                  '部分学习记录尚未同步，本机记录已保留，将在恢复连接后重试。',
+                )
+              })
           } else {
             localStorage.removeItem('study_user')
             useUserStore().setting =
               this.readUserSetting() || useUserStore().defaultSettings()
           }
         } finally {
-          await useUserStore().updateProgressCount()
-          this.isLoading = false
-          initializing = null
+          try {
+            await useUserStore().updateProgressCount()
+          } finally {
+            this.isLoading = false
+            initializing = null
+          }
         }
       })()
       return initializing

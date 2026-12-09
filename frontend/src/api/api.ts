@@ -23,6 +23,7 @@ interface AxiosConfig {
 // 创建 Axios 实例
 const apiClient = axios.create({
   baseURL: '/api',
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -46,11 +47,16 @@ apiClient.interceptors.response.use(async (response) => {
       localStorage.getItem('refresh_token')
     ) {
       config.retryAuth = true
-      await useAuthStore().refreshTokenAndRetry()
+      await useAuthStore().refreshTokenAndRetry(
+        config.headers.Authorization?.toString().replace(/^Bearer /, ''),
+      )
       config.headers.Authorization = `Bearer ${localStorage.getItem('token')}`
       return apiClient.request(config)
     }
-    if (['expiry_token', 'token_not_exist', 'lack_token'].includes(type))
+    if (
+      ['expiry_token', 'token_not_exist', 'lack_token'].includes(type) &&
+      config.headers.Authorization === `Bearer ${localStorage.getItem('token')}`
+    )
       useAuthStore().clearSession()
     throw new Error('请求未完成，请稍后重试')
   }

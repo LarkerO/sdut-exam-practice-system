@@ -6,8 +6,10 @@ export interface ProgressData {
   type: number
   time: string
 }
-export async function getUserProgress(): Promise<ProgressData[]> {
-  const key = scopedKey('progress')
+export async function getUserProgress(
+  owner = studyScope(),
+): Promise<ProgressData[]> {
+  const key = scopedKey('progress', owner)
   return (await (await dbPromise).get('user_progress', key)) || []
 }
 export async function setUserProgress(

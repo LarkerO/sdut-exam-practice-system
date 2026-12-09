@@ -6,6 +6,8 @@ import { randomOrderKey } from '@/utils/randomOrder'
 import FontSizeControl from './FontSizeControl.vue'
 import QuestionTags from './QuestionTags.vue'
 import { getCatalog } from '@/services/learning'
+import { studyRecordVersion } from '@/services/study-changes'
+import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
 import WrittenAnswer from './WrittenAnswer.vue'
 import * as _ from 'lodash-es'
@@ -239,56 +241,60 @@ watch([categories, knowledge], () => {
   debouncedGetQuestions()
 })
 
+const updatingDone = new Set<string>()
+const updatingBookmark = new Set<string>()
 const updateDone = async () => {
-  if (!currentQuestion.value) {
+  const question = currentQuestion.value
+  if (
+    !question ||
+    !userStore.setting.auto_save_progress ||
+    updatingDone.has(question.pid)
+  )
     return
+  const done = !isDone.value
+  updatingDone.add(question.pid)
+  try {
+    if (done)
+      await userStore.addProgress(
+        question.pid,
+        question.course,
+        question.subject,
+        question.type,
+      )
+    else await userStore.deleteProgress(question.pid)
+    if (currentQuestion.value?.pid === question.pid) isDone.value = done
+  } catch {
+    notifyStore.addMessage('failed', '本机进度未能保存，请检查浏览器存储后重试')
+  } finally {
+    updatingDone.delete(question.pid)
   }
-
-  if (!userStore.setting.auto_save_progress) {
-    return
-  }
-
-  if (isDone.value) {
-    await userStore.deleteProgress(currentQuestion.value.pid)
-  } else {
-    await userStore.addProgress(
-      currentQuestion.value.pid,
-      currentQuestion.value.course,
-      currentQuestion.value.subject,
-      currentQuestion.value.type,
-    )
-  }
-
-  isDone.value = !isDone.value
 }
 
 const updateBookmark = async () => {
-  if (!currentQuestion.value) {
+  const question = currentQuestion.value
+  if (
+    !question ||
+    !userStore.setting.auto_star_question ||
+    updatingBookmark.has(question.pid)
+  )
     return
-  }
-
-  if (!userStore.setting.auto_star_question) {
-    return
-  }
-
-  if (isMark.value) {
-    userStore.deleteStar(currentQuestion.value.pid).catch(() => {
-      isMark.value = true
-    })
-  } else {
-    await userStore
-      .addStar(
-        currentQuestion.value.pid,
-        currentQuestion.value.course,
-        currentQuestion.value.subject,
-        currentQuestion.value.course,
+  const marked = !isMark.value
+  updatingBookmark.add(question.pid)
+  try {
+    if (marked)
+      await userStore.addStar(
+        question.pid,
+        question.course,
+        question.subject,
+        question.type,
       )
-      .catch(() => {
-        isMark.value = false
-      })
+    else await userStore.deleteStar(question.pid)
+    if (currentQuestion.value?.pid === question.pid) isMark.value = marked
+  } catch {
+    notifyStore.addMessage('failed', '本机收藏未能保存，请检查浏览器存储后重试')
+  } finally {
+    updatingBookmark.delete(question.pid)
   }
-
-  isMark.value = !isMark.value
 }
 
 const renderQuestionCourse = (course: number | null) => {
@@ -893,15 +899,10 @@ watch(currentId, async (newVal, oldVal) => {
     return
   }
 
-  const currentPid = sequence.value[newVal - 1]
   const progressData = (await userStore.getAllProgress()) || []
 
   doneStatus.value =
     progressData.length > 0 ? progressData.map((progress) => progress.pid) : []
-
-  if (!doneStatus.value.includes(currentPid)) {
-    doneStatus.value.push(currentPid)
-  }
 
   debouncedWatchHandler(newVal, oldVal)
 })
@@ -1074,15 +1075,23 @@ const updateQuestionDetail = () => {
 }
 
 watch(
-  currentQuestion,
-  async (newQuestion) => {
-    if (newQuestion && newQuestion.pid) {
-      isDone.value = await userStore.isProgress(newQuestion.pid)
-      isMark.value = await userStore.isStar(newQuestion.pid)
-    } else {
-      isDone.value = false
-      isMark.value = false
-    }
+  [currentQuestion, studyRecordVersion],
+  async ([newQuestion]) => {
+    const owner = studyScope()
+    const revision = studyRecordVersion.value
+    const [progress, stars] = await Promise.all([
+      userStore.getAllProgress(),
+      userStore.getFolderContent(),
+    ])
+    if (
+      owner !== studyScope() ||
+      revision !== studyRecordVersion.value ||
+      newQuestion?.pid !== currentQuestion.value?.pid
+    )
+      return
+    doneStatus.value = progress.map((item) => item.pid)
+    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
   },
   { immediate: true },
 )
@@ -1114,68 +1123,78 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
-    <div class="question-render-tools">
-      <div class="question-render-tools__options">
-        <USelect
-          v-model="userSetting.course"
-          :items="courseItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="课程类型"
-        />
-        <USelect
-          v-if="userSetting.course === 3"
-          v-model="wrongSubject"
-          :items="wrongSubjectItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="错题课程"
-        />
-        <USelect
-          v-model="userSetting.subject"
-          v-if="!questionStore.isGetQuestionInfo"
-          :items="subjectItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="科目"
-        />
-        <USelect
-          v-model="userSetting.type"
-          :items="questionTypeItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="题型"
-        />
-        <UButton
-          icon="i-lucide-list-filter"
-          size="sm"
-          :color="showTagFilters ? 'primary' : 'neutral'"
-          :variant="showTagFilters ? 'soft' : 'ghost'"
-          :aria-expanded="showTagFilters"
-          aria-controls="question-tag-filters"
-          :aria-label="
-            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-          "
-          :title="
-            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-          "
-          @click="showTagFilters = !showTagFilters"
-        />
-        <USelect
-          v-model="userSetting.sort_column"
-          :items="sortColumnItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="排序列"
-        />
-        <USelect
-          v-model="userSetting.order"
-          :items="orderItems"
-          :ui="selectUi"
-          class="question-render-tools__option"
-          aria-label="排序方式"
-        />
-      </div>
+    <div class="question-render-tools question-render-toolbar">
+      <UScrollArea
+        orientation="horizontal"
+        class="question-toolbar-scroll"
+        :ui="{ viewport: 'min-w-full' }"
+      >
+        <div class="question-render-tools__options">
+          <div class="question-toolbar-filters">
+            <USelect
+              v-model="userSetting.course"
+              :items="courseItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="课程类型"
+            />
+            <USelect
+              v-if="userSetting.course === 3"
+              v-model="wrongSubject"
+              :items="wrongSubjectItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="错题课程"
+            />
+            <USelect
+              v-model="userSetting.subject"
+              v-if="!questionStore.isGetQuestionInfo"
+              :items="subjectItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="科目"
+            />
+            <USelect
+              v-model="userSetting.type"
+              :items="questionTypeItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="题型"
+            />
+          </div>
+          <div class="question-toolbar-actions">
+            <UButton
+              icon="i-lucide-list-filter"
+              size="sm"
+              :color="showTagFilters ? 'primary' : 'neutral'"
+              :variant="showTagFilters ? 'soft' : 'ghost'"
+              :aria-expanded="showTagFilters"
+              aria-controls="question-tag-filters"
+              :aria-label="
+                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+              "
+              :title="
+                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+              "
+              @click="showTagFilters = !showTagFilters"
+            />
+            <USelect
+              v-model="userSetting.sort_column"
+              :items="sortColumnItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="排序列"
+            />
+            <USelect
+              v-model="userSetting.order"
+              :items="orderItems"
+              :ui="selectUi"
+              class="question-render-tools__option"
+              aria-label="排序方式"
+            />
+          </div>
+        </div>
+      </UScrollArea>
     </div>
     <QuestionTags
       id="question-tag-filters"
@@ -1619,6 +1638,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use '@/assets/styles/media_screen.scss' as screen;
 @use '@/assets/styles/reset_question.scss' as reset;
+@use '@/assets/styles/question_layout.scss' as layout;
 
 .question-render-wrapper {
   --page-container-practice-margin-vertical: 30px;
@@ -2173,5 +2193,6 @@ onBeforeUnmount(() => {
       pointer-events: none;
     }
   }
+  @include layout.compact-layout;
 }
 </style>

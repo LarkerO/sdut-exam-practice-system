@@ -61,18 +61,23 @@ onMounted(async () => {
 <template>
   <div
     v-if="groups.some((group) => group.values.length)"
-    class="question-tags flex max-h-32 w-full shrink-0 flex-col gap-2 overflow-y-auto border-b border-(--border-color-base) px-5 py-2"
+    class="question-tags flex w-full min-w-0 shrink-0 flex-col gap-1 border-b border-(--border-color-base) px-3 py-1.5 sm:px-5"
   >
-    <div
+    <UScrollArea
       v-for="group in groups"
       :key="group.key"
-      class="flex flex-wrap items-center gap-1.5"
+      orientation="horizontal"
+      class="w-full min-w-0"
+      :ui="{
+        viewport: 'flex min-w-max items-center gap-1.5 whitespace-nowrap',
+      }"
     >
       <template v-if="group.values.length">
-        <span class="mr-1 text-xs text-(--color-base--subtle)">{{
+        <span class="mr-1 shrink-0 text-xs text-(--color-base--subtle)">{{
           group.label
         }}</span>
         <UButton
+          class="shrink-0 whitespace-nowrap"
           size="xs"
           color="neutral"
           :variant="
@@ -88,6 +93,7 @@ onMounted(async () => {
         <UButton
           v-for="value in group.values"
           :key="value"
+          class="shrink-0 whitespace-nowrap"
           size="xs"
           :color="
             (group.key === 'knowledge' ? knowledge : categories).includes(value)
@@ -106,6 +112,6 @@ onMounted(async () => {
           >{{ value }}</UButton
         >
       </template>
-    </div>
+    </UScrollArea>
   </div>
 </template>

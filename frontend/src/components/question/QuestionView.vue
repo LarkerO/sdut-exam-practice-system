@@ -15,6 +15,8 @@ import { randomOrderKey } from '@/utils/randomOrder'
 import FontSizeControl from './FontSizeControl.vue'
 import QuestionTags from './QuestionTags.vue'
 import { getCatalog } from '@/services/learning'
+import { studyRecordVersion } from '@/services/study-changes'
+import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
 import * as _ from 'lodash-es'
 
@@ -890,15 +892,10 @@ watch(currentId, async (newVal, oldVal) => {
     return
   }
 
-  const currentPid = sequence.value[newVal - 1]
   const progressData = (await userStore.getAllProgress()) || []
 
   doneStatus.value =
     progressData.length > 0 ? progressData.map((progress) => progress.pid) : []
-
-  if (!doneStatus.value.includes(currentPid)) {
-    doneStatus.value.push(currentPid)
-  }
 
   debouncedWatchHandler(newVal, oldVal)
 })
@@ -1042,15 +1039,23 @@ const updateQuestionDetail = () => {
 }
 
 watch(
-  currentQuestion,
-  async (newQuestion) => {
-    if (newQuestion && newQuestion.pid) {
-      isDone.value = await userStore.isProgress(newQuestion.pid)
-      isMark.value = await userStore.isStar(newQuestion.pid)
-    } else {
-      isDone.value = false
-      isMark.value = false
-    }
+  [currentQuestion, studyRecordVersion],
+  async ([newQuestion]) => {
+    const owner = studyScope()
+    const revision = studyRecordVersion.value
+    const [progress, stars] = await Promise.all([
+      userStore.getAllProgress(),
+      userStore.getFolderContent(),
+    ])
+    if (
+      owner !== studyScope() ||
+      revision !== studyRecordVersion.value ||
+      newQuestion?.pid !== currentQuestion.value?.pid
+    )
+      return
+    doneStatus.value = progress.map((item) => item.pid)
+    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
   },
   { immediate: true },
 )
@@ -1140,83 +1145,96 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
-    <div class="question-render-tools" v-if="!isDirectQuestionMode">
-      <div class="question-render-tools__options">
-        <UButton
-          v-if="isDirectQuestionMode"
-          @click="exitDirectMode"
-          color="primary"
-          variant="solid"
-          class="exit-direct-mode-btn"
-        >
-          退出单题模式
-        </UButton>
-        <USelect
-          v-model="userSetting.course"
-          :items="courseItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="课程类型"
-        />
-        <USelect
-          v-if="userSetting.course === 3"
-          v-model="wrongSubject"
-          :items="wrongSubjectItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="错题课程"
-        />
-        <USelect
-          v-model="userSetting.subject"
-          v-if="!questionStore.isGetQuestionInfo"
-          :items="subjectItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="科目"
-        />
-        <USelect
-          v-model="userSetting.type"
-          :items="questionTypeItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="题型"
-        />
-        <UButton
-          icon="i-lucide-list-filter"
-          size="sm"
-          :color="showTagFilters ? 'primary' : 'neutral'"
-          :variant="showTagFilters ? 'soft' : 'ghost'"
-          :aria-expanded="showTagFilters"
-          aria-controls="question-tag-filters"
-          :aria-label="
-            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-          "
-          :title="
-            showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-          "
-          @click="showTagFilters = !showTagFilters"
-        />
-        <USelect
-          v-model="userSetting.sort_column"
-          :items="sortColumnItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="排序列"
-        />
-        <USelect
-          v-model="userSetting.order"
-          :items="orderItems"
-          :ui="selectUi"
-          :disabled="isDirectQuestionMode"
-          class="question-render-tools__option"
-          aria-label="排序方式"
-        />
-      </div>
+    <div
+      class="question-render-tools question-render-toolbar"
+      v-if="!isDirectQuestionMode"
+    >
+      <UScrollArea
+        orientation="horizontal"
+        class="question-toolbar-scroll"
+        :ui="{ viewport: 'min-w-full' }"
+      >
+        <div class="question-render-tools__options">
+          <div class="question-toolbar-filters">
+            <UButton
+              v-if="isDirectQuestionMode"
+              @click="exitDirectMode"
+              color="primary"
+              variant="solid"
+              class="exit-direct-mode-btn"
+            >
+              退出单题模式
+            </UButton>
+            <USelect
+              v-model="userSetting.course"
+              :items="courseItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="课程类型"
+            />
+            <USelect
+              v-if="userSetting.course === 3"
+              v-model="wrongSubject"
+              :items="wrongSubjectItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="错题课程"
+            />
+            <USelect
+              v-model="userSetting.subject"
+              v-if="!questionStore.isGetQuestionInfo"
+              :items="subjectItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="科目"
+            />
+            <USelect
+              v-model="userSetting.type"
+              :items="questionTypeItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="题型"
+            />
+          </div>
+          <div class="question-toolbar-actions">
+            <UButton
+              icon="i-lucide-list-filter"
+              size="sm"
+              :color="showTagFilters ? 'primary' : 'neutral'"
+              :variant="showTagFilters ? 'soft' : 'ghost'"
+              :aria-expanded="showTagFilters"
+              aria-controls="question-tag-filters"
+              :aria-label="
+                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+              "
+              :title="
+                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
+              "
+              @click="showTagFilters = !showTagFilters"
+            />
+            <USelect
+              v-model="userSetting.sort_column"
+              :items="sortColumnItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="排序列"
+            />
+            <USelect
+              v-model="userSetting.order"
+              :items="orderItems"
+              :ui="selectUi"
+              :disabled="isDirectQuestionMode"
+              class="question-render-tools__option"
+              aria-label="排序方式"
+            />
+          </div>
+        </div>
+      </UScrollArea>
     </div>
     <QuestionTags
       id="question-tag-filters"
@@ -1711,6 +1729,7 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use '@/assets/styles/media_screen.scss' as screen;
 @use '@/assets/styles/reset_question.scss' as reset;
+@use '@/assets/styles/question_layout.scss' as layout;
 
 .question-render-wrapper {
   --page-container-practice-margin-vertical: 30px;
@@ -2374,5 +2393,6 @@ onBeforeUnmount(() => {
       pointer-events: none;
     }
   }
+  @include layout.compact-layout;
 }
 </style>

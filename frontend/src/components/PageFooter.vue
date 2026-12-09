@@ -98,11 +98,11 @@ const cardStore = useCardStore()
 
 @include screen.media-screen(mobile) {
   .page-footer {
-    margin: 0 1rem 1rem 1rem;
+    margin: 0 1rem 0.5rem;
 
     .page-footer-project {
       width: 100%;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.25rem;
     }
 
     .page-footer-project__name {

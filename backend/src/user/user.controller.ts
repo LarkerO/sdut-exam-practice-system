@@ -124,60 +124,77 @@ export class UserController {
       );
     const user = (request.user as AuthenticatedUser).uuid;
     const pids = [...new Set(body.pid)];
-    if (!pids.length) return ApiResponseUtil.success(200, { saved: 0 });
-    await this.questions.manager.transaction(async (manager) => {
-      await manager.query(
-        'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
-        ['progress:' + user],
-      );
-      if (body.type === 'delete') {
-        if (star)
-          await manager.delete(StarQuestion, {
-            user,
-            pid: In(pids),
-            folder: 'wrong',
-          });
-        else await manager.delete(DoneQuestion, { user, pid: In(pids) });
-        return;
-      }
-      const existing = star
-        ? await manager.findBy(StarQuestion, {
-            user,
-            pid: In(pids),
-            folder: 'wrong',
-          })
-        : await manager.findBy(DoneQuestion, { user, pid: In(pids) });
-      const known = new Set(existing.map((item) => item.pid));
-      const questions = await manager.findBy(Question, {
-        pid: In(pids),
-        status: true,
+    if (!pids.length)
+      return ApiResponseUtil.success(200, {
+        saved: 0,
+        accepted: [],
+        rejected: [],
       });
-      const records = questions
-        .filter((question) => !known.has(question.pid))
-        .map((question) => ({
-          user,
-          pid: question.pid,
-          course: question.course,
-          subject: question.subject,
-          type: question.type,
-        }));
-      if (!records.length) return;
-      if (star)
-        await manager.insert(
-          StarQuestion,
-          records.map((record) => ({
-            ...record,
-            folder: 'wrong',
-            stared_time: Date.now(),
-          })),
+    const accepted = await this.questions.manager.transaction(
+      async (manager) => {
+        await manager.query(
+          'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
+          ['progress:' + user],
         );
-      else
-        await manager.insert(
-          DoneQuestion,
-          records.map((record) => ({ ...record, done_time: Date.now() })),
+        if (body.type === 'delete') {
+          if (star)
+            await manager.delete(StarQuestion, {
+              user,
+              pid: In(pids),
+              folder: 'wrong',
+            });
+          else await manager.delete(DoneQuestion, { user, pid: In(pids) });
+          return pids;
+        }
+        const existing = star
+          ? await manager.findBy(StarQuestion, {
+              user,
+              pid: In(pids),
+              folder: 'wrong',
+            })
+          : await manager.findBy(DoneQuestion, { user, pid: In(pids) });
+        const known = new Set(existing.map((item) => item.pid));
+        const questions = await manager.findBy(Question, {
+          pid: In(pids),
+          status: true,
+        });
+        const records = questions
+          .filter((question) => !known.has(question.pid))
+          .map((question) => ({
+            user,
+            pid: question.pid,
+            course: question.course,
+            subject: question.subject,
+            type: question.type,
+          }));
+        const accepted = pids.filter(
+          (pid) =>
+            known.has(pid) ||
+            questions.some((question) => question.pid === pid),
         );
+        if (!records.length) return accepted;
+        if (star)
+          await manager.insert(
+            StarQuestion,
+            records.map((record) => ({
+              ...record,
+              folder: 'wrong',
+              stared_time: Date.now(),
+            })),
+          );
+        else
+          await manager.insert(
+            DoneQuestion,
+            records.map((record) => ({ ...record, done_time: Date.now() })),
+          );
+        return accepted;
+      },
+    );
+    return ApiResponseUtil.success(200, {
+      saved: true,
+      accepted,
+      rejected: pids.filter((pid) => !accepted.includes(pid)),
     });
-    return ApiResponseUtil.success(200, { saved: true });
   }
   @Get('setting')
   async setting(@Req() request: Request) {

@@ -74,10 +74,13 @@ onBeforeUnmount(() => {
 <template>
   <main
     class="page-container"
-    :class="{ 'focus-mode': cardStore.questionFocusMode }"
+    :class="{
+      'focus-mode': cardStore.questionFocusMode,
+      'sidebar-hidden': sidebarHidden,
+    }"
     :style="{ '--viewport-height': viewportHeight + 'px' }"
   >
-    <ContainerPanel v-show="!sidebarHidden" />
+    <div class="page-sidebar"><ContainerPanel /></div>
     <UButton
       class="sidebar-toggle"
       color="neutral"
@@ -315,19 +318,51 @@ onBeforeUnmount(() => {
   left: 0;
   bottom: -30px;
   z-index: 10;
+
+  @include screen.media-screen(mobile) {
+    display: none;
+  }
 }
 
 .page-container {
-  --container-height: 78vh;
+  --container-height: 81dvh;
   --panel-width: 300px;
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--panel-width) minmax(0, 1fr);
   justify-content: center;
   gap: calc(var(--gap-value) * 2);
   min-height: 400px;
   height: var(--container-height);
-  margin: auto 8rem;
+  width: calc(100% - 16rem);
+  margin: 1.75rem 8rem 1rem;
   position: relative;
-  transition: focus.$focus-mode-transition-duration;
+  transition:
+    grid-template-columns 250ms ease,
+    gap 250ms ease;
+
+  &.sidebar-hidden {
+    grid-template-columns: 0 minmax(0, 1fr);
+    gap: 0;
+  }
+  .page-sidebar {
+    min-width: 0;
+    overflow: hidden;
+    opacity: 1;
+    transform: scale(1);
+    transform-origin: left center;
+    transition:
+      opacity 220ms ease,
+      transform 250ms ease;
+    :deep(.page-container-panel) {
+      height: 100%;
+      width: var(--panel-width);
+    }
+  }
+  &.sidebar-hidden .page-sidebar {
+    opacity: 0;
+    transform: scale(0.94);
+    pointer-events: none;
+  }
 
   @include screen.media-screen(mobile) {
     &.focus-mode {
@@ -339,14 +374,14 @@ onBeforeUnmount(() => {
   }
 
   @include screen.media-screen(phone) {
-    --container-height: 78vh;
+    --container-height: 84dvh;
   }
 
   .page-container-main {
     display: flex;
     flex: 1;
-    width: 72vw;
-    max-width: 1080px;
+    width: 100%;
+    min-width: 0;
     border: 1px solid var(--border-color-base);
     border-radius: 10px;
     background: var(--color-surface-0);
@@ -415,9 +450,20 @@ onBeforeUnmount(() => {
 
 @include screen.media-screen(mobile) {
   .page-container {
+    --container-height: 83dvh;
+    display: flex;
     width: 100%;
-    padding: 0 1.25rem;
-    margin: 3rem 0;
+    padding: 0 0.75rem;
+    margin: 2.25rem 0 0.75rem;
+
+    .page-sidebar {
+      display: contents;
+    }
+    &.sidebar-hidden .page-sidebar {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
 
     .page-container-main {
       width: 100%;
@@ -429,6 +475,13 @@ onBeforeUnmount(() => {
         overflow-x: auto;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-container,
+  .page-container .page-sidebar {
+    transition: none;
   }
 }
 </style>

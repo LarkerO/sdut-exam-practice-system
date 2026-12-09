@@ -37,14 +37,20 @@ export function syncAnnotations(): Promise<void> {
   if (syncing.has(owner)) return syncing.get(owner)!
   const task = (async () => {
     const config = { headers: { 'X-Study-User': owner } }
+    const failures: unknown[] = []
     for (const item of readAnnotations(owner).filter((item) => !item.synced)) {
       if (owner !== studyScope()) return
-      await post('/learning/annotations', item, config)
-      const items = readAnnotations(owner)
-      const current = items.find((value) => value.id === item.id)
-      if (current?.updated_at === item.updated_at) current.synced = true
-      localStorage.setItem(key(owner), JSON.stringify(items))
+      try {
+        await post('/learning/annotations', item, config)
+        const items = readAnnotations(owner)
+        const current = items.find((value) => value.id === item.id)
+        if (current?.updated_at === item.updated_at) current.synced = true
+        localStorage.setItem(key(owner), JSON.stringify(items))
+      } catch (error) {
+        failures.push(error)
+      }
     }
+    if (owner !== studyScope()) return
     const response = await get<ApiEnvelope<RecitationAnnotation[]>>(
       '/learning/annotations',
       undefined,
@@ -59,6 +65,7 @@ export function syncAnnotations(): Promise<void> {
     }
     localStorage.setItem(key(owner), JSON.stringify([...items.values()]))
     annotationVersion.value++
+    if (failures.length) throw failures[0]
   })().finally(() => syncing.delete(owner))
   syncing.set(owner, task)
   return task

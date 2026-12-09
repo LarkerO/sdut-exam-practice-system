@@ -504,8 +504,12 @@ export default defineComponent({
       z-index: 200;
       opacity: 0;
       backdrop-filter: blur(24px);
-      transition: var(--transition-hover);
-      transform: translate(calc(-100%), -16%);
+      transition:
+        opacity 220ms ease,
+        transform 250ms ease;
+      transform: translateX(-105%) scale(0.96);
+      transform-origin: left top;
+      pointer-events: none;
       overflow-x: auto;
 
       .container-panel-profile .container-panel-profile__buttons {
@@ -519,7 +523,8 @@ export default defineComponent({
         box-shadow:
           2px 4px 10px rgba(0, 0, 0, 0.05),
           0px 2px 5px rgba(0, 0, 0, 0.05);
-        transform: translate(calc(0% - 5px), -4%);
+        transform: translateX(0) scale(1);
+        pointer-events: auto;
       }
     }
   }

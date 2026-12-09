@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Req, Res, Logger } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Req,
+  Res,
+  Logger,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Request, Response } from 'express';
 import { ApiResponseUtil } from '../common/api.response';
 import { OidcService, OidcError } from './oidc.service';
@@ -184,12 +193,18 @@ export class AuthController {
         typeof body.refresh_token !== 'string' ||
         body.refresh_token.length > 100
       )
-        throw new Error('Invalid refresh token');
+        throw new UnauthorizedException('Invalid refresh token');
       return ApiResponseUtil.success(
         200,
         await this.tokens.refreshTokens(body.refresh_token),
       );
-    } catch {
+    } catch (error) {
+      if (!(error instanceof UnauthorizedException))
+        return ApiResponseUtil.error(
+          503,
+          'service_unavailable',
+          '登录服务暂不可用，请稍后重试',
+        );
       return ApiResponseUtil.error(
         401,
         'login_expired',

@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { randomBytes } from 'node:crypto';
@@ -70,9 +70,10 @@ export class TokenService {
         lock: { mode: 'pessimistic_write' },
       });
       if (!token || Date.now() > Number(token.refresh_token_expiry))
-        throw new Error('Session expired');
+        throw new UnauthorizedException('Session expired');
       const user = await manager.findOneBy(User, { uuid: token.user });
-      if (!user?.auth_subject) throw new Error('Account not available');
+      if (!user?.auth_subject)
+        throw new UnauthorizedException('Account not available');
       const credentials = this.credentials(user);
       await manager.update(Token, token.uuid, credentials);
       return {

@@ -3,7 +3,7 @@ import { openDB } from 'idb'
 export const studyScope = () => localStorage.getItem('study_user') || 'guest'
 export const scopedKey = (key: string, owner = studyScope()) =>
   owner === 'guest' ? key : owner + ':' + key
-export const dbPromise = openDB('user-info', 2, {
+export const dbPromise = openDB('user-info', 3, {
   upgrade(db) {
     if (!db.objectStoreNames.contains('user_progress'))
       db.createObjectStore('user_progress')
@@ -19,6 +19,15 @@ export const dbPromise = openDB('user-info', 2, {
       })
       store.createIndex('owner', 'owner')
     }
+    if (!db.objectStoreNames.contains('study_sync'))
+      db.createObjectStore('study_sync')
+    if (!db.objectStoreNames.contains('browser_locks'))
+      db.createObjectStore('browser_locks')
+  },
+  blocking(_currentVersion, _blockedVersion, event) {
+    // Let another tab upgrade without leaving its database open request blocked.
+    ;(event.target as IDBDatabase).close()
+    location.reload()
   },
 })
 export async function initDB() {

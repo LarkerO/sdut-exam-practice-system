@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { studyRecordVersion } from '@/services/study-changes'
+import { studyScope } from '@/idb/idb'
 import {
   getCatalog,
   getAttempts,
@@ -20,6 +22,10 @@ const type = ref(-1)
 const loading = ref(false)
 const error = ref('')
 const cached = ref(false)
+const hasAccountRecords = computed(() => {
+  void studyRecordVersion.value
+  return studyScope() !== 'guest'
+})
 const typeItems = [
   { label: '所有题型', value: -1 },
   ...[0, 1, 2, 3, 4, 8].map((value) => ({
@@ -141,34 +147,54 @@ const categories = computed(() => {
         (a.attempts ? a.incorrect / a.attempts : -1) || b.attempts - a.attempts,
   )
 })
+let loadVersion = 0
+async function loadRecords() {
+  const version = ++loadVersion
+  const owner = studyScope()
+  const [history, progress, stars] = await Promise.all([
+    getAttempts(),
+    user.getAllProgress(),
+    user.getFolderContent(),
+  ])
+  if (version !== loadVersion || owner !== studyScope()) return
+  attempts.value = history
+  completed.value = new Set(progress.map((item) => item.pid))
+  starred.value = new Set(stars.map((item) => item.pid))
+}
 async function refresh() {
   loading.value = true
   error.value = ''
-  cached.value = false
   try {
-    if (user.readLogin() && user.setting.auto_sync_data) {
-      try {
-        await user.syncAll()
-      } catch {
-        cached.value = true
-      }
-    }
-    const [bank, history, progress, stars] = await Promise.all([
-      getCatalog(),
-      getAttempts(),
-      user.getAllProgress(),
-      user.getFolderContent(),
-    ])
-    catalog.value = bank
-    attempts.value = history
-    completed.value = new Set(progress.map((item) => item.pid))
-    starred.value = new Set(stars.map((item) => item.pid))
+    // Render local data first; cloud recovery must not hide it.
+    await loadRecords()
+    const loadCatalog = getCatalog().then((bank) => {
+      catalog.value = bank
+    })
+    const sync =
+      user.readLogin() && user.setting.auto_sync_data
+        ? user.syncAll()
+        : Promise.resolve()
+    const results = await Promise.allSettled([loadCatalog, sync])
+    if (results[0].status === 'rejected') throw results[0].reason
+    await loadRecords()
   } catch {
     error.value = '统计暂不可用，请检查网络或浏览器存储后重试。'
   } finally {
     loading.value = false
   }
 }
+watch(studyRecordVersion, () => {
+  void loadRecords().catch(() => {
+    cached.value = true
+  })
+})
+watch(
+  () => user.syncState,
+  (state) => {
+    cached.value = state !== 'idle'
+  },
+  { immediate: true },
+)
 onMounted(refresh)
 </script>
 
@@ -177,8 +203,8 @@ onMounted(refresh)
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="text-sm text-(--color-base--subtle)">
         {{
-          user.login.isLogged
-            ? cached || !user.setting.auto_sync_data
+          hasAccountRecords
+            ? cached || !user.login.isLogged || !user.setting.auto_sync_data
               ? '当前显示本机记录，云端同步尚未完成。'
               : '当前账号的学习记录，已同步云端。'
             : '访客记录保存在本机浏览器，登录后使用独立账号记录。'

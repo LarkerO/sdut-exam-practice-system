@@ -2,21 +2,22 @@ import { createEventId } from '@/utils/uuid'
 import { syncAnnotations } from '@/services/annotations'
 import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
-import {
-  getUserProgress,
-  setUserProgress,
-  type ProgressData,
-} from '@/idb/user_progress.db'
-import {
-  setStarProgress,
-  getFolderContent,
-  type StarItem,
-} from '@/idb/star_questions.db'
+import { getUserProgress, type ProgressData } from '@/idb/user_progress.db'
+import { getFolderContent, type StarItem } from '@/idb/star_questions.db'
 import { studyScope, dbPromise } from '@/idb/idb'
 import { getCatalog, saveAttempt, syncAttempts } from '@/services/learning'
 import { useAuthStore } from './auth'
 import { useQuestionStore } from './question'
 import { useNotifyStore } from './notify'
+import { withBrowserLock } from '@/utils/browser-lock'
+import {
+  acknowledgeChanges,
+  changeStudyRecord,
+  mergeStudySnapshot,
+  pendingChanges,
+  recordsChanged,
+  type RecordKind,
+} from '@/services/study-changes'
 export type { ProgressData, StarItem }
 export interface StarProgressData {
   folderName: string
@@ -31,32 +32,57 @@ export interface UserSettings {
   show_name: string
   [key: string]: number | boolean | string
 }
-interface PendingChange {
-  id: string
-  kind: 'progress' | 'star'
-  pid: string
-  remove: boolean
-}
-const pendingKey = (owner = studyScope()) => 'study_pending:' + owner
-const pending = (owner = studyScope()): PendingChange[] =>
-  JSON.parse(localStorage.getItem(pendingKey(owner)) || '[]')
-const queue = (
-  kind: PendingChange['kind'],
-  pid: string,
-  remove: boolean,
-  owner = studyScope(),
-) => {
-  localStorage.setItem(
-    pendingKey(owner),
-    JSON.stringify([
-      ...pending(owner).filter(
-        (change) => change.kind !== kind || change.pid !== pid,
-      ),
-      { id: createEventId(), kind, pid, remove },
-    ]),
-  )
-}
 const synchronizing = new Map<string, Promise<void>>()
+interface RecordAcknowledgement {
+  accepted: string[]
+  rejected: string[]
+}
+async function syncRecords(kind: RecordKind, owner: string) {
+  const config = { headers: { 'X-Study-User': owner } }
+  const failures: unknown[] = []
+  const changes = (await pendingChanges(owner)).filter(
+    (change) => change.kind === kind,
+  )
+  for (const remove of [false, true]) {
+    const group = changes.filter((change) => change.remove === remove)
+    for (let index = 0; index < group.length; index += 1000) {
+      if (owner !== studyScope()) return
+      const batch = group.slice(index, index + 1000)
+      try {
+        const response = await post<ApiEnvelope<RecordAcknowledgement>>(
+          '/user/' + kind,
+          {
+            pid: batch.map((change) => change.pid),
+            ...(remove ? { type: 'delete' } : {}),
+          },
+          config,
+        )
+        const accepted = response.data.data.accepted
+        if (!Array.isArray(accepted))
+          throw new Error('服务端尚未支持逐项同步确认')
+        await acknowledgeChanges(
+          owner,
+          batch
+            .filter((change) => accepted.includes(change.pid))
+            .map((change) => change.id),
+        )
+        if (batch.some((change) => !accepted.includes(change.pid)))
+          failures.push(new Error('部分题目未获云端确认，本机记录已保留'))
+      } catch (error) {
+        failures.push(error)
+      }
+    }
+  }
+  if (owner !== studyScope()) return
+  const response = await get<ApiEnvelope<ProgressData[]>>(
+    '/user/' + kind,
+    undefined,
+    config,
+  )
+  if (owner !== studyScope()) return
+  await mergeStudySnapshot(kind, owner, response.data.data)
+  if (failures.length) throw failures[0]
+}
 const defaultSettings = (): UserSettings => ({
   user_main_profession_subject: -1,
   auto_sync_data: true,
@@ -94,7 +120,13 @@ export const useUserStore = defineStore('user', {
       await Promise.allSettled([...synchronizing.values()])
       const db = await dbPromise
       const tx = db.transaction(
-        ['user_progress', 'star_questions', 'practice_attempts', 'questions'],
+        [
+          'user_progress',
+          'star_questions',
+          'practice_attempts',
+          'questions',
+          'study_sync',
+        ],
         'readwrite',
       )
       for (const store of [
@@ -102,6 +134,7 @@ export const useUserStore = defineStore('user', {
         'star_questions',
         'practice_attempts',
         'questions',
+        'study_sync',
       ])
         await tx.objectStore(store).clear()
       await tx.done
@@ -118,6 +151,7 @@ export const useUserStore = defineStore('user', {
         )
           localStorage.removeItem(key)
       }
+      recordsChanged()
       await this.updateProgressCount()
     },
     defaultSettings,
@@ -145,102 +179,42 @@ export const useUserStore = defineStore('user', {
       if (!this.readLogin() || !this.setting.auto_sync_data) return
       const owner = studyScope()
       if (synchronizing.has(owner)) return synchronizing.get(owner)
-      const identityConfig = { headers: { 'X-Study-User': owner } }
       const revision = this.syncVersion
-      const task = (async () => {
+      const task = withBrowserLock('study-sync:' + owner, async () => {
+        if (
+          owner !== studyScope() ||
+          !this.readLogin() ||
+          !this.setting.auto_sync_data
+        )
+          return
         this.syncState = 'syncing'
         try {
-          while (pending().length) {
-            if (owner !== studyScope()) return
-            const changes = pending()
-            for (const kind of ['progress', 'star'] as const)
-              for (const remove of [false, true]) {
-                const group = changes.filter(
-                  (change) => change.kind === kind && change.remove === remove,
-                )
-                for (let index = 0; index < group.length; index += 1000) {
-                  const batch = group.slice(index, index + 1000)
-                  await post(
-                    '/user/' + kind,
-                    {
-                      pid: batch.map((change) => change.pid),
-                      ...(remove ? { type: 'delete' } : {}),
-                    },
-                    identityConfig,
-                  )
-                  if (owner !== studyScope()) return
-                  const sent = new Set(batch.map((change) => change.id))
-                  localStorage.setItem(
-                    pendingKey(),
-                    JSON.stringify(
-                      pending().filter((change) => !sent.has(change.id)),
-                    ),
-                  )
-                }
-              }
-          }
-          await syncAttempts()
-          await syncAnnotations()
-          const [progress, stars] = await Promise.all([
-            get<ApiEnvelope<ProgressData[]>>(
-              '/user/progress',
-              undefined,
-              identityConfig,
-            ),
-            get<ApiEnvelope<StarItem[]>>(
-              '/user/star',
-              undefined,
-              identityConfig,
-            ),
+          // Each domain restores independently, even if another upload fails.
+          const results = await Promise.allSettled([
+            syncRecords('progress', owner),
+            syncRecords('star', owner),
+            syncAttempts(),
+            syncAnnotations(),
           ])
           if (owner !== studyScope()) return
-          // Don't overwrite edits made while the network requests were in flight.
-          const localProgress = await getUserProgress()
-          const localStars = await getFolderContent()
-          const overlay = <T extends { pid: string }>(
-            remote: T[],
-            local: T[],
-            kind: PendingChange['kind'],
-          ) => {
-            const items = new Map(remote.map((item) => [item.pid, item]))
-            for (const change of pending().filter(
-              (item) => item.kind === kind,
-            )) {
-              if (change.remove) items.delete(change.pid)
-              else {
-                const item = local.find((item) => item.pid === change.pid)
-                if (item) items.set(item.pid, item)
-              }
-            }
-            return [...items.values()]
-          }
-          await setUserProgress(
-            overlay(progress.data.data, localProgress, 'progress'),
-            owner,
-          )
-          await setStarProgress(
-            {
-              folderName: 'wrong',
-              items: overlay(stars.data.data, localStars, 'star'),
-            },
-            owner,
-          )
           await this.updateProgressCount()
+          const failure = results.find((result) => result.status === 'rejected')
+          if (failure?.status === 'rejected') throw failure.reason
           this.lastSynced = Date.now()
           this.syncState = 'idle'
         } catch {
           if (owner === studyScope()) this.syncState = 'error'
           throw new Error('同步暂未完成，本机记录会在恢复连接后补传')
-        } finally {
-          synchronizing.delete(owner)
-          if (
-            owner === studyScope() &&
-            this.syncState !== 'error' &&
-            revision !== this.syncVersion
-          )
-            this.scheduleSync()
         }
-      })()
+      }).finally(() => {
+        synchronizing.delete(owner)
+        if (
+          owner === studyScope() &&
+          this.syncState !== 'error' &&
+          revision !== this.syncVersion
+        )
+          this.scheduleSync()
+      })
       synchronizing.set(owner, task)
       return task
     },
@@ -279,14 +253,12 @@ export const useUserStore = defineStore('user', {
       type: number,
     ) {
       const owner = studyScope()
-      const items = await getUserProgress()
-      if (owner !== studyScope()) return false
-      if (!items.some((item) => item.pid === pid))
-        await setUserProgress(
-          [...items, { pid, course, subject, type, time: String(Date.now()) }],
-          owner,
-        )
-      queue('progress', pid, false, owner)
+      await changeStudyRecord(
+        'progress',
+        pid,
+        { pid, course, subject, type, time: String(Date.now()) },
+        owner,
+      )
       await this.updateProgressCount()
       this.scheduleSync()
       return true
@@ -307,20 +279,18 @@ export const useUserStore = defineStore('user', {
     },
     async deleteProgress(pid: string) {
       const owner = studyScope()
-      const items = await getUserProgress()
-      await setUserProgress(
-        items.filter((item) => item.pid !== pid),
-        owner,
-      )
-      queue('progress', pid, true, owner)
+      await changeStudyRecord('progress', pid, undefined, owner)
       await this.updateProgressCount()
       this.scheduleSync()
       return true
     },
     async updateProgressCount() {
       const question = useQuestionStore()
+      const owner = studyScope()
+      const items = await getUserProgress(owner)
+      if (owner !== studyScope()) return
       this.profile.user_progress = {
-        current: (await getUserProgress()).length,
+        current: items.length,
         total: question.getCulturalCount() + question.getProfessionCount(),
       }
     },
@@ -329,34 +299,18 @@ export const useUserStore = defineStore('user', {
     },
     async addStar(pid: string, course: number, subject: number, type: number) {
       const owner = studyScope()
-      const items = await getFolderContent()
-      if (owner !== studyScope()) return false
-      if (!items.some((item) => item.pid === pid))
-        await setStarProgress(
-          {
-            folderName: 'wrong',
-            items: [
-              ...items,
-              { pid, course, subject, type, time: String(Date.now()) },
-            ],
-          },
-          owner,
-        )
-      queue('star', pid, false, owner)
+      await changeStudyRecord(
+        'star',
+        pid,
+        { pid, course, subject, type, time: String(Date.now()) },
+        owner,
+      )
       this.scheduleSync()
       return true
     },
     async deleteStar(pid: string) {
       const owner = studyScope()
-      const items = await getFolderContent()
-      await setStarProgress(
-        {
-          folderName: 'wrong',
-          items: items.filter((item) => item.pid !== pid),
-        },
-        owner,
-      )
-      queue('star', pid, true, owner)
+      await changeStudyRecord('star', pid, undefined, owner)
       this.scheduleSync()
       return true
     },

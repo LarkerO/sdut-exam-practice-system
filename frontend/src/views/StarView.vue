@@ -3,6 +3,7 @@ import { defineComponent } from 'vue'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import { useRouter } from 'vue-router'
+import { studyRecordVersion } from '@/services/study-changes'
 
 interface StarQuestion {
   pid: string
@@ -14,6 +15,9 @@ interface StarQuestion {
 
 export default defineComponent({
   name: 'StarView',
+  setup() {
+    return { studyRecordVersion }
+  },
   data() {
     return {
       router: null as any,
@@ -30,6 +34,16 @@ export default defineComponent({
   },
   created() {
     this.router = useRouter()
+  },
+  watch: {
+    async studyRecordVersion() {
+      if (this.showFolderItem)
+        this.folderContent = await this.getFolderContent(this.currentFolder)
+    },
+  },
+  async activated() {
+    if (this.showFolderItem)
+      this.folderContent = await this.getFolderContent(this.currentFolder)
   },
   methods: {
     openFolder(folderName: string): void {

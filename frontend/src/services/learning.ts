@@ -1,5 +1,6 @@
 import { get, post, type ApiEnvelope } from '@/api/api'
 import { dbPromise, studyScope } from '@/idb/idb'
+import { recordsChanged } from './study-changes'
 
 export interface CatalogQuestion {
   pid: string
@@ -43,27 +44,35 @@ export async function saveAttempt(attempt: PracticeAttempt) {
     Array.isArray(item) ? item.map((value) => value) : item,
   ) as PracticeAttempt['answer']
   await (await dbPromise).put('practice_attempts', { ...attempt, answer })
+  if (!attempt.synced) recordsChanged()
 }
 export async function syncAttempts() {
   const owner = studyScope()
   if (owner === 'guest') return
   const identityConfig = { headers: { 'X-Study-User': owner } }
+  const failures: unknown[] = []
   for (const attempt of await getAttempts()) {
     if (owner !== studyScope()) return
     if (attempt.synced) continue
-    await post(
-      '/learning/attempts',
-      {
-        event_id: attempt.event_id,
-        pid: attempt.pid,
-        answer: attempt.answer,
-        self_correct: attempt.self_correct,
-        answered_at: attempt.answered_at,
-      },
-      identityConfig,
-    )
-    await saveAttempt({ ...attempt, synced: true })
+    try {
+      await post(
+        '/learning/attempts',
+        {
+          event_id: attempt.event_id,
+          pid: attempt.pid,
+          answer: attempt.answer,
+          self_correct: attempt.self_correct,
+          answered_at: attempt.answered_at,
+        },
+        identityConfig,
+      )
+      await saveAttempt({ ...attempt, synced: true })
+    } catch (error) {
+      // Retain failed attempts for retry without blocking other history.
+      failures.push(error)
+    }
   }
+  if (owner !== studyScope()) return
   const response = await get<ApiEnvelope<PracticeAttempt[]>>(
     '/learning/attempts',
     undefined,
@@ -73,6 +82,11 @@ export async function syncAttempts() {
   const db = await dbPromise
   const tx = db.transaction('practice_attempts', 'readwrite')
   for (const attempt of response.data.data) {
+    const local = (await tx.store.get([owner, attempt.event_id])) as
+      | PracticeAttempt
+      | undefined
+    // Preserve the original answer needed to retry an unacknowledged upload.
+    if (local && !local.synced) continue
     await tx.store.put({
       ...attempt,
       answered_at: Number(attempt.answered_at),
@@ -81,4 +95,6 @@ export async function syncAttempts() {
     })
   }
   await tx.done
+  recordsChanged()
+  if (failures.length) throw failures[0]
 }

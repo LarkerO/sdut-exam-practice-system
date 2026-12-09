@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount, watch } from 'vue'
 import UApp from '@nuxt/ui/components/App.vue'
 import PageHeader from './components/PageHeader.vue'
 import PageContainer from './components/PageContainer.vue'
@@ -9,10 +9,14 @@ import NotifyContainer from './components/common/NotifyContainer.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
+import { studyRecordVersion } from '@/services/study-changes'
 
 const authStore = useAuthStore()
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
+watch(studyRecordVersion, () => {
+  void userStore.updateProgressCount().catch(() => {})
+})
 
 const sync = () => {
   void authStore.initialize().catch(() => {})
@@ -21,15 +25,18 @@ const handleStorage = (event: StorageEvent) => {
   if (event.key === 'study_user') location.reload()
 }
 let syncTimer: number | undefined
-onMounted(async () => {
-  await questionStore.getQuestionInfo()
-  if (!location.pathname.startsWith('/auth/callback'))
-    await authStore.initialize().catch(() => {})
-  await userStore.updateProgressCount()
+onMounted(() => {
+  // Show persisted local records immediately; network recovery runs separately.
+  void questionStore
+    .getQuestionInfo()
+    .then(() => userStore.updateProgressCount())
+    .catch(() => {})
+  if (!location.pathname.startsWith('/auth/callback')) sync()
   window.addEventListener('online', sync)
   window.addEventListener('storage', handleStorage)
   syncTimer = window.setInterval(() => {
     if (userStore.readLogin()) void userStore.syncAll().catch(() => {})
+    else if (authStore.readToken()) sync()
   }, 60000)
 })
 onBeforeUnmount(() => {

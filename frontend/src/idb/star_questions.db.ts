@@ -21,8 +21,9 @@ export async function getStarProgressFolders(): Promise<string[]> {
 }
 export async function getFolderContent(
   folderName = 'wrong',
+  owner = studyScope(),
 ): Promise<StarItem[]> {
-  const key = scopedKey(folderName)
+  const key = scopedKey(folderName, owner)
   return (await (await dbPromise).get('star_questions', key))?.items || []
 }
 export async function setStarProgress(
