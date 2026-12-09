@@ -8,6 +8,10 @@ const cardStore = useCardStore()
 const openLoginCard = () => {
   cardStore.showLoginCard = true
 }
+
+const openEmail = (email: string) => {
+  window.location.href = `mailto:${email}`
+}
 </script>
 
 <template>
@@ -28,25 +32,27 @@ const openLoginCard = () => {
       <div class="page-guide-poster">
         <img
           src="@/assets/images/favicon.png"
-          v-tippy="{ content: '致敬传奇主唱井芹仁菜' }"
+          v-tippy="{ content: '哦梨梨......' }"
         />
       </div>
     </div>
     <div class="page-guide-content">
-      <div class="page-guide-content__subtitle">本项目所有题目均来源于群内</div>
+      <div class="page-guide-content__subtitle">
+        本项目所有题目及解析均来源于喝茶部群内收集而来，部分内容由 AI 生成
+      </div>
       <div class="page-guide-content__title">
-        <b>本项目题库仅供参考</b>，切莫考前一两天才速成。
+        <b>本项目题库信息仅供参考</b>，切莫考前一两天才速成啊。
       </div>
     </div>
-    <!--
     <div class="page-guide-desc">
       <div class="page-guide-desc__block">
         <div class="page-guide-desc__icon material-icons">developer_board</div>
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">谁弄得这个网站？</div>
           <div class="page-guide-desc__subtitle">
-            当然是船政 3+2
-            的学生🌶，具体可以看关于页的小作文。做这个主要是刷一下项目经验，如果能帮到你很可太好了。
+            臭大一小凳 🌶，具体可以看关于页或者 GitHub
+            主页查成分。做这个顺带避免服务器闲置，顺带耗点
+            Token，让空闲的自己多找点事干 —— 如果能帮到你那可太太太好了！😊
           </div>
         </div>
       </div>
@@ -55,16 +61,17 @@ const openLoginCard = () => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">你这安全吗？</div>
           <div class="page-guide-desc__subtitle">
-            登录时会跳转到统一认证页面，本站不接收账号密码或身份证号。学习记录按账号独立保存。
+            账号系统由外部 Authing
+            管理，你们设置的密码我都看不着😁，怎么刷怎么抹数据都很安全哦。学习记录按账号独立保存。
           </div>
         </div>
       </div>
       <div class="page-guide-desc__block">
         <div class="page-guide-desc__icon material-icons">animation</div>
         <div class="page-guide-desc__text">
-          <div class="page-guide-desc__title">这里和船政什么区别？</div>
+          <div class="page-guide-desc__title">这里和大红炉卖的题什么区别？</div>
           <div class="page-guide-desc__subtitle">
-            船政的只能一直做一套卷子，而且卷子的题目不是固定的，我这里把卷子的题目都爬下来了，想干嘛都行🤝。
+            大红炉二楼（学生服务圈）卖纸质资料/PDF为主，题目也会更全一些😶‍🌫️；我们作为小站，内容还会拼接一些老师给的资料，有些题目和解析内容还会额外用AI生成，比你查豆包省心。喜欢那个就去用哪个，我不介意🤝。
           </div>
         </div>
       </div>
@@ -73,16 +80,18 @@ const openLoginCard = () => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">需要登录才能刷题吗？</div>
           <div class="page-guide-desc__subtitle">
-            不登录也能做题，访客记录保存在当前浏览器。通过磨磨号登录后，可在多台设备间同步账号的学习记录。
+            不登录也能做题，访客记录保存在当前浏览器。通过磨磨号登录后，可在多台设备间同步账号的学习记录。磨磨号用邮箱注册登录，但是用
+            Gmail/Outlook 收不到验证码 (@stumail.sdut.edu.cn
+            被大厂拉黑了神了🤯)，用 QQ 邮箱去吧😂。
           </div>
         </div>
       </div>
       <div class="page-guide-desc__block">
         <div class="page-guide-desc__icon material-icons">widgets</div>
         <div class="page-guide-desc__text">
-          <div class="page-guide-desc__title">专业课只有计算机吗？</div>
+          <div class="page-guide-desc__title">专业课没有我们专业学的？</div>
           <div class="page-guide-desc__subtitle">
-            目前只有计算机应用技术，但是设计上给其他专业留好空间了，其他专业的想要获取题库的联系站长，下面有邮箱给我发个邮件。
+            这套刷题系统在设计上给每个专业留好空间了，如果你实在感兴趣可以私信轰炸站长，给你加进来🤔。
           </div>
         </div>
       </div>
@@ -91,19 +100,26 @@ const openLoginCard = () => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">站点怎么弄得？</div>
           <div class="page-guide-desc__subtitle">
-            自购服务器 + 个人域名 + 个人项目（前端 Vue，后端
-            Nest），本来考虑微服务的但是懒得再搬了，以后其他项目再弄吧。
+            自购服务器 + 腾讯云 EdgeOne 加速 + 个人域名 (看到下面的广西备案了吗)
+            + 个人项目（前端 Vue，后端
+            Nest），本来考虑云函数的但是懒得再搬了，以后其他项目再弄吧😘。
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
     <div class="page-guide-statement">
       <div class="material-icons">warning</div>
       <div class="context">
-        如您认为本项目题库影响到您的利益，有需要可联系开发者邮箱<span
-          class="email"
+        站长尊重广大内容创作者的权益，如您发现本项目存在没有获得您的许可或违规使用作品的情况存在，烦请联系开发者邮箱
+        <span class="email" @click="openEmail('33577753408@qq.com')"
           >33577753408@qq.com</span
-        >。
+        >
+        或
+        <span
+          class="email"
+          @click="openEmail('26112412017@stumail.sdut.edu.cn')"
+          >26112412017@stumail.sdut.edu.cn</span
+        >，给您第一时间处理并联系您。
       </div>
     </div>
     <div class="page-guide-guide">

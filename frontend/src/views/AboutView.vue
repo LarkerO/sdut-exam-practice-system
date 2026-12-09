@@ -24,7 +24,7 @@
       <div class="page-about-footer__contact">
         <div class="page-about-footer__title">项目开发者</div>
         <div class="page-about-footer__wrapper">
-          <a href="https://bg7qvu.top" target="_blank">
+          <a href="https://bg7qvu.cn" target="_blank">
             <div class="page-about-footer__user">
               <div class="page-about-footer__avatar">
                 <img src="../assets/images/logo/Larker_logo.png" />
@@ -331,6 +331,7 @@
         min-width: 280px;
 
         a {
+          padding: 2px;
           display: flex;
           justify-content: space-between;
           gap: 1rem;
