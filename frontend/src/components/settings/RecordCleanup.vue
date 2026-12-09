@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { useUserStore } from '@/stores/user'
+import { useNotifyStore } from '@/stores/notify'
+import {
+  cloudRecordKinds,
+  type LocalRecordKind,
+  type CloudRecordKind,
+} from '@/services/record-maintenance'
+const user = useUserStore()
+const notify = useNotifyStore()
+const open = ref(false)
+const target = ref<'local' | 'cloud'>('local')
+const selected = ref<LocalRecordKind[]>([])
+const busy = ref(false)
+const items: { key: LocalRecordKind; label: string; description: string }[] = [
+  { key: 'progress', label: '完成进度', description: '题目已完成标记' },
+  { key: 'wrong', label: '错题与收藏', description: '各科目的错题/收藏标记' },
+  { key: 'attempts', label: '作答记录', description: '答题历史与个人统计' },
+  {
+    key: 'annotations',
+    label: '背诵标记',
+    description: '高亮、划线和挖空标记',
+  },
+  {
+    key: 'reading',
+    label: '阅读位置与筛选',
+    description: '各科目阅读位置、筛选和题序',
+  },
+  {
+    key: 'cache',
+    label: '题库缓存',
+    description: '本浏览器共享的题目和题目目录缓存',
+  },
+]
+const options = computed(() =>
+  items.filter(
+    (item) =>
+      target.value === 'local' ||
+      cloudRecordKinds.includes(item.key as CloudRecordKind),
+  ),
+)
+const pausesSync = computed(
+  () =>
+    target.value === 'cloud' ||
+    selected.value.some((kind) =>
+      cloudRecordKinds.includes(kind as CloudRecordKind),
+    ),
+)
+function show(value: 'local' | 'cloud') {
+  target.value = value
+  selected.value = []
+  open.value = true
+}
+function toggle(key: LocalRecordKind, checked: boolean | string) {
+  selected.value =
+    checked === true
+      ? [...new Set([...selected.value, key])]
+      : selected.value.filter((item) => item !== key)
+}
+watch(
+  () => user.profile.uuid,
+  () => {
+    open.value = false
+    selected.value = []
+  },
+)
+async function clear() {
+  if (!selected.value.length || busy.value) return
+  busy.value = true
+  try {
+    if (target.value === 'cloud')
+      await user.clearCloudRecords(selected.value as CloudRecordKind[])
+    else await user.clearLocalRecords(selected.value)
+    open.value = false
+    notify.addMessage(
+      'success',
+      pausesSync.value ? '所选记录已清除，自动同步已暂停' : '所选内容已清除',
+    )
+  } catch {
+    notify.addMessage('failed', '清理未完成，请检查连接后重试')
+  } finally {
+    busy.value = false
+  }
+}
+</script>
+<template>
+  <section class="mb-6 space-y-3">
+    <h2 class="font-semibold">学习记录管理</h2>
+    <p class="text-sm text-(--color-base--subtle)">
+      按项目清理当前账号或游客的记录，保留未勾选的内容。
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <UButton color="neutral" variant="outline" @click="show('local')"
+        >清除本地记录</UButton
+      >
+      <UButton
+        v-if="user.login.isLogged"
+        color="neutral"
+        variant="outline"
+        @click="show('cloud')"
+        >清除云端记录</UButton
+      >
+    </div>
+    <UModal
+      v-model:open="open"
+      :dismissible="!busy"
+      :title="target === 'cloud' ? '清除云端记录' : '清除本地记录'"
+      description="选择需要清除的项目，可多选。未选择的内容将保留。"
+      :ui="{ content: 'max-w-lg' }"
+    >
+      <template #body>
+        <div class="space-y-4">
+          <UCheckbox
+            v-for="item in options"
+            :key="item.key"
+            :model-value="selected.includes(item.key)"
+            :label="item.label"
+            :description="item.description"
+            :disabled="busy"
+            @update:model-value="toggle(item.key, $event)"
+          />
+          <p class="text-sm text-(--color-base--subtle)">
+            {{
+              target === 'cloud'
+                ? '云端清理无法撤销，同时移除本机对应的旧记录，避免重新回传。其他设备同步时也会清除对应记录，包含其未同步记录。'
+                : '仅清理当前账号（未登录时为游客）的本地记录，云端保留。重新开启同步后，云端内容可能恢复到本机。'
+            }}
+          </p>
+          <p v-if="pausesSync" class="text-sm text-(--color-base--subtle)">
+            清理后暂停当前账号自动同步。未同步的所选记录清除后无法恢复。
+          </p>
+        </div>
+      </template>
+      <template #footer>
+        <div class="flex w-full justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            :disabled="busy"
+            @click="open = false"
+            >取消</UButton
+          >
+          <UButton
+            color="error"
+            :disabled="!selected.length"
+            :loading="busy"
+            @click="clear"
+            >清除所选 {{ selected.length }} 项</UButton
+          >
+        </div>
+      </template>
+    </UModal>
+  </section>
+</template>

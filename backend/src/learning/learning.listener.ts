@@ -7,12 +7,24 @@ import { EventBus } from '../common/events';
 @Injectable()
 export class LearningListener implements OnModuleInit, OnModuleDestroy {
   private unsubscribe?: () => void;
+  private unsubscribeCleared?: () => void;
   constructor(
     private readonly events: EventBus,
     @InjectRepository(Question)
     private readonly questions: Repository<Question>,
   ) {}
   onModuleInit() {
+    this.unsubscribeCleared = this.events.subscribe(
+      'study.records-cleared',
+      async (event) => {
+        if (!event.kinds.includes('attempts')) return;
+        for (let i = 0; i < event.pids.length; i += 1000)
+          await this.questions.query(
+            'UPDATE questions q SET done_count=(SELECT count(*) FROM practice_attempts WHERE pid=q.pid), incorrect_count=(SELECT count(*) FROM practice_attempts WHERE pid=q.pid AND correct=false) WHERE q.pid=ANY($1::varchar[])',
+            [event.pids.slice(i, i + 1000)],
+          );
+      },
+    );
     this.unsubscribe = this.events.subscribe(
       'practice.recorded',
       async (event) => {
@@ -32,5 +44,6 @@ export class LearningListener implements OnModuleInit, OnModuleDestroy {
   }
   onModuleDestroy() {
     this.unsubscribe?.();
+    this.unsubscribeCleared?.();
   }
 }

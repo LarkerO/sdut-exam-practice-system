@@ -1,5 +1,6 @@
 import { get, post, type ApiEnvelope } from '@/api/api'
 import { dbPromise, studyScope } from '@/idb/idb'
+import { recordHeaders } from './record-maintenance'
 import { recordsChanged } from './study-changes'
 
 export interface CatalogQuestion {
@@ -49,7 +50,7 @@ export async function saveAttempt(attempt: PracticeAttempt) {
 export async function syncAttempts() {
   const owner = studyScope()
   if (owner === 'guest') return
-  const identityConfig = { headers: { 'X-Study-User': owner } }
+  const identityConfig = { headers: recordHeaders('attempts', owner) }
   const failures: unknown[] = []
   for (const attempt of await getAttempts()) {
     if (owner !== studyScope()) return

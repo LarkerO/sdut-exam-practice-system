@@ -7,6 +7,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { PracticeAttempt } from '../database/entities/practice_attempt.entity';
 import { Question } from '../database/entities/question.entity';
+import {
+  lockStudyRecords,
+  assertStudyRevision,
+} from '../common/study-revision';
 import { EventBus } from '../common/events';
 
 export interface AttemptInput {
@@ -30,7 +34,11 @@ export class LearningService {
     private readonly questions: Repository<Question>,
     private readonly events: EventBus,
   ) {}
-  async record(user: string, input: AttemptInput): Promise<void> {
+  async record(
+    user: string,
+    input: AttemptInput,
+    revision?: string,
+  ): Promise<void> {
     if (
       !input ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
@@ -89,19 +97,24 @@ export class LearningService {
               sorted(question.answer as string[]);
       }
     }
-    await this.attempts
-      .createQueryBuilder()
-      .insert()
-      .values({
-        user,
-        event_id: input.event_id,
-        pid: input.pid,
-        correct,
-        self_assessed: question.type === 4,
-        answered_at: input.answered_at,
-      })
-      .orIgnore()
-      .execute();
+    await this.attempts.manager.transaction(async (manager) => {
+      await lockStudyRecords(manager, user);
+      await assertStudyRevision(manager, user, 'attempts', revision);
+      await manager
+        .getRepository(PracticeAttempt)
+        .createQueryBuilder()
+        .insert()
+        .values({
+          user,
+          event_id: input.event_id,
+          pid: input.pid,
+          correct,
+          self_assessed: question.type === 4,
+          answered_at: input.answered_at,
+        })
+        .orIgnore()
+        .execute();
+    });
     // Re-delivery repairs a failed listener without creating another attempt.
     await this.events.publish('practice.recorded', {
       userUuid: user,

@@ -28,7 +28,11 @@ export class LearningController {
     @Req() request: Request,
     @Body() body: RecitationAnnotation,
   ) {
-    await this.annotations.save((request.user as AuthenticatedUser).uuid, body);
+    await this.annotations.save(
+      (request.user as AuthenticatedUser).uuid,
+      body,
+      request.get('X-Study-Revision'),
+    );
     return ApiResponseUtil.success(200, { saved: true });
   }
   @Post('attempts')
@@ -37,6 +41,7 @@ export class LearningController {
       await this.learning.record(
         (request.user as AuthenticatedUser).uuid,
         body,
+        request.get('X-Study-Revision'),
       );
       return ApiResponseUtil.success(200, { saved: true });
     } catch {

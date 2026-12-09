@@ -1,4 +1,14 @@
 import { createEventId } from '@/utils/uuid'
+import {
+  discardLocalRecords,
+  refreshRecordResets,
+  applyRecordResets,
+  recordHeaders,
+  cloudRecordKinds,
+  type LocalRecordKind,
+  type CloudRecordKind,
+  type RecordResets,
+} from '@/services/record-maintenance'
 import { syncAnnotations } from '@/services/annotations'
 import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
@@ -38,7 +48,9 @@ interface RecordAcknowledgement {
   rejected: string[]
 }
 async function syncRecords(kind: RecordKind, owner: string) {
-  const config = { headers: { 'X-Study-User': owner } }
+  const config = {
+    headers: recordHeaders(kind === 'star' ? 'wrong' : 'progress', owner),
+  }
   const failures: unknown[] = []
   const changes = (await pendingChanges(owner)).filter(
     (change) => change.kind === kind,
@@ -113,45 +125,40 @@ export const useUserStore = defineStore('user', {
     syncVersion: 0,
   }),
   actions: {
-    async clearLocalRecords() {
-      localStorage.setItem('study_sync_paused:' + studyScope(), 'true')
+    async prepareRecordClear() {
+      const owner = studyScope()
+      localStorage.setItem('study_sync_paused:' + owner, 'true')
       this.setting.auto_sync_data = false
       useAuthStore().setUserSetting()
       await Promise.allSettled([...synchronizing.values()])
-      const db = await dbPromise
-      const tx = db.transaction(
-        [
-          'user_progress',
-          'star_questions',
-          'practice_attempts',
-          'questions',
-          'study_sync',
-        ],
-        'readwrite',
+      return owner
+    },
+    async clearLocalRecords(kinds: LocalRecordKind[]) {
+      if (!kinds.length) throw new Error('请选择需要清除的项目')
+      const owner = kinds.some((kind) =>
+        cloudRecordKinds.includes(kind as CloudRecordKind),
       )
-      for (const store of [
-        'user_progress',
-        'star_questions',
-        'practice_attempts',
-        'questions',
-        'study_sync',
-      ])
-        await tx.objectStore(store).clear()
-      await tx.done
-      for (const key of Object.keys(localStorage)) {
-        if (
-          key.startsWith('study_pending:') ||
-          key.startsWith('recitation_annotations:') ||
-          [
-            'question_catalog',
-            'user_setting',
-            'view_user_setting',
-            'view_render_mode',
-          ].includes(key)
+        ? await this.prepareRecordClear()
+        : studyScope()
+      await withBrowserLock('study-sync:' + owner, async () => {
+        if (owner !== studyScope()) throw new Error('账号已切换')
+        await discardLocalRecords(kinds, owner)
+      })
+      await this.updateProgressCount()
+    },
+    async clearCloudRecords(kinds: CloudRecordKind[]) {
+      if (!this.readLogin() || !kinds.length)
+        throw new Error('请登录并选择清理项目')
+      const owner = await this.prepareRecordClear()
+      await withBrowserLock('study-sync:' + owner, async () => {
+        if (owner !== studyScope()) throw new Error('账号已切换')
+        const response = await post<ApiEnvelope<{ resets: RecordResets }>>(
+          '/user/records/clear',
+          { kinds },
+          { headers: { 'X-Study-User': owner } },
         )
-          localStorage.removeItem(key)
-      }
-      recordsChanged()
+        await applyRecordResets(owner, response.data.data.resets)
+      })
       await this.updateProgressCount()
     },
     defaultSettings,
@@ -176,7 +183,12 @@ export const useUserStore = defineStore('user', {
       this.profile = emptyProfile()
     },
     async syncAll() {
-      if (!this.readLogin() || !this.setting.auto_sync_data) return
+      if (
+        !this.readLogin() ||
+        !this.setting.auto_sync_data ||
+        localStorage.getItem('study_sync_paused:' + studyScope())
+      )
+        return
       const owner = studyScope()
       if (synchronizing.has(owner)) return synchronizing.get(owner)
       const revision = this.syncVersion
@@ -184,11 +196,13 @@ export const useUserStore = defineStore('user', {
         if (
           owner !== studyScope() ||
           !this.readLogin() ||
-          !this.setting.auto_sync_data
+          !this.setting.auto_sync_data ||
+          localStorage.getItem('study_sync_paused:' + owner)
         )
           return
         this.syncState = 'syncing'
         try {
+          await refreshRecordResets(owner)
           // Each domain restores independently, even if another upload fails.
           const results = await Promise.allSettled([
             syncRecords('progress', owner),

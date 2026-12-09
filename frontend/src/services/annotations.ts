@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { get, post, type ApiEnvelope } from '@/api/api'
+import { recordHeaders } from './record-maintenance'
 import { studyScope } from '@/idb/idb'
 
 export interface RecitationAnnotation {
@@ -15,6 +16,9 @@ export interface RecitationAnnotation {
 }
 export const annotationVersion = ref(0)
 const key = (owner: string) => 'recitation_annotations:' + owner
+window.addEventListener('storage', (event) => {
+  if (event.key === key(studyScope())) annotationVersion.value++
+})
 export function readAnnotations(owner = studyScope()): RecitationAnnotation[] {
   try {
     return JSON.parse(localStorage.getItem(key(owner)) || '[]')
@@ -36,7 +40,7 @@ export function syncAnnotations(): Promise<void> {
   if (owner === 'guest') return Promise.resolve()
   if (syncing.has(owner)) return syncing.get(owner)!
   const task = (async () => {
-    const config = { headers: { 'X-Study-User': owner } }
+    const config = { headers: recordHeaders('annotations', owner) }
     const failures: unknown[] = []
     for (const item of readAnnotations(owner).filter((item) => !item.synced)) {
       if (owner !== studyScope()) return

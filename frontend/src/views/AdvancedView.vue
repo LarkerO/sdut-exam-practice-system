@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
+import RecordCleanup from '@/components/settings/RecordCleanup.vue'
+import FontSettings from '@/components/settings/FontSettings.vue'
 import { studyScope } from '@/idb/idb'
 import dayjs from 'dayjs'
 
@@ -10,19 +12,6 @@ import { useQuestionStore } from '@/stores/question'
 import { useCardStore } from '@/stores/card'
 import { useNotifyStore } from '@/stores/notify'
 
-const confirmClear = ref(false)
-const clearing = ref(false)
-async function clearLocalRecords() {
-  clearing.value = true
-  try {
-    await userStore.clearLocalRecords()
-    location.reload()
-  } catch {
-    notifyStore.addMessage('failed', '清除未完成，请重试')
-  } finally {
-    clearing.value = false
-  }
-}
 const authStore = useAuthStore()
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
@@ -143,38 +132,8 @@ const saveNick = async () => {
       </div>
     </div>
     <div class="page-advanced-basic">
-      <div class="mb-6 space-y-3">
-        <div class="page-advanced-basic__name">本地学习记录</div>
-        <p class="text-sm text-(--color-base--subtle)">
-          清除本浏览器所有账号与游客的进度、收藏、作答和背诵标记，并关闭当前账号自动同步。云端记录保留，重新开启同步会恢复云端记录。
-        </p>
-        <UButton
-          v-if="!confirmClear"
-          color="neutral"
-          variant="outline"
-          @click="confirmClear = true"
-          >清除本地记录</UButton
-        >
-        <div v-else class="flex flex-wrap items-center gap-2">
-          <span class="text-sm text-(--color-base--subtle)"
-            >未同步记录清除后无法恢复，确认清除？</span
-          >
-          <UButton
-            color="error"
-            variant="soft"
-            :loading="clearing"
-            @click="clearLocalRecords"
-            >确认清除</UButton
-          >
-          <UButton
-            color="neutral"
-            variant="ghost"
-            :disabled="clearing"
-            @click="confirmClear = false"
-            >取消</UButton
-          >
-        </div>
-      </div>
+      <FontSettings />
+      <RecordCleanup />
       <div
         class="page-advanced-basic__mainsubject"
         v-if="questionStore.questionInfo.profession_lesson.length"
@@ -327,7 +286,7 @@ const saveNick = async () => {
       .page-advanced-user__uuid {
         color: var(--color-surface-4);
         font-size: 14px;
-        font-family: 'JetBrains Mono';
+        font-family: var(--font-family-base);
         text-align: center;
         word-break: break-all;
       }

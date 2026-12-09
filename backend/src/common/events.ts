@@ -1,4 +1,11 @@
 import { Global, Injectable, Module } from '@nestjs/common';
+import type { StudyRecordKind } from './study-revision';
+
+export interface StudyRecordsClearedEvent {
+  userUuid: string;
+  kinds: StudyRecordKind[];
+  pids: string[];
+}
 
 export interface PracticeRecordedEvent {
   userUuid: string;
@@ -15,6 +22,7 @@ export interface RecitationAnnotatedEvent {
   annotationId: string;
 }
 interface ApplicationEvents {
+  'study.records-cleared': StudyRecordsClearedEvent;
   'recitation.annotated': RecitationAnnotatedEvent;
   'practice.recorded': PracticeRecordedEvent;
   'account.authenticated': AccountAuthenticatedEvent;

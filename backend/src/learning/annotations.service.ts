@@ -1,5 +1,9 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
+import {
+  lockStudyRecords,
+  assertStudyRevision,
+} from '../common/study-revision';
 import { EventBus } from '../common/events';
 
 export interface RecitationAnnotation {
@@ -19,7 +23,7 @@ export class AnnotationsService {
     private readonly database: DataSource,
     private readonly events: EventBus,
   ) {}
-  async save(user: string, input: RecitationAnnotation) {
+  async save(user: string, input: RecitationAnnotation, revision?: string) {
     if (
       !input ||
       typeof input.id !== 'string' ||
@@ -53,10 +57,14 @@ export class AnnotationsService {
       deleted: input.deleted,
       updated_at: input.updated_at,
     };
-    await this.database.query(
-      `INSERT INTO recitation_annotations ("user", id, data, updated_at) VALUES ($1,$2,$3::jsonb,$4) ON CONFLICT ("user", id) DO UPDATE SET data=EXCLUDED.data, updated_at=EXCLUDED.updated_at WHERE recitation_annotations.updated_at < EXCLUDED.updated_at`,
-      [user, data.id, JSON.stringify(data), data.updated_at],
-    );
+    await this.database.transaction(async (manager) => {
+      await lockStudyRecords(manager, user);
+      await assertStudyRevision(manager, user, 'annotations', revision);
+      await manager.query(
+        `INSERT INTO recitation_annotations ("user", id, data, updated_at) VALUES ($1,$2,$3::jsonb,$4) ON CONFLICT ("user", id) DO UPDATE SET data=EXCLUDED.data, updated_at=EXCLUDED.updated_at WHERE recitation_annotations.updated_at < EXCLUDED.updated_at`,
+        [user, data.id, JSON.stringify(data), data.updated_at],
+      );
+    });
     await this.events.publish('recitation.annotated', {
       userUuid: user,
       annotationId: data.id,

@@ -298,7 +298,7 @@ export default defineComponent({
         height: 26px;
         padding: 4px 2px;
         font-size: 14px;
-        font-family: 'JetBrains Mono';
+        font-family: var(--font-family-base);
         outline-color: var(--color-primary);
       }
 

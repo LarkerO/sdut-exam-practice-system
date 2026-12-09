@@ -98,6 +98,7 @@ export class UserService {
         'done_questions',
         'star_questions',
         'practice_attempts',
+        'study_record_resets',
       ])
         await manager.query('DELETE FROM "' + table + '" WHERE "user" = $1', [
           uuid,

@@ -68,3 +68,7 @@ public/
 
 # Reference source (local only)
 /reference/
+
+# Generated lazy font styles and notices
+/frontend/src/assets/font-styles/
+/frontend/public/font-licenses/

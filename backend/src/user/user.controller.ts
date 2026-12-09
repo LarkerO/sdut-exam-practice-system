@@ -11,6 +11,9 @@ import { DoneQuestion } from '../database/entities/done_question.entity';
 import { StarQuestion } from '../database/entities/star_question.entity';
 import { Question } from '../database/entities/question.entity';
 
+import { StudyRecordsService } from './study-records.service';
+import { assertStudyRevision, StudyRecordKind } from '../common/study-revision';
+
 interface ProgressInput {
   pid: string[];
   type?: 'delete';
@@ -20,6 +23,7 @@ interface ProgressInput {
 export class UserController {
   constructor(
     private readonly users: UserService,
+    private readonly records: StudyRecordsService,
     @InjectRepository(UserSetting)
     private readonly settings: Repository<UserSetting>,
     @InjectRepository(DoneQuestion)
@@ -29,6 +33,27 @@ export class UserController {
     @InjectRepository(Question)
     private readonly questions: Repository<Question>,
   ) {}
+  @Get('record-resets')
+  async recordResets(@Req() request: Request) {
+    return ApiResponseUtil.success(
+      200,
+      await this.records.resets((request.user as AuthenticatedUser).uuid),
+    );
+  }
+  @Post('records/clear')
+  async clearRecords(
+    @Req() request: Request,
+    @Body() body: { kinds?: StudyRecordKind[] },
+  ) {
+    return ApiResponseUtil.success(
+      200,
+      await this.records.clear(
+        (request.user as AuthenticatedUser).uuid,
+        body?.kinds,
+      ),
+    );
+  }
+
   @Get('profile')
   async profile(@Req() request: Request) {
     const user = request.user as AuthenticatedUser;
@@ -135,6 +160,12 @@ export class UserController {
         await manager.query(
           'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))',
           ['progress:' + user],
+        );
+        await assertStudyRevision(
+          manager,
+          user,
+          star ? 'wrong' : 'progress',
+          request.get('X-Study-Revision'),
         );
         if (body.type === 'delete') {
           if (star)
