@@ -166,6 +166,12 @@ const openEmail = (email: string) => {
   background-size: auto 35%;
   background-repeat: no-repeat;
   overflow-y: auto;
+  min-height: 0;
+
+  // Keep sections intact when the card is shorter than the guide content.
+  > * {
+    flex-shrink: 0;
+  }
 
   .page-guide-header {
     display: flex;

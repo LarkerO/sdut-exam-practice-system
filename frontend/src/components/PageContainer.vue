@@ -329,6 +329,8 @@ onBeforeUnmount(() => {
   --panel-width: 300px;
   display: grid;
   grid-template-columns: var(--panel-width) minmax(0, 1fr);
+  // Content must scroll inside the card instead of enlarging the grid row.
+  grid-template-rows: minmax(0, 1fr);
   justify-content: center;
   gap: calc(var(--gap-value) * 2);
   min-height: 400px;
@@ -346,6 +348,7 @@ onBeforeUnmount(() => {
   }
   .page-sidebar {
     min-width: 0;
+    min-height: 0;
     overflow: hidden;
     opacity: 1;
     transform: scale(1);
@@ -382,6 +385,7 @@ onBeforeUnmount(() => {
     flex: 1;
     width: 100%;
     min-width: 0;
+    min-height: 0;
     border: 1px solid var(--border-color-base);
     border-radius: 10px;
     background: var(--color-surface-0);
@@ -436,6 +440,7 @@ onBeforeUnmount(() => {
     .page-container-main-wrapper {
       width: 100%;
       height: 100%;
+      min-height: 0;
       border-radius: 10px;
       position: relative;
       overflow: hidden;
