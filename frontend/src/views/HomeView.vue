@@ -27,7 +27,9 @@ const openEmail = (email: string) => {
             >题库</span
           >的第三方刷题系统
         </div>
-        <div class="page-guide-subtitle">沙梨期末磨磨刷题系统</div>
+        <div class="page-guide-subtitle">
+          纯粹 · 简洁 · 干净 · 易用 · 高效 · 轻量
+        </div>
       </div>
       <div class="page-guide-poster">
         <img

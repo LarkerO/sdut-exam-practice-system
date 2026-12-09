@@ -1,18 +1,18 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
-import QuestionRender from '@/components/question/QuestionRender.vue'
+import StudyWorkspace from '@/components/question/StudyWorkspace.vue'
 
 export default defineComponent({
   name: 'PracticeView',
   components: {
-    QuestionRender,
+    StudyWorkspace,
   },
 })
 </script>
 
 <template>
   <div class="page-container-slide page-practice">
-    <QuestionRender />
+    <StudyWorkspace mode="practice" />
   </div>
 </template>
 

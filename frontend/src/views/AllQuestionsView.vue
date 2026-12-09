@@ -1,18 +1,18 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
-import QuestionView from '@/components/question/QuestionView.vue'
+import StudyWorkspace from '@/components/question/StudyWorkspace.vue'
 
 export default defineComponent({
   name: 'AllQuestionsView',
   components: {
-    QuestionView,
+    StudyWorkspace,
   },
 })
 </script>
 
 <template>
   <div class="page-container-slide page-view">
-    <QuestionView />
+    <StudyWorkspace mode="view" />
   </div>
 </template>
 

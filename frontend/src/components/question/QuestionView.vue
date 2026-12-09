@@ -11,10 +11,13 @@ import {
 import { useRoute, useRouter } from 'vue-router'
 import dayjs from 'dayjs'
 import { createEventId } from '@/utils/uuid'
-import { randomOrderKey } from '@/utils/randomOrder'
+import {
+  getWrongQuestionPage,
+  type QuestionPageRequest,
+} from '@/services/wrong-question-page'
 import FontSizeControl from './FontSizeControl.vue'
-import QuestionTags from './QuestionTags.vue'
-import { getCatalog } from '@/services/learning'
+import QuestionNavigation from './QuestionNavigation.vue'
+import type { ReadingSession } from '@/services/reading-session'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
@@ -33,6 +36,14 @@ const router = useRouter()
 
 const isDirectQuestionMode = ref(false)
 const directQuestion = ref<Question | null>(null)
+
+const props = defineProps<{ session?: ReadingSession }>()
+const emit = defineEmits<{
+  back: []
+  position: [value: { pid: string; index: number }]
+}>()
+let disposed = false
+const sessionOwner = studyScope()
 
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
@@ -108,67 +119,8 @@ const userSetting = ref<UserSetting>({
   order: 'asc',
 })
 
-const courseItems = [
-  { label: '通识课', value: 1 },
-  { label: '专业课', value: 2 },
-  { label: '错题', value: 3 },
-]
-const wrongSubjectItems = [
-  { label: '所有课程', value: -1 },
-  { label: '通识课', value: 1 },
-  { label: '专业课', value: 2 },
-]
-const wrongSubject = ref<number | null>(null)
-const questionTypeItems = [
-  { label: '所有题型', value: -1 },
-  { label: '单选题', value: 0 },
-  { label: '多选题', value: 1 },
-  { label: '判断题', value: 2 },
-  { label: '填空题', value: 3 },
-  { label: '主观题', value: 4 },
-  { label: '阅读题', value: 8 },
-]
-const randomSeed = createEventId()
-const orderItems = [
-  { label: '升序', value: 'asc' },
-  { label: '降序', value: 'desc' },
-  { label: '乱序', value: 'random' },
-]
-const sortColumnItems = computed(() =>
-  userSetting.value.course === 3
-    ? [
-        { label: '题目编号', value: 'pid' },
-        { label: '做错时间', value: 'wrong_time' },
-      ]
-    : [
-        { label: '题目编号', value: 'pid' },
-        { label: '出现概率', value: 'crawl_count' },
-      ],
-)
-const selectUi = {
-  base: 'question-filter-select-trigger',
-  content: 'question-filter-select-content',
-}
-const subjectItems = computed(() => {
-  const info = questionStore.questionInfo
-  const course =
-    userSetting.value.course === 3
-      ? wrongSubject.value
-      : userSetting.value.course
-  const subjects =
-    course === 1
-      ? info.cultural_lesson
-      : course === 2
-        ? info.profession_lesson
-        : [...info.cultural_lesson, ...info.profession_lesson]
-  return subjects.map((subject) => ({
-    label: subject.name,
-    value: subject.subject,
-  }))
-})
-
-const isLoadingWrongQuestions = ref<boolean>(false)
-const wrongQuestionPids = ref<string[]>([])
+const wrongOnly = Boolean(props.session?.wrong_only)
+const randomSeed = props.session?.seed ?? createEventId()
 
 const lastUserSetting = ref<UserSetting>({
   course: 1,
@@ -199,10 +151,11 @@ const prevPid = ref<string | null>(null)
 
 const currentId = ref<number>(1)
 const isLoadQuestion = ref<boolean>(false)
-const reloadCount = ref<number>(0)
+const loadFailed = ref(false)
 
 const isSheetsActive = ref<boolean>(false)
 const questionRefs = ref<(HTMLElement | null)[]>([])
+const listContainer = ref<HTMLElement | null>(null)
 
 const minIndex = ref<number>(1)
 const maxIndex = ref<number>(1)
@@ -213,8 +166,6 @@ const showAnswer = ref<boolean>(true)
 const isAnswerCorrect = ref<boolean>(false)
 
 const showQuestionDetail = ref<boolean>(false)
-
-const isFirstLoad = ref<boolean>(true)
 
 const renderMode = ref<string>('single')
 
@@ -227,44 +178,15 @@ const changeRenderMode = (mode: string) => {
   saveRenderMode()
 }
 
-const saveUserSetting = (): void => {
-  localStorage.setItem('view_user_setting', JSON.stringify(userSetting.value))
-}
-
-const readUserSetting = (): UserSetting | null => {
-  const response: string | null = localStorage.getItem('view_user_setting')
-  if (response === null) {
-    return null
-  }
-  return JSON.parse(response)
-}
-
-const showTagFilters = ref(true)
 const categories = ref<string[]>([])
 const knowledge = ref<string[]>([])
 
-const savedSetting = readUserSetting()
-
-if (savedSetting !== null) {
-  userSetting.value = savedSetting
+if (props.session) {
+  const { course, subject, type, sort_column, order } = props.session
+  userSetting.value = { course, subject, type, sort_column, order }
+  categories.value = [...props.session.categories]
+  knowledge.value = [...props.session.knowledge]
 }
-
-watch(
-  subjectItems,
-  (items) => {
-    if (
-      items.length &&
-      !items.some((item) => item.value === userSetting.value.subject)
-    )
-      userSetting.value.subject = items[0].value
-  },
-  { immediate: true },
-)
-watch([categories, knowledge], () => {
-  questions.value = []
-  currentId.value = 1
-  debouncedGetQuestions()
-})
 
 const saveRenderMode = (): void => {
   localStorage.setItem('view_render_mode', JSON.stringify(renderMode.value))
@@ -305,7 +227,7 @@ const renderQuestionType = (type: number) => {
   return result
 }
 
-const addQuestion = (newQuestions: any[]) => {
+const addQuestion = (newQuestions: Question[]) => {
   newQuestions.forEach((newQuestion) => {
     const exists = questions.value.some((q) => q.index === newQuestion.index)
 
@@ -317,287 +239,44 @@ const addQuestion = (newQuestions: any[]) => {
   questions.value.sort((a, b) => a.index - b.index)
 }
 
-const loadWrongQuestionRange = async (startIndex: number, endIndex: number) => {
-  if (userSetting.value.course !== 3 || !wrongQuestionPids.value.length) return
-
-  const batchPids = wrongQuestionPids.value.slice(startIndex, endIndex)
-
-  const newQuestions = await Promise.all(
-    batchPids.map(async (pid, index) => {
-      try {
-        const response: any = await get(`/question/${pid}`)
-        if (response.data.code === 200) {
-          return {
-            ...response.data.data,
-            index: startIndex + index + 1,
-          }
-        }
-        return null
-      } catch (error) {
-        console.error(`Failed to fetch question ${pid}:`, error)
-        return null
-      }
-    }),
-  )
-
-  const validQuestions = newQuestions.filter((q) => q !== null)
-
-  validQuestions.forEach((newQuestion) => {
-    const existingIndex = questions.value.findIndex(
-      (q) => q.pid === newQuestion.pid,
-    )
-    if (existingIndex !== -1) {
-      questions.value[existingIndex] = newQuestion
-    } else {
-      questions.value.push(newQuestion)
-    }
-  })
-
-  questions.value.sort((a, b) => a.index - b.index)
-}
-
-const loadMoreWrongQuestions = async (startIndex: number) => {
-  if (userSetting.value.course !== 3 || !wrongQuestionPids.value.length) return
-
-  isLoadingWrongQuestions.value = true
-
-  const batchSize = 10
-  const endIndex = Math.min(
-    startIndex + batchSize,
-    wrongQuestionPids.value.length,
-  )
-  const batchPids = wrongQuestionPids.value.slice(startIndex, endIndex)
-
-  const newQuestions = await Promise.all(
-    batchPids.map(async (pid, index) => {
-      try {
-        const response: any = await get(`/question/${pid}`)
-        if (response.data.code === 200) {
-          return {
-            ...response.data.data,
-            index: startIndex + index + 1,
-          }
-        }
-        return null
-      } catch (error) {
-        console.error(`Failed to fetch question ${pid}:`, error)
-        return null
-      }
-    }),
-  )
-
-  const validQuestions = newQuestions.filter((q) => q !== null)
-
-  addQuestion(validQuestions)
-
-  nextPid.value =
-    endIndex < wrongQuestionPids.value.length
-      ? wrongQuestionPids.value[endIndex]
-      : null
-  prevPid.value =
-    startIndex > 0 ? wrongQuestionPids.value[startIndex - 1] : null
-
-  isLoadingWrongQuestions.value = false
-}
-
-const getQuestions = async (params?: any, callback?: any) => {
+const getQuestions = async (
+  params?: QuestionPageRequest,
+  callback?: () => void,
+) => {
+  if (disposed || sessionOwner !== studyScope()) return
+  loadFailed.value = false
   isLoadQuestion.value = true
 
-  if (userSetting.value.course === 3) {
+  if (wrongOnly) {
     try {
-      isLoadingWrongQuestions.value = true
-
-      const wrongItems = await userStore.getFolderContent('wrong')
-
-      let filteredItems = wrongItems
-      if (wrongSubject.value !== -1) {
-        filteredItems = wrongItems.filter(
-          (item) => item.course === wrongSubject.value,
-        )
-      }
-
-      if (userSetting.value.subject !== -1) {
-        filteredItems = filteredItems.filter(
-          (item) => item.subject === userSetting.value.subject,
-        )
-      }
-
-      if (userSetting.value.type !== -1) {
-        filteredItems = filteredItems.filter(
-          (item) => item.type === userSetting.value.type,
-        )
-      }
-
-      if (categories.value.length || knowledge.value.length) {
-        const catalog = await getCatalog()
-        const allowed = new Set(
-          catalog
-            .filter(
-              (item) =>
-                (!categories.value.length ||
-                  categories.value.includes(item.category ?? '')) &&
-                (!knowledge.value.length ||
-                  knowledge.value.includes(item.knowledge_label ?? '')),
-            )
-            .map((item) => item.pid),
-        )
-        filteredItems = filteredItems.filter((item) => allowed.has(item.pid))
-      }
-
-      if (filteredItems.length === 0) {
-        notifyStore.addMessage('failed', '没有找到符合条件的错题记录')
-        questions.value = []
-        sequence.value = []
-        questionsInfo.value.total_questions = 0
-        isLoadQuestion.value = false
-        isLoadingWrongQuestions.value = false
-        return
-      }
-
-      if (userSetting.value.order === 'random') {
-        filteredItems.sort(
-          (a, b) =>
-            randomOrderKey(randomSeed, a.pid) -
-              randomOrderKey(randomSeed, b.pid) || a.pid.localeCompare(b.pid),
-        )
-      } else if (userSetting.value.sort_column === 'wrong_time') {
-        filteredItems.sort((a, b) => {
-          const timeA = dayjs(a.time || 0)
-          const timeB = dayjs(b.time || 0)
-          return userSetting.value.order === 'asc'
-            ? timeA.diff(timeB)
-            : timeB.diff(timeA)
-        })
-      } else if (userSetting.value.sort_column === 'pid') {
-        filteredItems.sort((a, b) => {
-          const pidA = parseInt(a.pid, 10) || 0
-          const pidB = parseInt(b.pid, 10) || 0
-          return userSetting.value.order === 'asc' ? pidA - pidB : pidB - pidA
-        })
-      }
-
-      wrongQuestionPids.value = filteredItems.map((item) => item.pid)
-      sequence.value = wrongQuestionPids.value
+      const page = await getWrongQuestionPage<Question>(
+        {
+          ...userSetting.value,
+          categories: categories.value,
+          knowledge: knowledge.value,
+          wrong_only: true,
+          seed: randomSeed,
+        },
+        params,
+      )
+      if (disposed || sessionOwner !== studyScope()) return
+      addQuestion(page.questions)
+      sequence.value = page.sequence
       questionsInfo.value = {
-        course: wrongSubject.value,
-        subject: userSetting.value.subject,
-        type: userSetting.value.type,
-        order: userSetting.value.order,
-        sort_column: userSetting.value.sort_column,
-        total_questions: wrongQuestionPids.value.length,
+        ...userSetting.value,
+        total_questions: page.sequence.length,
       }
-
-      if (params?.index !== undefined) {
-        const requestedIndex = params.index
-
-        if (
-          requestedIndex <= 0 ||
-          requestedIndex > wrongQuestionPids.value.length
-        ) {
-          notifyStore.addMessage(
-            'failed',
-            `索引超出范围：${requestedIndex}，最大索引：${wrongQuestionPids.value.length}`,
-          )
-          isLoadQuestion.value = false
-          isLoadingWrongQuestions.value = false
-          return
-        }
-
-        const requestedPid = wrongQuestionPids.value[requestedIndex - 1]
-
-        try {
-          const response: any = await get(`/question/${requestedPid}`)
-          if (response.data.code === 200) {
-            const question = {
-              ...response.data.data,
-              index: requestedIndex,
-            }
-
-            const existingQuestionIndex = questions.value.findIndex(
-              (q) => q.pid === requestedPid,
-            )
-            if (existingQuestionIndex !== -1) {
-              questions.value[existingQuestionIndex] = question
-            } else {
-              questions.value.push(question)
-            }
-
-            nextPid.value =
-              requestedIndex < wrongQuestionPids.value.length
-                ? wrongQuestionPids.value[requestedIndex]
-                : null
-            prevPid.value =
-              requestedIndex > 1
-                ? wrongQuestionPids.value[requestedIndex - 2]
-                : null
-
-            const preloadCount = 2
-            const startIdx = Math.max(0, requestedIndex - preloadCount - 1)
-            const endIdx = Math.min(
-              wrongQuestionPids.value.length,
-              requestedIndex + preloadCount,
-            )
-
-            await loadWrongQuestionRange(startIdx, endIdx)
-          }
-        } catch (error) {
-          console.error(`Failed to fetch question ${requestedPid}:`, error)
-          notifyStore.addMessage('failed', `加载题目失败：${error}`)
-        }
-
-        isLoadQuestion.value = false
-        isLoadingWrongQuestions.value = false
-
-        if (callback) {
-          callback()
-        }
-
-        return
-      } else if (!questions.value.length) {
-        const firstBatchPids = wrongQuestionPids.value.slice(0, 10)
-        const wrongQuestions = await Promise.all(
-          firstBatchPids.map(async (pid, index) => {
-            try {
-              const response: any = await get(`/question/${pid}`)
-              if (response.data.code === 200) {
-                return {
-                  ...response.data.data,
-                  index: index + 1,
-                }
-              }
-              return null
-            } catch (error) {
-              console.error(`Failed to fetch question ${pid}:`, error)
-              return null
-            }
-          }),
-        )
-
-        const validQuestions = wrongQuestions.filter((q) => q !== null)
-        questions.value = validQuestions
-
-        nextPid.value =
-          wrongQuestionPids.value.length > 10
-            ? wrongQuestionPids.value[10]
-            : null
-        prevPid.value = null
-      }
-
+      nextPid.value = page.next_pid
+      prevPid.value = page.prev_pid
+      callback?.()
+    } catch {
+      loadFailed.value = true
+      if (!disposed)
+        notifyStore.addMessage('failed', '无法加载当前科目的错题，请稍后重试。')
+    } finally {
       isLoadQuestion.value = false
-      isLoadingWrongQuestions.value = false
-
-      if (callback) {
-        callback()
-      }
-
-      return
-    } catch (error) {
-      console.error('Error loading wrong questions:', error)
-      notifyStore.addMessage('failed', `加载错题异常：${error}`)
-      isLoadQuestion.value = false
-      isLoadingWrongQuestions.value = false
-      return
     }
+    return
   }
 
   if (userSetting.value.subject < 1) {
@@ -618,6 +297,7 @@ const getQuestions = async (params?: any, callback?: any) => {
 
   try {
     const response: any = await get('/question/practice', sendParams)
+    if (disposed || sessionOwner !== studyScope()) return
     if (
       sendParams.course !== userSetting.value.course ||
       sendParams.subject !== userSetting.value.subject ||
@@ -630,6 +310,10 @@ const getQuestions = async (params?: any, callback?: any) => {
       return
 
     if (response.data.data.questions.length === 0) {
+      if (questions.value.length) {
+        if (callback) callback()
+        return
+      }
       questions.value = []
       sequence.value = []
       questionsInfo.value = response.data.data.stat
@@ -638,7 +322,6 @@ const getQuestions = async (params?: any, callback?: any) => {
       isLoadQuestion.value = false
       return
     }
-    saveUserSetting()
     addQuestion(response.data.data.questions)
 
     sequence.value = response.data.data.sequence
@@ -650,23 +333,23 @@ const getQuestions = async (params?: any, callback?: any) => {
       callback()
     }
   } catch (error) {
-    if (reloadCount.value <= 5) {
-      reloadCount.value++
-      setTimeout(() => {
-        getQuestions
-      }, 500)
-    } else {
-      reloadCount.value = 0
-      notifyStore.addMessage('success', '无法请求题库信息，请检查网络连接。')
-    }
+    loadFailed.value = true
+    if (!disposed)
+      notifyStore.addMessage(
+        'failed',
+        '无法请求题库信息，请检查网络连接后重试。',
+      )
   } finally {
     isLoadQuestion.value = false
   }
 }
 
-const debouncedGetQuestions = debounce((params?: any, callback?: any) => {
-  getQuestions(params, callback)
-}, 500)
+const debouncedGetQuestions = debounce(
+  (params?: QuestionPageRequest, callback?: () => void) => {
+    getQuestions(params, callback)
+  },
+  500,
+)
 
 const checkRouteParams = async () => {
   const pid = route.params.pid
@@ -702,13 +385,7 @@ const checkRouteParams = async () => {
 }
 
 const exitDirectMode = () => {
-  isDirectQuestionMode.value = false
-  directQuestion.value = null
   router.push('/view')
-
-  if (questions.value.length === 0) {
-    getQuestions()
-  }
 }
 
 const currentQuestion = computed(() => {
@@ -727,65 +404,10 @@ const resetQuestionComplete = () => {
 }
 
 const prevQuestion = () => {
-  resetQuestionComplete()
-
-  const previousQuestion = questions.value
-    .filter((q) => q.index < currentId.value)
-    .sort((a, b) => b.index - a.index)[0]
-
-  if (previousQuestion) {
-    currentId.value = previousQuestion.index
-  } else if (currentId.value > 1) {
-    debouncedGetQuestions({ index: currentId.value - 1 }, () => {
-      const newPreviousQuestion = questions.value
-        .filter((q) => q.index < currentId.value)
-        .sort((a, b) => b.index - a.index)[0]
-      if (newPreviousQuestion) {
-        currentId.value = newPreviousQuestion.index
-      }
-    })
-  }
+  toQuestionByIndex(currentId.value - 1)
 }
-
 const nextQuestion = () => {
-  resetQuestionComplete()
-
-  if (userSetting.value.course === 3) {
-    const nextQuestion = questions.value
-      .filter((q) => q.index > currentId.value)
-      .sort((a, b) => a.index - b.index)[0]
-
-    if (nextQuestion) {
-      currentId.value = nextQuestion.index
-    } else if (currentId.value < wrongQuestionPids.value.length) {
-      loadMoreWrongQuestions(questions.value.length).then(() => {
-        const newNextQuestion = questions.value
-          .filter((q) => q.index > currentId.value)
-          .sort((a, b) => a.index - b.index)[0]
-        if (newNextQuestion) {
-          currentId.value = newNextQuestion.index
-        }
-      })
-    }
-    return
-  }
-
-  const nextQuestion = questions.value
-    .filter((q) => q.index > currentId.value)
-    .sort((a, b) => a.index - b.index)[0]
-
-  if (nextQuestion) {
-    currentId.value = nextQuestion.index
-  } else if (currentId.value < questions.value.length) {
-    debouncedGetQuestions({ index: currentId.value + 1 }, () => {
-      const newNextQuestion = questions.value
-        .filter((q) => q.index > currentId.value)
-        .sort((a, b) => a.index - b.index)[0]
-      if (newNextQuestion) {
-        currentId.value = newNextQuestion.index
-      }
-    })
-  }
+  toQuestionByIndex(currentId.value + 1)
 }
 
 const activeSheets = () => {
@@ -807,65 +429,30 @@ watch(isSheetsActive, (newVal) => {
   }
 })
 
-const toQuestionByIndex = (indexNumber: number) => {
-  if (questions.value.some((q) => q.index === indexNumber)) {
-    currentId.value = indexNumber
-    isSheetsActive.value = false
-  } else {
-    isLoadQuestion.value = true
-
-    if (userSetting.value.course === 3) {
-      getQuestions({
-        index: indexNumber,
-      })
-        .then(() => {
-          currentId.value = indexNumber
-          isSheetsActive.value = false
-        })
-        .finally(() => {
-          isLoadQuestion.value = false
-        })
-    } else {
-      debouncedGetQuestions(
-        {
-          index: indexNumber,
-        },
-        () => {
-          currentId.value = indexNumber
-          debouncedGetQuestions(
-            {
-              next_pid: nextPid.value,
-            },
-            () => {
-              currentId.value = indexNumber
-            },
-          )
-        },
-      )
-    }
-  }
+let navigationVersion = 0
+const toQuestionByIndex = async (indexNumber: number) => {
+  if (
+    disposed ||
+    indexNumber < 1 ||
+    indexNumber > questionsInfo.value.total_questions
+  )
+    return
+  const version = ++navigationVersion
+  if (!questions.value.some((question) => question.index === indexNumber))
+    await getQuestions({ index: indexNumber })
+  if (
+    disposed ||
+    version !== navigationVersion ||
+    !questions.value.some((question) => question.index === indexNumber)
+  )
+    return
+  resetQuestionComplete()
+  currentId.value = indexNumber
+  isSheetsActive.value = false
 }
 
-watch(wrongSubject, () => {
-  if (userSetting.value.course === 3) {
-    questions.value = []
-    currentId.value = 1
-    debouncedGetQuestions()
-  }
-})
-
-watch(
-  () => userSetting.value.course,
-  (newVal, oldVal) => {
-    if (oldVal === 3 && newVal !== 3) {
-      wrongSubject.value = null
-    } else if (newVal === 3 && !wrongSubject.value) {
-      wrongSubject.value = -1
-    }
-  },
-)
-
 const debouncedWatchHandler = debounce((newVal, oldVal) => {
+  if (disposed || restoringSession) return
   const indices = questions.value.map((q) => q.index)
   minIndex.value = Math.min(...indices)
   maxIndex.value = Math.max(...indices)
@@ -917,6 +504,11 @@ const addChoice = (id: number, type?: string, subOptionId?: number) => {
     } else {
       subChoiceArray.splice(indexInSub, 1)
     }
+  } else if (
+    currentQuestion.value?.type === 0 ||
+    currentQuestion.value?.type === 2
+  ) {
+    userChoice.value = [stringId]
   } else {
     const index = (userChoice.value as string[]).indexOf(stringId)
 
@@ -992,39 +584,45 @@ const showQuestionAnswer = () => {
   showAnswer.value = !showAnswer.value
 }
 
-watch(
-  () => JSON.parse(JSON.stringify(userSetting.value)),
-  (newVal, oldVal) => {
-    if (newVal.course !== oldVal.course) {
-      userSetting.value.subject = subjectItems.value[0]?.value ?? -1
-      userSetting.value.type = -1
-    }
-
-    debouncedGetQuestions()
-    lastUserSetting.value = oldVal
-    questions.value = []
-    currentId.value = 1
-  },
-  {
-    deep: true,
-  },
-)
-
 const handleKeydown = (event: KeyboardEvent) => {
   if (
+    disposed ||
+    event.isComposing ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey
+  )
+    return
+  if (
     (event.target as HTMLElement)?.closest(
-      'input, textarea, [contenteditable=true]',
+      'input, textarea, select, [role=combobox], [role=dialog], [contenteditable=true]',
     )
   )
     return
   if (renderMode.value === 'single') {
     const cardStore = useCardStore()
     if (!cardStore.isViewContainerOn()) {
+      const question = currentQuestion.value
+      if (
+        !event.repeat &&
+        /^[1-5]$/.test(event.key) &&
+        question &&
+        [0, 1, 2].includes(question.type)
+      ) {
+        const option = question.options?.[Number(event.key) - 1]
+        if (option && (question.type !== 2 || Number(event.key) <= 2)) {
+          event.preventDefault()
+          addChoice(option.id)
+        }
+        return
+      }
       switch (event.key) {
         case 'ArrowLeft':
+          event.preventDefault()
           prevQuestion()
           break
         case 'ArrowRight':
+          event.preventDefault()
           nextQuestion()
           break
         default:
@@ -1077,12 +675,30 @@ const modeLoadDoneStatus = async (newVal: string = renderMode.value) => {
   doneStatus.value = progressData.map((progress) => progress.pid)
 }
 
-watch(renderMode, (newVal) => {
+watch(renderMode, async (newVal) => {
   modeLoadDoneStatus(newVal)
+  await nextTick()
+  scrollToCurrentQuestion()
 })
+
+function scrollToCurrentQuestion() {
+  const container = listContainer.value
+  const item = container?.querySelector<HTMLElement>(
+    `[data-index="${currentId.value}"]`,
+  )
+  if (container && item) container.scrollTop = item.offsetTop
+}
 
 const handleListScroll = (event: any) => {
   const container = event.target as HTMLElement
+  const top = container.getBoundingClientRect().top
+  const visible = Array.from(
+    container.querySelectorAll<HTMLElement>('.question-render-question'),
+  ).find((element) => element.getBoundingClientRect().bottom > top + 24)
+  const position = Number(visible?.dataset.index)
+  const question = questions.value.find((item) => item.index === position)
+  if (question && !restoringSession)
+    emit('position', { pid: question.pid, index: question.index })
   const scrollTop = container.scrollTop
   const containerHeight = container.clientHeight
   const contentHeight = container.scrollHeight
@@ -1124,18 +740,48 @@ watch(
   { immediate: true },
 )
 
+let restoringSession = true
+const loadSession = async () => {
+  restoringSession = true
+  const saved = props.session
+  await getQuestions()
+  if (disposed) return
+  const target = saved?.pid ? sequence.value.indexOf(saved.pid) + 1 : 1
+  if (target > 0 && target !== 1) {
+    if (!questions.value.some((question) => question.index === target))
+      await getQuestions({ index: target })
+    currentId.value = target
+  } else currentId.value = 1
+  restoringSession = false
+  await nextTick()
+  scrollToCurrentQuestion()
+  const question = currentQuestion.value
+  if (question && !disposed)
+    emit('position', { pid: question.pid, index: question.index })
+}
+watch(
+  () => currentQuestion.value?.pid,
+  () => {
+    const question = currentQuestion.value
+    if (question && !disposed && !restoringSession)
+      emit('position', { pid: question.pid, index: question.index })
+  },
+  { flush: 'post' },
+)
+
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown)
   await checkRouteParams()
 
   if (!isDirectQuestionMode.value) {
-    getQuestions()
+    await loadSession()
   }
 
   modeLoadDoneStatus()
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   window.removeEventListener('keydown', handleKeydown)
 })
 </script>
@@ -1146,106 +792,34 @@ onBeforeUnmount(() => {
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
     <div
-      class="question-render-tools question-render-toolbar"
-      v-if="!isDirectQuestionMode"
+      v-if="!isLoadQuestion && !currentQuestion"
+      class="p-5 text-sm text-(--color-base--subtle)"
     >
-      <UScrollArea
-        orientation="horizontal"
-        class="question-toolbar-scroll"
-        :ui="{ viewport: 'min-w-full' }"
+      <UButton
+        icon="i-lucide-arrow-left"
+        color="neutral"
+        variant="ghost"
+        @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+        >返回选择科目</UButton
       >
-        <div class="question-render-tools__options">
-          <div class="question-toolbar-filters">
-            <UButton
-              v-if="isDirectQuestionMode"
-              @click="exitDirectMode"
-              color="primary"
-              variant="solid"
-              class="exit-direct-mode-btn"
-            >
-              退出单题模式
-            </UButton>
-            <USelect
-              v-model="userSetting.course"
-              :items="courseItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="课程类型"
-            />
-            <USelect
-              v-if="userSetting.course === 3"
-              v-model="wrongSubject"
-              :items="wrongSubjectItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="错题课程"
-            />
-            <USelect
-              v-model="userSetting.subject"
-              v-if="!questionStore.isGetQuestionInfo"
-              :items="subjectItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="科目"
-            />
-            <USelect
-              v-model="userSetting.type"
-              :items="questionTypeItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="题型"
-            />
-          </div>
-          <div class="question-toolbar-actions">
-            <UButton
-              icon="i-lucide-list-filter"
-              size="sm"
-              :color="showTagFilters ? 'primary' : 'neutral'"
-              :variant="showTagFilters ? 'soft' : 'ghost'"
-              :aria-expanded="showTagFilters"
-              aria-controls="question-tag-filters"
-              :aria-label="
-                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-              "
-              :title="
-                showTagFilters ? '收起知识点和分类筛选' : '展开知识点和分类筛选'
-              "
-              @click="showTagFilters = !showTagFilters"
-            />
-            <USelect
-              v-model="userSetting.sort_column"
-              :items="sortColumnItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="排序列"
-            />
-            <USelect
-              v-model="userSetting.order"
-              :items="orderItems"
-              :ui="selectUi"
-              :disabled="isDirectQuestionMode"
-              class="question-render-tools__option"
-              aria-label="排序方式"
-            />
-          </div>
-        </div>
-      </UScrollArea>
+      <p class="mt-3">
+        {{
+          loadFailed
+            ? '题目加载失败，请检查网络后重试。'
+            : wrongOnly
+              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+              : '当前条件下暂无题目，可返回调整筛选条件。'
+        }}
+      </p>
+      <UButton
+        v-if="loadFailed"
+        class="mt-3"
+        icon="i-lucide-refresh-cw"
+        color="neutral"
+        @click="loadSession"
+        >重新加载</UButton
+      >
     </div>
-    <QuestionTags
-      id="question-tag-filters"
-      v-show="showTagFilters"
-      v-if="!isDirectQuestionMode"
-      :course="userSetting.course"
-      :subject="userSetting.subject"
-      :type="userSetting.type"
-      v-model:categories="categories"
-      v-model:knowledge="knowledge"
-    />
     <div
       class="question-single-mode question-mode"
       v-if="renderMode === 'single' || isDirectQuestionMode"
@@ -1254,33 +828,14 @@ onBeforeUnmount(() => {
         class="question-render-info"
         v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
       >
-        <div class="question-render-info__subject">
-          {{ renderQuestionCourse(currentQuestion?.course) }}
-        </div>
-        <div class="question-render-info__status" v-if="!isDirectQuestionMode">
-          <div
-            class="question-render-info__direction question-render-info__previous"
-            @click="prevQuestion"
-          >
-            <span class="material-icons">keyboard_arrow_left</span>
-          </div>
-          <div class="question-render-info__current">
-            <span class="now">{{ currentQuestion?.index }}</span
-            >/<span class="max">{{ questionsInfo?.total_questions }}</span>
-          </div>
-          <div
-            class="question-render-info__direction question-render-info__next"
-            @click="nextQuestion"
-          >
-            <span class="material-icons">keyboard_arrow_right</span>
-          </div>
-        </div>
-        <div class="question-render-info__status direct-mode-bar" v-else>
-          <div class="direct-mode-info">
-            <span class="material-icons">info</span>
-            <span>当前正在查看单题模式</span>
-          </div>
-        </div>
+        <QuestionNavigation
+          :index="currentQuestion?.index ?? 1"
+          :total="questionsInfo.total_questions"
+          :busy="isLoadQuestion"
+          :direct="isDirectQuestionMode"
+          @back="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+          @navigate="toQuestionByIndex"
+        />
         <div
           class="question-render-info__id"
           @click="activeSheets"
@@ -1424,20 +979,42 @@ onBeforeUnmount(() => {
         <div class="question-render-loading" v-else>
           <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
           <p v-else class="text-sm text-(--color-base--subtle)">
-            没有匹配的题目，请调整科目、题型或标签。
+            {{
+              loadFailed
+                ? '题目暂时无法加载。'
+                : '没有匹配的题目，请调整科目、题型或标签。'
+            }}
           </p>
         </div>
       </div>
     </div>
     <div class="question-list-mode question-mode" v-else>
+      <div class="question-render-info">
+        <UButton
+          icon="i-lucide-arrow-left"
+          color="neutral"
+          variant="ghost"
+          size="md"
+          class="size-9 justify-center p-1.5"
+          :ui="{ leadingIcon: 'size-6' }"
+          aria-label="返回选择科目"
+          title="返回选择科目"
+          @click="emit('back')"
+        />
+        <span class="text-xs text-(--color-base--subtle)"
+          >共 {{ questionsInfo.total_questions }} 题</span
+        >
+      </div>
       <div
         class="question-render-questions"
+        ref="listContainer"
         v-if="!isLoadQuestion || questions.length > 0"
         @scroll="handleListScroll"
       >
         <div
           class="question-render-question"
           v-for="question in questions"
+          :data-index="question.index"
           :key="question.index"
         >
           <div class="question-info">
@@ -1547,7 +1124,11 @@ onBeforeUnmount(() => {
       <div class="question-render-loading" v-else>
         <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
         <p v-else class="text-sm text-(--color-base--subtle)">
-          没有匹配的题目，请调整科目、题型或标签。
+          {{
+            loadFailed
+              ? '题目暂时无法加载。'
+              : '没有匹配的题目，请调整科目、题型或标签。'
+          }}
         </p>
       </div>
     </div>

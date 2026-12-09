@@ -30,7 +30,7 @@ applyTheme(isDarkMode.value)
   >
     <div class="page-menu-wrapper">
       <div class="page-menu-title" @click="showMobilePanel">
-        沙梨期末磨磨の刷题系统3.1
+        沙梨期末磨磨の刷题系统3.2
       </div>
       <div class="page-menu-list">
         <UButton
