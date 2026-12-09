@@ -926,6 +926,11 @@ const addChoice = (id: number, type?: string, subOptionId?: number) => {
     } else {
       subChoiceArray.splice(indexInSub, 1)
     }
+  } else if (
+    currentQuestion.value?.type === 0 ||
+    currentQuestion.value?.type === 2
+  ) {
+    userChoice.value = [stringId]
   } else {
     const index = (userChoice.value as string[]).indexOf(stringId)
 

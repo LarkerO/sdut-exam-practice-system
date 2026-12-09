@@ -34,19 +34,43 @@ const isViewActive = computed(() => {
   return route.path.startsWith('/view')
 })
 
-const isShowFocusMode = ref(window.innerWidth < 1080)
+const isMobile = ref(window.innerWidth <= 1080)
+let focusTransitionPending = false
+let ownsFullscreen = false
 
 const handleFocusModeResize = () => {
-  isShowFocusMode.value = window.innerWidth < 1080
+  isMobile.value = window.innerWidth <= 1080
 }
 
-const showFocusMode = () => {
-  if (isShowFocusMode.value) {
-    cardStore.questionFocusMode = !cardStore.questionFocusMode
+const showFocusMode = async () => {
+  if (focusTransitionPending) return
+  cardStore.questionFocusMode = !cardStore.questionFocusMode
+  focusTransitionPending = true
+  try {
+    if (cardStore.questionFocusMode) {
+      if (
+        !document.fullscreenElement &&
+        document.documentElement.requestFullscreen
+      ) {
+        await document.documentElement.requestFullscreen()
+        ownsFullscreen = true
+      }
+    } else if (ownsFullscreen && document.fullscreenElement) {
+      await document.exitFullscreen()
+    }
+  } catch {
+    // Focus mode remains available when the browser denies fullscreen.
+  } finally {
+    if (!cardStore.questionFocusMode) ownsFullscreen = false
+    focusTransitionPending = false
   }
 }
 
 const openDashboard = () => {
+  if (!isMobile.value) {
+    toggleSidebar()
+    return
+  }
   sidebarHidden.value = false
   cardStore.mobileShowPanel = !cardStore.mobileShowPanel
 }
@@ -54,9 +78,7 @@ const openDashboard = () => {
 const viewportHeight = ref<number>(0)
 
 const updateViewportHeight = () => {
-  if (isShowFocusMode.value) {
-    viewportHeight.value = window.innerHeight * 0.01
-  }
+  viewportHeight.value = window.innerHeight * 0.01
 }
 
 onMounted(() => {
@@ -189,30 +211,37 @@ onBeforeUnmount(() => {
         <PageViewContainer />
       </div>
     </div>
-    <div class="page-focus-mode-tools" v-if="isShowFocusMode">
-      <div
+    <div class="page-focus-mode-tools">
+      <button
+        type="button"
         class="page-focus-mode-tool focus-mode"
         :class="{ active: cardStore.questionFocusMode }"
+        :aria-label="
+          cardStore.questionFocusMode ? '退出专注模式' : '进入专注模式'
+        "
+        :aria-pressed="cardStore.questionFocusMode"
         @click="showFocusMode"
       >
         <span class="page-focus-mode-tool__button material-icons">
           {{ cardStore.questionFocusMode ? 'zoom_in_map' : 'zoom_out_map' }}
         </span>
-      </div>
-      <div
+      </button>
+      <button
+        type="button"
         class="page-focus-mode-tool dashboard"
-        :class="{ active: cardStore.mobileShowPanel }"
+        :class="{
+          active: isMobile ? cardStore.mobileShowPanel : !sidebarHidden,
+        }"
+        aria-label="切换题数和登录面板"
+        :aria-expanded="isMobile ? cardStore.mobileShowPanel : !sidebarHidden"
         @click="openDashboard"
       >
         <span class="page-focus-mode-tool__button material-icons">
           dashboard
         </span>
-      </div>
+      </button>
     </div>
-    <div
-      class="page-focus-mode-info"
-      v-if="cardStore.questionFocusMode && isShowFocusMode"
-    >
+    <div class="page-focus-mode-info" v-if="cardStore.questionFocusMode">
       当前处于专注模式，右下角菜单可控制退出
     </div>
   </main>
@@ -278,7 +307,9 @@ onBeforeUnmount(() => {
     color: var(--color-base--subtle);
     font-size: 12px;
     padding: 6px;
+    border: 0;
     border-radius: 50%;
+    background: transparent;
     transition: focus.$focus-mode-transition-duration;
     cursor: pointer;
 
@@ -365,15 +396,6 @@ onBeforeUnmount(() => {
     opacity: 0;
     transform: scale(0.94);
     pointer-events: none;
-  }
-
-  @include screen.media-screen(mobile) {
-    &.focus-mode {
-      --container-height: calc(90 * var(--viewport-height));
-      margin: 0;
-      margin-top: 2.75rem;
-      margin-bottom: auto;
-    }
   }
 
   @include screen.media-screen(phone) {
@@ -480,6 +502,18 @@ onBeforeUnmount(() => {
         overflow-x: auto;
       }
     }
+  }
+}
+
+.page-container.focus-mode {
+  --container-height: calc(100 * var(--viewport-height) - 4rem);
+  width: 100%;
+  min-height: 0;
+  padding: 0 0.75rem;
+  margin: 2.25rem 0 1.75rem;
+
+  .sidebar-toggle {
+    display: none;
   }
 }
 

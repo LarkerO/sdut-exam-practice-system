@@ -78,6 +78,10 @@ applyTheme(isDarkMode.value)
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--border-color-base);
 
+  &.focus-mode {
+    display: none;
+  }
+
   @include screen.media-screen(mobile) {
     max-height: 120px;
     overflow: hidden;

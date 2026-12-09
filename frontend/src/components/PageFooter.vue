@@ -41,6 +41,10 @@ const cardStore = useCardStore()
   margin: 0 auto;
   margin-bottom: 0.5rem;
 
+  &.focus-mode {
+    display: none;
+  }
+
   @include screen.media-screen(mobile) {
     max-height: 100px;
     overflow: hidden;
