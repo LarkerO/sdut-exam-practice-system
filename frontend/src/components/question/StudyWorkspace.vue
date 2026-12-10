@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuestionStore } from '@/stores/question'
 import { studyRecordVersion } from '@/services/study-changes'
@@ -14,8 +14,19 @@ import {
   type ReadingSession,
 } from '@/services/reading-session'
 import QuestionTags from './QuestionTags.vue'
-import QuestionRender from './QuestionRender.vue'
-import QuestionView from './QuestionView.vue'
+import QuestionPageLoading from './QuestionPageLoading.vue'
+const QuestionRender = defineAsyncComponent({
+  loader: () => import('./QuestionRender.vue'),
+  loadingComponent: QuestionPageLoading,
+  errorComponent: QuestionPageLoading,
+  delay: 0,
+})
+const QuestionView = defineAsyncComponent({
+  loader: () => import('./QuestionView.vue'),
+  loadingComponent: QuestionPageLoading,
+  errorComponent: QuestionPageLoading,
+  delay: 0,
+})
 
 const props = defineProps<{ mode: 'practice' | 'view' }>()
 const route = useRoute()

@@ -6,12 +6,15 @@ import {
   type PendingChange,
 } from './study-changes'
 import { annotationVersion } from './annotations'
+import { withBrowserLock } from '@/utils/browser-lock'
+import { createEventId } from '@/utils/uuid'
 
 export const cloudRecordKinds = [
   'progress',
   'wrong',
   'attempts',
   'annotations',
+  'memory',
 ] as const
 export type CloudRecordKind = (typeof cloudRecordKinds)[number]
 export type LocalRecordKind = CloudRecordKind | 'reading' | 'cache'
@@ -37,7 +40,20 @@ export function recordHeaders(kind: CloudRecordKind, owner = studyScope()) {
     'X-Study-Revision': readResets(owner)[kind]?.revision || '0',
   }
 }
+export const memoryLocalLock = (owner: string) => 'memory-local:' + owner
+export const memoryWriteVersion = (owner = studyScope()) =>
+  recordHeaders('memory', owner)['X-Study-Revision'] +
+  ':' +
+  (localStorage.getItem('memory_local_epoch:' + owner) || '0')
 export async function discardLocalRecords(
+  kinds: LocalRecordKind[],
+  owner: string,
+) {
+  return withBrowserLock(memoryLocalLock(owner), () =>
+    discardLocalRecordsUnlocked(kinds, owner),
+  )
+}
+async function discardLocalRecordsUnlocked(
   kinds: LocalRecordKind[],
   owner: string,
 ) {
@@ -51,6 +67,9 @@ export async function discardLocalRecords(
       'practice_attempts',
       'study_sync',
       'questions',
+      'memory_attempts',
+      'memory_states',
+      'memory_questions',
     ],
     'readwrite',
   )
@@ -75,6 +94,15 @@ export async function discardLocalRecords(
       cursor = await cursor.continue()
     }
   }
+  if (selected.has('memory')) {
+    for (const name of ['memory_attempts', 'memory_states']) {
+      let cursor = await tx.objectStore(name).index('owner').openCursor(owner)
+      while (cursor) {
+        await cursor.delete()
+        cursor = await cursor.continue()
+      }
+    }
+  }
   const state: { pending: PendingChange[] } = await tx
     .objectStore('study_sync')
     .get(owner)
@@ -83,7 +111,10 @@ export async function discardLocalRecords(
   )
   await tx.objectStore('study_sync').put(state, owner)
   if (selected.has('cache')) await tx.objectStore('questions').clear()
+  if (selected.has('cache')) await tx.objectStore('memory_questions').clear()
   await tx.done
+  if (selected.has('memory'))
+    localStorage.setItem('memory_local_epoch:' + owner, createEventId())
   if (selected.has('annotations')) {
     localStorage.removeItem('recitation_annotations:' + owner)
     annotationVersion.value++
@@ -107,6 +138,11 @@ export async function discardLocalRecords(
   recordsChanged()
 }
 export async function applyRecordResets(owner: string, resets: RecordResets) {
+  return withBrowserLock(memoryLocalLock(owner), () =>
+    applyRecordResetsUnlocked(owner, resets),
+  )
+}
+async function applyRecordResetsUnlocked(owner: string, resets: RecordResets) {
   if (owner !== studyScope()) throw new Error('账号已切换，请重试')
   const previous = readResets(owner)
   const changed: CloudRecordKind[] = []
@@ -134,7 +170,7 @@ export async function applyRecordResets(owner: string, resets: RecordResets) {
     if (reset.revision !== (previous[kind]?.revision || '0')) changed.push(kind)
   }
   // Validate the entire snapshot before any destructive local operation.
-  if (changed.length) await discardLocalRecords(changed, owner)
+  if (changed.length) await discardLocalRecordsUnlocked(changed, owner)
   localStorage.setItem(revisionKey(owner), JSON.stringify(resets))
 }
 export async function refreshRecordResets(owner: string) {

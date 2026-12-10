@@ -1,5 +1,5 @@
 import { get, type ApiEnvelope } from '@/api/api'
-import { getFolderContent } from '@/idb/star_questions.db'
+import { getWrongQuestions } from './wrong-questions'
 import { studyScope } from '@/idb/idb'
 import { getCatalog } from './learning'
 import type { ReadingConfig } from './reading-session'
@@ -24,7 +24,7 @@ export async function getWrongQuestionPage<T extends ScopedQuestion>(
   const owner = studyScope()
   // Retain the legacy folder and sync format. Existing records are already
   // partitioned by these fields, so no destructive data migration is needed.
-  let items = (await getFolderContent('wrong', owner)).filter(
+  let items = (await getWrongQuestions(owner)).filter(
     (item) =>
       item.course === config.course &&
       item.subject === config.subject &&

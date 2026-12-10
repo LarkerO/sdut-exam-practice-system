@@ -6,16 +6,19 @@ export const preparingReload = ref(false)
 const pending = new Set<Promise<unknown>>()
 let saveFailed = false
 
-export function trackLocalWrite<T>(write: () => Promise<T>): Promise<T> {
+export function trackLocalWrite<T>(
+  write: () => Promise<T>,
+  isSaveFailure: (error: unknown) => boolean = () => true,
+): Promise<T> {
   if (databaseReloadRequired.value || preparingReload.value)
     return Promise.reject(new Error('应用正在更新，请稍后重试'))
   const task = write()
   pending.add(task)
   void task.then(
     () => pending.delete(task),
-    () => {
+    (error: unknown) => {
       pending.delete(task)
-      saveFailed = true
+      if (isSaveFailure(error)) saveFailed = true
     },
   )
   return task

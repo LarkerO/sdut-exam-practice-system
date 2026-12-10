@@ -14,9 +14,22 @@ const target = ref<'local' | 'cloud'>('local')
 const selected = ref<LocalRecordKind[]>([])
 const busy = ref(false)
 const items: { key: LocalRecordKind; label: string; description: string }[] = [
-  { key: 'progress', label: '完成进度', description: '题目已完成标记' },
-  { key: 'wrong', label: '错题与收藏', description: '各科目的错题/收藏标记' },
-  { key: 'attempts', label: '作答记录', description: '答题历史与个人统计' },
+  { key: 'progress', label: '刷题完成进度', description: '刷题已完成标记' },
+  {
+    key: 'wrong',
+    label: '刷题错题与收藏',
+    description: '原刷题错题/收藏标记（不影响记忆错题）',
+  },
+  {
+    key: 'attempts',
+    label: '刷题作答记录',
+    description: '原刷题历史与个人统计',
+  },
+  {
+    key: 'memory',
+    label: '记忆记录',
+    description: '记忆阶段、复习安排、记忆错题与作答历史（不影响刷题）',
+  },
   {
     key: 'annotations',
     label: '背诵标记',

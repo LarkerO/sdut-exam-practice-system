@@ -23,18 +23,66 @@ export interface PracticeAttempt {
   answered_at: number
   synced: boolean
 }
-export async function getCatalog(): Promise<CatalogQuestion[]> {
+let catalogRequest: Promise<CatalogQuestion[]> | undefined
+let lastCatalogRequest = 0
+let cachedText: string | null = null
+let cachedCatalog: CatalogQuestion[] | undefined
+function readCatalog() {
   try {
-    const response =
-      await get<ApiEnvelope<CatalogQuestion[]>>('/question/catalog')
-    const catalog: CatalogQuestion[] = response.data.data
-    localStorage.setItem('question_catalog', JSON.stringify(catalog))
-    return catalog
-  } catch (error) {
-    const cached = localStorage.getItem('question_catalog')
-    if (cached) return JSON.parse(cached)
-    throw error
+    const text = localStorage.getItem('question_catalog')
+    if (!text) {
+      cachedText = null
+      cachedCatalog = undefined
+      return
+    }
+    if (text === cachedText) return cachedCatalog
+    const value: unknown = JSON.parse(text)
+    if (
+      Array.isArray(value) &&
+      value.every(
+        (q) =>
+          q &&
+          typeof q.pid === 'string' &&
+          Number.isInteger(q.course) &&
+          Number.isInteger(q.subject) &&
+          Number.isInteger(q.type),
+      )
+    ) {
+      cachedText = text
+      cachedCatalog = value
+      return cachedCatalog
+    }
+  } catch {
+    /* A damaged or unavailable cache must not prevent network recovery. */
   }
+}
+async function fetchCatalog(): Promise<CatalogQuestion[]> {
+  if (!catalogRequest) {
+    lastCatalogRequest = Date.now()
+    catalogRequest = get<ApiEnvelope<CatalogQuestion[]>>('/question/catalog')
+      .then((response) => {
+        const catalog = response.data.data
+        try {
+          localStorage.setItem('question_catalog', JSON.stringify(catalog))
+        } catch {
+          /* Keep a successful network response available when storage is full. */
+        }
+        return catalog
+      })
+      .finally(() => {
+        catalogRequest = undefined
+      })
+  }
+  return catalogRequest
+}
+export async function getCatalog(): Promise<CatalogQuestion[]> {
+  const cached = readCatalog()
+  if (cached) {
+    if (navigator.onLine && Date.now() - lastCatalogRequest > 60000)
+      void fetchCatalog().catch(() => {})
+    return cached
+  }
+  return fetchCatalog()
 }
 export async function getAttempts(): Promise<PracticeAttempt[]> {
   const owner = studyScope()

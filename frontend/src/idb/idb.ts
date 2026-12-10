@@ -4,8 +4,21 @@ import { databaseReloadRequired } from '@/services/local-writes'
 export const studyScope = () => localStorage.getItem('study_user') || 'guest'
 export const scopedKey = (key: string, owner = studyScope()) =>
   owner === 'guest' ? key : owner + ':' + key
-export const dbPromise = openDB('user-info', 3, {
-  upgrade(db) {
+export const dbPromise = openDB('user-info', 5, {
+  upgrade(db, _oldVersion, _newVersion, transaction) {
+    for (const name of ['memory_attempts', 'memory_states']) {
+      if (!db.objectStoreNames.contains(name)) {
+        const store = db.createObjectStore(name, {
+          keyPath: ['owner', name === 'memory_attempts' ? 'event_id' : 'pid'],
+        })
+        store.createIndex('owner', 'owner')
+      }
+    }
+    const attempts = transaction.objectStore('memory_attempts')
+    if (!attempts.indexNames.contains('owner_pid'))
+      attempts.createIndex('owner_pid', ['owner', 'pid'])
+    if (!db.objectStoreNames.contains('memory_questions'))
+      db.createObjectStore('memory_questions', { keyPath: 'pid' })
     if (!db.objectStoreNames.contains('user_progress'))
       db.createObjectStore('user_progress')
     if (!db.objectStoreNames.contains('star_questions'))

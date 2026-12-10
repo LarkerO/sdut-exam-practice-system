@@ -57,9 +57,14 @@ export class StudyRecordsService {
         wrong: 'star_questions',
         attempts: 'practice_attempts',
         annotations: 'recitation_annotations',
+        memory: 'memory_attempts',
       };
       const clearedAt = Date.now();
       for (const kind of unique) {
+        if (kind === 'memory')
+          await manager.query('DELETE FROM memory_states WHERE "user"=$1', [
+            user,
+          ]);
         await manager.query(
           `DELETE FROM ${tables[kind]} WHERE "user"=$1${kind === 'wrong' ? " AND folder='wrong'" : ''}`,
           [user],

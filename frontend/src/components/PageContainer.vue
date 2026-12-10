@@ -6,11 +6,19 @@ import { useCardStore } from '@/stores/card'
 import { useUserStore } from '@/stores/user'
 import ContainerPanel from '@/components/ContainerPanel.vue'
 import PageViewContainer from '@/components/PageViewContainer.vue'
+import { preloadStudyPage } from '@/router'
+import { pendingRoute, routeLoadError } from '@/services/route-loading'
 
 const cardStore = useCardStore()
 const userStore = useUserStore()
 
 const route = useRoute()
+function preloadTab(event: Event) {
+  const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+    'a[href]',
+  )
+  if (link) preloadStudyPage(new URL(link.href).pathname)
+}
 const sidebarHidden = ref(
   localStorage.getItem('study_sidebar_hidden') === 'true',
 )
@@ -117,12 +125,23 @@ onBeforeUnmount(() => {
       >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
     >
     <div class="page-container-main">
-      <div class="page-container-main-tools">
+      <div
+        class="page-container-main-tools"
+        @pointerover="preloadTab"
+        @focusin="preloadTab"
+        @pointerdown="preloadTab"
+      >
         <router-link
           to="/"
           class="page-container-main-tools__button"
           :active-class="'active'"
           >引导</router-link
+        >
+        <router-link
+          to="/memory"
+          class="page-container-main-tools__button"
+          :active-class="'active'"
+          >记忆</router-link
         >
         <router-link
           to="/practice"
@@ -135,7 +154,7 @@ onBeforeUnmount(() => {
           class="page-container-main-tools__button"
           :class="{ active: isViewActive }"
           :active-class="'active'"
-          >看题</router-link
+          >背题</router-link
         >
         <router-link
           to="/recitation"
@@ -200,11 +219,25 @@ onBeforeUnmount(() => {
           >关于</router-link
         >
       </div>
-      <div class="page-container-main-wrapper">
+      <div class="page-container-main-wrapper" :aria-busy="!!pendingRoute">
+        <div v-if="pendingRoute" class="route-loading-status" role="status">
+          正在切换页面…
+        </div>
+        <div
+          v-else-if="routeLoadError"
+          class="route-loading-status"
+          role="alert"
+        >
+          {{ routeLoadError }}
+        </div>
         <router-view v-slot="{ Component }">
           <transition name="route" mode="out-in" appear>
             <keep-alive :include="['SearchView', 'TestView', 'StarView']">
-              <component :is="Component" :key="route.fullPath" />
+              <component
+                :is="Component"
+                :key="route.fullPath"
+                :class="{ 'route-pending': !!pendingRoute }"
+              />
             </keep-alive>
           </transition>
         </router-view>
@@ -248,6 +281,20 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
+.route-loading-status {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  padding: 8px 16px;
+  background: var(--color-surface-1);
+  color: var(--color-base--subtle);
+  border-bottom: 1px solid var(--border-color-base);
+  font-size: 13px;
+  pointer-events: none;
+}
+.route-pending {
+  opacity: 0.65;
+}
 .route-enter-active,
 .route-leave-active {
   transition:

@@ -18,6 +18,7 @@ declare module 'vue' {
     FontSettings: typeof import('./src/components/settings/FontSettings.vue')['default']
     FontSizeControl: typeof import('./src/components/question/FontSizeControl.vue')['default']
     LoginCard: typeof import('./src/components/common/LoginCard.vue')['default']
+    MemorySession: typeof import('./src/components/question/MemorySession.vue')['default']
     NotifyContainer: typeof import('./src/components/common/NotifyContainer.vue')['default']
     PageContainer: typeof import('./src/components/PageContainer.vue')['default']
     PageFooter: typeof import('./src/components/PageFooter.vue')['default']
@@ -27,6 +28,7 @@ declare module 'vue' {
     PwaStatus: typeof import('./src/components/common/PwaStatus.vue')['default']
     QuestionExplanation: typeof import('./src/components/question/QuestionExplanation.vue')['default']
     QuestionNavigation: typeof import('./src/components/question/QuestionNavigation.vue')['default']
+    QuestionPageLoading: typeof import('./src/components/question/QuestionPageLoading.vue')['default']
     QuestionRender: typeof import('./src/components/question/QuestionRender.vue')['default']
     QuestionSearch: typeof import('./src/components/question/QuestionSearch.vue')['default']
     QuestionTags: typeof import('./src/components/question/QuestionTags.vue')['default']
@@ -37,6 +39,7 @@ declare module 'vue' {
     StudyStatistics: typeof import('./src/components/statistics/StudyStatistics.vue')['default']
     StudyWorkspace: typeof import('./src/components/question/StudyWorkspace.vue')['default']
     UAlert: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Alert.vue')['default']
+    UBadge: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Badge.vue')['default']
     UButton: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
     UCheckbox: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Checkbox.vue')['default']
     UFormField: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/FormField.vue')['default']
@@ -51,6 +54,7 @@ declare module 'vue' {
     UTable: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Table.vue')['default']
     UTextarea: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Textarea.vue')['default']
     WrittenAnswer: typeof import('./src/components/question/WrittenAnswer.vue')['default']
+    WrongQuestionSources: typeof import('./src/components/question/WrongQuestionSources.vue')['default']
   }
 }
 
@@ -62,6 +66,7 @@ declare global {
   const FontSettings: typeof import('./src/components/settings/FontSettings.vue')['default']
   const FontSizeControl: typeof import('./src/components/question/FontSizeControl.vue')['default']
   const LoginCard: typeof import('./src/components/common/LoginCard.vue')['default']
+  const MemorySession: typeof import('./src/components/question/MemorySession.vue')['default']
   const NotifyContainer: typeof import('./src/components/common/NotifyContainer.vue')['default']
   const PageContainer: typeof import('./src/components/PageContainer.vue')['default']
   const PageFooter: typeof import('./src/components/PageFooter.vue')['default']
@@ -71,6 +76,7 @@ declare global {
   const PwaStatus: typeof import('./src/components/common/PwaStatus.vue')['default']
   const QuestionExplanation: typeof import('./src/components/question/QuestionExplanation.vue')['default']
   const QuestionNavigation: typeof import('./src/components/question/QuestionNavigation.vue')['default']
+  const QuestionPageLoading: typeof import('./src/components/question/QuestionPageLoading.vue')['default']
   const QuestionRender: typeof import('./src/components/question/QuestionRender.vue')['default']
   const QuestionSearch: typeof import('./src/components/question/QuestionSearch.vue')['default']
   const QuestionTags: typeof import('./src/components/question/QuestionTags.vue')['default']
@@ -81,6 +87,7 @@ declare global {
   const StudyStatistics: typeof import('./src/components/statistics/StudyStatistics.vue')['default']
   const StudyWorkspace: typeof import('./src/components/question/StudyWorkspace.vue')['default']
   const UAlert: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Alert.vue')['default']
+  const UBadge: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Badge.vue')['default']
   const UButton: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
   const UCheckbox: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Checkbox.vue')['default']
   const UFormField: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/FormField.vue')['default']
@@ -95,4 +102,5 @@ declare global {
   const UTable: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Table.vue')['default']
   const UTextarea: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Textarea.vue')['default']
   const WrittenAnswer: typeof import('./src/components/question/WrittenAnswer.vue')['default']
+  const WrongQuestionSources: typeof import('./src/components/question/WrongQuestionSources.vue')['default']
 }

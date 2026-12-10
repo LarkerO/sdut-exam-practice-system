@@ -6,6 +6,7 @@ export const studyRecordKinds = [
   'wrong',
   'attempts',
   'annotations',
+  'memory',
 ] as const;
 export type StudyRecordKind = (typeof studyRecordKinds)[number];
 export interface StudyRecordReset {

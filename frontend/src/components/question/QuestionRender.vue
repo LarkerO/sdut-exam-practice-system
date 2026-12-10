@@ -11,6 +11,7 @@ import {
   type QuestionPageRequest,
 } from '@/services/wrong-question-page'
 import FontSizeControl from './FontSizeControl.vue'
+import WrongQuestionSources from './WrongQuestionSources.vue'
 import QuestionNavigation from './QuestionNavigation.vue'
 import type { ReadingSession } from '@/services/reading-session'
 import { studyRecordVersion } from '@/services/study-changes'
@@ -827,6 +828,10 @@ onBeforeUnmount(() => {
         >
           {{ currentQuestion.category }}
         </p>
+        <WrongQuestionSources
+          v-if="wrongOnly && currentQuestion"
+          :pid="currentQuestion.pid"
+        />
         <div class="question-content" v-html="currentQuestion?.content"></div>
         <WrittenAnswer
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"

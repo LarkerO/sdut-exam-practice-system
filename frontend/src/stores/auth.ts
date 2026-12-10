@@ -143,6 +143,21 @@ export const useAuthStore = defineStore('auth', {
       this.isLoading = true
       initializing = (async () => {
         try {
+          // Restore the known local account before network validation. A network
+          // failure must not move an offline learner into the guest partition.
+          const owner = studyScope()
+          if (
+            owner !== 'guest' &&
+            (this.readToken() || this.readRefreshToken())
+          ) {
+            const user = useUserStore()
+            if (user.profile.uuid !== owner) user.resetProfile()
+            user.profile.uuid = owner
+            user.login.isLogged = true
+            user.setting = this.readUserSetting() || user.defaultSettings()
+          }
+          if (!this.readToken() && this.readRefreshToken())
+            await this.refreshTokenAndRetry()
           if (this.readToken()) {
             await this.getUserProfile()
             try {
@@ -161,8 +176,11 @@ export const useAuthStore = defineStore('auth', {
               })
           } else {
             localStorage.removeItem('study_user')
+            useUserStore().login.isLogged = false
+            useUserStore().resetProfile()
             useUserStore().setting =
               this.readUserSetting() || useUserStore().defaultSettings()
+            if (owner !== 'guest') recordsChanged()
           }
         } finally {
           try {

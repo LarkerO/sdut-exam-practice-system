@@ -7,10 +7,17 @@ import { Question } from '../database/entities/question.entity';
 import { LearningController } from './learning.controller';
 import { LearningService } from './learning.service';
 import { LearningListener } from './learning.listener';
+import { MemoryController } from './memory.controller';
+import { MemoryService } from './memory.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([PracticeAttempt, Question]), TokenModule],
-  controllers: [LearningController],
-  providers: [LearningService, LearningListener, AnnotationsService],
+  controllers: [LearningController, MemoryController],
+  providers: [
+    LearningService,
+    LearningListener,
+    AnnotationsService,
+    MemoryService,
+  ],
 })
 export class LearningModule {}

@@ -13,6 +13,13 @@ export interface PracticeRecordedEvent {
   pid: string;
   correct: boolean;
 }
+export interface MemoryRecordedEvent {
+  userUuid: string;
+  attemptId: string;
+  pid: string;
+  correct: boolean;
+  kind: 'attempt' | 'correction';
+}
 export interface AccountAuthenticatedEvent {
   userUuid: string;
   created: boolean;
@@ -22,6 +29,7 @@ export interface RecitationAnnotatedEvent {
   annotationId: string;
 }
 interface ApplicationEvents {
+  'memory.recorded': MemoryRecordedEvent;
   'study.records-cleared': StudyRecordsClearedEvent;
   'recitation.annotated': RecitationAnnotatedEvent;
   'practice.recorded': PracticeRecordedEvent;

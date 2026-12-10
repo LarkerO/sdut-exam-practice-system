@@ -1,5 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { pendingRoute, routeLoadError } from '@/services/route-loading'
+
+const studyPages = {
+  '/memory': () => import('../views/MemoryView.vue'),
+  '/practice': () => import('../views/PracticeView.vue'),
+  '/view': () => import('../views/AllQuestionsView.vue'),
+}
+export function preloadStudyPage(path: string) {
+  const loader = studyPages[path as keyof typeof studyPages]
+  if (loader) void loader().catch(() => {})
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -10,19 +21,24 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/memory',
+      name: 'memory',
+      component: studyPages['/memory'],
+    },
+    {
       path: '/practice',
       name: 'practice',
-      component: () => import('../views/PracticeView.vue'),
+      component: studyPages['/practice'],
     },
     {
       path: '/view',
       name: 'view',
-      component: () => import('../views/AllQuestionsView.vue'),
+      component: studyPages['/view'],
     },
     {
       path: '/view/:pid',
       name: 'viewQuestion',
-      component: () => import('../views/AllQuestionsView.vue'),
+      component: studyPages['/view'],
       props: true,
     },
     {
@@ -100,6 +116,20 @@ const router = createRouter({
       component: () => import('../views/NotFoundView.vue'),
     },
   ],
+})
+
+router.beforeEach((to) => {
+  routeLoadError.value = ''
+  pendingRoute.value = to.fullPath
+})
+router.afterEach((to) => {
+  if (pendingRoute.value === to.fullPath) pendingRoute.value = null
+})
+router.onError((_error, to) => {
+  if (pendingRoute.value !== to.fullPath) return
+  pendingRoute.value = null
+  routeLoadError.value =
+    '页面加载失败，请检查网络后重试；若刚更新版本，请刷新页面。'
 })
 
 export default router

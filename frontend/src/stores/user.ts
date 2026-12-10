@@ -10,6 +10,7 @@ import {
   type RecordResets,
 } from '@/services/record-maintenance'
 import { syncAnnotations } from '@/services/annotations'
+import { syncMemory } from '@/services/memory'
 import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
 import { getUserProgress, type ProgressData } from '@/idb/user_progress.db'
@@ -209,6 +210,7 @@ export const useUserStore = defineStore('user', {
             syncRecords('star', owner),
             syncAttempts(),
             syncAnnotations(),
+            syncMemory(),
           ])
           if (owner !== studyScope()) return
           await this.updateProgressCount()
