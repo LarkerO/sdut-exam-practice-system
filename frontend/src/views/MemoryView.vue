@@ -16,6 +16,7 @@ import {
 } from '@/services/memory'
 import { studyScope } from '@/idb/idb'
 import { studyRecordVersion } from '@/services/study-changes'
+import StudySubjectPicker from '@/components/question/StudySubjectPicker.vue'
 import MemorySession from '@/components/question/MemorySession.vue'
 
 const questions = useQuestionStore()
@@ -34,12 +35,20 @@ const groups = computed(() => [
   {
     title: '通识课',
     course: 1,
-    lessons: questions.questionInfo.cultural_lesson,
+    lessons: questions.questionInfo.cultural_lesson.map((lesson) => ({
+      ...lesson,
+      count: scope(1, lesson.subject).length,
+      disabled: !scope(1, lesson.subject).length,
+    })),
   },
   {
     title: '专业课',
     course: 2,
-    lessons: questions.questionInfo.profession_lesson,
+    lessons: questions.questionInfo.profession_lesson.map((lesson) => ({
+      ...lesson,
+      count: scope(2, lesson.subject).length,
+      disabled: !scope(2, lesson.subject).length,
+    })),
   },
 ])
 const subjectCatalog = computed(() => {
@@ -147,85 +156,57 @@ onBeforeUnmount(() => {
       @back="active = false"
     />
     <div v-else class="flex h-full min-h-0 flex-col text-(--color-base)">
-      <div class="min-h-0 flex-1 space-y-7 overflow-y-auto p-5 sm:p-8">
-        <div>
-          <h1 class="mb-2 text-2xl font-semibold">选择科目</h1>
-          <p class="text-sm leading-6 text-(--color-base--subtle)">
-            记忆 ·
-            到期复习优先，每完成五道复习穿插一道新题。仅支持单选、多选和判断题，进度与刷题独立。
-          </p>
-        </div>
-        <p v-if="loading" role="status">正在加载科目…</p>
-        <div v-if="error" role="alert">
+      <StudySubjectPicker
+        :groups="groups"
+        :selected="selected"
+        :loading="loading || questions.isGetQuestionInfo"
+        :disabled="loading || !!error"
+        description="记忆 · 到期复习优先，每完成五道复习穿插一道新题。仅支持单选、多选和判断题，进度与刷题独立。"
+        count-label="道选择题"
+        @select="select"
+      >
+        <div v-if="error" role="alert" class="mb-4">
           <p class="mb-3 text-error">{{ error }}</p>
           <UButton color="neutral" variant="outline" @click="load"
             >重试</UButton
           >
         </div>
-        <section v-for="group in groups" :key="group.course" class="space-y-3">
-          <h2 class="font-semibold">{{ group.title }}</h2>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-            <button
-              v-for="lesson in group.lessons"
-              :key="lesson.subject"
-              type="button"
-              class="space-y-2 rounded-[10px] border bg-(--color-surface-1) p-4 text-left transition-colors disabled:opacity-50"
-              :class="
-                selected?.course === group.course &&
-                selected?.subject === lesson.subject
-                  ? 'border-(--color-primary) ring-1 ring-(--color-primary)'
-                  : 'border-(--border-color-base)'
-              "
-              :aria-pressed="
-                selected?.course === group.course &&
-                selected?.subject === lesson.subject
-              "
-              :disabled="
-                loading ||
-                !!error ||
-                !scope(group.course, lesson.subject).length
-              "
-              @click="select(group.course, lesson.subject)"
-            >
-              <UIcon
-                name="i-lucide-book-open"
-                class="size-5 text-(--color-primary)"
-              />
-              <span class="block font-medium">{{ lesson.name }}</span>
-              <span class="block text-xs text-(--color-base--subtle)">{{
-                scope(group.course, lesson.subject).length
-                  ? `${scope(group.course, lesson.subject).length} 道选择题`
-                  : '暂无适用题目'
-              }}</span>
-            </button>
-          </div>
-        </section>
-        <section
-          v-if="selected"
-          class="space-y-4 border-t border-(--border-color-base) pt-5"
-        >
-          <h2 class="font-semibold">
+      </StudySubjectPicker>
+      <section
+        v-if="selected"
+        class="shrink-0 border-t border-(--border-color-base) bg-(--color-surface-1) p-4 shadow-(--box-shadow-diverge) sm:px-6"
+      >
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <h2 class="min-w-0 font-semibold">
             {{
               questions.renderQuestionSubject(selected.course, selected.subject)
             }}
           </h2>
-          <USelect
-            v-model="type"
-            :items="types"
-            aria-label="记忆题型"
-            class="w-48"
-          />
-          <p class="text-sm text-(--color-base--subtle)">
-            新题 {{ summary.fresh }} · 到期复习 {{ summary.due }} · 记忆错题
-            {{ summary.wrong }}
-          </p>
-          <UButton
-            :disabled="loading || !!error || !filtered.length"
-            @click="active = true"
-            >开始记忆</UButton
-          >
-        </section>
-      </div>
+          <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+            <USelect
+              v-model="type"
+              size="sm"
+              :items="types"
+              aria-label="记忆题型"
+              class="h-8 shrink-0"
+            />
+            <UButton
+              icon="i-lucide-book-open"
+              color="primary"
+              variant="solid"
+              size="sm"
+              class="h-8 shrink-0"
+              :disabled="loading || !!error || !filtered.length"
+              @click="active = true"
+              >开始记忆</UButton
+            >
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-(--color-base--subtle)">
+          新题 {{ summary.fresh }} · 到期复习 {{ summary.due }} · 记忆错题
+          {{ summary.wrong }}
+        </p>
+      </section>
     </div>
   </div>
 </template>

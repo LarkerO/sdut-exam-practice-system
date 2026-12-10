@@ -14,7 +14,6 @@ import {
   preparingReload,
   databaseReloadRequired,
 } from '@/services/local-writes'
-import { studyFontSize } from '@/services/appearance'
 import { createEventId } from '@/utils/uuid'
 import { memoryWriteVersion } from '@/services/record-maintenance'
 import { useUserStore } from '@/stores/user'
@@ -29,6 +28,7 @@ import {
   type MemoryAttempt,
   type MemoryState,
 } from '@/services/memory'
+import QuestionOptions from './QuestionOptions.vue'
 import FontSizeControl from './FontSizeControl.vue'
 import QuestionExplanation from './QuestionExplanation.vue'
 
@@ -85,6 +85,9 @@ const nextReview = computed(() => {
 })
 const currentState = computed(() =>
   states.value.find((state) => state.pid === current.value?.pid),
+)
+const displayOptions = computed(() =>
+  options.value.map((option, index) => ({ ...option, xx: label(index) })),
 )
 const answerLabels = computed(() =>
   options.value
@@ -264,84 +267,54 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col text-(--color-base)">
-    <header
-      class="flex shrink-0 flex-wrap items-center gap-3 border-b border-(--border-color-base) p-3 sm:px-6"
-    >
+  <div class="question-render-wrapper">
+    <header class="question-render-info">
       <UButton
         icon="i-lucide-arrow-left"
         color="neutral"
         variant="ghost"
+        size="md"
+        class="size-9 justify-center p-1.5"
+        :ui="{ leadingIcon: 'size-6' }"
+        aria-label="返回选择科目"
+        title="返回选择科目"
         :disabled="busy"
         @click="emit('back')"
-        >选科</UButton
+      />
+      <span class="text-sm"
+        >{{ questions.renderQuestionSubject(course, subject) }} · 记忆</span
       >
-      <h1 class="font-semibold">
-        {{ questions.renderQuestionSubject(course, subject) }} · 记忆
-      </h1>
-      <FontSizeControl class="ml-auto" />
+      <div class="question-render-info__id">{{ current?.pid }}</div>
     </header>
-    <div class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-7">
-      <div class="mx-auto max-w-3xl space-y-5">
-        <div
-          class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-(--color-base--subtle)"
-        >
-          <span>新题 {{ queue.fresh }}</span
-          ><span>到期复习 {{ queue.due }}</span>
-          <span>记忆错题 {{ queue.wrong }}</span
-          ><span>本轮作答 {{ completed }}</span>
-        </div>
-        <p v-if="error" role="alert" class="text-sm text-error">{{ error }}</p>
-        <p v-if="invalid" role="alert">
+    <div class="question-render-questions">
+      <div class="question-render-question">
+        <p v-if="error" role="alert" class="mb-3 text-sm text-error">
+          {{ error }}
+        </p>
+        <p v-if="invalid" role="alert" class="mb-3">
           应用或账号已更新，请刷新页面后继续。本机记录已保留。
         </p>
         <p v-if="busy && !current" role="status">正在安排题目…</p>
-        <article
-          v-else-if="current"
-          :style="{ fontSize: studyFontSize + 'px' }"
-          class="space-y-5"
-        >
-          <div
-            class="flex flex-wrap items-center gap-2 text-sm text-(--color-base--subtle)"
-          >
-            <UBadge color="neutral" variant="soft">{{
-              questions.renderQuestionType(current.type)
-            }}</UBadge>
-            <span>{{ current.pid }}</span>
-            <span>{{ expectedState === undefined ? '新题' : '复习题' }}</span>
+        <template v-else-if="current">
+          <div class="question-type">
+            {{ questions.renderQuestionType(current.type) }}
           </div>
-          <div
-            class="leading-8 break-words [&_img]:max-w-full"
-            v-html="current.content"
+          <p class="mb-2 text-sm text-(--color-base--subtle)">
+            {{ expectedState === undefined ? '新题' : '复习题' }}
+          </p>
+          <div class="question-content" v-html="current.content" />
+          <QuestionOptions
+            :options="displayOptions"
+            :type="current.type"
+            :choice="choice"
+            :answer="current.answer"
+            :show-answer="phase !== 'answering'"
+            :disabled="busy || invalid || phase === 'correct'"
+            @choose="choose"
           />
-          <div class="space-y-3" role="group" aria-label="答案选项">
-            <button
-              v-for="(option, index) in options"
-              :key="option.id"
-              type="button"
-              class="flex w-full items-start gap-3 rounded-[10px] border p-4 text-left leading-7 transition-colors disabled:cursor-default"
-              :class="
-                phase !== 'answering' &&
-                current.answer.includes(String(option.id))
-                  ? 'border-success bg-success/10'
-                  : choice.includes(String(option.id))
-                    ? 'border-(--color-primary) bg-(--color-surface-2)'
-                    : 'border-(--border-color-base) bg-(--color-surface-1)'
-              "
-              :aria-pressed="choice.includes(String(option.id))"
-              :disabled="busy || invalid || phase === 'correct'"
-              @click="choose(option.id)"
-            >
-              <span class="shrink-0 font-medium">{{ label(index) }}</span>
-              <span
-                class="min-w-0 break-words [&_img]:max-w-full"
-                v-html="option.txt"
-              />
-            </button>
-          </div>
           <div
             v-if="phase !== 'answering'"
-            class="space-y-2"
+            class="mt-4 space-y-2"
             aria-live="polite"
           >
             <p
@@ -371,41 +344,7 @@ onBeforeUnmount(() => {
             </p>
             <QuestionExplanation :question="current" />
           </div>
-          <div class="flex flex-wrap gap-3 pb-5">
-            <UButton
-              v-if="phase === 'correct'"
-              :disabled="busy || invalid"
-              @click="next"
-              >下一题</UButton
-            >
-            <template v-else>
-              <UButton
-                :loading="busy"
-                :disabled="!choice.length || invalid"
-                @click="submit()"
-                >{{
-                  phase === 'wrong' ? '确认纠正，继续' : '提交答案'
-                }}</UButton
-              >
-              <UButton
-                v-if="phase === 'answering'"
-                color="neutral"
-                variant="outline"
-                :disabled="busy || invalid"
-                @click="submit(true)"
-                >不知道</UButton
-              >
-            </template>
-            <UButton
-              v-if="error"
-              color="neutral"
-              variant="outline"
-              :disabled="busy || invalid"
-              @click="next"
-              >重新取题</UButton
-            >
-          </div>
-        </article>
+        </template>
         <div v-else-if="!busy" class="space-y-4 py-10">
           <h2 class="text-xl font-semibold">
             {{ error ? '暂时无法继续' : '本轮记忆任务已完成' }}
@@ -427,5 +366,62 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <div class="question-render-tools">
+      <div v-if="current" class="question-answer">
+        <div class="ml-auto flex flex-wrap justify-end gap-2">
+          <UButton
+            v-if="phase === 'correct'"
+            icon="i-lucide-fast-forward"
+            color="primary"
+            variant="solid"
+            class="question-answer-action"
+            :disabled="busy || invalid"
+            @click="next"
+            >下一题</UButton
+          >
+          <template v-else>
+            <UButton
+              :loading="busy"
+              icon="i-lucide-list-check"
+              color="primary"
+              variant="solid"
+              class="question-answer-action"
+              :disabled="busy || !choice.length || invalid"
+              @click="submit()"
+              >{{ phase === 'wrong' ? '确认纠正，继续' : '检查' }}</UButton
+            >
+            <UButton
+              v-if="phase === 'answering'"
+              color="neutral"
+              variant="outline"
+              :disabled="busy || invalid"
+              @click="submit(true)"
+              >不知道</UButton
+            >
+          </template>
+          <UButton
+            v-if="error"
+            color="neutral"
+            variant="outline"
+            :disabled="busy || invalid"
+            @click="next"
+            >重新取题</UButton
+          >
+        </div>
+      </div>
+      <div class="question-render-tools__buttons">
+        <FontSizeControl />
+      </div>
+      <div
+        class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-(--color-base--subtle)"
+      >
+        <span>新题 {{ queue.fresh }}</span
+        ><span>到期复习 {{ queue.due }}</span>
+        <span>记忆错题 {{ queue.wrong }}</span
+        ><span>本轮作答 {{ completed }}</span>
+      </div>
+    </div>
   </div>
 </template>
+
+<style lang="scss" scoped src="@/assets/styles/question_practice.scss"></style>
