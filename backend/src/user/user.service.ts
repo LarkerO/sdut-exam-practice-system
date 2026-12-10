@@ -5,6 +5,7 @@ import { User } from '../database/entities/user.entity';
 import { UserSetting } from '../database/entities/user_setting.entity';
 import { OidcIdentity } from '../auth/oidc.service';
 import { EventBus } from '../common/events';
+import { lockStudyRecords, studyRecordKinds } from '../common/study-revision';
 import { isRegistrationEnabled } from '../config/config';
 
 @Injectable()
@@ -91,20 +92,41 @@ export class UserService {
     return this.users.save(user);
   }
   async deleteUser(uuid: string) {
-    return this.users.manager.transaction(async (manager) => {
+    const result = await this.users.manager.transaction(async (manager) => {
+      await lockStudyRecords(manager, uuid);
+      // Token issuance locks the account row too. Wait for it before removing
+      // sessions so an in-flight login cannot leave a new orphaned session.
+      await manager.findOne(User, {
+        where: { uuid },
+        lock: { mode: 'pessimistic_write' },
+      });
+      const pids: { pid: string }[] = await manager.query(
+        'SELECT DISTINCT pid FROM practice_attempts WHERE "user"=$1',
+        [uuid],
+      );
       for (const table of [
         'tokens',
         'user_settings',
         'done_questions',
         'star_questions',
         'practice_attempts',
+        'recitation_annotations',
+        'memory_attempts',
+        'memory_states',
         'study_record_resets',
       ])
         await manager.query('DELETE FROM "' + table + '" WHERE "user" = $1', [
           uuid,
         ]);
-      return (await manager.delete(User, { uuid })).affected > 0;
+      const deleted = (await manager.delete(User, { uuid })).affected > 0;
+      return { deleted, pids: pids.map((item) => item.pid) };
     });
+    await this.events.publish('study.records-cleared', {
+      userUuid: uuid,
+      kinds: [...studyRecordKinds],
+      pids: result.pids,
+    });
+    return result.deleted;
   }
   async userSettingTemplate(uuid: string) {
     const user = await this.findUserByUuid(uuid);

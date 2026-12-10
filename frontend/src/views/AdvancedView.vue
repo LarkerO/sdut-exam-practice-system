@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import RecordCleanup from '@/components/settings/RecordCleanup.vue'
+import ConsentSettings from '@/components/privacy/ConsentSettings.vue'
 import FontSettings from '@/components/settings/FontSettings.vue'
 import PwaSettings from '@/components/settings/PwaSettings.vue'
 import { studyScope } from '@/idb/idb'
@@ -135,6 +136,7 @@ const saveNick = async () => {
     <div class="page-advanced-basic">
       <PwaSettings />
       <FontSettings />
+      <ConsentSettings />
       <RecordCleanup />
       <div
         class="page-advanced-basic__mainsubject"

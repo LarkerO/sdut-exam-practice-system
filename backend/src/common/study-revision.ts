@@ -1,4 +1,5 @@
-import { ConflictException } from '@nestjs/common';
+import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { User } from '../database/entities/user.entity';
 import { EntityManager } from 'typeorm';
 
 export const studyRecordKinds = [
@@ -26,6 +27,8 @@ export async function assertStudyRevision(
   kind: StudyRecordKind,
   revision?: string,
 ) {
+  if (!(await manager.existsBy(User, { uuid: user })))
+    throw new UnauthorizedException('平台账号已删除，请重新登录');
   const rows: { revision: string }[] = await manager.query(
     'SELECT revision FROM study_record_resets WHERE "user"=$1 AND kind=$2',
     [user, kind],

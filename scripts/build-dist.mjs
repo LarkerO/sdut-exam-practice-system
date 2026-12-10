@@ -1,13 +1,19 @@
 import { existsSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { spawnSync } from 'node:child_process'
+import { spawnSync, execFileSync } from 'node:child_process'
 
 const rootDir = resolve(import.meta.dirname, '..')
 const outputDir = resolve(rootDir, 'dist')
 const temporaryOutputDir = resolve(rootDir, '.dist-tmp')
+const commitId = execFileSync('git', ['rev-parse', 'HEAD'], {
+  cwd: rootDir,
+  encoding: 'utf8',
+}).trim()
 const dockerArgs = [
   'buildx',
   'build',
+  '--build-arg',
+  `APP_COMMIT_ID=${commitId}`,
   '--platform',
   'linux/amd64',
   '--build-arg',

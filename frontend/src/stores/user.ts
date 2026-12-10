@@ -126,6 +126,38 @@ export const useUserStore = defineStore('user', {
     syncVersion: 0,
   }),
   actions: {
+    async withdrawConsent() {
+      const owner = await this.prepareRecordClear()
+      await withBrowserLock('study-sync:' + owner, async () => {
+        if (owner !== studyScope()) throw new Error('账号已切换')
+        // Clear locally first: a storage failure must not strand deleted cloud
+        // data behind an invalid session with no way to retry the local cleanup.
+        await discardLocalRecords(
+          [...cloudRecordKinds, 'reading', 'cache'],
+          owner,
+        )
+        if (owner !== 'guest') {
+          await post(
+            '/user/consent/withdraw',
+            {},
+            {
+              headers: { 'X-Study-User': owner },
+            },
+          )
+        }
+        const db = await dbPromise
+        await db.delete('study_sync', owner)
+        for (const key of Object.keys(localStorage)) {
+          if (
+            key.endsWith(':' + owner) ||
+            key.startsWith(`reading_session_v1:${owner}:`)
+          )
+            localStorage.removeItem(key)
+        }
+        useAuthStore().clearSession()
+      })
+      await this.updateProgressCount()
+    },
     async prepareRecordClear() {
       const owner = studyScope()
       localStorage.setItem('study_sync_paused:' + owner, 'true')

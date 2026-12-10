@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const commitId = __APP_COMMIT_ID__
+</script>
+
 <template>
   <div class="page-container-slide page-about">
     <div class="page-container-title">关于</div>
@@ -12,6 +16,16 @@
         >
           <img src="../assets/images/logo/GitHub_logo.svg" />
         </a>
+        <a
+          v-if="commitId !== 'unknown'"
+          class="page-about-github__commit"
+          :href="`https://github.com/LarkerO/sdut-exam-practice-system/commit/${commitId}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          :title="commitId"
+          >{{ commitId.slice(0, 7) }}</a
+        >
+        <span v-else class="page-about-github__commit">版本未知</span>
       </div>
     </div>
     <div class="page-about-content">
@@ -270,7 +284,14 @@
       font-size: 14px;
     }
 
+    .page-about-github__commit {
+      color: var(--color-base--subtle);
+      font-size: 12px;
+      font-family: monospace;
+      text-decoration: none;
+    }
     .page-about-github__links {
+      align-items: center;
       display: flex;
       justify-content: center;
       gap: 0.5rem;

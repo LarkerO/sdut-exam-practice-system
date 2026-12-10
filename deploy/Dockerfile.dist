@@ -16,6 +16,8 @@ COPY frontend/package.json frontend/package.json
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+ARG APP_COMMIT_ID
+ENV APP_COMMIT_ID=${APP_COMMIT_ID}
 RUN pnpm build
 RUN pnpm --filter fjcpc-teps-backend --prod --legacy deploy /artifact/server
 RUN cp -a backend/dist /artifact/server/dist

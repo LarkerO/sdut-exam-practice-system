@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, watch } from 'vue'
 import UApp from '@nuxt/ui/components/App.vue'
 import PageHeader from './components/PageHeader.vue'
 import PageContainer from './components/PageContainer.vue'
-import PageFooter from './components/PageFooter.vue'
+import PrivacyNotices from './components/privacy/PrivacyNotices.vue'
 import NotifyContainer from './components/common/NotifyContainer.vue'
 import PwaStatus from './components/common/PwaStatus.vue'
 import { startPwa } from '@/services/pwa'
@@ -52,10 +52,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <UApp>
+  <UApp :toaster="{ position: 'top-right' }">
     <PageHeader />
     <PageContainer />
-    <PageFooter />
+    <PrivacyNotices />
     <NotifyContainer />
     <PwaStatus />
   </UApp>

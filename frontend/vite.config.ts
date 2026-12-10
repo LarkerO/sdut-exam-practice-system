@@ -1,6 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
 import { createRequire } from 'node:module'
 import process from 'node:process'
+import { execFileSync } from 'node:child_process'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -26,8 +27,22 @@ const ensureNodeProcess = () => {
 
 ensureNodeProcess()
 
+function readCommitId() {
+  const supplied = process.env.APP_COMMIT_ID
+  if (supplied && /^[0-9a-f]{7,40}$/i.test(supplied)) return supplied
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: fileURLToPath(new URL('..', import.meta.url)),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  } catch {
+    return 'unknown'
+  }
+}
 export default defineConfig({
   define: {
+    __APP_COMMIT_ID__: JSON.stringify(readCommitId()),
     __APP_BUILD_ID__: JSON.stringify(
       process.env.APP_BUILD_ID || new Date().toISOString(),
     ),

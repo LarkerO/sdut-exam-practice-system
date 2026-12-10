@@ -5,6 +5,7 @@ import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { useCardStore } from '@/stores/card'
 import { useUserStore } from '@/stores/user'
 import ContainerPanel from '@/components/ContainerPanel.vue'
+import PageFooter from '@/components/PageFooter.vue'
 import PageViewContainer from '@/components/PageViewContainer.vue'
 import { preloadStudyPage } from '@/router'
 import { pendingRoute, routeLoadError } from '@/services/route-loading'
@@ -35,6 +36,7 @@ const navigationTabs = computed(() =>
       ? [{ path: '/admin', label: '管理', focus: false }]
       : []),
     { path: '/about', label: '关于', focus: false },
+    { path: '/privacy', label: '用户协议与隐私政策', focus: false },
   ].filter((tab) => !cardStore.questionFocusMode || tab.focus),
 )
 
@@ -215,19 +217,6 @@ onBeforeUnmount(() => {
     :style="{ '--viewport-height': viewportHeight + 'px' }"
   >
     <div class="page-sidebar"><ContainerPanel /></div>
-    <UButton
-      class="sidebar-toggle"
-      color="neutral"
-      variant="soft"
-      size="xs"
-      :icon="
-        sidebarHidden ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'
-      "
-      :aria-label="sidebarHidden ? '显示题数和登录面板' : '隐藏题数和登录面板'"
-      :aria-expanded="!sidebarHidden"
-      @click="toggleSidebar"
-      >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
-    >
     <div class="page-container-main">
       <TransitionGroup
         name="focus-tab"
@@ -245,6 +234,7 @@ onBeforeUnmount(() => {
           :to="tab.path"
           class="page-container-main-tools__button"
           :class="{
+            'privacy-tab': tab.path === '/privacy',
             active:
               tab.path === '/view'
                 ? isViewActive
@@ -278,6 +268,25 @@ onBeforeUnmount(() => {
         </router-view>
         <PageViewContainer />
       </div>
+      <PageFooter>
+        <UButton
+          class="sidebar-toggle"
+          color="neutral"
+          variant="soft"
+          size="xs"
+          :icon="
+            sidebarHidden
+              ? 'i-lucide-panel-left-open'
+              : 'i-lucide-panel-left-close'
+          "
+          :aria-label="
+            sidebarHidden ? '显示题数和登录面板' : '隐藏题数和登录面板'
+          "
+          :aria-expanded="!sidebarHidden"
+          @click="toggleSidebar"
+          >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
+        >
+      </PageFooter>
     </div>
     <div class="page-focus-mode-tools">
       <button
@@ -453,10 +462,9 @@ onBeforeUnmount(() => {
 @use '@/assets/styles/focus_mode.scss' as focus;
 
 .sidebar-toggle {
-  position: absolute;
-  left: 0;
-  bottom: -30px;
-  z-index: 10;
+  min-height: 20px;
+  padding-block: 1px;
+  flex-shrink: 0;
 
   @include screen.media-screen(mobile) {
     display: none;
@@ -475,7 +483,7 @@ onBeforeUnmount(() => {
   min-height: 400px;
   height: var(--container-height);
   width: calc(100% - 16rem);
-  margin: 1.75rem 8rem 1rem;
+  margin: 1.75rem 8rem 6rem;
   position: relative;
   transition:
     width 300ms ease,
@@ -537,11 +545,16 @@ onBeforeUnmount(() => {
       gap: calc(var(--gap-value) * 0.5);
       position: absolute;
       left: 0;
+      right: 0;
+      flex-wrap: wrap;
       bottom: calc(100% + 2px);
 
       .page-container-main-tools__button {
         display: block;
-        max-width: 7rem;
+        &.privacy-tab {
+          margin-left: auto;
+        }
+        max-width: 10rem;
         overflow: hidden;
         color: var(--color-base--subtle);
         font-size: 12px;
@@ -612,7 +625,7 @@ onBeforeUnmount(() => {
     display: flex;
     width: 100%;
     padding: 0 0.75rem;
-    margin: 2.25rem 0 0.75rem;
+    margin: 2.25rem 0 6rem;
 
     .page-sidebar {
       display: contents;
@@ -631,6 +644,13 @@ onBeforeUnmount(() => {
         bottom: calc(100% + 4px);
         padding-bottom: 5px;
         overflow-x: auto;
+        flex-wrap: nowrap;
+        .page-container-main-tools__button {
+          flex-shrink: 0;
+        }
+        .privacy-tab {
+          margin-left: 0;
+        }
       }
     }
   }

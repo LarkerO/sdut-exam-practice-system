@@ -14,6 +14,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AdminTable: typeof import('./src/components/admin/AdminTable.vue')['default']
     AnnotatedText: typeof import('./src/components/question/AnnotatedText.vue')['default']
+    ConsentSettings: typeof import('./src/components/privacy/ConsentSettings.vue')['default']
     ContainerPanel: typeof import('./src/components/ContainerPanel.vue')['default']
     FontSettings: typeof import('./src/components/settings/FontSettings.vue')['default']
     FontSizeControl: typeof import('./src/components/question/FontSizeControl.vue')['default']
@@ -24,6 +25,7 @@ declare module 'vue' {
     PageFooter: typeof import('./src/components/PageFooter.vue')['default']
     PageHeader: typeof import('./src/components/PageHeader.vue')['default']
     PageViewContainer: typeof import('./src/components/PageViewContainer.vue')['default']
+    PrivacyNotices: typeof import('./src/components/privacy/PrivacyNotices.vue')['default']
     PwaSettings: typeof import('./src/components/settings/PwaSettings.vue')['default']
     PwaStatus: typeof import('./src/components/common/PwaStatus.vue')['default']
     QuestionExplanation: typeof import('./src/components/question/QuestionExplanation.vue')['default']
@@ -66,6 +68,7 @@ declare module 'vue' {
 declare global {
   const AdminTable: typeof import('./src/components/admin/AdminTable.vue')['default']
   const AnnotatedText: typeof import('./src/components/question/AnnotatedText.vue')['default']
+  const ConsentSettings: typeof import('./src/components/privacy/ConsentSettings.vue')['default']
   const ContainerPanel: typeof import('./src/components/ContainerPanel.vue')['default']
   const FontSettings: typeof import('./src/components/settings/FontSettings.vue')['default']
   const FontSizeControl: typeof import('./src/components/question/FontSizeControl.vue')['default']
@@ -76,6 +79,7 @@ declare global {
   const PageFooter: typeof import('./src/components/PageFooter.vue')['default']
   const PageHeader: typeof import('./src/components/PageHeader.vue')['default']
   const PageViewContainer: typeof import('./src/components/PageViewContainer.vue')['default']
+  const PrivacyNotices: typeof import('./src/components/privacy/PrivacyNotices.vue')['default']
   const PwaSettings: typeof import('./src/components/settings/PwaSettings.vue')['default']
   const PwaStatus: typeof import('./src/components/common/PwaStatus.vue')['default']
   const QuestionExplanation: typeof import('./src/components/question/QuestionExplanation.vue')['default']

@@ -10,9 +10,15 @@ import { UserSetting } from '../database/entities/user_setting.entity';
 import { DoneQuestion } from '../database/entities/done_question.entity';
 import { StarQuestion } from '../database/entities/star_question.entity';
 import { Question } from '../database/entities/question.entity';
+import { User } from '../database/entities/user.entity';
+import { UnauthorizedException } from '@nestjs/common';
 
 import { StudyRecordsService } from './study-records.service';
-import { assertStudyRevision, StudyRecordKind } from '../common/study-revision';
+import {
+  assertStudyRevision,
+  lockStudyRecords,
+  StudyRecordKind,
+} from '../common/study-revision';
 
 interface ProgressInput {
   pid: string[];
@@ -33,6 +39,11 @@ export class UserController {
     @InjectRepository(Question)
     private readonly questions: Repository<Question>,
   ) {}
+  @Post('consent/withdraw')
+  async withdrawConsent(@Req() request: Request) {
+    await this.users.deleteUser((request.user as AuthenticatedUser).uuid);
+    return ApiResponseUtil.success(200, { deleted: true });
+  }
   @Get('record-resets')
   async recordResets(@Req() request: Request) {
     return ApiResponseUtil.success(
@@ -264,7 +275,16 @@ export class UserController {
       }
     setting.show_name = 'nick';
     setting.show_user_stat = false;
-    await this.settings.save({ user, setting, last_modified: new Date() });
+    await this.settings.manager.transaction(async (manager) => {
+      await lockStudyRecords(manager, user);
+      if (!(await manager.existsBy(User, { uuid: user })))
+        throw new UnauthorizedException();
+      await manager.save(UserSetting, {
+        user,
+        setting,
+        last_modified: new Date(),
+      });
+    });
     return ApiResponseUtil.success(200, { saved: true });
   }
 }
