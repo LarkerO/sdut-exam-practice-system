@@ -507,8 +507,8 @@ onBeforeUnmount(() => {
   flex: 1 1 0;
   min-height: 0;
   width: calc(100% - 16rem);
-  margin: 1.75rem 8rem 0.75rem;
-  row-gap: 8px;
+  margin: 1.75rem 8rem 0.5rem;
+  row-gap: 12px;
   position: relative;
   transition:
     width 300ms ease,
@@ -520,7 +520,7 @@ onBeforeUnmount(() => {
 
   &.sidebar-hidden {
     grid-template-columns: 0 minmax(0, 1fr);
-    gap: 0;
+    column-gap: 0;
   }
   .page-sidebar {
     min-width: 0;
