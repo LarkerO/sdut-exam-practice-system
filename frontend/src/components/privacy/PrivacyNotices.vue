@@ -11,6 +11,7 @@ import {
 } from '@/services/privacy'
 import { useUserStore } from '@/stores/user'
 import { useNotifyStore } from '@/stores/notify'
+import { recordCollection } from '@/services/collection-ledger'
 
 const route = useRoute()
 const router = useRouter()
@@ -35,6 +36,11 @@ watch(
     )
       return
     localStorage.setItem(agreementKey, 'true')
+    recordCollection(
+      'consent',
+      'device',
+      !!localStorage.getItem('study_cookie_consent_v1'),
+    )
     toast.add({
       id: 'agreement-notice',
       title: '用户协议与隐私政策',

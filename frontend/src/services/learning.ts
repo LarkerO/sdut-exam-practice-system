@@ -3,6 +3,7 @@ import { dbPromise, studyScope } from '@/idb/idb'
 import { recordHeaders } from './record-maintenance'
 import { recordsChanged } from './study-changes'
 import { trackLocalWrite } from './local-writes'
+import { recordCollection } from './collection-ledger'
 
 export interface CatalogQuestion {
   pid: string
@@ -94,7 +95,17 @@ export async function saveAttempt(attempt: PracticeAttempt) {
     const answer = attempt.answer?.map((item) =>
       Array.isArray(item) ? item.map((value) => value) : item,
     ) as PracticeAttempt['answer']
-    await (await dbPromise).put('practice_attempts', { ...attempt, answer })
+    const db = await dbPromise
+    const existing = await db.get('practice_attempts', [
+      attempt.owner,
+      attempt.event_id,
+    ])
+    const hadPrevious =
+      !existing &&
+      (await db.countFromIndex('practice_attempts', 'owner', attempt.owner)) > 0
+    await db.put('practice_attempts', { ...attempt, answer })
+    if (!attempt.synced && !existing)
+      recordCollection('attempts', attempt.owner, hadPrevious)
     if (!attempt.synced) recordsChanged()
   })
 }

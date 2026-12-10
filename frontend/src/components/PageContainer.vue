@@ -37,6 +37,16 @@ const navigationTabs = computed(() =>
       : []),
     { path: '/about', label: '关于', focus: false },
     { path: '/privacy', label: '用户协议与隐私政策', focus: false },
+    ...(route.path === '/privacy' ||
+    route.path === '/privacy/personal-information'
+      ? [
+          {
+            path: '/privacy/personal-information',
+            label: '个人信息收集及与第三方共享清单',
+            focus: false,
+          },
+        ]
+      : []),
   ].filter((tab) => !cardStore.questionFocusMode || tab.focus),
 )
 
@@ -235,6 +245,8 @@ onBeforeUnmount(() => {
           class="page-container-main-tools__button"
           :class="{
             'privacy-tab': tab.path === '/privacy',
+            'personal-information-tab':
+              tab.path === '/privacy/personal-information',
             active:
               tab.path === '/view'
                 ? isViewActive
@@ -553,6 +565,9 @@ onBeforeUnmount(() => {
         display: block;
         &.privacy-tab {
           margin-left: auto;
+        }
+        &.personal-information-tab {
+          max-width: none;
         }
         max-width: 10rem;
         overflow: hidden;

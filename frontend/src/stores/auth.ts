@@ -5,6 +5,7 @@ import { studyScope } from '@/idb/idb'
 import { useNotifyStore } from './notify'
 import { withBrowserLock } from '@/utils/browser-lock'
 import { recordsChanged } from '@/services/study-changes'
+import { recordCollection } from '@/services/collection-ledger'
 
 interface SessionTokens {
   access_token: string
@@ -43,10 +44,12 @@ export const useAuthStore = defineStore('auth', {
       localStorage.removeItem('refresh_token')
     },
     setUserSetting() {
-      localStorage.setItem(
-        'setting:' + studyScope(),
-        JSON.stringify(useUserStore().setting),
-      )
+      const key = 'setting:' + studyScope()
+      const previous = localStorage.getItem(key)
+      const next = JSON.stringify(useUserStore().setting)
+      localStorage.setItem(key, next)
+      if (previous !== next)
+        recordCollection('settings', studyScope(), previous !== null)
     },
     readUserSetting() {
       try {

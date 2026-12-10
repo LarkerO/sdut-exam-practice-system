@@ -41,6 +41,7 @@
     "lodash-es": "^4.17.23",
     "material-icons": "^1.13.14",
     "misans-vf": "1.0.0",
+    "pdf-lib": "1.17.1",
     "pinia": "^3.0.4",
     "qs": "^6.15.0",
     "simple-icons": "^14.15.0",

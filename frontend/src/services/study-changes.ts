@@ -3,6 +3,7 @@ import { dbPromise, scopedKey, studyScope } from '@/idb/idb'
 import type { ProgressData } from '@/idb/user_progress.db'
 import { createEventId } from '@/utils/uuid'
 import { trackLocalWrite } from './local-writes'
+import { recordCollection } from './collection-ledger'
 
 export type RecordKind = 'progress' | 'star'
 export interface PendingChange {
@@ -77,6 +78,12 @@ export async function changeStudyRecord(
     else await store.put({ folderName: key, items: next })
     await tx.objectStore('study_sync').put(state, owner)
     await tx.done
+    if (record && !items.some((item) => item.pid === pid))
+      recordCollection(
+        kind === 'star' ? 'wrong' : 'progress',
+        owner,
+        items.length > 0,
+      )
     recordsChanged()
   })
 }

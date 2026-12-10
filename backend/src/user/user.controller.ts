@@ -14,6 +14,7 @@ import { User } from '../database/entities/user.entity';
 import { UnauthorizedException } from '@nestjs/common';
 
 import { StudyRecordsService } from './study-records.service';
+import { PersonalInformationService } from './personal-information.service';
 import {
   assertStudyRevision,
   lockStudyRecords,
@@ -30,6 +31,7 @@ export class UserController {
   constructor(
     private readonly users: UserService,
     private readonly records: StudyRecordsService,
+    private readonly personalInformation: PersonalInformationService,
     @InjectRepository(UserSetting)
     private readonly settings: Repository<UserSetting>,
     @InjectRepository(DoneQuestion)
@@ -43,6 +45,16 @@ export class UserController {
   async withdrawConsent(@Req() request: Request) {
     await this.users.deleteUser((request.user as AuthenticatedUser).uuid);
     return ApiResponseUtil.success(200, { deleted: true });
+  }
+  @Get('personal-information')
+  async information(@Req() request: Request) {
+    request.res?.setHeader('Cache-Control', 'no-store');
+    return ApiResponseUtil.success(
+      200,
+      await this.personalInformation.snapshot(
+        (request.user as AuthenticatedUser).uuid,
+      ),
+    );
   }
   @Get('record-resets')
   async recordResets(@Req() request: Request) {

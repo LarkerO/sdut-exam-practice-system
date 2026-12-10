@@ -1,5 +1,6 @@
 import { studyScope } from '@/idb/idb'
 import { getCatalog } from './learning'
+import { recordCollection } from './collection-ledger'
 
 export interface ReadingConfig {
   course: number
@@ -101,10 +102,14 @@ export async function readSubjectReadingSession(
 
 export function saveReadingSession(mode: string, session: ReadingSession) {
   try {
+    const hadPrevious = Object.keys(localStorage).some((key) =>
+      key.startsWith(`reading_session_v1:${studyScope()}:`),
+    )
     localStorage.setItem(
       storageKey(mode, session.course, session.subject),
       JSON.stringify(session),
     )
+    recordCollection('reading', studyScope(), hadPrevious)
   } catch {
     /* Reading remains available when browser storage is full or disabled. */
   }

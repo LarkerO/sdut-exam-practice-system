@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import { get, post, type ApiEnvelope } from '@/api/api'
 import { recordHeaders } from './record-maintenance'
 import { studyScope } from '@/idb/idb'
+import { recordCollection } from './collection-ledger'
 
 export interface RecitationAnnotation {
   id: string
@@ -27,12 +28,15 @@ export function readAnnotations(owner = studyScope()): RecitationAnnotation[] {
   }
 }
 export function saveAnnotation(annotation: RecitationAnnotation) {
+  const previous = readAnnotations()
   const items = readAnnotations().filter((item) => item.id !== annotation.id)
   localStorage.setItem(
     key(studyScope()),
     JSON.stringify([...items, { ...annotation, synced: false }]),
   )
   annotationVersion.value++
+  if (!annotation.deleted)
+    recordCollection('annotations', studyScope(), previous.length > 0)
 }
 const syncing = new Map<string, Promise<void>>()
 export function syncAnnotations(): Promise<void> {

@@ -1,4 +1,5 @@
 import { createEventId } from '@/utils/uuid'
+import { flushCollectionMarks } from '@/services/collection-ledger'
 import {
   discardLocalRecords,
   refreshRecordResets,
@@ -128,6 +129,8 @@ export const useUserStore = defineStore('user', {
   actions: {
     async withdrawConsent() {
       const owner = await this.prepareRecordClear()
+      // Finish best-effort metadata before removing this account's local keys.
+      await flushCollectionMarks()
       await withBrowserLock('study-sync:' + owner, async () => {
         if (owner !== studyScope()) throw new Error('账号已切换')
         // Clear locally first: a storage failure must not strand deleted cloud

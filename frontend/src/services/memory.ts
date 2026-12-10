@@ -2,6 +2,7 @@ import { get, post, type ApiEnvelope } from '@/api/api'
 import { dbPromise, studyScope } from '@/idb/idb'
 import { withBrowserLock } from '@/utils/browser-lock'
 import { trackLocalWrite } from './local-writes'
+import { recordCollection } from './collection-ledger'
 import {
   recordHeaders,
   memoryLocalLock,
@@ -221,6 +222,11 @@ export async function saveMemoryAttempt(
           owner,
           synced: false,
         })
+        recordCollection(
+          'memory',
+          owner,
+          (await db.countFromIndex('memory_attempts', 'owner', owner)) > 1,
+        )
         recordsChanged()
         return event
       }),
