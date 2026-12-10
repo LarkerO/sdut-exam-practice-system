@@ -14,6 +14,7 @@ import {
   type ReadingSession,
 } from '@/services/reading-session'
 import QuestionTags from './QuestionTags.vue'
+import StudyBookCover from './StudyBookCover.vue'
 import QuestionPageLoading from './QuestionPageLoading.vue'
 const QuestionRender = defineAsyncComponent({
   loader: () => import('./QuestionRender.vue'),
@@ -249,40 +250,15 @@ watch(studyRecordVersion, () => {
             :aria-label="lesson.name"
             @click="select(group.course, lesson.subject)"
           >
-            <span
-              class="relative flex aspect-[3/4] flex-col overflow-hidden rounded-r-md border border-(--border-color-base--darker) shadow-md transition group-hover:-translate-y-1"
-              :class="
+            <StudyBookCover
+              :title="lesson.name"
+              :index="index"
+              :icon="icons[(index + (group.course - 1) * 3) % icons.length]"
+              :selected="
                 selected?.course === group.course &&
                 selected?.subject === lesson.subject
-                  ? 'ring-2 ring-(--color-primary) ring-offset-4 ring-offset-(--color-surface-0)'
-                  : ''
               "
-              :style="{
-                '--book-accent': `hsl(calc(var(--color-primary__h) + ${(index % 5) * 27 - 50}) 32% 46%)`,
-                background:
-                  'color-mix(in srgb, var(--book-accent) 32%, var(--color-surface-1))',
-              }"
-            >
-              <span
-                class="absolute inset-y-0 left-0 w-2 border-r border-(--border-color-base--darker) bg-(--border-color-base)"
-              />
-              <span
-                class="mt-5 min-h-16 bg-(--background-color-overlay--lighter) py-3 pr-2 pl-5 text-sm leading-5 font-semibold"
-                >{{ lesson.name }}</span
-              >
-              <UIcon
-                :name="icons[(index + (group.course - 1) * 3) % icons.length]"
-                class="my-5 ml-auto mr-4 size-12 text-(--color-primary) opacity-60"
-              />
-              <UIcon
-                v-if="
-                  selected?.course === group.course &&
-                  selected?.subject === lesson.subject
-                "
-                name="i-lucide-circle-check"
-                class="absolute right-2 bottom-2 size-5 text-(--color-primary)"
-              />
-            </span>
+            />
             <span class="mt-3 block text-xs text-(--color-base--subtle)"
               >{{ lesson.count }} 道题</span
             >

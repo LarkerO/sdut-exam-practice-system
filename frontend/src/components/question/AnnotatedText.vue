@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { createEventId } from '@/utils/uuid'
 import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import type { VNode } from 'vue'
 import {
   annotationVersion,
   readAnnotations,
@@ -19,8 +20,14 @@ const toolbar = ref<{
   end: number
   x: number
   y: number
+  source: 'selection' | 'annotation'
+  annotationId?: string
 } | null>(null)
 const revealed = ref(new Set<string>())
+const segmentBoundaries = ref([0, props.text.length])
+const creatingIds = new Set<string>()
+let boundaryEntry = props.entry
+let boundaryText = props.text
 const annotations = computed(() => {
   void user.profile.uuid
   void annotationVersion.value
@@ -31,11 +38,31 @@ const annotations = computed(() => {
       props.text.slice(item.start, item.end) === item.text,
   )
 })
+// Retain split points until the entry changes, so clearing a mark updates the
+// same spans and lets their existing background/color transition out.
+watch(
+  annotations,
+  (items) => {
+    if (boundaryEntry !== props.entry || boundaryText !== props.text) {
+      segmentBoundaries.value = [0, props.text.length]
+      boundaryEntry = props.entry
+      boundaryText = props.text
+    }
+    segmentBoundaries.value = [
+      ...new Set([
+        ...segmentBoundaries.value,
+        ...items.flatMap((item) => [item.start, item.end]),
+      ]),
+    ].sort((a, b) => a - b)
+  },
+  { immediate: true },
+)
 const segments = computed(() => {
   const points = [
     ...new Set([
       0,
       props.text.length,
+      ...segmentBoundaries.value,
       ...annotations.value.flatMap((item) => [item.start, item.end]),
     ]),
   ].sort((a, b) => a - b)
@@ -50,6 +77,7 @@ const segments = computed(() => {
   })
 })
 async function select() {
+  if (toolbar.value?.source === 'annotation') return
   const selection = window.getSelection()
   if (!selection?.rangeCount || selection.isCollapsed || !root.value) {
     toolbar.value = null
@@ -76,11 +104,22 @@ async function select() {
   const start = prefix.toString().length
   const end = start + range.toString().length
   const rect = range.getBoundingClientRect()
+  await showToolbar(start, end, rect, 'selection')
+}
+async function showToolbar(
+  start: number,
+  end: number,
+  rect: { left: number; top: number; bottom: number },
+  source: 'selection' | 'annotation',
+  annotationId?: string,
+) {
   toolbar.value = {
     start,
     end,
     x: Math.max(8, Math.min(rect.left, window.innerWidth - 330)),
     y: Math.max(8, rect.top - 48),
+    source,
+    annotationId,
   }
   const currentToolbar = toolbar.value
   await nextTick()
@@ -98,19 +137,75 @@ async function select() {
     ),
   )
 }
+function contextMenu(event: MouseEvent) {
+  const marker =
+    event.target instanceof Element
+      ? event.target.closest<HTMLElement>('[data-annotation-id]')
+      : null
+  const annotation = annotations.value.find(
+    (item) => item.id === marker?.dataset.annotationId,
+  )
+  if (!annotation || !marker) return
+  event.preventDefault()
+  const rect = marker.getBoundingClientRect()
+  const left = event.clientX || rect.left
+  const top = event.clientY || rect.top
+  void showToolbar(
+    annotation.start,
+    annotation.end,
+    { left, top, bottom: top + 8 },
+    'annotation',
+    annotation.id,
+  )
+}
+function animateSegment(vnode: VNode) {
+  const element = vnode.el
+  if (
+    !(element instanceof HTMLElement) ||
+    !creatingIds.has(element.dataset.annotationId || '') ||
+    !element.animate ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    return
+  const style = getComputedStyle(element)
+  element.animate(
+    [
+      {
+        backgroundColor: 'transparent',
+        color: root.value ? getComputedStyle(root.value).color : style.color,
+      },
+      { backgroundColor: style.backgroundColor, color: style.color },
+    ],
+    { duration: 140, easing: 'ease-out' },
+  )
+}
 function mark(kind: RecitationAnnotation['kind']) {
   if (!toolbar.value) return
   const { start, end } = toolbar.value
+  const existing =
+    toolbar.value.source === 'annotation'
+      ? annotations.value.find(
+          (item) => item.id === toolbar.value?.annotationId,
+        )
+      : undefined
+  if (toolbar.value.source === 'annotation' && !existing) {
+    toolbar.value = null
+    return
+  }
+  const id = existing?.id || createEventId()
+  creatingIds.add(id)
+  revealed.value.delete(id)
   saveAnnotation({
-    id: createEventId(),
+    id,
     entry: props.entry,
     start,
     end,
     text: props.text.slice(start, end),
     kind,
     deleted: false,
-    updated_at: Date.now(),
+    updated_at: Math.max(Date.now(), (existing?.updated_at || 0) + 1),
   })
+  void nextTick(() => creatingIds.delete(id))
   user.scheduleSync()
   toolbar.value = null
   window.getSelection()?.removeAllRanges()
@@ -153,17 +248,59 @@ watch(
     revealed.value.clear()
   },
 )
-onMounted(() => document.addEventListener('selectionchange', select))
-onBeforeUnmount(() => document.removeEventListener('selectionchange', select))
+watch(
+  () => user.profile.uuid,
+  () => {
+    toolbar.value = null
+    revealed.value.clear()
+  },
+)
+function outsidePointer(event: PointerEvent) {
+  const target = event.target
+  if (
+    target instanceof Node &&
+    !root.value?.contains(target) &&
+    !toolbarElement.value?.contains(target)
+  )
+    toolbar.value = null
+}
+function closeToolbar() {
+  toolbar.value = null
+}
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') closeToolbar()
+}
+onMounted(() => {
+  document.addEventListener('selectionchange', select)
+  document.addEventListener('pointerdown', outsidePointer)
+  document.addEventListener('keydown', handleKeydown)
+  window.addEventListener('scroll', closeToolbar, true)
+  window.addEventListener('resize', closeToolbar)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('selectionchange', select)
+  document.removeEventListener('pointerdown', outsidePointer)
+  document.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('scroll', closeToolbar, true)
+  window.removeEventListener('resize', closeToolbar)
+})
 </script>
 <template>
   <p
     ref="root"
+    :key="entry"
     class="annotated-text whitespace-pre-wrap break-words leading-8"
+    @contextmenu="contextMenu"
+    @pointerdown="$event.button === 0 && closeToolbar()"
   >
     <span
       v-for="segment in segments"
       :key="segment.start"
+      class="annotation-segment"
+      :data-annotation-id="segment.annotation?.id"
+      :data-start="segment.start"
+      :data-end="segment.start + segment.text.length"
+      @vue:mounted="animateSegment"
       :class="
         segment.annotation
           ? [
@@ -265,6 +402,13 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', select))
 .annotated-text {
   font-size: var(--study-font-size, 16px);
 }
+.annotation-segment {
+  background-color: transparent;
+  color: inherit;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
 .annotation-toolbar-enter-active,
 .annotation-toolbar-leave-active {
   transition:
@@ -281,7 +425,8 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', select))
 }
 @media (prefers-reduced-motion: reduce) {
   .annotation-toolbar-enter-active,
-  .annotation-toolbar-leave-active {
+  .annotation-toolbar-leave-active,
+  .annotation-segment {
     transition: none;
   }
 }
@@ -302,6 +447,7 @@ onBeforeUnmount(() => document.removeEventListener('selectionchange', select))
   box-decoration-break: clone;
 }
 .mark-cloze.revealed {
+  background-color: transparent;
   color: var(--color-base);
 }
 .mark-cloze:focus-visible {

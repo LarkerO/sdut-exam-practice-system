@@ -3,6 +3,8 @@ import { computed, watch, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AnnotatedText from '@/components/question/AnnotatedText.vue'
 import FontSizeControl from '@/components/question/FontSizeControl.vue'
+import RecitationSubjectRow from '@/components/question/RecitationSubjectRow.vue'
+import RecitationDirectory from '@/components/question/RecitationDirectory.vue'
 import units from '@/content/recitation.json'
 
 const route = useRoute()
@@ -25,13 +27,40 @@ const selectedUnit = computed(() =>
 )
 const selectedEntry = ref(0)
 watch(
-  () => route.query.unit,
+  [() => route.query.unit, () => route.query.entry],
   () => {
-    selectedEntry.value = 0
+    const index = Number(route.query.entry || 0)
+    selectedEntry.value =
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index < (selectedUnit.value?.entries.length || 0)
+        ? index
+        : 0
   },
+  { immediate: true },
 )
-const openUnit = (id: string) =>
-  router.push({ name: 'recitation', query: { unit: id } })
+const subjectUnits = computed(() =>
+  units.filter((unit) => unit.subject === selectedUnit.value?.subject),
+)
+const bookGroups = computed(() =>
+  subjects
+    .slice(1)
+    .map((name) => ({
+      name,
+      units: filteredUnits.value.filter((unit) => unit.subject === name),
+    }))
+    .filter((group) => group.units.length),
+)
+function openUnit(id: string, entry = 0) {
+  if (id === selectedUnit.value?.id) {
+    selectedEntry.value = entry
+    return
+  }
+  return router.push({
+    name: 'recitation',
+    query: { unit: id, ...(entry > 0 ? { entry: String(entry) } : {}) },
+  })
+}
 const back = () => router.push({ name: 'recitation' })
 </script>
 
@@ -63,32 +92,14 @@ const back = () => router.push({ name: 'recitation' })
           class="min-w-0 flex-1"
         />
       </div>
-      <div v-for="name in subjects.slice(1)" :key="name">
-        <template v-if="filteredUnits.some((unit) => unit.subject === name)">
-          <h2 class="mb-3 mt-6 text-base font-semibold">{{ name }}</h2>
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <UButton
-              v-for="unit in filteredUnits.filter(
-                (unit) => unit.subject === name,
-              )"
-              :key="unit.id"
-              color="neutral"
-              variant="outline"
-              class="justify-between rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-left text-(--color-base)"
-              trailing-icon="i-lucide-chevron-right"
-              @click="openUnit(unit.id)"
-            >
-              <span class="min-w-0 whitespace-normal"
-                >{{ unit.title
-                }}<span
-                  class="mt-1 block text-xs font-normal text-(--color-base--subtle)"
-                  >{{ unit.entries.length }} 条背诵内容</span
-                ></span
-              >
-            </UButton>
-          </div>
-        </template>
-      </div>
+      <RecitationSubjectRow
+        v-for="(group, index) in bookGroups"
+        :key="group.name"
+        :subject="group.name"
+        :units="group.units"
+        :index="index"
+        @open="openUnit"
+      />
       <p
         v-if="!filteredUnits.length"
         class="py-10 text-center text-sm text-(--color-base--subtle)"
@@ -122,7 +133,7 @@ const back = () => router.push({ name: 'recitation' })
       <div
         class="grid min-w-0 gap-5"
         :class="
-          directoryOpen ? 'lg:grid-cols-[180px_minmax(0,1fr)]' : 'grid-cols-1'
+          directoryOpen ? 'lg:grid-cols-[230px_minmax(0,1fr)]' : 'grid-cols-1'
         "
       >
         <aside
@@ -130,32 +141,14 @@ const back = () => router.push({ name: 'recitation' })
           id="recitation-directory"
           class="min-w-0 space-y-3"
         >
-          <USelect
-            :model-value="selectedUnit.id"
-            :items="
-              units.map((unit) => ({
-                label: `${unit.subject} · ${unit.title}`,
-                value: unit.id,
-              }))
-            "
-            aria-label="选择知识点"
-            class="w-full lg:hidden"
-            @update:model-value="openUnit"
+          <p class="mb-3 text-sm font-semibold">{{ selectedUnit.subject }}</p>
+          <RecitationDirectory
+            :units="subjectUnits"
+            :unit-id="selectedUnit.id"
+            :entry="selectedEntry"
+            class="max-h-56 overflow-y-auto lg:max-h-[calc(100dvh-16rem)]"
+            @select="openUnit"
           />
-          <div class="hidden space-y-4 lg:block">
-            <div v-for="name in subjects.slice(1)" :key="name">
-              <div class="mb-1 text-sm font-semibold">{{ name }}</div>
-              <UButton
-                v-for="unit in units.filter((unit) => unit.subject === name)"
-                :key="unit.id"
-                color="neutral"
-                :variant="unit.id === selectedUnit.id ? 'soft' : 'ghost'"
-                class="w-full justify-start whitespace-normal text-left"
-                @click="openUnit(unit.id)"
-                >{{ unit.title }}</UButton
-              >
-            </div>
-          </div>
         </aside>
         <section class="min-w-0">
           <p class="text-sm text-(--color-base--subtle)">
@@ -164,19 +157,8 @@ const back = () => router.push({ name: 'recitation' })
           <h1 class="mb-4 mt-1 text-xl font-semibold">
             {{ selectedUnit.title }}
           </h1>
-          <div class="mb-5 grid grid-cols-2 gap-2">
-            <UButton
-              v-for="(entry, index) in selectedUnit.entries"
-              :key="entry.title"
-              :color="selectedEntry === index ? 'primary' : 'neutral'"
-              :variant="selectedEntry === index ? 'soft' : 'outline'"
-              class="justify-start whitespace-normal text-left"
-              :aria-pressed="selectedEntry === index"
-              @click="selectedEntry = index"
-              >{{ index + 1 }}. {{ entry.title }}</UButton
-            >
-          </div>
           <article
+            v-if="selectedUnit.entries[selectedEntry]"
             class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-5"
           >
             <h2 class="mb-4 text-lg font-semibold">
