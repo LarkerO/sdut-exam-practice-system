@@ -59,7 +59,6 @@ let hintRequested = false
 let hintTimer: ReturnType<typeof setTimeout> | undefined
 let focusInfoTimer: ReturnType<typeof setTimeout> | undefined
 const focusInfoVisible = ref(false)
-const focusExpanded = ref(false)
 function dismissFocusHint() {
   hintRequested = false
   clearTimeout(hintTimer)
@@ -97,7 +96,6 @@ watch(
   (active) => {
     dismissFocusHint()
     clearTimeout(focusInfoTimer)
-    focusExpanded.value = false
     focusInfoVisible.value = active
     if (active)
       focusInfoTimer = setTimeout(() => {
@@ -105,10 +103,6 @@ watch(
       }, 10000)
   },
 )
-function finishFocusInfo() {
-  if (cardStore.questionFocusMode && !focusInfoVisible.value)
-    focusExpanded.value = true
-}
 function preloadTab(event: Event) {
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
     'a[href]',
@@ -188,16 +182,8 @@ const openDashboard = () => {
   cardStore.mobileShowPanel = !cardStore.mobileShowPanel
 }
 
-const viewportHeight = ref<number>(0)
-
-const updateViewportHeight = () => {
-  viewportHeight.value = window.innerHeight * 0.01
-}
-
 onMounted(() => {
   window.addEventListener('resize', handleFocusModeResize)
-  window.addEventListener('resize', updateViewportHeight)
-  updateViewportHeight()
   document.addEventListener('fullscreenchange', handleFullscreenChange)
 })
 function handleFullscreenChange() {
@@ -209,7 +195,6 @@ function handleFullscreenChange() {
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleFocusModeResize)
-  window.removeEventListener('resize', updateViewportHeight)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   dismissFocusHint()
   clearTimeout(focusInfoTimer)
@@ -221,10 +206,8 @@ onBeforeUnmount(() => {
     class="page-container"
     :class="{
       'focus-mode': cardStore.questionFocusMode,
-      'focus-expanded': focusExpanded,
       'sidebar-hidden': sidebarHidden,
     }"
-    :style="{ '--viewport-height': viewportHeight + 'px' }"
   >
     <div class="page-sidebar"><ContainerPanel /></div>
     <div class="page-container-main">
@@ -280,7 +263,9 @@ onBeforeUnmount(() => {
         </router-view>
         <PageViewContainer />
       </div>
-      <PageFooter>
+    </div>
+    <div class="page-container-bottom">
+      <div class="page-sidebar-toggle">
         <UButton
           class="sidebar-toggle"
           color="neutral"
@@ -298,7 +283,8 @@ onBeforeUnmount(() => {
           @click="toggleSidebar"
           >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
         >
-      </PageFooter>
+      </div>
+      <PageFooter />
     </div>
     <div class="page-focus-mode-tools">
       <button
@@ -337,7 +323,7 @@ onBeforeUnmount(() => {
         </span>
       </button>
     </div>
-    <Transition name="focus-info" @after-leave="finishFocusInfo">
+    <Transition name="focus-info">
       <div class="page-focus-mode-info" v-if="focusInfoVisible" role="status">
         当前处于专注模式，右下角菜单可控制退出
       </div>
@@ -385,7 +371,7 @@ onBeforeUnmount(() => {
 
 .page-focus-mode-info {
   position: absolute;
-  top: calc(100% + 2px);
+  bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
   color: var(--color-base--subtle);
@@ -483,19 +469,46 @@ onBeforeUnmount(() => {
   }
 }
 
+.page-container-bottom {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--gap-value) * 2);
+  min-width: 0;
+
+  .page-sidebar-toggle {
+    flex: 0 0 var(--panel-width);
+  }
+  :deep(.page-footer) {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.sidebar-hidden .page-container-bottom .page-sidebar-toggle {
+  flex-basis: auto;
+}
+@include screen.media-screen(mobile) {
+  .page-container-bottom .page-sidebar-toggle {
+    display: none;
+  }
+}
+.page-container.focus-mode .page-container-bottom {
+  display: none;
+}
+
 .page-container {
-  --container-height: 81dvh;
   --panel-width: 300px;
   display: grid;
   grid-template-columns: var(--panel-width) minmax(0, 1fr);
   // Content must scroll inside the card instead of enlarging the grid row.
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   justify-content: center;
   gap: calc(var(--gap-value) * 2);
-  min-height: 400px;
-  height: var(--container-height);
+  flex: 1 1 0;
+  min-height: 0;
   width: calc(100% - 16rem);
-  margin: 1.75rem 8rem 6rem;
+  margin: 1.75rem 8rem 0.75rem;
+  row-gap: 8px;
   position: relative;
   transition:
     width 300ms ease,
@@ -528,10 +541,6 @@ onBeforeUnmount(() => {
     opacity: 0;
     transform: scale(0.94);
     pointer-events: none;
-  }
-
-  @include screen.media-screen(phone) {
-    --container-height: 84dvh;
   }
 
   .page-container-main {
@@ -636,11 +645,15 @@ onBeforeUnmount(() => {
 
 @include screen.media-screen(mobile) {
   .page-container {
-    --container-height: 83dvh;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     padding: 0 0.75rem;
-    margin: 2.25rem 0 6rem;
+    margin: 2.25rem 0 0.5rem;
+
+    &.sidebar-hidden {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
     .page-sidebar {
       display: contents;
@@ -672,18 +685,14 @@ onBeforeUnmount(() => {
 }
 
 .page-container.focus-mode {
-  --container-height: calc(100 * var(--viewport-height) - 4rem);
   width: 100%;
   min-height: 0;
   padding: 0 0.75rem;
-  margin: 2.25rem 0 1.75rem;
+  margin: 2.25rem 0 0.5rem;
+  padding-bottom: 1.25rem;
 
   .sidebar-toggle {
     display: none;
-  }
-  &.focus-expanded {
-    --container-height: calc(100 * var(--viewport-height) - 2.25rem);
-    margin-bottom: 0;
   }
 }
 

@@ -76,6 +76,7 @@ applyTheme(isDarkMode.value)
 @use '@/assets/styles/focus_mode.scss' as focus;
 
 .page-menu {
+  flex-shrink: 0;
   max-height: 180px;
   overflow: hidden;
   opacity: 1;

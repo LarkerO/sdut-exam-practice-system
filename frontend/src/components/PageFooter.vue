@@ -1,54 +1,9 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs'
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { useCardStore } from '@/stores/card'
-
-const cardStore = useCardStore()
-const footer = ref<HTMLElement>()
-const compact = ref(false)
-let observer: ResizeObserver | undefined
-function measure() {
-  if (!footer.value) return
-  // Measure a non-wrapping copy so switching layouts cannot change the
-  // measurement and cause a ResizeObserver loop near the breakpoint.
-  const probe = footer.value.cloneNode(true) as HTMLElement
-  probe.classList.add('compact')
-  Object.assign(probe.style, {
-    position: 'fixed',
-    width: 'max-content',
-    maxWidth: 'none',
-    visibility: 'hidden',
-    pointerEvents: 'none',
-    top: '0',
-  })
-  probe.setAttribute('aria-hidden', 'true')
-  probe.inert = true
-  document.body.append(probe)
-  const required = probe.getBoundingClientRect().width
-  probe.remove()
-  compact.value =
-    window.innerWidth > 1080 && required <= footer.value.clientWidth
-}
-onMounted(() => {
-  observer = new ResizeObserver(measure)
-  if (footer.value) {
-    observer.observe(footer.value)
-    for (const child of footer.value.children) observer.observe(child)
-  }
-  document.fonts.ready.then(measure)
-})
-onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <footer
-    ref="footer"
-    class="page-footer"
-    :class="{ 'focus-mode': cardStore.questionFocusMode, compact }"
-    :inert="cardStore.questionFocusMode"
-    :aria-hidden="cardStore.questionFocusMode"
-  >
-    <div class="page-footer-toggle"><slot /></div>
+  <footer class="page-footer">
     <div class="page-footer-project">
       <div class="page-footer-project__link">
         <a href="https://beian.miit.gov.cn/" target="_blank">
@@ -71,60 +26,15 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <style lang="scss" scoped>
 @use '@/assets/styles/media_screen.scss' as screen;
-@use '@/assets/styles/focus_mode.scss' as focus;
-
 .page-footer {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 8px;
   color: var(--color-base--subtle);
   font-size: 12px;
-  transition: opacity 220ms ease;
-
-  .page-footer-toggle {
-    align-self: flex-start;
-  }
-  &.compact {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    .page-footer-toggle {
-      align-self: auto;
-    }
-    .page-footer-project {
-      width: auto;
-      border: 0;
-      padding: 0;
-      margin: 0;
-    }
-    .page-footer-copyright {
-      white-space: nowrap;
-    }
-  }
-
-  &.focus-mode {
-    max-height: 0;
-    opacity: 0;
-    margin: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-  }
-
-  @include screen.media-screen(mobile) {
-    max-height: none;
-    transition: focus.$focus-mode-transition-duration;
-
-    &.focus-mode {
-      max-height: 0;
-      margin: 0;
-    }
-  }
+  line-height: 1.5;
 
   .page-footer-copyright {
     text-align: right;
@@ -134,9 +44,6 @@ onBeforeUnmount(() => observer?.disconnect())
     display: flex;
     justify-content: center;
     max-width: 100%;
-    padding-bottom: 0.25rem;
-    margin-bottom: 0.25rem;
-    border-bottom: 1px solid var(--border-color-base);
   }
 
   .page-footer-project__link {
@@ -173,9 +80,6 @@ onBeforeUnmount(() => observer?.disconnect())
 @include screen.media-screen(mobile) {
   .page-footer {
     align-items: center;
-    .page-footer-toggle {
-      display: none;
-    }
     .page-footer-copyright {
       text-align: center;
     }
