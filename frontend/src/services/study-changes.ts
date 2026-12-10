@@ -47,6 +47,18 @@ export async function migrateStudyQueue(owner = studyScope()) {
     const existing = await tx.objectStore('star_questions').get(folderName)
     const items: ProgressData[] = existing?.items || legacy?.items || []
     await tx.objectStore('star_questions').put({ folderName, items })
+    // The server also copies its old collection. Carry over offline removals
+    // so that its snapshot cannot restore a favorite already removed locally.
+    for (const change of [...state.pending])
+      if (
+        change.kind === 'star' &&
+        change.remove &&
+        !state.pending.some(
+          (pending) =>
+            pending.kind === 'favorite' && pending.pid === change.pid,
+        )
+      )
+        state.pending.push({ ...change, id: createEventId(), kind: 'favorite' })
     for (const item of items)
       if (
         !state.pending.some(
