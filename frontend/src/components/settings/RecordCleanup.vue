@@ -17,8 +17,13 @@ const items: { key: LocalRecordKind; label: string; description: string }[] = [
   { key: 'progress', label: '刷题完成进度', description: '刷题已完成标记' },
   {
     key: 'wrong',
-    label: '刷题错题与收藏',
-    description: '原刷题错题/收藏标记（不影响记忆错题）',
+    label: '刷题错题',
+    description: '刷题答错记录（不影响收藏与记忆错题）',
+  },
+  {
+    key: 'favorite',
+    label: '收藏题目',
+    description: '手动收藏标记（不影响错题）',
   },
   {
     key: 'attempts',

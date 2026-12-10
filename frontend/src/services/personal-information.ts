@@ -103,9 +103,18 @@ const learningDefinitions = [
   },
   {
     category: 'wrong',
-    name: '错题与收藏',
-    purpose: '提供错题复习与收藏管理',
-    scenario: '收藏、记录错题或同步时',
+    name: '刷题错题',
+    purpose: '提供刷题错题复习',
+    scenario: '记录错题或同步时',
+    page: '刷题',
+    href: '/practice?wrongOnly=1',
+    content: '题目编号、分类及收藏时间',
+  },
+  {
+    category: 'favorite',
+    name: '收藏题目',
+    purpose: '保存手动收藏并提供复习',
+    scenario: '收藏题目或同步时',
     page: '收藏',
     href: '/star',
     content: '题目编号、分类及收藏时间',
@@ -165,9 +174,10 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
     }
   }
   const db = await dbPromise
-  const [progress, wrong, attempts, memory] = await Promise.all([
+  const [progress, wrong, favorites, attempts, memory] = await Promise.all([
     db.get('user_progress', scopedKey('progress', owner)),
     db.get('star_questions', scopedKey('wrong', owner)),
+    db.get('star_questions', scopedKey('favorite', owner)),
     db.countFromIndex('practice_attempts', 'owner', owner),
     db.countFromIndex('memory_attempts', 'owner', owner),
   ])
@@ -182,6 +192,7 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
   const localExists: Record<string, boolean> = {
     progress: !!progress?.length,
     wrong: !!wrong?.items?.length,
+    favorite: !!favorites?.items?.length,
     attempts: attempts > 0,
     annotations: annotationCount > 0,
     memory: memory > 0,

@@ -17,6 +17,8 @@ import {
 } from '@/services/local-writes'
 import { createEventId } from '@/utils/uuid'
 import { memoryWriteVersion } from '@/services/record-maintenance'
+import { useSessionStatistics } from '@/services/session-statistics'
+import { useNotifyStore } from '@/stores/notify'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import {
@@ -61,6 +63,43 @@ const phase = ref<'answering' | 'wrong' | 'correct'>('answering')
 const busy = ref(false)
 const error = ref('')
 const completed = ref(0)
+const marked = ref(false)
+const bookmarkBusy = ref(false)
+const notify = useNotifyStore()
+
+async function toggleBookmark() {
+  const question = current.value
+  if (!question || bookmarkBusy.value || invalid.value) return
+  bookmarkBusy.value = true
+  try {
+    if (marked.value) await user.deleteStar(question.pid)
+    else
+      await user.addStar(
+        question.pid,
+        question.course,
+        question.subject,
+        question.type,
+      )
+  } catch {
+    notify.addMessage('failed', '本机收藏未能保存，请重试')
+  } finally {
+    bookmarkBusy.value = false
+  }
+}
+let bookmarkVersion = 0
+watch([current, studyRecordVersion], async () => {
+  const version = ++bookmarkVersion
+  const pid = current.value?.pid
+  marked.value = false
+  try {
+    const stars = await user.getFolderContent()
+    if (version === bookmarkVersion && owner === studyScope())
+      marked.value = stars.some((item) => item.pid === pid)
+  } catch {
+    if (version === bookmarkVersion)
+      notify.addMessage('failed', '读取收藏失败，请重新进入')
+  }
+})
 let disposed = false
 let eventId = createEventId()
 let correctionId = createEventId()
@@ -88,6 +127,15 @@ const schedule = computed(() =>
   prepareMemoryQueue(range.value, states.value, events.value),
 )
 const queue = computed(() => schedule.value(now.value))
+useSessionStatistics(
+  owner,
+  computed(() => [
+    { label: '新题', value: queue.value.fresh },
+    { label: '到期复习', value: queue.value.due },
+    { label: '记忆错题', value: queue.value.wrong },
+    { label: '本轮作答', value: completed.value },
+  ]),
+)
 const answerLabels = computed(() =>
   renderOptionAnswer(
     options.value,
@@ -464,14 +512,18 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
-      </div>
-      <div
-        class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-(--color-base--subtle)"
-      >
-        <span>新题 {{ queue.fresh }}</span
-        ><span>到期复习 {{ queue.due }}</span>
-        <span>记忆错题 {{ queue.wrong }}</span
-        ><span>本轮作答 {{ completed }}</span>
+        <UButton
+          v-if="current"
+          :icon="marked ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
+          :color="marked ? 'primary' : 'neutral'"
+          variant="ghost"
+          :aria-label="marked ? '取消收藏' : '收藏'"
+          :title="marked ? '取消收藏' : '收藏'"
+          :aria-pressed="marked"
+          :loading="bookmarkBusy"
+          :disabled="busy || invalid"
+          @click="toggleBookmark"
+        />
       </div>
     </div>
   </div>

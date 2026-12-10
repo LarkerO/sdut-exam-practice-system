@@ -13,6 +13,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AdminTable: typeof import('./src/components/admin/AdminTable.vue')['default']
+    AnimatedNumber: typeof import('./src/components/statistics/AnimatedNumber.vue')['default']
     AnnotatedText: typeof import('./src/components/question/AnnotatedText.vue')['default']
     ConsentSettings: typeof import('./src/components/privacy/ConsentSettings.vue')['default']
     ContainerPanel: typeof import('./src/components/ContainerPanel.vue')['default']
@@ -70,6 +71,7 @@ declare module 'vue' {
 // For TSX support
 declare global {
   const AdminTable: typeof import('./src/components/admin/AdminTable.vue')['default']
+  const AnimatedNumber: typeof import('./src/components/statistics/AnimatedNumber.vue')['default']
   const AnnotatedText: typeof import('./src/components/question/AnnotatedText.vue')['default']
   const ConsentSettings: typeof import('./src/components/privacy/ConsentSettings.vue')['default']
   const ContainerPanel: typeof import('./src/components/ContainerPanel.vue')['default']

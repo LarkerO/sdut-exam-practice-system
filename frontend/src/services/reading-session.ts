@@ -10,6 +10,7 @@ export interface ReadingConfig {
   order: string
   categories: string[]
   knowledge: string[]
+  favorite_only?: boolean
   wrong_only: boolean
 }
 export interface ReadingSession extends ReadingConfig {
@@ -28,6 +29,7 @@ export function readingConfigKey(config: ReadingConfig): string {
     [...config.categories].sort(),
     [...config.knowledge].sort(),
     Boolean(config.wrong_only),
+    Boolean(config.favorite_only),
   ])
 }
 

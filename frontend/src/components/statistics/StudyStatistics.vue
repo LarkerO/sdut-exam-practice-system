@@ -266,7 +266,7 @@ onMounted(refresh)
       <div
         class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4"
       >
-        <p class="text-sm text-(--color-base--subtle)">收藏／错题</p>
+        <p class="text-sm text-(--color-base--subtle)">收藏题目</p>
         <p class="my-2 text-2xl font-semibold">{{ starCount }}</p>
         <p class="text-xs text-(--color-base--subtle)">当前收录的题目</p>
       </div>

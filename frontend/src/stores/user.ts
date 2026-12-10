@@ -23,6 +23,7 @@ import { useQuestionStore } from './question'
 import { useNotifyStore } from './notify'
 import { withBrowserLock } from '@/utils/browser-lock'
 import {
+  migrateStudyQueue,
   acknowledgeChanges,
   changeStudyRecord,
   mergeStudySnapshot,
@@ -51,7 +52,7 @@ interface RecordAcknowledgement {
 }
 async function syncRecords(kind: RecordKind, owner: string) {
   const config = {
-    headers: recordHeaders(kind === 'star' ? 'wrong' : 'progress', owner),
+    headers: recordHeaders(kind === 'star' ? 'wrong' : kind, owner),
   }
   const failures: unknown[] = []
   const changes = (await pendingChanges(owner)).filter(
@@ -243,6 +244,7 @@ export const useUserStore = defineStore('user', {
           const results = await Promise.allSettled([
             syncRecords('progress', owner),
             syncRecords('star', owner),
+            syncRecords('favorite', owner),
             syncAttempts(),
             syncAnnotations(),
             syncMemory(),
@@ -346,12 +348,22 @@ export const useUserStore = defineStore('user', {
       }
     },
     async isStar(pid: string) {
-      return (await getFolderContent()).some((item) => item.pid === pid)
+      return (await this.getFolderContent()).some((item) => item.pid === pid)
+    },
+    async addWrong(pid: string, course: number, subject: number, type: number) {
+      const owner = studyScope()
+      await changeStudyRecord(
+        'star',
+        pid,
+        { pid, course, subject, type, time: String(Date.now()) },
+        owner,
+      )
+      this.scheduleSync()
     },
     async addStar(pid: string, course: number, subject: number, type: number) {
       const owner = studyScope()
       await changeStudyRecord(
-        'star',
+        'favorite',
         pid,
         { pid, course, subject, type, time: String(Date.now()) },
         owner,
@@ -361,11 +373,12 @@ export const useUserStore = defineStore('user', {
     },
     async deleteStar(pid: string) {
       const owner = studyScope()
-      await changeStudyRecord('star', pid, undefined, owner)
+      await changeStudyRecord('favorite', pid, undefined, owner)
       this.scheduleSync()
       return true
     },
-    getFolderContent(folderName = 'wrong') {
+    async getFolderContent(folderName = 'favorite') {
+      await migrateStudyQueue()
       return getFolderContent(folderName)
     },
     async getStarSubject(

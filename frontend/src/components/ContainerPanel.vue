@@ -1,6 +1,9 @@
 <script lang="ts">
 import { defineComponent } from 'vue'
 import dayjs from 'dayjs'
+import AnimatedNumber from './statistics/AnimatedNumber.vue'
+import { sessionStatistics } from '@/services/session-statistics'
+import { studyScope } from '@/idb/idb'
 
 import { useCardStore } from '@/stores/card'
 import { useAuthStore } from '@/stores/auth'
@@ -10,6 +13,7 @@ import { useNotifyStore } from '@/stores/notify'
 
 export default defineComponent({
   name: 'ContainerPanel',
+  components: { AnimatedNumber },
   data() {
     return {
       showPanel: false,
@@ -83,6 +87,19 @@ export default defineComponent({
     },
   },
   computed: {
+    panelMetrics() {
+      const session = sessionStatistics.value
+      if (session?.owner === studyScope()) return session.metrics
+      if (this.questionStore.isGetQuestionInfo) return []
+      return [
+        { label: '收录通识课题目数', value: this.getCulturalCount() },
+        { label: '收录专业课题目数', value: this.getProfessionCount() },
+        {
+          label: '收录题目总数',
+          value: this.getCulturalCount() + this.getProfessionCount(),
+        },
+      ]
+    },
     calculateUserProgress(): number {
       const userProgress = this.userStore.profile.user_progress
       return Number(
@@ -113,27 +130,21 @@ export default defineComponent({
     :class="{ show: cardStore.mobileShowPanel }"
   >
     <div class="container-panel-countdown">
-      <div class="container-panel-header-countdown">
+      <div
+        v-for="metric in panelMetrics"
+        :key="metric.label"
+        class="container-panel-header-countdown"
+      >
         <div class="container-panel-header-countdown__value">
-          {{ questionStore.isGetQuestionInfo ? '-' : getCulturalCount() }}
+          <AnimatedNumber
+            :value="metric.value"
+            :decimals="metric.decimals"
+            :suffix="metric.suffix"
+          />
         </div>
-        <div class="container-panel-header-countdown__label">通识课题目数</div>
-      </div>
-      <div class="container-panel-header-countdown">
-        <div class="container-panel-header-countdown__value">
-          {{ questionStore.isGetQuestionInfo ? '-' : getProfessionCount() }}
+        <div class="container-panel-header-countdown__label">
+          {{ metric.label }}
         </div>
-        <div class="container-panel-header-countdown__label">专业课题目数</div>
-      </div>
-      <div class="container-panel-header-countdown">
-        <div class="container-panel-header-countdown__value">
-          {{
-            questionStore.isGetQuestionInfo
-              ? '-'
-              : getCulturalCount() + getProfessionCount()
-          }}
-        </div>
-        <div class="container-panel-header-countdown__label">题目总数</div>
       </div>
       <div class="container-panel-header-countdown">
         <div
@@ -143,7 +154,7 @@ export default defineComponent({
             placement: 'left',
           }"
         >
-          {{ examCountdown() }}
+          <AnimatedNumber :value="examCountdown()" />
         </div>
         <div class="container-panel-header-countdown__label">
           离放寒假还有几天

@@ -129,9 +129,16 @@ export class UserController {
   }
   @Get('star')
   async star(@Req() request: Request) {
+    return this.readStars(request, 'wrong');
+  }
+  @Get('favorite')
+  async favorite(@Req() request: Request) {
+    return this.readStars(request, 'favorite');
+  }
+  private async readStars(request: Request, folder: 'wrong' | 'favorite') {
     const records = await this.stars.findBy({
       user: (request.user as AuthenticatedUser).uuid,
-      folder: 'wrong',
+      folder,
     });
     return ApiResponseUtil.success(
       200,
@@ -163,7 +170,16 @@ export class UserController {
   async saveStar(@Req() request: Request, @Body() body: ProgressInput) {
     return this.save(request, body, true);
   }
-  private async save(request: Request, body: ProgressInput, star: boolean) {
+  @Post('favorite')
+  async saveFavorite(@Req() request: Request, @Body() body: ProgressInput) {
+    return this.save(request, body, true, 'favorite');
+  }
+  private async save(
+    request: Request,
+    body: ProgressInput,
+    star: boolean,
+    folder: 'wrong' | 'favorite' = 'wrong',
+  ) {
     if (!this.valid(body))
       return ApiResponseUtil.error(
         400,
@@ -187,7 +203,7 @@ export class UserController {
         await assertStudyRevision(
           manager,
           user,
-          star ? 'wrong' : 'progress',
+          star ? folder : 'progress',
           request.get('X-Study-Revision'),
         );
         if (body.type === 'delete') {
@@ -195,7 +211,7 @@ export class UserController {
             await manager.delete(StarQuestion, {
               user,
               pid: In(pids),
-              folder: 'wrong',
+              folder,
             });
           else await manager.delete(DoneQuestion, { user, pid: In(pids) });
           return pids;
@@ -204,7 +220,7 @@ export class UserController {
           ? await manager.findBy(StarQuestion, {
               user,
               pid: In(pids),
-              folder: 'wrong',
+              folder,
             })
           : await manager.findBy(DoneQuestion, { user, pid: In(pids) });
         const known = new Set(existing.map((item) => item.pid));
@@ -232,7 +248,7 @@ export class UserController {
             StarQuestion,
             records.map((record) => ({
               ...record,
-              folder: 'wrong',
+              folder,
               stared_time: Date.now(),
             })),
           );

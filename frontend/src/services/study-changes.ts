@@ -5,7 +5,7 @@ import { createEventId } from '@/utils/uuid'
 import { trackLocalWrite } from './local-writes'
 import { recordCollection } from './collection-ledger'
 
-export type RecordKind = 'progress' | 'star'
+export type RecordKind = 'progress' | 'star' | 'favorite'
 export interface PendingChange {
   id: string
   kind: RecordKind
@@ -14,6 +14,7 @@ export interface PendingChange {
 }
 interface SyncData {
   pending: PendingChange[]
+  favoritesSeparated?: boolean
 }
 
 export const studyRecordVersion = ref(0)
@@ -33,13 +34,34 @@ export function recordsChanged() {
 export async function migrateStudyQueue(owner = studyScope()) {
   const legacyKey = 'study_pending:' + owner
   const db = await dbPromise
-  const tx = db.transaction('study_sync', 'readwrite')
-  if (!(await tx.store.get(owner))) {
-    const pending: PendingChange[] = JSON.parse(
-      localStorage.getItem(legacyKey) || '[]',
-    )
-    await tx.store.put({ pending } satisfies SyncData, owner)
+  const tx = db.transaction(['study_sync', 'star_questions'], 'readwrite')
+  const sync = tx.objectStore('study_sync')
+  const state: SyncData = (await sync.get(owner)) || {
+    pending: JSON.parse(localStorage.getItem(legacyKey) || '[]'),
   }
+  if (!state.favoritesSeparated) {
+    const folderName = scopedKey('favorite', owner)
+    const legacy = await tx
+      .objectStore('star_questions')
+      .get(scopedKey('wrong', owner))
+    const existing = await tx.objectStore('star_questions').get(folderName)
+    const items: ProgressData[] = existing?.items || legacy?.items || []
+    await tx.objectStore('star_questions').put({ folderName, items })
+    for (const item of items)
+      if (
+        !state.pending.some(
+          (change) => change.kind === 'favorite' && change.pid === item.pid,
+        )
+      )
+        state.pending.push({
+          id: createEventId(),
+          kind: 'favorite',
+          pid: item.pid,
+          remove: false,
+        })
+    state.favoritesSeparated = true
+  }
+  await sync.put(state, owner)
   await tx.done
   localStorage.removeItem(legacyKey)
 }
@@ -60,7 +82,14 @@ export async function changeStudyRecord(
     await migrateStudyQueue(owner)
     const db = await dbPromise
     const storeName = kind === 'progress' ? 'user_progress' : 'star_questions'
-    const key = scopedKey(kind === 'progress' ? 'progress' : 'wrong', owner)
+    const key = scopedKey(
+      kind === 'progress'
+        ? 'progress'
+        : kind === 'favorite'
+          ? 'favorite'
+          : 'wrong',
+      owner,
+    )
     const tx = db.transaction([storeName, 'study_sync'], 'readwrite')
     const store = tx.objectStore(storeName)
     const stored = await store.get(key)
@@ -80,7 +109,7 @@ export async function changeStudyRecord(
     await tx.done
     if (record && !items.some((item) => item.pid === pid))
       recordCollection(
-        kind === 'star' ? 'wrong' : 'progress',
+        kind === 'star' ? 'wrong' : kind,
         owner,
         items.length > 0,
       )
@@ -104,7 +133,14 @@ export async function mergeStudySnapshot(
 ) {
   const db = await dbPromise
   const storeName = kind === 'progress' ? 'user_progress' : 'star_questions'
-  const key = scopedKey(kind === 'progress' ? 'progress' : 'wrong', owner)
+  const key = scopedKey(
+    kind === 'progress'
+      ? 'progress'
+      : kind === 'favorite'
+        ? 'favorite'
+        : 'wrong',
+    owner,
+  )
   const tx = db.transaction([storeName, 'study_sync'], 'readwrite')
   const store = tx.objectStore(storeName)
   const stored = await store.get(key)

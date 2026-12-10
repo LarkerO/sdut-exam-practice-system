@@ -5,6 +5,7 @@ import { EntityManager } from 'typeorm';
 export const studyRecordKinds = [
   'progress',
   'wrong',
+  'favorite',
   'attempts',
   'annotations',
   'memory',

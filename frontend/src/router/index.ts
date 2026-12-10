@@ -59,7 +59,7 @@ const router = createRouter({
     {
       path: '/star',
       name: 'star',
-      redirect: { name: 'view', query: { wrongOnly: '1' } },
+      component: () => import('../views/StarView.vue'),
     },
     {
       path: '/stat',

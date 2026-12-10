@@ -12,6 +12,7 @@ import { createEventId } from '@/utils/uuid'
 export const cloudRecordKinds = [
   'progress',
   'wrong',
+  'favorite',
   'attempts',
   'annotations',
   'memory',
@@ -74,15 +75,15 @@ async function discardLocalRecordsUnlocked(
     'readwrite',
   )
   const clearedQueueKinds = new Set<string>()
-  for (const kind of ['progress', 'wrong'] as const) {
+  for (const kind of ['progress', 'wrong', 'favorite'] as const) {
     if (!selected.has(kind)) continue
     const store = tx.objectStore(
       kind === 'progress' ? 'user_progress' : 'star_questions',
     )
     await store.delete(
-      scopedKey(kind === 'progress' ? 'progress' : 'wrong', owner),
+      scopedKey(kind === 'progress' ? 'progress' : kind, owner),
     )
-    clearedQueueKinds.add(kind === 'wrong' ? 'star' : 'progress')
+    clearedQueueKinds.add(kind === 'wrong' ? 'star' : kind)
   }
   if (selected.has('attempts')) {
     let cursor = await tx

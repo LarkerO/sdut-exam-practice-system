@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
+import { useSessionStatistics } from '@/services/session-statistics'
 import { createEventId } from '@/utils/uuid'
 import {
   preparingReload,
@@ -113,6 +114,31 @@ const userSetting = ref<UserSetting>({
 })
 
 const wrongOnly = Boolean(props.session?.wrong_only)
+const favoriteOnly = Boolean(props.session?.favorite_only)
+const sessionAnswers = ref<boolean[]>([])
+const graded = ref(false)
+const sessionCorrect = computed(
+  () => sessionAnswers.value.filter(Boolean).length,
+)
+useSessionStatistics(
+  sessionOwner,
+  computed(() => [
+    { label: '本次刷题', value: sessionAnswers.value.length },
+    {
+      label: '错题数量',
+      value: sessionAnswers.value.length - sessionCorrect.value,
+    },
+    { label: '正确数量', value: sessionCorrect.value },
+    {
+      label: '正确率',
+      value: sessionAnswers.value.length
+        ? (100 * sessionCorrect.value) / sessionAnswers.value.length
+        : 0,
+      suffix: '%',
+      decimals: 1,
+    },
+  ]),
+)
 const randomSeed = props.session?.seed ?? createEventId()
 
 const isDone = ref<boolean>(false)
@@ -192,12 +218,7 @@ const updateDone = async () => {
 
 const updateBookmark = async () => {
   const question = currentQuestion.value
-  if (
-    !question ||
-    !userStore.setting.auto_star_question ||
-    updatingBookmark.has(question.pid)
-  )
-    return
+  if (!question || updatingBookmark.has(question.pid)) return
   const marked = !isMark.value
   updatingBookmark.add(question.pid)
   try {
@@ -253,14 +274,15 @@ const getQuestions = async (
   loadFailed.value = false
   isLoadQuestion.value = true
 
-  if (wrongOnly) {
+  if (wrongOnly || favoriteOnly) {
     try {
       const page = await getWrongQuestionPage<Question>(
         {
           ...userSetting.value,
           categories: categories.value,
           knowledge: knowledge.value,
-          wrong_only: true,
+          wrong_only: wrongOnly,
+          favorite_only: favoriteOnly,
           seed: randomSeed,
         },
         params,
@@ -278,7 +300,7 @@ const getQuestions = async (
     } catch {
       loadFailed.value = true
       if (!disposed)
-        notifyStore.addMessage('failed', '无法加载当前科目的错题，请稍后重试。')
+        notifyStore.addMessage('failed', '无法加载当前科目的题目，请稍后重试。')
     } finally {
       isLoadQuestion.value = false
     }
@@ -369,6 +391,7 @@ const currentQuestion = computed(() => {
 })
 
 const resetQuestionComplete = () => {
+  graded.value = false
   showAnswer.value = false
   userChoice.value = []
 }
@@ -551,12 +574,22 @@ const renderAnswerNumber = (
 }
 
 const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
-  if (showAnswer.value) return
+  if (
+    showAnswer.value ||
+    graded.value ||
+    !currentQuestion.value ||
+    isLoadQuestion.value ||
+    disposed ||
+    sessionOwner !== studyScope()
+  )
+    return
+  graded.value = true
   showAnswer.value = true
   isAnswerCorrect.value =
     typeof correct === 'boolean' ? correct : checkAnswerCorrect()
 
   if (currentQuestion.value) {
+    sessionAnswers.value.push(isAnswerCorrect.value)
     void userStore.recordAttempt(
       currentQuestion.value,
       isAnswerCorrect.value,
@@ -568,12 +601,19 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     updateDone()
   }
 
-  if (
-    !isMark.value &&
-    !isAnswerCorrect.value &&
-    userStore.setting.auto_star_question
-  ) {
-    updateBookmark()
+  if (!isAnswerCorrect.value && userStore.setting.auto_star_question) {
+    const question = currentQuestion.value
+    if (question)
+      void userStore
+        .addWrong(
+          question.pid,
+          question.course,
+          question.subject,
+          question.type,
+        )
+        .catch(() => {
+          notifyStore.addMessage('failed', '本机错题未能保存，请重试')
+        })
   }
 }
 
@@ -635,14 +675,6 @@ const formatMileTimestamp = (timestamp: string | number): string => {
   return dayjs(Number(timestamp)).format('YYYY-MM-DD HH:mm:ss')
 }
 
-const questionAccuracy = (done: number, incorrect: number): number => {
-  if (done === 0) {
-    return 0
-  }
-
-  return Number(((done - incorrect) / done).toFixed(2)) * 100
-}
-
 let restoringSession = true
 const loadSession = async () => {
   restoringSession = true
@@ -700,9 +732,11 @@ onBeforeUnmount(() => {
         {{
           loadFailed
             ? '题目加载失败，请检查网络后重试。'
-            : wrongOnly
-              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
-              : '当前条件下暂无题目，可返回调整筛选条件。'
+            : favoriteOnly
+              ? '当前筛选下暂无收藏题。'
+              : wrongOnly
+                ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+                : '当前条件下暂无题目，可返回调整筛选条件。'
         }}
       </p>
       <UButton
@@ -937,18 +971,6 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
-        <div
-          class="question-render-tools__value"
-          content="正确率"
-          v-tippy="{ appendTo: 'parent' }"
-        >
-          {{
-            questionAccuracy(
-              currentQuestion?.done_count ?? 0,
-              currentQuestion?.incorrect_count ?? 0,
-            ).toFixed(0) + '%'
-          }}
-        </div>
         <div
           class="question-render-tools__button material-icons"
           @click="updateDone"

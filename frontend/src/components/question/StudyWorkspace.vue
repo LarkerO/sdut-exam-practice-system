@@ -29,12 +29,14 @@ const QuestionView = defineAsyncComponent({
   delay: 0,
 })
 
-const props = defineProps<{ mode: 'practice' | 'view' }>()
+const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
+const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
 const route = useRoute()
 const store = useQuestionStore()
 const selected = ref<ReadingConfig | null>(null)
 const active = ref<ReadingSession | null>(null)
 const showFilters = ref(true)
+const favoriteActivity = ref<'practice' | 'view'>('view')
 const owner = ref(studyScope())
 const direct = computed(
   () => props.mode === 'view' && typeof route.params.pid === 'string',
@@ -65,9 +67,11 @@ const types = computed(() => {
 })
 const sorts = computed(() => [
   { label: '题目编号', value: 'pid' },
-  selected.value?.wrong_only
-    ? { label: '做错时间', value: 'wrong_time' }
-    : { label: '出现概率', value: 'crawl_count' },
+  selected.value?.favorite_only
+    ? { label: '收藏时间', value: 'wrong_time' }
+    : selected.value?.wrong_only
+      ? { label: '做错时间', value: 'wrong_time' }
+      : { label: '出现概率', value: 'crawl_count' },
 ])
 const orders = [
   { label: '升序', value: 'asc' },
@@ -85,7 +89,7 @@ const canResume = computed(() => {
   void active.value
   if (!selected.value) return false
   const saved = readReadingSession(
-    props.mode,
+    storageMode.value,
     selected.value.course,
     selected.value.subject,
   )
@@ -97,11 +101,14 @@ let selectionVersion = 0
 async function select(course: number, subject: number) {
   const version = ++selectionVersion
   const scope = studyScope()
-  const saved = readReadingSession(props.mode, course, subject)
+  const saved = readReadingSession(storageMode.value, course, subject)
   selected.value = saved
     ? {
         ...saved,
-        wrong_only: route.query.wrongOnly === '1' || saved.wrong_only,
+        wrong_only:
+          !props.favorites &&
+          (route.query.wrongOnly === '1' || saved.wrong_only),
+        favorite_only: props.favorites,
         categories: [...saved.categories],
         knowledge: [...saved.knowledge],
       }
@@ -113,13 +120,14 @@ async function select(course: number, subject: number) {
         order: 'asc',
         categories: [],
         knowledge: [],
-        wrong_only: route.query.wrongOnly === '1',
+        wrong_only: !props.favorites && route.query.wrongOnly === '1',
+        favorite_only: props.favorites,
       }
   normalizeSelection()
   const initialKey = readingConfigKey(selected.value)
-  if (!saved) {
+  if (!saved && !props.favorites) {
     const migrated = await readSubjectReadingSession(
-      props.mode,
+      storageMode.value,
       course,
       subject,
     )
@@ -162,7 +170,7 @@ function changeWrongOnly(value: boolean | string) {
 function start() {
   if (!selected.value) return
   const saved = readReadingSession(
-    props.mode,
+    storageMode.value,
     selected.value.course,
     selected.value.subject,
   )
@@ -176,12 +184,12 @@ function start() {
     pid: resume ? saved.pid : undefined,
     index: resume ? saved.index : 1,
   }
-  saveReadingSession(props.mode, active.value)
+  saveReadingSession(storageMode.value, active.value)
 }
 function position(value: { pid: string; index: number }) {
   if (!active.value || owner.value !== studyScope()) return
   active.value = { ...active.value, ...value }
-  saveReadingSession(props.mode, active.value)
+  saveReadingSession(storageMode.value, active.value)
 }
 function changeType(type: number) {
   if (!selected.value) return
@@ -208,7 +216,11 @@ watch(studyRecordVersion, () => {
 <template>
   <QuestionView v-if="direct" @back="active = null" />
   <component
-    :is="mode === 'practice' ? QuestionRender : QuestionView"
+    :is="
+      (favorites ? favoriteActivity : mode) === 'practice'
+        ? QuestionRender
+        : QuestionView
+    "
     v-else-if="active"
     :session="active"
     @back="active = null"
@@ -219,6 +231,7 @@ watch(studyRecordVersion, () => {
       :groups="groups"
       :selected="selected"
       :loading="store.isGetQuestionInfo"
+      :description="favorites ? '收藏 · 选择科目查看已收藏的题目。' : undefined"
       :activity="mode === 'practice' ? '练习' : '读题'"
       @select="select"
     />
@@ -246,10 +259,21 @@ watch(studyRecordVersion, () => {
             class="ml-auto flex flex-wrap items-center justify-end gap-2 lg:flex-nowrap"
           >
             <UCheckbox
+              v-if="!favorites"
               :model-value="selected.wrong_only"
               label="只看错题"
               class="shrink-0"
               @update:model-value="changeWrongOnly"
+            />
+            <USelect
+              v-if="favorites"
+              v-model="favoriteActivity"
+              :items="[
+                { label: '背题', value: 'view' },
+                { label: '刷题', value: 'practice' },
+              ]"
+              size="sm"
+              aria-label="收藏学习方式"
             />
             <UButton
               icon="i-lucide-list-filter"
@@ -290,7 +314,13 @@ watch(studyRecordVersion, () => {
               color="primary"
               variant="solid"
               @click="start"
-              >开始读题</UButton
+              >{{
+                favorites
+                  ? '查看收藏题'
+                  : mode === 'practice'
+                    ? '开始刷题'
+                    : '开始背题'
+              }}</UButton
             >
           </div>
         </div>

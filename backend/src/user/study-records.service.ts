@@ -55,6 +55,7 @@ export class StudyRecordsService {
       const tables: Record<StudyRecordKind, string> = {
         progress: 'done_questions',
         wrong: 'star_questions',
+        favorite: 'star_questions',
         attempts: 'practice_attempts',
         annotations: 'recitation_annotations',
         memory: 'memory_attempts',
@@ -66,8 +67,8 @@ export class StudyRecordsService {
             user,
           ]);
         await manager.query(
-          `DELETE FROM ${tables[kind]} WHERE "user"=$1${kind === 'wrong' ? " AND folder='wrong'" : ''}`,
-          [user],
+          `DELETE FROM ${tables[kind]} WHERE "user"=$1${kind === 'wrong' || kind === 'favorite' ? ' AND folder=$2' : ''}`,
+          kind === 'wrong' || kind === 'favorite' ? [user, kind] : [user],
         );
         await manager.query(
           'INSERT INTO study_record_resets ("user", kind, revision, cleared_at) VALUES ($1,$2,$3,$4) ON CONFLICT ("user", kind) DO UPDATE SET revision=EXCLUDED.revision, cleared_at=EXCLUDED.cleared_at',
