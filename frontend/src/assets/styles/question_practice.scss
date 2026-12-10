@@ -281,6 +281,16 @@
             transition-duration: 150ms;
           }
 
+          &.answer-hint {
+            color: var(--color-base);
+            background: color-mix(
+              in srgb,
+              var(--success-color) 20%,
+              var(--color-surface-2)
+            );
+            transition-duration: 150ms;
+          }
+
           &.error {
             color: var(--color-surface-0);
             background: var(--failed-color);
@@ -328,8 +338,9 @@
 
     .question-answer {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
+      gap: 12px;
       height: var(--page-container-practice-answer-height);
       padding: 0.5rem var(--page-container-practice-margin-horizon);
       background: linear-gradient(
@@ -348,47 +359,18 @@
         padding: 0.25rem 1rem;
       }
 
-      .question-answer-infos {
-        display: flex;
-        gap: 0.5rem;
-
-        .question-answer-info {
-          display: flex;
-          flex-direction: column;
-
-          .question-answer-info__label {
-            color: var(--color-base--subtle);
-            font-size: 14px;
-            line-height: 1;
-          }
-
-          .question-answer-info__answer {
-            font-size: 36px;
-            font-weight: 600;
-
-            &.question-answer-system__answer {
-              color: var(--success-color);
-            }
-
-            &.question-answer-user__answer {
-              color: var(--success-color);
-
-              &.error {
-                color: var(--failed-color);
-              }
-            }
-          }
-        }
-      }
-
       :deep(.question-answer-action) {
         display: flex;
         align-items: center;
         gap: 0.25rem;
         font-size: 14px;
         box-shadow: 0 2px 8px var(--border-color-base);
-        margin: 0 2rem;
-        margin-bottom: auto;
+        flex-shrink: 0;
+        height: 36px;
+        min-height: 36px;
+        justify-content: center;
+        box-sizing: border-box;
+        margin: 0;
         padding: 6px 16px;
 
         @include screen.media-screen(phone) {
@@ -556,4 +538,8 @@
     }
   }
   @include layout.compact-layout;
+
+  @include screen.media-screen(phone) {
+    --page-container-practice-answer-height: 124px;
+  }
 }

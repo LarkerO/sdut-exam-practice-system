@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   computed,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
@@ -21,6 +22,7 @@ import { useQuestionStore } from '@/stores/question'
 import {
   getMemorySnapshot,
   getMemoryQuestion,
+  MemoryQuestionUnavailableError,
   saveMemoryAttempt,
   prepareMemoryQueue,
   memoryEligible,
@@ -28,6 +30,15 @@ import {
   type MemoryAttempt,
   type MemoryState,
 } from '@/services/memory'
+import { useQuestionKeyboard } from '@/services/question-keyboard'
+import {
+  isOptionAnswerCorrect,
+  renderOptionAnswer,
+  shuffleQuestionOptions,
+  toggleQuestionChoice,
+  type ChoiceOption,
+} from '@/services/question-options'
+import QuestionAnswerComparison from './QuestionAnswerComparison.vue'
 import QuestionOptions from './QuestionOptions.vue'
 import FontSizeControl from './FontSizeControl.vue'
 import QuestionExplanation from './QuestionExplanation.vue'
@@ -42,8 +53,10 @@ const states = shallowRef<MemoryState[]>([])
 const events = shallowRef<MemoryAttempt[]>([])
 const now = ref(Date.now())
 const current = shallowRef<MemoryQuestion | null>(null)
-const options = ref<MemoryQuestion['options']>([])
+const options = ref<ChoiceOption[]>([])
 const choice = ref<string[]>([])
+const submittedChoice = ref<string[] | null>(null)
+const questionBody = ref<HTMLElement | null>(null)
 const phase = ref<'answering' | 'wrong' | 'correct'>('answering')
 const busy = ref(false)
 const error = ref('')
@@ -75,32 +88,26 @@ const schedule = computed(() =>
   prepareMemoryQueue(range.value, states.value, events.value),
 )
 const queue = computed(() => schedule.value(now.value))
-const nextReview = computed(() => {
-  const due = queue.value.nextDue
-  if (!due) return ''
-  const seconds = Math.max(0, Math.ceil((due - now.value) / 1000))
-  return seconds < 60
-    ? `${seconds} 秒后`
-    : new Date(due).toLocaleString('zh-CN')
-})
-const currentState = computed(() =>
-  states.value.find((state) => state.pid === current.value?.pid),
-)
-const displayOptions = computed(() =>
-  options.value.map((option, index) => ({ ...option, xx: label(index) })),
-)
 const answerLabels = computed(() =>
-  options.value
-    .flatMap((option, index) =>
-      current.value?.answer.includes(String(option.id)) ? [label(index)] : [],
-    )
-    .join('、'),
+  renderOptionAnswer(
+    options.value,
+    current.value?.answer || [],
+    current.value?.type ?? 0,
+  ),
 )
-function label(index: number) {
-  return current.value?.type === 2
-    ? options.value[index]?.txt.replace(/<[^>]*>/g, '')
-    : String.fromCharCode(65 + index)
-}
+const submittedLabels = computed(() =>
+  renderOptionAnswer(
+    options.value,
+    submittedChoice.value || [],
+    current.value?.type ?? 0,
+  ),
+)
+const knowledgeLabel = computed(
+  () =>
+    current.value?.category ||
+    catalog.value.find((q) => q.pid === current.value?.pid)?.category ||
+    current.value?.knowledge_label,
+)
 let refreshVersion = 0
 async function refresh() {
   const version = ++refreshVersion
@@ -137,36 +144,59 @@ async function next() {
     if (!catalog.value.length) catalog.value = await getCatalog()
     await refresh()
     if (disposed || invalid.value) return
-    now.value = Date.now()
-    const unfinished = unresolved()
-    const nextPid = unfinished?.pid || queue.value.next?.pid
-    if (!nextPid) return
-    const question = await getMemoryQuestion(nextPid)
-    if (disposed || invalid.value) return
-    if (
-      !range.value.some((q) => q.pid === question.pid) ||
-      question.course !== props.course ||
-      question.subject !== props.subject
-    )
-      throw new Error('题目范围已变化，请返回重新选择科目')
-    current.value = question
-    options.value = [...question.options]
-    if (question.type !== 2) {
-      for (let i = options.value.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[options.value[i], options.value[j]] = [
-          options.value[j],
-          options.value[i],
-        ]
-      }
+    const skipped = new Set<string>()
+    let catalogRefreshed = false
+    async function refreshCatalogOnce() {
+      if (catalogRefreshed || !navigator.onLine) return false
+      catalogRefreshed = true
+      const items = await getCatalog({ refresh: true })
+      if (disposed || invalid.value) return false
+      catalog.value = items.filter((item) => !skipped.has(item.pid))
+      return true
     }
-    expectedState = states.value.find((s) => s.pid === question.pid)
-    expectedRevision = memoryWriteVersion(owner)
-    eventId = createEventId()
-    correctionId = createEventId()
-    failedAttempt = unfinished
-    choice.value = []
-    phase.value = unfinished ? 'wrong' : 'answering'
+    while (!disposed && !invalid.value) {
+      now.value = Date.now()
+      const unfinished = unresolved()
+      const nextPid = unfinished?.pid || queue.value.next?.pid
+      if (!nextPid) {
+        if (await refreshCatalogOnce()) continue
+        return
+      }
+      let question: MemoryQuestion
+      try {
+        question = await getMemoryQuestion(nextPid)
+      } catch (cause) {
+        if (!(cause instanceof MemoryQuestionUnavailableError)) throw cause
+        skipped.add(nextPid)
+        catalog.value = catalog.value.filter((item) => item.pid !== nextPid)
+        await refreshCatalogOnce()
+        continue
+      }
+      if (disposed || invalid.value) return
+      if (
+        question.course !== props.course ||
+        question.subject !== props.subject ||
+        (props.type !== -1 && question.type !== props.type)
+      ) {
+        skipped.add(nextPid)
+        catalog.value = catalog.value.filter((item) => item.pid !== nextPid)
+        await refreshCatalogOnce()
+        continue
+      }
+      current.value = question
+      options.value = shuffleQuestionOptions(question.options, question.type)
+      expectedState = states.value.find((s) => s.pid === question.pid)
+      expectedRevision = memoryWriteVersion(owner)
+      eventId = createEventId()
+      correctionId = createEventId()
+      failedAttempt = unfinished
+      choice.value = []
+      submittedChoice.value = unfinished ? [...unfinished.answer] : null
+      phase.value = unfinished ? 'wrong' : 'answering'
+      await nextTick()
+      questionBody.value?.scrollTo({ top: 0 })
+      return
+    }
   } catch (cause) {
     error.value =
       cause instanceof Error ? cause.message : '题目加载失败，请重试'
@@ -174,28 +204,36 @@ async function next() {
     busy.value = false
   }
 }
+const correctionMessage = '请根据提示选出完整的正确答案，再确认纠正。'
+const canSubmit = computed(() =>
+  Boolean(
+    current.value &&
+    choice.value.length &&
+    (phase.value !== 'wrong' ||
+      isOptionAnswerCorrect(choice.value, current.value.answer)),
+  ),
+)
 function choose(id: number) {
-  if (busy.value || invalid.value || phase.value === 'correct') return
-  const value = String(id)
-  choice.value =
-    current.value?.type === 1
-      ? choice.value.includes(value)
-        ? choice.value.filter((item) => item !== value)
-        : [...choice.value, value]
-      : [value]
+  if (
+    busy.value ||
+    invalid.value ||
+    phase.value === 'correct' ||
+    !current.value
+  )
+    return
+  choice.value = toggleQuestionChoice(choice.value, id, current.value.type)
+  if (error.value === correctionMessage) error.value = ''
 }
-const normalized = (values: string[]) =>
-  JSON.stringify([...new Set(values)].sort())
 async function submit(unknown = false) {
   const question = current.value
   if (!question || busy.value || invalid.value || phase.value === 'correct')
     return
   const answer = unknown ? [] : [...choice.value]
   if (!unknown && !answer.length) return
-  const correct = normalized(answer) === normalized(question.answer)
+  const correct = isOptionAnswerCorrect(answer, question.answer)
   const correction = phase.value === 'wrong'
   if (correction && !correct) {
-    error.value = '请根据提示选出完整的正确答案，再确认纠正。'
+    error.value = correctionMessage
     return
   }
   const event: MemoryAttempt = {
@@ -228,6 +266,7 @@ async function submit(unknown = false) {
     if (disposed || invalid.value) return
     if (correction) advance = true
     else {
+      submittedChoice.value = [...saved.answer]
       completed.value++
       phase.value = saved.correct ? 'correct' : 'wrong'
       if (!saved.correct) {
@@ -243,6 +282,22 @@ async function submit(unknown = false) {
   }
   if (advance) await next()
 }
+useQuestionKeyboard({
+  disabled: () => disposed || busy.value || invalid.value || !current.value,
+  options: () => options.value,
+  canChoose: () => phase.value !== 'correct',
+  choose,
+  enter: () => {
+    if (phase.value === 'correct') void next()
+    else void submit()
+  },
+  next: () => {
+    if (phase.value === 'correct') void next()
+  },
+  unknown: () => {
+    if (phase.value === 'answering') void submit(true)
+  },
+})
 let timer: ReturnType<typeof setInterval>
 onMounted(async () => {
   timer = setInterval(() => {
@@ -284,10 +339,19 @@ onBeforeUnmount(() => {
       <span class="text-sm"
         >{{ questions.renderQuestionSubject(course, subject) }} · 记忆</span
       >
-      <div class="question-render-info__id">{{ current?.pid }}</div>
+      <div class="question-render-info__id">
+        {{ current?.pid }}
+        <span
+          v-if="current?.difficulty"
+          class="ml-2 text-(--color-primary)"
+          :title="`难度 ${current.difficulty} / 5（参考估算）`"
+          >{{ '★'.repeat(current.difficulty)
+          }}{{ '☆'.repeat(5 - current.difficulty) }}</span
+        >
+      </div>
     </header>
     <div class="question-render-questions">
-      <div class="question-render-question">
+      <div ref="questionBody" class="question-render-question">
         <p v-if="error" role="alert" class="mb-3 text-sm text-error">
           {{ error }}
         </p>
@@ -299,16 +363,21 @@ onBeforeUnmount(() => {
           <div class="question-type">
             {{ questions.renderQuestionType(current.type) }}
           </div>
-          <p class="mb-2 text-sm text-(--color-base--subtle)">
-            {{ expectedState === undefined ? '新题' : '复习题' }}
+          <p
+            v-if="knowledgeLabel"
+            class="mb-2 text-sm text-(--color-base--subtle)"
+          >
+            {{ knowledgeLabel }}
           </p>
           <div class="question-content" v-html="current.content" />
           <QuestionOptions
-            :options="displayOptions"
+            :options="options"
             :type="current.type"
             :choice="choice"
             :answer="current.answer"
             :show-answer="phase !== 'answering'"
+            :correcting="phase === 'wrong'"
+            :incorrect-choice="phase === 'wrong' ? submittedChoice || [] : []"
             :disabled="busy || invalid || phase === 'correct'"
             @choose="choose"
           />
@@ -317,30 +386,8 @@ onBeforeUnmount(() => {
             class="mt-4 space-y-2"
             aria-live="polite"
           >
-            <p
-              class="font-medium"
-              :class="phase === 'correct' ? 'text-success' : 'text-error'"
-            >
-              {{
-                phase === 'correct'
-                  ? '独立答对'
-                  : '已加入记忆错题，请重新选择正确答案完成纠正'
-              }}
-            </p>
-            <p>正确答案：{{ answerLabels }}</p>
-            <p
-              v-if="phase === 'wrong'"
-              class="text-sm text-(--color-base--subtle)"
-            >
-              纠正不计为独立答对；后续再次独立答对才会移出记忆错题。
-            </p>
-            <p
-              v-else-if="currentState"
-              class="text-sm text-(--color-base--subtle)"
-            >
-              下次复习：{{
-                new Date(currentState.due_at).toLocaleString('zh-CN')
-              }}
+            <p v-if="phase === 'wrong'" class="font-medium text-error">
+              已加入记忆错题，请重新选择正确答案完成纠正
             </p>
             <QuestionExplanation :question="current" />
           </div>
@@ -350,11 +397,7 @@ onBeforeUnmount(() => {
             {{ error ? '暂时无法继续' : '本轮记忆任务已完成' }}
           </h2>
           <p class="text-sm text-(--color-base--subtle)">
-            {{
-              nextReview
-                ? `最近复习时间：${nextReview}。可以先休息一下，再回来继续。`
-                : '当前范围没有新题或到期复习题。'
-            }}
+            当前范围没有新题或到期复习题。
           </p>
           <UButton
             color="neutral"
@@ -368,7 +411,15 @@ onBeforeUnmount(() => {
     </div>
     <div class="question-render-tools">
       <div v-if="current" class="question-answer">
-        <div class="ml-auto flex flex-wrap justify-end gap-2">
+        <QuestionAnswerComparison
+          v-if="submittedChoice !== null"
+          :choice="submittedLabels"
+          :answer="answerLabels"
+          :correct="phase === 'correct'"
+        />
+        <div
+          class="question-answer-actions ml-auto flex flex-wrap justify-end gap-2"
+        >
           <UButton
             v-if="phase === 'correct'"
             icon="i-lucide-fast-forward"
@@ -386,7 +437,7 @@ onBeforeUnmount(() => {
               color="primary"
               variant="solid"
               class="question-answer-action"
-              :disabled="busy || !choice.length || invalid"
+              :disabled="busy || !canSubmit || invalid"
               @click="submit()"
               >{{ phase === 'wrong' ? '确认纠正，继续' : '检查' }}</UButton
             >
@@ -394,6 +445,8 @@ onBeforeUnmount(() => {
               v-if="phase === 'answering'"
               color="neutral"
               variant="outline"
+              class="question-answer-action"
+              title="空格：不知道"
               :disabled="busy || invalid"
               @click="submit(true)"
               >不知道</UButton

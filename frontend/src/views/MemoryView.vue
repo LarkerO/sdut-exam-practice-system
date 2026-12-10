@@ -188,14 +188,14 @@ onBeforeUnmount(() => {
               size="sm"
               :items="types"
               aria-label="记忆题型"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
             />
             <UButton
               icon="i-lucide-book-open"
               color="primary"
               variant="solid"
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               :disabled="loading || !!error || !filtered.length"
               @click="active = true"
               >开始记忆</UButton

@@ -76,7 +76,10 @@ async function fetchCatalog(): Promise<CatalogQuestion[]> {
   }
   return catalogRequest
 }
-export async function getCatalog(): Promise<CatalogQuestion[]> {
+export async function getCatalog(
+  options: { refresh?: boolean } = {},
+): Promise<CatalogQuestion[]> {
+  if (options.refresh && navigator.onLine) return fetchCatalog()
   const cached = readCatalog()
   if (cached) {
     if (navigator.onLine && Date.now() - lastCatalogRequest > 60000)

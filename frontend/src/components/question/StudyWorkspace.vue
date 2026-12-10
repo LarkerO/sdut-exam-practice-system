@@ -254,7 +254,7 @@ watch(studyRecordVersion, () => {
             <UButton
               icon="i-lucide-list-filter"
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               color="neutral"
               :variant="showFilters ? 'soft' : 'ghost'"
               :aria-expanded="showFilters"
@@ -263,7 +263,7 @@ watch(studyRecordVersion, () => {
             >
             <USelect
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               :model-value="selected.type"
               :items="types"
               aria-label="题型"
@@ -272,21 +272,21 @@ watch(studyRecordVersion, () => {
             <USelect
               v-model="selected.sort_column"
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               :items="sorts"
               aria-label="排序依据"
             />
             <USelect
               v-model="selected.order"
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               :items="orders"
               aria-label="题目顺序"
             />
             <UButton
               icon="i-lucide-book-open"
               size="sm"
-              class="h-8 shrink-0"
+              class="h-8 min-h-8 shrink-0"
               color="primary"
               variant="solid"
               @click="start"

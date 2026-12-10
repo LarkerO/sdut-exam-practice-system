@@ -10,6 +10,8 @@ import {
   getWrongQuestionPage,
   type QuestionPageRequest,
 } from '@/services/wrong-question-page'
+import { useQuestionKeyboard } from '@/services/question-keyboard'
+import QuestionAnswerComparison from './QuestionAnswerComparison.vue'
 import QuestionOptions from './QuestionOptions.vue'
 import FontSizeControl from './FontSizeControl.vue'
 import WrongQuestionSources from './WrongQuestionSources.vue'
@@ -27,7 +29,6 @@ import { debounce } from '@/utils/debounce'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import { useNotifyStore } from '@/stores/notify'
-import { useCardStore } from '@/stores/card'
 
 const props = defineProps<{ session?: ReadingSession }>()
 const emit = defineEmits<{
@@ -580,67 +581,29 @@ const showQuestionAnswer = () => {
   showAnswer.value = !showAnswer.value
 }
 
-const handleKeydown = (event: KeyboardEvent) => {
-  if (preparingReload.value || databaseReloadRequired.value) return
-  if (
+useQuestionKeyboard({
+  disabled: () =>
     disposed ||
-    event.isComposing ||
-    event.ctrlKey ||
-    event.metaKey ||
-    event.altKey
-  )
-    return
-  const target = event.target as HTMLElement | null
-  if (
-    target?.closest(
-      'input, textarea, select, [role=combobox], [role=dialog], [contenteditable="true"]',
-    )
-  )
-    return
-  if (event.key === 'Enter' && target?.closest('button')) return
-  const cardStore = useCardStore()
-  if (!cardStore.isViewContainerOn()) {
-    const question = currentQuestion.value
-    if (
-      !event.repeat &&
-      /^[1-5]$/.test(event.key) &&
-      question &&
-      [0, 1, 2].includes(question.type) &&
-      !showAnswer.value
-    ) {
-      const option = question.options?.[Number(event.key) - 1]
-      if (option && (question.type !== 2 || Number(event.key) <= 2)) {
-        event.preventDefault()
-        addChoice(option.id)
-      }
-      return
-    }
-    switch (event.key) {
-      case 'ArrowLeft':
-        event.preventDefault()
-        prevQuestion()
-        break
-      case 'ArrowRight':
-        event.preventDefault()
-        nextQuestion()
-        break
-      case 'Enter':
-        event.preventDefault()
-        if (!showAnswer.value) {
-          if (userChoice.value.length > 0 && currentQuestion) {
-            checkAnswer()
-          } else {
-            notifyStore.addMessage('failed', '未选择答案')
-          }
-        } else {
-          nextQuestion()
-        }
-        break
-      default:
-        break
-    }
-  }
-}
+    isLoadQuestion.value ||
+    preparingReload.value ||
+    databaseReloadRequired.value,
+  options: () => currentQuestion.value?.options || [],
+  canChoose: () =>
+    Boolean(
+      currentQuestion.value &&
+      [0, 1, 2].includes(currentQuestion.value.type) &&
+      !showAnswer.value,
+    ),
+  choose: addChoice,
+  enter: () => {
+    if (showAnswer.value) nextQuestion()
+    else if (!isArrayEmpty(userChoice.value) && currentQuestion.value)
+      checkAnswer()
+    else notifyStore.addMessage('failed', '未选择答案')
+  },
+  previous: prevQuestion,
+  next: nextQuestion,
+})
 
 const updateQuestionDetail = () => {
   showQuestionDetail.value = !showQuestionDetail.value
@@ -709,13 +672,11 @@ watch(
 )
 
 onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
   loadSession()
 })
 
 onBeforeUnmount(() => {
   disposed = true
-  window.removeEventListener('keydown', handleKeydown)
 })
 </script>
 
@@ -928,80 +889,26 @@ onBeforeUnmount(() => {
         class="question-answer"
         v-if="!isArrayEmpty(userChoice) && currentQuestion"
       >
-        <div class="question-answer-infos">
-          <div
-            class="question-answer-user question-answer-info"
-            v-if="showAnswer"
-          >
-            <div
-              class="question-answer-user__label question-answer-info__label"
-            >
-              你的答案
-            </div>
-            <div
-              class="question-answer-user__answer question-answer-info__answer"
-              :class="{ error: !isAnswerCorrect }"
-              v-if="currentQuestion && currentQuestion.options"
-            >
-              {{
-                renderAnswerNumber(
-                  currentQuestion?.type,
-                  userChoice,
-                  currentQuestion?.options || [],
-                )
-              }}
-            </div>
-            <div
-              class="question-answer-user__answer question-answer-info__answer"
-              :class="{ error: !isAnswerCorrect }"
-              v-else
-            >
-              {{
-                renderAnswerNumber(
-                  currentQuestion?.type,
-                  userChoice,
-                  [],
-                  currentQuestion?.sub_options || [],
-                )
-              }}
-            </div>
-          </div>
-          <div
-            class="question-answer-system question-answer-info"
-            v-if="showAnswer"
-          >
-            <div
-              class="question-answer-system__label question-answer-info__label"
-            >
-              正确答案
-            </div>
-            <div
-              class="question-answer-system__answer question-answer-info__answer"
-              v-if="currentQuestion && currentQuestion.options"
-            >
-              {{
-                renderAnswerNumber(
-                  currentQuestion?.type,
-                  currentQuestion?.answer || [],
-                  currentQuestion?.options || [],
-                )
-              }}
-            </div>
-            <div
-              class="question-answer-system__answer question-answer-info__answer"
-              v-else
-            >
-              {{
-                renderAnswerNumber(
-                  currentQuestion?.type,
-                  currentQuestion?.answer || [],
-                  [],
-                  currentQuestion?.sub_options || [],
-                )
-              }}
-            </div>
-          </div>
-        </div>
+        <QuestionAnswerComparison
+          v-if="showAnswer && currentQuestion"
+          :choice="
+            renderAnswerNumber(
+              currentQuestion.type,
+              userChoice,
+              currentQuestion.options || [],
+              currentQuestion.sub_options || [],
+            ) || '—'
+          "
+          :answer="
+            renderAnswerNumber(
+              currentQuestion.type,
+              currentQuestion.answer || [],
+              currentQuestion.options || [],
+              currentQuestion.sub_options || [],
+            )
+          "
+          :correct="isAnswerCorrect"
+        />
         <UButton
           @click="checkAnswer()"
           v-if="!showAnswer"

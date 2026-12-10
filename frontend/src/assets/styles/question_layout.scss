@@ -98,7 +98,7 @@
       font-size: 12px;
     }
 
-    .question-render-question .question-options .question-option {
+    .question-render-question :deep(.question-options .question-option) {
       padding: 7px 8px;
     }
   }

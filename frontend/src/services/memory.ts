@@ -1,4 +1,5 @@
 import { get, post, type ApiEnvelope } from '@/api/api'
+import { isAxiosError } from 'axios'
 import { dbPromise, studyScope } from '@/idb/idb'
 import { withBrowserLock } from '@/utils/browser-lock'
 import { trackLocalWrite } from './local-writes'
@@ -27,6 +28,10 @@ export interface MemoryQuestion {
   subject: number
   type: number
   content: string
+  status?: boolean
+  category?: string | null
+  knowledge_label?: string | null
+  difficulty?: number
   options: { id: number; txt: string }[]
   answer: string[]
   explanation?: string
@@ -36,6 +41,24 @@ export interface MemoryQuestion {
 }
 export const memoryEligible = (question: { type: number }) =>
   [0, 1, 2].includes(question.type)
+
+export class MemoryQuestionUnavailableError extends Error {}
+
+function validateMemoryQuestion(
+  question: MemoryQuestion | null | undefined,
+  pid: string,
+): MemoryQuestion {
+  if (
+    !question ||
+    question.pid !== pid ||
+    question.status === false ||
+    !memoryEligible(question) ||
+    !Array.isArray(question.options) ||
+    !question.options.length
+  )
+    throw new MemoryQuestionUnavailableError('此题已失效或不再适用于记忆模式')
+  return question
+}
 export async function getMemoryAttempts(
   owner = studyScope(),
 ): Promise<LocalMemoryAttempt[]> {
@@ -62,26 +85,25 @@ export async function getMemoryQuestion(pid: string): Promise<MemoryQuestion> {
     'memory_questions',
     pid,
   )
-  if (!navigator.onLine && cached) return cached
-  let question: MemoryQuestion
+  if (!navigator.onLine && cached) return validateMemoryQuestion(cached, pid)
+  let question: MemoryQuestion | null
   try {
     question = (
-      await get<ApiEnvelope<MemoryQuestion>>(
+      await get<ApiEnvelope<MemoryQuestion | null>>(
         `/question/${encodeURIComponent(pid)}`,
       )
     ).data.data
   } catch (error) {
+    // A confirmed removal must never fall back to an old cached question.
+    const status = isAxiosError(error) ? error.response?.status : undefined
+    if (status === 404 || status === 410)
+      throw new MemoryQuestionUnavailableError('此题已被移除')
     if (!cached) throw error
     question = cached
   }
-  if (
-    !memoryEligible(question) ||
-    !Array.isArray(question.options) ||
-    !question.options.length
-  )
-    throw new Error('此题不适用于记忆模式')
-  await db.put('memory_questions', question)
-  return question
+  const validQuestion = validateMemoryQuestion(question, pid)
+  await db.put('memory_questions', validQuestion)
+  return validQuestion
 }
 
 export function memoryQueue(

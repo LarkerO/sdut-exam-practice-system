@@ -1,14 +1,16 @@
 <script setup lang="ts">
-interface QuestionOption {
-  id: number
-  txt: string
-  xx?: string
-}
-defineProps<{
-  options: QuestionOption[]
+import {
+  optionLabel,
+  questionOptionState,
+  type ChoiceOption,
+} from '@/services/question-options'
+const props = defineProps<{
+  options: ChoiceOption[]
   type: number
   choice: string[]
   answer: string[]
+  correcting?: boolean
+  incorrectChoice?: string[]
   showAnswer?: boolean
   disabled?: boolean
 }>()
@@ -20,25 +22,15 @@ const emit = defineEmits<{ choose: [id: number] }>()
       v-for="(option, index) in options"
       :key="option.id"
       type="button"
+      data-question-option
       class="question-option w-full text-left disabled:cursor-default"
-      :class="{
-        selected: choice.includes(String(option.id)),
-        answer: showAnswer && answer.includes(String(option.id)),
-        error:
-          showAnswer &&
-          !answer.includes(String(option.id)) &&
-          choice.includes(String(option.id)),
-      }"
+      :class="questionOptionState(option.id, props)"
       :aria-pressed="choice.includes(String(option.id))"
       :disabled="disabled"
       @click="emit('choose', option.id)"
     >
       <span class="question-option-number">{{
-        type === 2
-          ? option.txt === '对'
-            ? 'T'
-            : 'F'
-          : option.xx || String.fromCharCode(65 + index)
+        optionLabel(option, index, type)
       }}</span>
       <span
         class="question-option-content min-w-0 break-words [&_img]:max-w-full"
