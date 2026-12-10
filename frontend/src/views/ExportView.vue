@@ -1,133 +1,194 @@
 <script lang="ts" setup>
-import { ref, computed, watch, onMounted } from 'vue'
-import { get } from '@/api/api'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { get, type ApiEnvelope } from '@/api/api'
 import { useNotifyStore } from '@/stores/notify'
-
-const notifyStore = useNotifyStore()
-
-interface Course {
-  id: number
-  name: string
-}
-
-interface Subject {
-  courseId: number
-  id: number
-  name: string
-}
+import { useQuestionStore } from '@/stores/question'
 
 interface ExportConfig {
-  courses: Course[]
-  subjects: Subject[]
+  courses: { id: number; name: string }[]
+  subjects: { courseId: number; id: number; name: string }[]
+  availability: {
+    courseId: number
+    subjectId: number
+    type: number
+    hasImage: boolean
+    count: number
+  }[]
 }
-
-const exportSettings = ref({
+const notifyStore = useNotifyStore()
+const questionStore = useQuestionStore()
+const defaults = () => ({
   count: 50,
-  course: 2,
-  subject: 1,
+  course: 1,
+  subject: 0,
   includeImage: false,
   questionType: -1,
+  includeAnswers: true,
+  includeExplanations: false,
 })
-
+const exportSettings = ref(defaults())
 const config = ref<ExportConfig>({
   courses: [],
   subjects: [],
+  availability: [],
 })
-
-const isLoading = ref<boolean>(false)
-
-const filteredSubjects = computed(() => {
-  return config.value.subjects.filter(
-    (subject) =>
-      subject.courseId === exportSettings.value.course ||
-      subject.courseId === 0,
-  )
-})
-
+const loadingConfig = ref(false)
+const exporting = ref(false)
+const isLoading = computed(() => loadingConfig.value || exporting.value)
 const courseItems = computed(() =>
   config.value.courses.map((course) => ({
     label: course.name,
     value: course.id,
   })),
 )
-const subjectItems = computed(() =>
-  filteredSubjects.value.map((subject) => ({
-    label: subject.name,
-    value: subject.id,
-  })),
+const subjectItems = computed(() => [
+  { label: '全部科目', value: 0 },
+  ...config.value.subjects
+    .filter((subject) => subject.courseId === exportSettings.value.course)
+    .map((subject) => ({ label: subject.name, value: subject.id })),
+])
+const matchingRows = computed(() =>
+  config.value.availability.filter(
+    (row) =>
+      row.courseId === exportSettings.value.course &&
+      (!exportSettings.value.subject ||
+        row.subjectId === exportSettings.value.subject) &&
+      (exportSettings.value.includeImage || !row.hasImage),
+  ),
 )
-const questionTypeItems = [
+const questionTypeItems = computed(() => [
   { label: '所有题型', value: -1 },
-  { label: '单选题', value: 0 },
-  { label: '多选题', value: 1 },
-  { label: '判断题', value: 2 },
-  { label: '阅读题', value: 8 },
-]
-const getExportConfig = async () => {
-  isLoading.value = true
+  ...[...new Set(matchingRows.value.map((row) => row.type))]
+    .sort((a, b) => a - b)
+    .map((type) => ({
+      label: questionStore.renderQuestionType(type) || '其他题型',
+      value: type,
+    })),
+])
+const maxCount = computed(() =>
+  matchingRows.value
+    .filter(
+      (row) =>
+        exportSettings.value.questionType === -1 ||
+        row.type === exportSettings.value.questionType,
+    )
+    .reduce((sum, row) => sum + row.count, 0),
+)
+const validCount = computed(
+  () =>
+    Number.isInteger(Number(exportSettings.value.count)) &&
+    Number(exportSettings.value.count) > 0 &&
+    Number(exportSettings.value.count) <= maxCount.value,
+)
+let disposed = false
+let download: AbortController | undefined
+let configRequest: AbortController | undefined
+
+async function getExportConfig() {
+  loadingConfig.value = true
+  configRequest = new AbortController()
   try {
-    const response: any = await get('/export/config')
+    const response = await get<ApiEnvelope<ExportConfig>>(
+      '/export/config',
+      undefined,
+      { signal: configRequest.signal },
+    )
+    if (disposed) return
     config.value = response.data.data
-  } catch (error) {
-    notifyStore.addMessage('failed', '获取导出配置失败，请稍后再试')
-    console.error('Failed to get export configuration', error)
+    if (
+      !courseItems.value.some(
+        (item) => item.value === exportSettings.value.course,
+      )
+    )
+      exportSettings.value.course = courseItems.value[0]?.value || 1
+  } catch {
+    if (!disposed)
+      notifyStore.addMessage('failed', '获取导出配置失败，请稍后再试')
   } finally {
-    isLoading.value = false
+    if (!disposed) loadingConfig.value = false
   }
 }
-
-const exportQuestions = () => {
-  isLoading.value = true
-
+async function exportQuestions() {
+  if (isLoading.value || !validCount.value) return
+  exporting.value = true
+  download = new AbortController()
   try {
-    const params = new URLSearchParams()
-    params.append('count', exportSettings.value.count.toString())
-    params.append('course', exportSettings.value.course.toString())
-    params.append('subject', exportSettings.value.subject.toString())
-    params.append('includeImage', exportSettings.value.includeImage.toString())
-    params.append('questionType', exportSettings.value.questionType.toString())
-
-    const url = `/api/export/questions?${params.toString()}`
-
-    window.location.href = url
-
-    notifyStore.addMessage('success', '正在导出题目，请稍等...')
-  } catch (error) {
-    notifyStore.addMessage('failed', '导出题目失败，请稍后再试')
-    console.error('Failed to export questions', error)
+    const settings = {
+      ...exportSettings.value,
+      count: Number(exportSettings.value.count),
+    }
+    const response = await get<Blob>('/export/questions', settings, {
+      responseType: 'blob',
+      timeout: 300000,
+      signal: download.signal,
+    })
+    if (disposed) return
+    const url = URL.createObjectURL(response.data)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'questions_' + Date.now() + '.docx'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    notifyStore.addMessage('success', '文档已生成，下载后可在 Word 中打印')
+  } catch {
+    if (!disposed)
+      notifyStore.addMessage(
+        'failed',
+        '导出失败或超时，请刷新题库数量或减少题量后重试',
+      )
   } finally {
-    setTimeout(() => {
-      isLoading.value = false
-    }, 1000)
+    if (!disposed) exporting.value = false
+    download = undefined
   }
 }
-
-const resetForm = () => {
+function resetForm() {
   exportSettings.value = {
-    count: 50,
-    course: 2,
-    subject: 1,
-    includeImage: false,
-    questionType: -1,
+    ...defaults(),
+    course: courseItems.value[0]?.value || 1,
   }
 }
-
 watch(
   () => exportSettings.value.course,
-  (newVal) => {
+  () => {
     exportSettings.value.subject = 0
   },
 )
-
-onMounted(() => {
-  getExportConfig()
+watch(questionTypeItems, (items) => {
+  if (!items.some((item) => item.value === exportSettings.value.questionType))
+    exportSettings.value.questionType = -1
+})
+watch(maxCount, (max) => {
+  exportSettings.value.count = max
+    ? Math.max(1, Math.min(Number(exportSettings.value.count) || 50, max))
+    : 0
+})
+onMounted(getExportConfig)
+onBeforeUnmount(() => {
+  disposed = true
+  download?.abort()
+  configRequest?.abort()
 })
 </script>
 
 <template>
   <div class="page-export" :class="{ loading: isLoading }">
-    <div class="page-container-title">导出题目</div>
+    <div class="page-container-title flex items-center gap-2">
+      导出题目 <UBadge color="neutral" variant="soft" size="sm">Beta</UBadge>
+    </div>
 
+    <div
+      v-if="!loadingConfig && !config.courses.length"
+      class="mb-4 text-sm text-(--color-base--subtle)"
+    >
+      暂无可用导出配置。<UButton
+        color="neutral"
+        variant="ghost"
+        @click="getExportConfig"
+        >重新加载</UButton
+      >
+    </div>
     <div class="export-view-form">
       <div class="export-view-section">
         <div class="export-view-field">
@@ -138,10 +199,13 @@ onMounted(() => {
               id="count"
               v-model="exportSettings.count"
               min="1"
-              max="100"
+              :max="maxCount"
+              :disabled="!maxCount || isLoading"
               class="export-view-input w-full"
             />
-            <div class="export-view-input-hint">导出题目的数量，最多100题</div>
+            <div class="export-view-input-hint" aria-live="polite">
+              当前筛选可导出 {{ maxCount }} 题，最多 {{ maxCount }} 题
+            </div>
           </div>
         </div>
 
@@ -191,8 +255,24 @@ onMounted(() => {
               class="export-view-checkbox"
             />
             <div class="export-view-input-hint">
-              有一点
-              BUG，图片的尺寸不太对，如果不勾选，将只导出不包含图片的题目。
+              不勾选时仅导出题干、选项及阅读子题均不含图片的题目。
+            </div>
+          </div>
+        </div>
+        <div class="export-view-field">
+          <label>打印内容</label>
+          <div class="export-view-input-wrapper space-y-3">
+            <UCheckbox
+              v-model="exportSettings.includeAnswers"
+              label="包含对应答案"
+            />
+            <UCheckbox
+              v-model="exportSettings.includeExplanations"
+              label="包含对应解析、方法与参考解答"
+            />
+            <div class="export-view-input-hint">
+              答案及解析紧随对应题目；未收录的解析不额外生成。导出格式为
+              Word，可下载后打印。
             </div>
           </div>
         </div>
@@ -204,6 +284,7 @@ onMounted(() => {
           color="neutral"
           variant="outline"
           @click="resetForm"
+          :disabled="isLoading"
           class="export-view-button export-view-button-secondary"
         >
           重置
@@ -213,16 +294,23 @@ onMounted(() => {
           icon="i-lucide-download"
           @click="exportQuestions"
           class="export-view-button export-view-button-primary"
-          :disabled="isLoading"
+          :disabled="isLoading || !validCount"
         >
           导出题目
         </UButton>
       </div>
     </div>
 
-    <div class="export-view-loading" v-if="isLoading">
+    <div
+      class="export-view-loading"
+      v-if="isLoading"
+      role="status"
+      aria-live="polite"
+    >
       <span class="material-icons">autorenew</span>
-      <div class="export-view-loading-text">正在处理...</div>
+      <div class="export-view-loading-text">
+        {{ exporting ? '正在后台生成文档，请稍候…' : '正在加载题库配置…' }}
+      </div>
     </div>
   </div>
 </template>
@@ -367,7 +455,7 @@ onMounted(() => {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: var(--background-color-overlay--lighter);
     backdrop-filter: blur(3px);
     z-index: 10;
 

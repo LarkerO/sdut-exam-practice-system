@@ -1,5 +1,8 @@
 import {
   Controller,
+  DefaultValuePipe,
+  ParseIntPipe,
+  ParseBoolPipe,
   Get,
   Query,
   Res,
@@ -8,6 +11,7 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { ExportService } from './export.service';
+import { generateExportDocument } from './export-worker';
 import { ApiResponseUtil } from '../common/api.response';
 
 @Controller('export')
@@ -16,21 +20,38 @@ export class ExportController {
 
   @Get('questions')
   async exportQuestions(
-    @Query('count') count: number = 10,
-    @Query('course') course: number = 0,
-    @Query('subject') subject: number = 0,
-    @Query('includeImage') includeImage: boolean = true,
-    @Query('questionType') questionType: number = -1,
+    @Query('count', new DefaultValuePipe(10), ParseIntPipe) count: number,
+    @Query('course', new DefaultValuePipe(1), ParseIntPipe) course: number,
+    @Query('subject', new DefaultValuePipe(0), ParseIntPipe) subject: number,
+    @Query('includeImage', new DefaultValuePipe(true), ParseBoolPipe)
+    includeImage: boolean,
+    @Query('questionType', new DefaultValuePipe(-1), ParseIntPipe)
+    questionType: number,
+    @Query('includeAnswers', new DefaultValuePipe(true), ParseBoolPipe)
+    includeAnswers: boolean,
+    @Query('includeExplanations', new DefaultValuePipe(false), ParseBoolPipe)
+    includeExplanations: boolean,
     @Res() res: Response,
   ) {
+    const abort = new AbortController();
+    const cancel = () => {
+      if (!res.writableEnded) abort.abort();
+    };
+    res.once('close', cancel);
     try {
-      const buffer = await this.exportService.exportToWord(
+      const questions = await this.exportService.getRandomQuestions(
         count,
         course,
         subject,
         includeImage,
         questionType,
       );
+
+      const buffer = await generateExportDocument(
+        { questions, includeAnswers, includeExplanations },
+        abort.signal,
+      );
+      if (abort.signal.aborted) return;
 
       // 构建文件名，包含筛选信息
       const timestamp = Date.now();
@@ -48,15 +69,24 @@ export class ExportController {
 
       res.end(buffer);
     } catch (error) {
+      if (abort.signal.aborted) return;
+      const status =
+        error instanceof HttpException
+          ? error.getStatus()
+          : HttpStatus.INTERNAL_SERVER_ERROR;
       res
-        .status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .status(status)
         .json(
           ApiResponseUtil.error(
-            HttpStatus.INTERNAL_SERVER_ERROR,
+            status,
             'export_failed',
-            'Failed to export questions: ' + error.message,
+            error instanceof HttpException
+              ? error.message
+              : '导出失败，请稍后重试',
           ),
         );
+    } finally {
+      res.off('close', cancel);
     }
   }
 

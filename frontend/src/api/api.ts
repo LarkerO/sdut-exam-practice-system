@@ -21,6 +21,9 @@ interface Data {
 
 // 定义 Axios 配置类型
 interface AxiosConfig {
+  responseType?: 'blob'
+  timeout?: number
+  signal?: AbortSignal
   headers?: { [key: string]: string }
   params?: Params
 }
