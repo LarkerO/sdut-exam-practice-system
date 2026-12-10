@@ -27,6 +27,8 @@ applyTheme(isDarkMode.value)
   <header
     class="page-menu"
     :class="{ 'focus-mode': cardStore.questionFocusMode }"
+    :inert="cardStore.questionFocusMode"
+    :aria-hidden="cardStore.questionFocusMode"
   >
     <div class="page-menu-wrapper">
       <div class="page-menu-title" @click="showMobilePanel">
@@ -74,12 +76,26 @@ applyTheme(isDarkMode.value)
 @use '@/assets/styles/focus_mode.scss' as focus;
 
 .page-menu {
+  max-height: 180px;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    max-height 300ms ease,
+    opacity 220ms ease,
+    margin 300ms ease,
+    transform 300ms ease;
   width: 100%;
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--border-color-base);
 
   &.focus-mode {
-    display: none;
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    border-bottom-color: transparent;
+    border-bottom-width: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
   }
 
   @include screen.media-screen(mobile) {

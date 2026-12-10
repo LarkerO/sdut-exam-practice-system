@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
 import { useCardStore } from '@/stores/card'
@@ -13,11 +13,101 @@ const cardStore = useCardStore()
 const userStore = useUserStore()
 
 const route = useRoute()
+const navigationTabs = computed(() =>
+  [
+    { path: '/', label: '引导', focus: false },
+    { path: '/memory', label: '记忆', focus: true },
+    { path: '/practice', label: '刷题', focus: true },
+    {
+      path: '/view',
+      label: cardStore.questionFocusMode ? '看题' : '背题',
+      focus: true,
+    },
+    { path: '/recitation', label: '背诵区', focus: true },
+    { path: '/search', label: '搜题', focus: false },
+    { path: '/test', label: '练习', focus: false },
+    { path: '/star', label: '收藏', focus: true },
+    { path: '/stat', label: '统计', focus: true },
+    { path: '/export', label: '导出', focus: false },
+    { path: '/faq', label: 'FAQ', focus: false },
+    { path: '/advanced', label: '设置', focus: false },
+    ...(userStore.profile.permission >= 10
+      ? [{ path: '/admin', label: '管理', focus: false }]
+      : []),
+    { path: '/about', label: '关于', focus: false },
+  ].filter((tab) => !cardStore.questionFocusMode || tab.focus),
+)
+
+interface FocusTooltip {
+  show(): void
+  hide(): void
+}
+let focusTooltip: FocusTooltip | undefined
+let hintRequested = false
+let hintTimer: ReturnType<typeof setTimeout> | undefined
+let focusInfoTimer: ReturnType<typeof setTimeout> | undefined
+const focusInfoVisible = ref(false)
+const focusExpanded = ref(false)
+function dismissFocusHint() {
+  hintRequested = false
+  clearTimeout(hintTimer)
+  focusTooltip?.hide()
+}
+function showFocusHint() {
+  if (
+    !hintRequested ||
+    route.path !== '/' ||
+    cardStore.questionFocusMode ||
+    !focusTooltip
+  )
+    return
+  focusTooltip.show()
+  clearTimeout(hintTimer)
+  hintTimer = setTimeout(dismissFocusHint, 10000)
+}
+function bindFocusHint(instance: FocusTooltip) {
+  focusTooltip = instance
+  void nextTick(showFocusHint)
+}
+watch(
+  () => route.fullPath,
+  () => {
+    dismissFocusHint()
+    if (route.path === '/' && !cardStore.questionFocusMode) {
+      hintRequested = true
+      void nextTick(showFocusHint)
+    }
+  },
+  { immediate: true },
+)
+watch(
+  () => cardStore.questionFocusMode,
+  (active) => {
+    dismissFocusHint()
+    clearTimeout(focusInfoTimer)
+    focusExpanded.value = false
+    focusInfoVisible.value = active
+    if (active)
+      focusInfoTimer = setTimeout(() => {
+        focusInfoVisible.value = false
+      }, 10000)
+  },
+)
+function finishFocusInfo() {
+  if (cardStore.questionFocusMode && !focusInfoVisible.value)
+    focusExpanded.value = true
+}
 function preloadTab(event: Event) {
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
     'a[href]',
   )
   if (link) preloadStudyPage(new URL(link.href).pathname)
+}
+function dismissHintForTab(event: Event) {
+  const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+    'a[href]',
+  )
+  if (link && new URL(link.href).pathname !== '/') dismissFocusHint()
 }
 const sidebarHidden = ref(
   localStorage.getItem('study_sidebar_hidden') === 'true',
@@ -33,6 +123,7 @@ watch(
   { immediate: true },
 )
 function toggleSidebar() {
+  dismissFocusHint()
   sidebarHidden.value = !sidebarHidden.value
   localStorage.setItem('study_sidebar_hidden', String(sidebarHidden.value))
   cardStore.mobileShowPanel = false
@@ -51,6 +142,7 @@ const handleFocusModeResize = () => {
 }
 
 const showFocusMode = async () => {
+  dismissFocusHint()
   if (focusTransitionPending) return
   cardStore.questionFocusMode = !cardStore.questionFocusMode
   focusTransitionPending = true
@@ -75,6 +167,7 @@ const showFocusMode = async () => {
 }
 
 const openDashboard = () => {
+  dismissFocusHint()
   if (!isMobile.value) {
     toggleSidebar()
     return
@@ -93,11 +186,21 @@ onMounted(() => {
   window.addEventListener('resize', handleFocusModeResize)
   window.addEventListener('resize', updateViewportHeight)
   updateViewportHeight()
+  document.addEventListener('fullscreenchange', handleFullscreenChange)
 })
+function handleFullscreenChange() {
+  if (ownsFullscreen && !document.fullscreenElement) {
+    ownsFullscreen = false
+    cardStore.questionFocusMode = false
+  }
+}
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleFocusModeResize)
   window.removeEventListener('resize', updateViewportHeight)
+  document.removeEventListener('fullscreenchange', handleFullscreenChange)
+  dismissFocusHint()
+  clearTimeout(focusInfoTimer)
 })
 </script>
 
@@ -106,6 +209,7 @@ onBeforeUnmount(() => {
     class="page-container"
     :class="{
       'focus-mode': cardStore.questionFocusMode,
+      'focus-expanded': focusExpanded,
       'sidebar-hidden': sidebarHidden,
     }"
     :style="{ '--viewport-height': viewportHeight + 'px' }"
@@ -125,100 +229,31 @@ onBeforeUnmount(() => {
       >{{ sidebarHidden ? '显示面板' : '隐藏面板' }}</UButton
     >
     <div class="page-container-main">
-      <div
+      <TransitionGroup
+        name="focus-tab"
+        tag="nav"
         class="page-container-main-tools"
+        aria-label="学习导航"
         @pointerover="preloadTab"
         @focusin="preloadTab"
         @pointerdown="preloadTab"
+        @click="dismissHintForTab"
       >
-        <router-link
-          to="/"
+        <RouterLink
+          v-for="tab in navigationTabs"
+          :key="tab.path"
+          :to="tab.path"
           class="page-container-main-tools__button"
-          :active-class="'active'"
-          >引导</router-link
+          :class="{
+            active:
+              tab.path === '/view'
+                ? isViewActive
+                : tab.path === '/admin' && route.path.startsWith('/admin'),
+          }"
+          active-class="active"
+          >{{ tab.label }}</RouterLink
         >
-        <router-link
-          to="/memory"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >记忆</router-link
-        >
-        <router-link
-          to="/practice"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >刷题</router-link
-        >
-        <router-link
-          to="/view"
-          class="page-container-main-tools__button"
-          :class="{ active: isViewActive }"
-          :active-class="'active'"
-          >背题</router-link
-        >
-        <router-link
-          to="/recitation"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >背诵区</router-link
-        >
-        <router-link
-          to="/search"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >搜题</router-link
-        >
-        <router-link
-          to="/test"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >练习</router-link
-        >
-        <router-link
-          to="/star"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >收藏</router-link
-        >
-        <router-link
-          to="/stat"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >统计</router-link
-        >
-        <router-link
-          to="/export"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >导出</router-link
-        >
-        <router-link
-          to="/faq"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >FAQ</router-link
-        >
-        <router-link
-          to="/advanced"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >设置</router-link
-        >
-        <router-link
-          v-if="userStore.profile.permission >= 10"
-          to="/admin"
-          class="page-container-main-tools__button"
-          :class="{ active: route.path.startsWith('/admin') }"
-          :active-class="'active'"
-          >管理</router-link
-        >
-        <router-link
-          to="/about"
-          class="page-container-main-tools__button"
-          :active-class="'active'"
-          >关于</router-link
-        >
-      </div>
+      </TransitionGroup>
       <div class="page-container-main-wrapper" :aria-busy="!!pendingRoute">
         <div v-if="pendingRoute" class="route-loading-status" role="status">
           正在切换页面…
@@ -253,6 +288,13 @@ onBeforeUnmount(() => {
           cardStore.questionFocusMode ? '退出专注模式' : '进入专注模式'
         "
         :aria-pressed="cardStore.questionFocusMode"
+        v-tippy="{
+          content: '点击开启专注模式，简洁视图更易读',
+          trigger: 'manual',
+          placement: 'left',
+          hideOnClick: false,
+          onCreate: bindFocusHint,
+        }"
         @click="showFocusMode"
       >
         <span class="page-focus-mode-tool__button material-icons">
@@ -274,9 +316,11 @@ onBeforeUnmount(() => {
         </span>
       </button>
     </div>
-    <div class="page-focus-mode-info" v-if="cardStore.questionFocusMode">
-      当前处于专注模式，右下角菜单可控制退出
-    </div>
+    <Transition name="focus-info" @after-leave="finishFocusInfo">
+      <div class="page-focus-mode-info" v-if="focusInfoVisible" role="status">
+        当前处于专注模式，右下角菜单可控制退出
+      </div>
+    </Transition>
   </main>
 </template>
 
@@ -323,11 +367,28 @@ onBeforeUnmount(() => {
   top: calc(100% + 2px);
   left: 50%;
   transform: translateX(-50%);
-  color: var(--color-surface-4);
+  color: var(--color-base--subtle);
   font-size: 12px;
   white-space: nowrap;
   padding: 2px 10px;
   transition: focus.$focus-mode-transition-duration;
+  animation: focus-info-pulse 1600ms ease-in-out infinite;
+}
+@keyframes focus-info-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.focus-info-leave-active {
+  animation: none;
+  transition: opacity 160ms ease;
+}
+.focus-info-leave-to {
+  opacity: 0;
 }
 
 .page-focus-mode-tools {
@@ -417,6 +478,10 @@ onBeforeUnmount(() => {
   margin: 1.75rem 8rem 1rem;
   position: relative;
   transition:
+    width 300ms ease,
+    height 300ms ease,
+    margin 300ms ease,
+    padding 300ms ease,
     grid-template-columns 250ms ease,
     gap 250ms ease;
 
@@ -475,6 +540,9 @@ onBeforeUnmount(() => {
       bottom: calc(100% + 2px);
 
       .page-container-main-tools__button {
+        display: block;
+        max-width: 7rem;
+        overflow: hidden;
         color: var(--color-base--subtle);
         font-size: 12px;
         padding: 2px 4px;
@@ -503,6 +571,22 @@ onBeforeUnmount(() => {
             color: var(--color-surface-0);
           }
         }
+      }
+      .focus-tab-move,
+      .focus-tab-enter-active,
+      .focus-tab-leave-active {
+        transition:
+          opacity 220ms ease,
+          transform 250ms ease,
+          max-width 250ms ease,
+          padding 250ms ease;
+      }
+      .focus-tab-enter-from,
+      .focus-tab-leave-to {
+        opacity: 0;
+        max-width: 0;
+        padding-inline: 0;
+        transform: translateY(-6px);
       }
     }
 
@@ -562,12 +646,19 @@ onBeforeUnmount(() => {
   .sidebar-toggle {
     display: none;
   }
+  &.focus-expanded {
+    --container-height: calc(100 * var(--viewport-height) - 2.25rem);
+    margin-bottom: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .page-container,
-  .page-container .page-sidebar {
+  .page-container .page-sidebar,
+  .page-container .page-container-main-tools > a,
+  .page-focus-mode-info {
     transition: none;
+    animation: none;
   }
 }
 </style>

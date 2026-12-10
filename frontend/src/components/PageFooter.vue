@@ -9,6 +9,8 @@ const cardStore = useCardStore()
   <footer
     class="page-footer"
     :class="{ 'focus-mode': cardStore.questionFocusMode }"
+    :inert="cardStore.questionFocusMode"
+    :aria-hidden="cardStore.questionFocusMode"
   >
     <div class="page-footer-project">
       <div class="page-footer-project__link">
@@ -35,6 +37,14 @@ const cardStore = useCardStore()
 @use '@/assets/styles/focus_mode.scss' as focus;
 
 .page-footer {
+  max-height: 160px;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    max-height 300ms ease,
+    opacity 220ms ease,
+    margin 300ms ease,
+    transform 300ms ease;
   color: var(--color-surface-4);
   font-size: 12px;
   max-width: var(--page-common-width);
@@ -42,7 +52,11 @@ const cardStore = useCardStore()
   margin-bottom: 0.5rem;
 
   &.focus-mode {
-    display: none;
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    transform: translateY(12px);
+    pointer-events: none;
   }
 
   @include screen.media-screen(mobile) {
