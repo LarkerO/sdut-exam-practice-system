@@ -79,9 +79,14 @@ import dayjs from 'dayjs'
 
 @include screen.media-screen(mobile) {
   .page-footer {
+    justify-content: center;
     align-items: center;
     .page-footer-copyright {
+      flex: 0 1 100%;
+      min-width: 0;
+      width: 100%;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .page-footer-project {
