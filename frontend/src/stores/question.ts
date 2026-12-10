@@ -41,10 +41,34 @@ export const useQuestionStore = defineStore('question', {
     async getQuestionInfo(callback?: Function) {
       const notifyStore = useNotifyStore()
 
+      // The public catalog summary is safe to reuse for offline navigation.
+      try {
+        const cached = JSON.parse(
+          localStorage.getItem('question_info_v1') || 'null',
+        )
+        if (
+          Array.isArray(cached?.cultural_lesson) &&
+          Array.isArray(cached?.profession_lesson)
+        ) {
+          this.questionInfo = cached
+          this.isGetQuestionInfo = false
+        }
+      } catch {
+        /* Storage may be unavailable. Continue with the network. */
+      }
+
       try {
         const response: any = await get('/question/info')
         this.questionInfo = response.data.data
         this.isGetQuestionInfo = false
+        try {
+          localStorage.setItem(
+            'question_info_v1',
+            JSON.stringify(this.questionInfo),
+          )
+        } catch {
+          /* A cache failure must not discard a successful response. */
+        }
 
         if (callback) {
           callback()

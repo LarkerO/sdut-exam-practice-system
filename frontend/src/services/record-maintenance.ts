@@ -100,23 +100,41 @@ export async function discardLocalRecords(
       ])
         localStorage.removeItem(key)
   }
-  if (selected.has('cache')) localStorage.removeItem('question_catalog')
+  if (selected.has('cache')) {
+    localStorage.removeItem('question_catalog')
+    localStorage.removeItem('question_info_v1')
+  }
   recordsChanged()
 }
 export async function applyRecordResets(owner: string, resets: RecordResets) {
   if (owner !== studyScope()) throw new Error('账号已切换，请重试')
   const previous = readResets(owner)
+  const changed: CloudRecordKind[] = []
   for (const kind of cloudRecordKinds) {
-    const reset = resets[kind]
+    const reset = resets?.[kind]
     if (
       !reset ||
       typeof reset.revision !== 'string' ||
-      !Number.isFinite(reset.cleared_at)
+      !Number.isSafeInteger(reset.cleared_at) ||
+      reset.cleared_at < 0 ||
+      (reset.revision !== '0' &&
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          reset.revision,
+        ))
     )
       throw new Error('清理版本信息不完整')
-    if (reset.revision !== (previous[kind]?.revision || '0'))
-      await discardLocalRecords([kind], owner)
+    if (
+      reset.revision === '0' &&
+      previous[kind]?.revision &&
+      previous[kind].revision !== '0'
+    )
+      throw new Error(
+        '云端清理版本发生回退，本机记录已保留，请联系管理员检查数据库恢复状态',
+      )
+    if (reset.revision !== (previous[kind]?.revision || '0')) changed.push(kind)
   }
+  // Validate the entire snapshot before any destructive local operation.
+  if (changed.length) await discardLocalRecords(changed, owner)
   localStorage.setItem(revisionKey(owner), JSON.stringify(resets))
 }
 export async function refreshRecordResets(owner: string) {

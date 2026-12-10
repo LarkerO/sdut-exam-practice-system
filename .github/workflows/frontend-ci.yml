@@ -7,6 +7,8 @@ on:
       - "**"
     paths:
       - "frontend/**"
+      - "scripts/prepare-fonts.mjs"
+      - "scripts/prepare-pwa-icons.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -15,6 +17,8 @@ on:
       - "**"
     paths:
       - "frontend/**"
+      - "scripts/prepare-fonts.mjs"
+      - "scripts/prepare-pwa-icons.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"

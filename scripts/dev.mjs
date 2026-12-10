@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import './prepare-fonts.mjs'
+import './prepare-pwa-icons.mjs'
 
 const services = [
   {

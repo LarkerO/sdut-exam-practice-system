@@ -37,6 +37,8 @@ export const databaseOptions = (): DataSourceOptions => {
     ssl: database.ssl ? { rejectUnauthorized: false } : false,
     entities,
     synchronize: false,
+    migrationsRun: false,
+    migrationsTransactionMode: 'all',
     migrations: [__dirname + '/migrations/*{.js,.ts}'],
     migrationsTableName: 'typeorm_migrations',
   };

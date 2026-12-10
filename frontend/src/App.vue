@@ -5,6 +5,8 @@ import PageHeader from './components/PageHeader.vue'
 import PageContainer from './components/PageContainer.vue'
 import PageFooter from './components/PageFooter.vue'
 import NotifyContainer from './components/common/NotifyContainer.vue'
+import PwaStatus from './components/common/PwaStatus.vue'
+import { startPwa } from '@/services/pwa'
 
 import { useAuthStore } from '@/stores/auth'
 import { useUserStore } from '@/stores/user'
@@ -25,7 +27,9 @@ const handleStorage = (event: StorageEvent) => {
   if (event.key === 'study_user') location.reload()
 }
 let syncTimer: number | undefined
+let stopPwa: (() => void) | undefined
 onMounted(() => {
+  stopPwa = startPwa()
   // Show persisted local records immediately; network recovery runs separately.
   void questionStore
     .getQuestionInfo()
@@ -40,6 +44,7 @@ onMounted(() => {
   }, 60000)
 })
 onBeforeUnmount(() => {
+  stopPwa?.()
   window.removeEventListener('online', sync)
   window.removeEventListener('storage', handleStorage)
   window.clearInterval(syncTimer)
@@ -52,6 +57,7 @@ onBeforeUnmount(() => {
     <PageContainer />
     <PageFooter />
     <NotifyContainer />
+    <PwaStatus />
   </UApp>
 </template>
 

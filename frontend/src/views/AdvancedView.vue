@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import RecordCleanup from '@/components/settings/RecordCleanup.vue'
 import FontSettings from '@/components/settings/FontSettings.vue'
+import PwaSettings from '@/components/settings/PwaSettings.vue'
 import { studyScope } from '@/idb/idb'
 import dayjs from 'dayjs'
 
@@ -132,6 +133,7 @@ const saveNick = async () => {
       </div>
     </div>
     <div class="page-advanced-basic">
+      <PwaSettings />
       <FontSettings />
       <RecordCleanup />
       <div

@@ -1,4 +1,5 @@
 import { openDB } from 'idb'
+import { databaseReloadRequired } from '@/services/local-writes'
 
 export const studyScope = () => localStorage.getItem('study_user') || 'guest'
 export const scopedKey = (key: string, owner = studyScope()) =>
@@ -27,7 +28,7 @@ export const dbPromise = openDB('user-info', 3, {
   blocking(_currentVersion, _blockedVersion, event) {
     // Let another tab upgrade without leaving its database open request blocked.
     ;(event.target as IDBDatabase).close()
-    location.reload()
+    databaseReloadRequired.value = true
   },
 })
 export async function initDB() {

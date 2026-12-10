@@ -3,6 +3,10 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
 import { createEventId } from '@/utils/uuid'
 import {
+  preparingReload,
+  databaseReloadRequired,
+} from '@/services/local-writes'
+import {
   getWrongQuestionPage,
   type QuestionPageRequest,
 } from '@/services/wrong-question-page'
@@ -575,6 +579,7 @@ const showQuestionAnswer = () => {
 }
 
 const handleKeydown = (event: KeyboardEvent) => {
+  if (preparingReload.value || databaseReloadRequired.value) return
   if (
     disposed ||
     event.isComposing ||

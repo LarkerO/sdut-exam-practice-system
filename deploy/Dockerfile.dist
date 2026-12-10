@@ -22,7 +22,7 @@ RUN cp -a backend/dist /artifact/server/dist
 RUN cp -a frontend/dist /artifact/public
 RUN cp .env.example /artifact/.env.example
 RUN printf "import './server/dist/main.js'\n" > /artifact/index.mjs
-RUN printf "import { spawnSync } from 'node:child_process'\nconst result = spawnSync(process.execPath, ['./server/node_modules/typeorm/cli.js', 'migration:run', '-d', './server/dist/database/data-source.js'], { stdio: 'inherit' })\nprocess.exit(result.status ?? 1)\n" > /artifact/migrate.mjs
+RUN printf "import { runMigrations } from './server/dist/database/migrate.js'\nawait runMigrations().catch(() => { console.error('Database migration failed; uncommitted changes rolled back.'); process.exitCode = 1 })\n" > /artifact/migrate.mjs
 
 FROM scratch AS artifact
 COPY --from=builder /artifact /

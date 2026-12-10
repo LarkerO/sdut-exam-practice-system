@@ -16,6 +16,8 @@
 
 ## 部署
 
+PWA 安装、更新策略、协议兼容和原子发布说明见 [deploy/PWA.md](deploy/PWA.md)。
+
 项目采用 pnpm workspace 结构。Nest 后端在 `backend`，Vue 前端在 `frontend`。生产环境需要 PostgreSQL 与 Redis，浏览器始终通过同源 `/api` 访问后端。
 
 ```bash

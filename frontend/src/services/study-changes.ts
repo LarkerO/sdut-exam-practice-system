@@ -2,6 +2,7 @@ import { ref } from 'vue'
 import { dbPromise, scopedKey, studyScope } from '@/idb/idb'
 import type { ProgressData } from '@/idb/user_progress.db'
 import { createEventId } from '@/utils/uuid'
+import { trackLocalWrite } from './local-writes'
 
 export type RecordKind = 'progress' | 'star'
 export interface PendingChange {
@@ -54,27 +55,30 @@ export async function changeStudyRecord(
   record: ProgressData | undefined,
   owner = studyScope(),
 ) {
-  await migrateStudyQueue(owner)
-  const db = await dbPromise
-  const storeName = kind === 'progress' ? 'user_progress' : 'star_questions'
-  const key = scopedKey(kind === 'progress' ? 'progress' : 'wrong', owner)
-  const tx = db.transaction([storeName, 'study_sync'], 'readwrite')
-  const store = tx.objectStore(storeName)
-  const stored = await store.get(key)
-  const items: ProgressData[] =
-    kind === 'progress' ? stored || [] : stored?.items || []
-  const next = items.filter((item) => item.pid !== pid)
-  if (record) next.push(items.find((item) => item.pid === pid) || { ...record })
-  const state: SyncData = await tx.objectStore('study_sync').get(owner)
-  state.pending = [
-    ...state.pending.filter((item) => item.kind !== kind || item.pid !== pid),
-    { id: createEventId(), kind, pid, remove: !record },
-  ]
-  if (kind === 'progress') await store.put(next, key)
-  else await store.put({ folderName: key, items: next })
-  await tx.objectStore('study_sync').put(state, owner)
-  await tx.done
-  recordsChanged()
+  return trackLocalWrite(async () => {
+    await migrateStudyQueue(owner)
+    const db = await dbPromise
+    const storeName = kind === 'progress' ? 'user_progress' : 'star_questions'
+    const key = scopedKey(kind === 'progress' ? 'progress' : 'wrong', owner)
+    const tx = db.transaction([storeName, 'study_sync'], 'readwrite')
+    const store = tx.objectStore(storeName)
+    const stored = await store.get(key)
+    const items: ProgressData[] =
+      kind === 'progress' ? stored || [] : stored?.items || []
+    const next = items.filter((item) => item.pid !== pid)
+    if (record)
+      next.push(items.find((item) => item.pid === pid) || { ...record })
+    const state: SyncData = await tx.objectStore('study_sync').get(owner)
+    state.pending = [
+      ...state.pending.filter((item) => item.kind !== kind || item.pid !== pid),
+      { id: createEventId(), kind, pid, remove: !record },
+    ]
+    if (kind === 'progress') await store.put(next, key)
+    else await store.put({ folderName: key, items: next })
+    await tx.objectStore('study_sync').put(state, owner)
+    await tx.done
+    recordsChanged()
+  })
 }
 
 export async function acknowledgeChanges(owner: string, ids: string[]) {

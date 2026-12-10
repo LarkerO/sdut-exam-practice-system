@@ -2,6 +2,7 @@ import { get, post, type ApiEnvelope } from '@/api/api'
 import { dbPromise, studyScope } from '@/idb/idb'
 import { recordHeaders } from './record-maintenance'
 import { recordsChanged } from './study-changes'
+import { trackLocalWrite } from './local-writes'
 
 export interface CatalogQuestion {
   pid: string
@@ -40,12 +41,14 @@ export async function getAttempts(): Promise<PracticeAttempt[]> {
   return (await dbPromise).getAllFromIndex('practice_attempts', 'owner', owner)
 }
 export async function saveAttempt(attempt: PracticeAttempt) {
-  // IndexedDB cannot clone Vue proxies, including nested answer arrays.
-  const answer = attempt.answer?.map((item) =>
-    Array.isArray(item) ? item.map((value) => value) : item,
-  ) as PracticeAttempt['answer']
-  await (await dbPromise).put('practice_attempts', { ...attempt, answer })
-  if (!attempt.synced) recordsChanged()
+  return trackLocalWrite(async () => {
+    // IndexedDB cannot clone Vue proxies, including nested answer arrays.
+    const answer = attempt.answer?.map((item) =>
+      Array.isArray(item) ? item.map((value) => value) : item,
+    ) as PracticeAttempt['answer']
+    await (await dbPromise).put('practice_attempts', { ...attempt, answer })
+    if (!attempt.synced) recordsChanged()
+  })
 }
 export async function syncAttempts() {
   const owner = studyScope()

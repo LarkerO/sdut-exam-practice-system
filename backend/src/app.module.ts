@@ -19,6 +19,7 @@ import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { QuestionModule } from './question/question.module';
 import { HealthController } from './health.controller';
+import { AppMetaController } from './app-meta.controller';
 
 @Module({
   imports: [
@@ -45,6 +46,6 @@ import { HealthController } from './health.controller';
     AdminModule,
     ExportModule,
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, AppMetaController],
 })
 export class AppModule {}

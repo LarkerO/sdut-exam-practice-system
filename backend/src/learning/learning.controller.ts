@@ -2,7 +2,16 @@ import {
   AnnotationsService,
   RecitationAnnotation,
 } from './annotations.service';
-import { Controller, Get, Post, Body, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Req,
+  UseGuards,
+  HttpException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { Request } from 'express';
 import { TokenGuard } from '../auth/token.guard';
 import { AuthenticatedUser } from '../auth/token.service';
@@ -44,11 +53,26 @@ export class LearningController {
         request.get('X-Study-Revision'),
       );
       return ApiResponseUtil.success(200, { saved: true });
-    } catch {
-      return ApiResponseUtil.error(
-        400,
-        'invalid_attempt',
-        '作答记录未保存，请检查题目与答案',
+    } catch (error) {
+      if (error instanceof HttpException) {
+        const status = error.getStatus();
+        throw new HttpException(
+          ApiResponseUtil.error(
+            status,
+            status === 409 ? 'record_reset' : 'invalid_attempt',
+            status === 409
+              ? '学习记录版本已变化，请同步最新状态后重试'
+              : '作答记录未保存，请检查题目与答案',
+          ),
+          status,
+        );
+      }
+      throw new ServiceUnavailableException(
+        ApiResponseUtil.error(
+          503,
+          'attempt_unavailable',
+          '保存服务暂不可用，请稍后重试',
+        ),
       );
     }
   }

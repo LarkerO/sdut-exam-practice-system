@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import config from './config/config';
+import { appMeta, clientCompatibility } from './common/app-meta';
 
 async function bootstrap() {
   if (!config().jwt.secret) {
@@ -9,7 +10,9 @@ async function bootstrap() {
     );
   }
 
+  const meta = appMeta();
   const app = await NestFactory.create(AppModule);
+  app.use(clientCompatibility(meta));
 
   app.setGlobalPrefix('api');
 
