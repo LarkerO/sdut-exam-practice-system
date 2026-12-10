@@ -179,7 +179,7 @@ export default defineComponent({
         "
       >
         <div class="container-panel-status__progressLabel">
-          做题进度
+          探题进度
           <span class="value">
             {{
               `${calculateUserProgress}% (${userStore.profile.user_progress.current} / ${userStore.profile.user_progress.total})`
