@@ -274,10 +274,8 @@ onBeforeUnmount(() => {
       <div
         class="pointer-events-none absolute inset-x-0 bottom-0 z-20 space-y-2 px-5 pb-6 pt-5 text-center text-white [text-shadow:0_2px_8px_rgb(0_0_0/0.85)]"
       >
-        <p class="text-sm font-medium">
-          对准磨磨号登录二维码，识别后需要你确认登录。
-        </p>
-        <p class="text-xs">画面仅在本机解析，不会上传。</p>
+        <p class="text-sm font-medium">请扫描磨磨号登录二维码</p>
+        <p class="text-xs">扫描后自动解析</p>
       </div>
     </template>
     <div

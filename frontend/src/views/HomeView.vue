@@ -40,10 +40,10 @@ const openEmail = (email: string) => {
     </div>
     <div class="page-guide-content">
       <div class="page-guide-content__subtitle">
-        本项目所有题目及解析均来源于喝茶部群内收集而来，部分内容由 AI 生成
+        本项目题目及解析含由 AI 生成成分
       </div>
       <div class="page-guide-content__title">
-        <b>本项目题库信息仅供参考</b>，切莫考前一两天才速成啊。
+        <b>本项目题库仅供参考</b>，切莫考前一两天才速成啊。
       </div>
     </div>
     <div class="page-guide-desc">
@@ -73,7 +73,7 @@ const openEmail = (email: string) => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">这里和大红炉卖的题什么区别？</div>
           <div class="page-guide-desc__subtitle">
-            大红炉二楼（学生服务圈）卖纸质资料/PDF为主，题目也会更全一些😶‍🌫️；我们作为小站，内容还会拼接一些老师给的资料，有些题目和解析内容还会额外用AI生成，比你查豆包省心。喜欢那个就去用哪个，我不介意🤝。
+            大红炉二楼（学生服务圈）卖纸质资料/PDF为主，题目也会更全一些😶‍🌫️；我们作为小站，内容还会拼接一些老师给的资料，有些题目和解析内容还会额外用AI生成，比你查豆包省心。喜欢哪个就去用哪个，我不介意🤝。
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@ const openEmail = (email: string) => {
     <div class="page-guide-statement">
       <div class="material-icons">warning</div>
       <div class="context">
-        站长尊重广大内容创作者的权益，如您发现本项目存在没有获得您的许可或违规使用作品的情况存在，烦请联系开发者邮箱
+        站长尊重广大内容创作者的权益，如您希望调整/下架相关内容，烦请联系开发者邮箱
         <span class="email" @click="openEmail('33577753408@qq.com')"
           >33577753408@qq.com</span
         >
@@ -121,7 +121,7 @@ const openEmail = (email: string) => {
           class="email"
           @click="openEmail('26112412017@stumail.sdut.edu.cn')"
           >26112412017@stumail.sdut.edu.cn</span
-        >，给您第一时间处理并联系您。
+        >，第一时间处理并联系您。
       </div>
     </div>
     <div class="page-guide-guide">
