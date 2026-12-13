@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import StudySpinner from '@/components/question/StudySpinner.vue'
+import type { Instance } from 'tippy.js'
 import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
@@ -51,11 +52,32 @@ const navigationTabs = computed(() =>
   ].filter((tab) => !cardStore.questionFocusMode || tab.focus),
 )
 
-interface FocusTooltip {
-  show(): void
-  hide(): void
+let focusTooltip: Instance | undefined
+let focusHintObserver: ResizeObserver | undefined
+let focusHintFrame: number | undefined
+function stopFocusHintPositioning() {
+  focusHintObserver?.disconnect()
+  focusHintObserver = undefined
+  if (focusHintFrame !== undefined) cancelAnimationFrame(focusHintFrame)
+  focusHintFrame = undefined
 }
-let focusTooltip: FocusTooltip | undefined
+function trackFocusHintPosition(instance: Instance) {
+  stopFocusHintPositioning()
+  const update = () => {
+    if (focusHintFrame !== undefined) cancelAnimationFrame(focusHintFrame)
+    focusHintFrame = requestAnimationFrame(() => {
+      focusHintFrame = undefined
+      if (instance.state.isVisible && !instance.state.isDestroyed)
+        void instance.popperInstance?.update()
+    })
+  }
+  // Fonts load after app.mount(). Popper's window listeners do not track the
+  // resulting changes to tooltip text or the icon button's dimensions.
+  focusHintObserver = new ResizeObserver(update)
+  focusHintObserver.observe(instance.popper)
+  focusHintObserver.observe(instance.reference)
+  update()
+}
 let hintRequested = false
 let hintTimer: ReturnType<typeof setTimeout> | undefined
 let focusInfoTimer: ReturnType<typeof setTimeout> | undefined
@@ -77,7 +99,7 @@ function showFocusHint() {
   clearTimeout(hintTimer)
   hintTimer = setTimeout(dismissFocusHint, 10000)
 }
-function bindFocusHint(instance: FocusTooltip) {
+function bindFocusHint(instance: Instance) {
   focusTooltip = instance
   void nextTick(showFocusHint)
 }
@@ -201,6 +223,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', handleFocusModeResize)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   dismissFocusHint()
+  stopFocusHintPositioning()
   clearTimeout(focusInfoTimer)
 })
 </script>
@@ -305,6 +328,9 @@ onBeforeUnmount(() => {
           placement: 'left',
           hideOnClick: false,
           onCreate: bindFocusHint,
+          onMount: trackFocusHintPosition,
+          onHidden: stopFocusHintPositioning,
+          onDestroy: stopFocusHintPositioning,
         }"
         @click="showFocusMode"
       >
