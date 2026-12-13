@@ -3,6 +3,8 @@ import { ref } from 'vue'
 export const chineseFonts = [
   { label: 'MiSans（默认）', value: 'misans' },
   { label: 'HarmonyOS Sans', value: 'harmony' },
+  { label: '思源宋体', value: 'source-serif' },
+  { label: '霞鹜文楷', value: 'wenkai' },
   { label: '阿里巴巴普惠体', value: 'alibaba' },
 ]
 export const latinFonts = [

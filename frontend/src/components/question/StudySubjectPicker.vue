@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudySpinner from './StudySpinner.vue'
 import StudyBookCover from './StudyBookCover.vue'
 interface SubjectLesson {
   subject: number
@@ -40,7 +41,7 @@ const icons = [
       {{ description || `选一本书，按自己的节奏${activity}。` }}
     </p>
     <slot />
-    <p v-if="loading" role="status" class="py-6 text-sm">正在加载科目…</p>
+    <StudySpinner v-if="loading" />
     <section v-for="group in groups" :key="group.course" class="mb-9">
       <h2 class="mb-4 text-base font-semibold">{{ group.title }}</h2>
       <div

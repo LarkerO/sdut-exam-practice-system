@@ -1,0 +1,132 @@
+import { dbPromise, studyScope } from '@/idb/idb'
+import { createEventId } from '@/utils/uuid'
+import type { ReadingSession } from './reading-session'
+import type { MemoryQuestion } from './memory'
+import { trackLocalWrite } from './local-writes'
+import { recordsChanged } from './study-changes'
+import { recordCollection } from './collection-ledger'
+import { recordHeaders } from './record-maintenance'
+import type { PracticeAttempt } from './learning'
+
+export interface SessionQuestion extends Omit<MemoryQuestion, 'answer'> {
+  index: number
+  answer: string[] | string[][]
+  sub_options?: {
+    id: number
+    txt: string
+    tg?: string
+    list?: { id: number; txt: string; xx?: string }[]
+  }[]
+}
+export interface PracticeSession {
+  owner: string
+  revision: string
+  id: string
+  mode: 'instant' | 'mock'
+  config: ReadingSession
+  startedAt: number
+  submittedAt?: number
+  elapsed: number
+  index: number
+  questions: SessionQuestion[]
+  answers: Record<string, string[] | string[][]>
+  results: Record<string, boolean | null>
+}
+export function newPracticeSession(
+  mode: PracticeSession['mode'],
+  config: ReadingSession,
+): PracticeSession {
+  return {
+    owner: studyScope(),
+    revision: practiceWriteVersion(),
+    id: createEventId(),
+    mode,
+    config,
+    startedAt: Date.now(),
+    elapsed: 0,
+    index: 0,
+    questions: [],
+    answers: {},
+    results: {},
+  }
+}
+export function practiceWriteVersion(owner = studyScope()) {
+  return (
+    recordHeaders('attempts', owner)['X-Study-Revision'] +
+    ':' +
+    (localStorage.getItem('practice_local_epoch:' + owner) || '0')
+  )
+}
+function validateWrite(snapshot: PracticeSession) {
+  if (snapshot.revision !== practiceWriteVersion(snapshot.owner))
+    throw new Error('刷题记录已清理，请返回重新开始')
+}
+export async function savePracticeSession(session: PracticeSession) {
+  const snapshot: PracticeSession = JSON.parse(JSON.stringify(session))
+  await trackLocalWrite(async () => {
+    validateWrite(snapshot)
+    const tx = (await dbPromise).transaction('practice_sessions', 'readwrite')
+    const existing = (await tx.store.get([snapshot.owner, snapshot.id])) as
+      | PracticeSession
+      | undefined
+    validateWrite(snapshot)
+    if (existing?.submittedAt && !snapshot.submittedAt)
+      throw new Error('这次测试已交卷，请返回记录查看分析')
+    await tx.store.put(snapshot)
+    await tx.done
+  })
+}
+export async function getPracticeSessions(): Promise<PracticeSession[]> {
+  const owner = studyScope()
+  return (
+    await (await dbPromise).getAllFromIndex('practice_sessions', 'owner', owner)
+  ).sort((a, b) => b.startedAt - a.startedAt)
+}
+export async function submitPracticeSession(session: PracticeSession) {
+  const snapshot: PracticeSession = JSON.parse(JSON.stringify(session))
+  await trackLocalWrite(async () => {
+    validateWrite(snapshot)
+    const db = await dbPromise
+    const tx = db.transaction(
+      ['practice_sessions', 'practice_attempts'],
+      'readwrite',
+    )
+    const existing = (await tx
+      .objectStore('practice_sessions')
+      .get([snapshot.owner, snapshot.id])) as PracticeSession | undefined
+    validateWrite(snapshot)
+    if (existing?.submittedAt)
+      throw new Error('这次测试已经交卷，请返回记录查看分析')
+    const hadPrevious =
+      (await tx
+        .objectStore('practice_attempts')
+        .index('owner')
+        .count(snapshot.owner)) > 0
+    for (const q of snapshot.questions) {
+      const correct = snapshot.results[q.pid]
+      if (typeof correct !== 'boolean') continue
+      const attempt: PracticeAttempt = {
+        owner: snapshot.owner,
+        event_id: createEventId(),
+        pid: q.pid,
+        answer: snapshot.answers[q.pid],
+        correct,
+        self_assessed: false,
+        answered_at: snapshot.submittedAt!,
+        synced: false,
+      }
+      await tx.objectStore('practice_attempts').put(attempt)
+    }
+    await tx.objectStore('practice_sessions').put(snapshot)
+    await tx.done
+    if (
+      Object.values(snapshot.results).some(
+        (result) => typeof result === 'boolean',
+      )
+    )
+      recordCollection('attempts', snapshot.owner, hadPrevious)
+    recordsChanged()
+  })
+}
+export const formatDuration = (ms: number) =>
+  `${Math.floor(ms / 60000)}分${Math.floor(ms / 1000) % 60}秒`

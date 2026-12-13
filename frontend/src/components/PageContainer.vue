@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudySpinner from '@/components/question/StudySpinner.vue'
 import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
@@ -67,7 +68,7 @@ function dismissFocusHint() {
 function showFocusHint() {
   if (
     !hintRequested ||
-    route.path !== '/' ||
+    !['/', '/memory', '/practice', '/view'].includes(route.path) ||
     cardStore.questionFocusMode ||
     !focusTooltip
   )
@@ -84,7 +85,10 @@ watch(
   () => route.fullPath,
   () => {
     dismissFocusHint()
-    if (route.path === '/' && !cardStore.questionFocusMode) {
+    if (
+      ['/', '/memory', '/practice', '/view'].includes(route.path) &&
+      !cardStore.questionFocusMode
+    ) {
       hintRequested = true
       void nextTick(showFocusHint)
     }
@@ -241,7 +245,7 @@ onBeforeUnmount(() => {
       </TransitionGroup>
       <div class="page-container-main-wrapper" :aria-busy="!!pendingRoute">
         <div v-if="pendingRoute" class="route-loading-status" role="status">
-          正在切换页面…
+          <StudySpinner />
         </div>
         <div
           v-else-if="routeLoadError"

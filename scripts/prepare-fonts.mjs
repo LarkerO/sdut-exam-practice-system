@@ -35,7 +35,7 @@ function emit(id, sources, chinese = false, variable = false) {
       if (!existsSync(asset)) throw new Error(`Missing compressed font: ${asset}`)
       const url = relative(output, asset).replaceAll('\\', '/')
       const range = body.match(/unicode-range\s*:\s*([^;]+)/i)?.[1] || 'U+0-10FFFF'
-      const weight = variable ? '100 900' : body.match(/font-weight\s*:\s*([^;]+)/i)?.[1] || '400'
+      const weight = variable ? (id === 'source-serif' ? '250 900' : '100 900') : body.match(/font-weight\s*:\s*([^;]+)/i)?.[1] || '400'
       if (id === 'alibaba' && weight !== '400') continue
       const latin = intersection(range)
       if (latin) rules.push(`@font-face{font-family:"Study-${id}-Latin";font-style:normal;font-weight:${weight};font-display:swap;src:url("${url}") format("woff2");unicode-range:${latin}}`)
@@ -45,6 +45,8 @@ function emit(id, sources, chinese = false, variable = false) {
   if (!rules.length) throw new Error(`No WOFF2 faces found: ${id}`)
   writeFileSync(resolve(output, id + '.css'), rules.join('\n'))
 }
+emit('source-serif', ['cn-fontsource-source-han-serif-sc-vf/font.css'], true, true)
+emit('wenkai', ['lxgw-wenkai-webfont/lxgwwenkai-regular.css', 'lxgw-wenkai-webfont/lxgwwenkai-bold.css'], true)
 emit('misans', ['misans-vf/lib/MiSans.min.css'], true, true)
 emit('harmony', ['harmonyos-sans-sc-webfont-splitted/dist/Regular.css'], true)
 emit('alibaba', ['@alleyway-boop/fonts/css/index.css'], true)
@@ -54,11 +56,11 @@ for (const [id, pkg] of Object.entries({ jetbrains: 'jetbrains-mono', maple: 'ma
 for (const [id, files] of Object.entries({ din: ['D-DIN.woff2', 'D-DIN-Bold.woff2'], nerd: ['JetBrainsMonoNerdFont-Regular.woff2'] })) {
   writeFileSync(resolve(output, id + '.css'), files.map((file, i) => `@font-face{font-family:"Study-${id}-Latin";font-style:normal;font-weight:${i ? 700 : 400};font-display:swap;src:url("../fonts/vendor/${file}") format("woff2");unicode-range:${latinRange}}`).join('\n'))
 }
-for (const pkg of ['misans-vf', 'harmonyos-sans-sc-webfont-splitted', '@alleyway-boop/fonts', ...['jetbrains-mono','maple-mono','fira-code','source-code-pro','iosevka','ubuntu-mono','monaspace-radon','monaspace-krypton'].map(name => '@fontsource/' + name)]) {
-  for (const name of ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'OFL.txt', 'README.md']) {
+for (const pkg of ['cn-fontsource-source-han-serif-sc-vf', 'lxgw-wenkai-webfont', 'misans-vf', 'harmonyos-sans-sc-webfont-splitted', '@alleyway-boop/fonts', ...['jetbrains-mono','maple-mono','fira-code','source-code-pro','iosevka','ubuntu-mono','monaspace-radon','monaspace-krypton'].map(name => '@fontsource/' + name)]) {
+  for (const name of ['LICENSE', 'LICENSE.txt', 'LICENSE.md', 'OFL.txt', 'README.md', 'package.json']) {
     const source = resolve(frontend, 'node_modules', pkg, name)
     if (existsSync(source)) copyFileSync(source, resolve(licenses, pkg.replaceAll('/', '_') + '-' + name))
   }
 }
 for (const name of readdirSync(resolve(frontend, 'src/assets/fonts/vendor'))) if (name.endsWith('.txt') || name.endsWith('.md')) copyFileSync(resolve(frontend, 'src/assets/fonts/vendor', name), resolve(licenses, name))
-console.log('Prepared 13 lazy font stylesheets (WOFF2 only).')
+console.log('Prepared 15 lazy font stylesheets (WOFF2 only).')

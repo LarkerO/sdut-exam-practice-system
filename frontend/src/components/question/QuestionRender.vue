@@ -1,7 +1,13 @@
 <script lang="ts" setup>
+import QuestionShareButton from './QuestionShareButton.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
 import { useSessionStatistics } from '@/services/session-statistics'
+import {
+  practiceWriteVersion,
+  newPracticeSession,
+  savePracticeSession,
+} from '@/services/practice-sessions'
 import { createEventId } from '@/utils/uuid'
 import {
   preparingReload,
@@ -139,6 +145,39 @@ useSessionStatistics(
     },
   ]),
 )
+const practiceRecord = props.session
+  ? newPracticeSession('instant', props.session)
+  : null
+let recordTick = Date.now()
+let recordWrites = Promise.resolve()
+function saveRecord(finish = false) {
+  if (
+    !practiceRecord ||
+    sessionOwner !== studyScope() ||
+    practiceRecord.revision !== practiceWriteVersion(sessionOwner)
+  )
+    return
+  const now = Date.now()
+  if (!document.hidden) practiceRecord.elapsed += now - recordTick
+  recordTick = now
+  if (finish) practiceRecord.submittedAt = now
+  const snapshot = JSON.parse(JSON.stringify(practiceRecord))
+  recordWrites = recordWrites
+    .catch(() => {})
+    .then(() => savePracticeSession(snapshot))
+  void recordWrites.catch(() =>
+    notifyStore.addMessage('failed', '刷题记录未能保存，请检查本机存储'),
+  )
+  return recordWrites
+}
+async function leaveSession() {
+  try {
+    await saveRecord(true)
+    emit('back')
+  } catch {
+    /* Save failure is shown above. */
+  }
+}
 const randomSeed = props.session?.seed ?? createEventId()
 
 const isDone = ref<boolean>(false)
@@ -592,6 +631,16 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
 
   if (currentQuestion.value) {
     sessionAnswers.value.push(isAnswerCorrect.value)
+    if (practiceRecord) {
+      const q = currentQuestion.value
+      if (!practiceRecord.questions.some((item) => item.pid === q.pid))
+        practiceRecord.questions.push(JSON.parse(JSON.stringify(q)))
+      practiceRecord.answers[q.pid] = JSON.parse(
+        JSON.stringify(writtenAnswer || userChoice.value),
+      )
+      practiceRecord.results[q.pid] = isAnswerCorrect.value
+      saveRecord()
+    }
     void userStore.recordAttempt(
       currentQuestion.value,
       isAnswerCorrect.value,
@@ -705,11 +754,28 @@ watch(
   { flush: 'post' },
 )
 
+let recordTimer: ReturnType<typeof setInterval>
+function finishRecord() {
+  saveRecord(true)
+}
+function recordVisibility() {
+  saveRecord()
+  recordTick = Date.now()
+}
 onMounted(() => {
+  recordTimer = setInterval(() => {
+    if (practiceRecord?.questions.length) saveRecord()
+  }, 5000)
+  window.addEventListener('pagehide', finishRecord)
+  document.addEventListener('visibilitychange', recordVisibility)
   loadSession()
 })
 
 onBeforeUnmount(() => {
+  clearInterval(recordTimer)
+  window.removeEventListener('pagehide', finishRecord)
+  document.removeEventListener('visibilitychange', recordVisibility)
+  saveRecord(true)
   disposed = true
 })
 </script>
@@ -727,7 +793,7 @@ onBeforeUnmount(() => {
         icon="i-lucide-arrow-left"
         color="neutral"
         variant="ghost"
-        @click="emit('back')"
+        @click="leaveSession()"
         >返回选择科目</UButton
       >
       <p class="mt-3">
@@ -758,7 +824,7 @@ onBeforeUnmount(() => {
         :index="currentQuestion?.index ?? 1"
         :total="questionsInfo.total_questions"
         :busy="isLoadQuestion"
-        @back="emit('back')"
+        @back="leaveSession()"
         @navigate="toQuestionByIndex"
       />
       <div
@@ -979,6 +1045,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
+        <QuestionShareButton :pid="currentQuestion?.pid" />
         <div
           class="question-render-tools__button material-icons"
           @click="updateDone"

@@ -66,6 +66,7 @@ async function discardLocalRecordsUnlocked(
       'user_progress',
       'star_questions',
       'practice_attempts',
+      'practice_sessions',
       'study_sync',
       'questions',
       'memory_attempts',
@@ -86,6 +87,15 @@ async function discardLocalRecordsUnlocked(
     clearedQueueKinds.add(kind === 'wrong' ? 'star' : kind)
   }
   if (selected.has('attempts')) {
+    localStorage.setItem('practice_local_epoch:' + owner, createEventId())
+    let sessionCursor = await tx
+      .objectStore('practice_sessions')
+      .index('owner')
+      .openCursor(owner)
+    while (sessionCursor) {
+      await sessionCursor.delete()
+      sessionCursor = await sessionCursor.continue()
+    }
     let cursor = await tx
       .objectStore('practice_attempts')
       .index('owner')

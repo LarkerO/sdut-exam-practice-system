@@ -4,6 +4,11 @@ import { useRoute } from 'vue-router'
 import { useQuestionStore } from '@/stores/question'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
+import PracticeHistory from './PracticeHistory.vue'
+import {
+  newPracticeSession,
+  type PracticeSession,
+} from '@/services/practice-sessions'
 import { createEventId } from '@/utils/uuid'
 import {
   readingConfigKey,
@@ -29,6 +34,24 @@ const QuestionView = defineAsyncComponent({
   delay: 0,
 })
 
+const MockPracticeSession = defineAsyncComponent({
+  loader: () => import('./MockPracticeSession.vue'),
+  loadingComponent: QuestionPageLoading,
+  errorComponent: QuestionPageLoading,
+  delay: 0,
+})
+const practiceMode = ref<'instant' | 'mock'>('instant')
+const mock = ref<PracticeSession | null>(null)
+const historyVisible = ref(false)
+const historyVersion = ref(0)
+function closeActive() {
+  active.value = null
+  historyVersion.value++
+}
+function closeMock() {
+  mock.value = null
+  historyVersion.value++
+}
 const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
 const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
 const route = useRoute()
@@ -39,7 +62,10 @@ const showFilters = ref(true)
 const favoriteActivity = ref<'practice' | 'view'>('view')
 const owner = ref(studyScope())
 const direct = computed(
-  () => props.mode === 'view' && typeof route.params.pid === 'string',
+  () =>
+    props.mode === 'view' &&
+    (typeof route.params.pid === 'string' ||
+      typeof route.query.pid === 'string'),
 )
 const groups = computed(() => [
   { title: '通识课', course: 1, lessons: store.questionInfo.cultural_lesson },
@@ -184,6 +210,20 @@ function start() {
     pid: resume ? saved.pid : undefined,
     index: resume ? saved.index : 1,
   }
+  if (
+    props.mode === 'practice' &&
+    practiceMode.value === 'mock' &&
+    !props.favorites
+  ) {
+    mock.value = newPracticeSession('mock', {
+      ...active.value,
+      seed: createEventId(),
+      pid: undefined,
+      index: 1,
+    })
+    active.value = null
+    return
+  }
   saveReadingSession(storageMode.value, active.value)
 }
 function position(value: { pid: string; index: number }) {
@@ -201,6 +241,7 @@ watch(
   () => route.fullPath,
   () => {
     active.value = null
+    mock.value = null
   },
 )
 // Account changes must not persist a previous account's reading position.
@@ -208,13 +249,19 @@ watch(studyRecordVersion, () => {
   if (owner.value !== studyScope()) {
     active.value = null
     selected.value = null
+    mock.value = null
     owner.value = studyScope()
   }
 })
 </script>
 
 <template>
-  <QuestionView v-if="direct" @back="active = null" />
+  <MockPracticeSession v-if="mock" :session="mock" @back="closeMock" />
+  <QuestionView
+    v-else-if="direct"
+    :key="route.fullPath"
+    @back="active = null"
+  />
   <component
     :is="
       (favorites ? favoriteActivity : mode) === 'practice'
@@ -223,10 +270,43 @@ watch(studyRecordVersion, () => {
     "
     v-else-if="active"
     :session="active"
-    @back="active = null"
+    @back="closeActive"
     @position="position"
   />
   <div v-else class="flex h-full min-h-0 flex-col text-(--color-base)">
+    <div
+      v-if="mode === 'practice' && !favorites"
+      class="shrink-0 border-b border-(--border-color-base) p-3"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <USelect
+          v-model="practiceMode"
+          :items="[
+            { label: '即时反馈', value: 'instant' },
+            { label: '模拟测试', value: 'mock' },
+          ]"
+          aria-label="刷题模式"
+        />
+        <span class="text-sm text-(--color-base--subtle)">{{
+          practiceMode === 'mock'
+            ? '全部答完后交卷批改，中途退出可从记录恢复。'
+            : '每题作答后立即查看反馈。'
+        }}</span>
+        <UButton
+          class="ml-auto"
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-history"
+          @click="historyVisible = !historyVisible"
+          >刷题记录</UButton
+        >
+      </div>
+      <PracticeHistory
+        v-if="historyVisible"
+        :key="historyVersion"
+        @open="mock = $event"
+      />
+    </div>
     <StudySubjectPicker
       :groups="groups"
       :selected="selected"

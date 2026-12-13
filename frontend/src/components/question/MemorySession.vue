@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import StudySpinner from './StudySpinner.vue'
+import QuestionShareButton from './QuestionShareButton.vue'
 import QuestionContent from './QuestionContent.vue'
 import {
   computed,
@@ -408,7 +410,7 @@ onBeforeUnmount(() => {
         <p v-if="invalid" role="alert" class="mb-3">
           应用或账号已更新，请刷新页面后继续。本机记录已保留。
         </p>
-        <p v-if="busy && !current" role="status">正在安排题目…</p>
+        <StudySpinner v-if="busy && !current" />
         <template v-else-if="current">
           <div class="question-type">
             {{ questions.renderQuestionType(current.type) }}
@@ -514,6 +516,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
+        <QuestionShareButton :pid="current?.pid" />
         <UButton
           v-if="current"
           :icon="marked ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
