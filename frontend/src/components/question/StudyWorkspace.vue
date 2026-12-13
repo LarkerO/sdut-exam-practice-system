@@ -34,12 +34,6 @@ const QuestionView = defineAsyncComponent({
   delay: 0,
 })
 
-const MockPracticeSession = defineAsyncComponent({
-  loader: () => import('./MockPracticeSession.vue'),
-  loadingComponent: QuestionPageLoading,
-  errorComponent: QuestionPageLoading,
-  delay: 0,
-})
 const practiceMode = ref<'instant' | 'mock'>('instant')
 const mock = ref<PracticeSession | null>(null)
 const historyVisible = ref(false)
@@ -256,7 +250,13 @@ watch(studyRecordVersion, () => {
 </script>
 
 <template>
-  <MockPracticeSession v-if="mock" :session="mock" @back="closeMock" />
+  <QuestionRender
+    v-if="mock"
+    :key="mock.id"
+    :session="mock.config"
+    :practice-session="mock"
+    @back="closeMock"
+  />
   <QuestionView
     v-else-if="direct"
     :key="route.fullPath"

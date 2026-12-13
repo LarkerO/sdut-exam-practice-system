@@ -24,8 +24,8 @@ async function copy() {
     color="neutral"
     variant="ghost"
     icon="i-lucide-link"
-    title="复制本题分析链接"
+    title="复制本题链接"
     @click="copy"
-    >分析</UButton
+    >复制链接</UButton
   >
 </template>

@@ -2,7 +2,10 @@
 import { defineComponent } from 'vue'
 import dayjs from 'dayjs'
 import AnimatedNumber from './statistics/AnimatedNumber.vue'
-import { sessionStatistics } from '@/services/session-statistics'
+import {
+  sessionStatistics,
+  type SessionMetric,
+} from '@/services/session-statistics'
 import { studyScope } from '@/idb/idb'
 
 import { useCardStore } from '@/stores/card'
@@ -87,7 +90,7 @@ export default defineComponent({
     },
   },
   computed: {
-    panelMetrics() {
+    panelMetrics(): SessionMetric[] {
       const session = sessionStatistics.value
       if (session?.owner === studyScope()) return session.metrics
       if (this.questionStore.isGetQuestionInfo) return []
@@ -136,7 +139,11 @@ export default defineComponent({
         class="container-panel-header-countdown"
       >
         <div class="container-panel-header-countdown__value">
+          <span v-if="metric.formattedValue" class="tabular-nums">{{
+            metric.formattedValue
+          }}</span>
           <AnimatedNumber
+            v-else
             :value="metric.value"
             :decimals="metric.decimals"
             :suffix="metric.suffix"

@@ -8,6 +8,7 @@ import {
 export interface SessionMetric {
   label: string
   value: number
+  formattedValue?: string
   suffix?: string
   decimals?: number
 }

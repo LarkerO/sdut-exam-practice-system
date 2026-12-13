@@ -13,7 +13,6 @@ import { useRoute, useRouter } from 'vue-router'
 import dayjs from 'dayjs'
 import { useSessionStatistics } from '@/services/session-statistics'
 import { getAttempts, type PracticeAttempt } from '@/services/learning'
-import type { SessionQuestion } from '@/services/practice-sessions'
 import { createEventId } from '@/utils/uuid'
 import {
   getWrongQuestionPage,
@@ -42,12 +41,7 @@ const router = useRouter()
 const isDirectQuestionMode = ref(false)
 const directQuestion = ref<Question | null>(null)
 
-const props = defineProps<{
-  session?: ReadingSession
-  reviewQuestion?: SessionQuestion
-  reviewAnswer?: string[] | string[][]
-  reviewCorrect?: boolean | null
-}>()
+const props = defineProps<{ session?: ReadingSession }>()
 const emit = defineEmits<{
   back: []
   position: [value: { pid: string; index: number }]
@@ -385,7 +379,6 @@ const debouncedGetQuestions = debounce(
 )
 
 const checkRouteParams = async () => {
-  if (props.reviewQuestion) return
   const pid = route.params.pid || route.query.pid
   if (pid && typeof pid === 'string') {
     try {
@@ -419,10 +412,6 @@ const checkRouteParams = async () => {
 }
 
 const exitDirectMode = () => {
-  if (props.reviewQuestion) {
-    emit('back')
-    return
-  }
   router.push('/view')
 }
 
@@ -829,17 +818,6 @@ watch(
 
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown)
-  if (props.reviewQuestion) {
-    isDirectQuestionMode.value = true
-    directQuestion.value = {
-      ...props.reviewQuestion,
-      index: 1,
-    } as unknown as Question
-    showAnswer.value = true
-    userChoice.value = props.reviewAnswer || []
-    isAnswerCorrect.value = props.reviewCorrect === true
-    return
-  }
   await checkRouteParams()
 
   if (!isDirectQuestionMode.value) {

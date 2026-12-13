@@ -2,12 +2,17 @@
 import QuestionShareButton from './QuestionShareButton.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
-import { useSessionStatistics } from '@/services/session-statistics'
+import {
+  useSessionStatistics,
+  type SessionMetric,
+} from '@/services/session-statistics'
 import {
   practiceWriteVersion,
   newPracticeSession,
   savePracticeSession,
+  type PracticeSession,
 } from '@/services/practice-sessions'
+import { usePracticeSession } from '@/services/use-practice-session'
 import { createEventId } from '@/utils/uuid'
 import {
   preparingReload,
@@ -37,11 +42,23 @@ import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import { useNotifyStore } from '@/stores/notify'
 
-const props = defineProps<{ session?: ReadingSession }>()
+const props = defineProps<{
+  session?: ReadingSession
+  practiceSession?: PracticeSession
+}>()
 const emit = defineEmits<{
   back: []
   position: [value: { pid: string; index: number }]
 }>()
+const exam = usePracticeSession(props.practiceSession, () => emit('back'))
+const {
+  record: examRecord,
+  busy: examBusy,
+  error: examError,
+  submitted: examSubmitted,
+  answered: examAnswered,
+} = exam
+const examMode = Boolean(props.practiceSession)
 let disposed = false
 const sessionOwner = studyScope()
 
@@ -123,31 +140,75 @@ const wrongOnly = Boolean(props.session?.wrong_only)
 const favoriteOnly = Boolean(props.session?.favorite_only)
 const sessionAnswers = ref<boolean[]>([])
 const graded = ref(false)
-const sessionCorrect = computed(
-  () => sessionAnswers.value.filter(Boolean).length,
+const sessionCorrect = computed(() =>
+  examMode
+    ? Object.values(examRecord.value?.results || {}).filter(
+        (result) => result === true,
+      ).length
+    : sessionAnswers.value.filter(Boolean).length,
 )
 useSessionStatistics(
   sessionOwner,
-  computed(() => [
-    { label: '本次刷题', value: sessionAnswers.value.length },
-    {
-      label: '错题数量',
-      value: sessionAnswers.value.length - sessionCorrect.value,
-    },
-    { label: '正确数量', value: sessionCorrect.value },
-    {
-      label: '正确率',
-      value: sessionAnswers.value.length
-        ? (100 * sessionCorrect.value) / sessionAnswers.value.length
-        : 0,
-      suffix: '%',
-      decimals: 1,
-    },
-  ]),
+  computed(() => {
+    const metrics: SessionMetric[] =
+      examMode && !examSubmitted.value
+        ? [
+            { label: '模拟测试已答', value: examAnswered.value },
+            { label: '总题数', value: examRecord.value?.questions.length || 0 },
+          ]
+        : [
+            {
+              label: '本次刷题',
+              value: examMode
+                ? examRecord.value.questions.length
+                : sessionAnswers.value.length,
+            },
+            {
+              label: '错题数量',
+              value: examMode
+                ? Object.values(examRecord.value.results).filter(
+                    (result) => result === false,
+                  ).length
+                : sessionAnswers.value.length - sessionCorrect.value,
+            },
+            { label: '正确数量', value: sessionCorrect.value },
+            {
+              label: '正确率',
+              value: (
+                examMode
+                  ? Object.values(examRecord.value.results).filter(
+                      (result) => typeof result === 'boolean',
+                    ).length
+                  : sessionAnswers.value.length
+              )
+                ? (100 * sessionCorrect.value) /
+                  (examMode
+                    ? Object.values(examRecord.value.results).filter(
+                        (result) => typeof result === 'boolean',
+                      ).length
+                    : sessionAnswers.value.length)
+                : 0,
+              suffix: '%',
+              decimals: 1,
+            },
+          ]
+    if (examMode) {
+      const seconds = Math.floor((examRecord.value?.elapsed || 0) / 1000)
+      metrics.push({
+        label: '用时',
+        value: seconds,
+        formattedValue: `${Math.floor(seconds / 60)
+          .toString()
+          .padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`,
+      })
+    }
+    return metrics
+  }),
 )
-const practiceRecord = props.session
-  ? newPracticeSession('instant', props.session)
-  : null
+const practiceRecord =
+  props.session && !examMode
+    ? newPracticeSession('instant', props.session)
+    : null
 let recordTick = Date.now()
 let recordWrites = Promise.resolve()
 function saveRecord(finish = false) {
@@ -171,6 +232,10 @@ function saveRecord(finish = false) {
   return recordWrites
 }
 async function leaveSession() {
+  if (examMode) {
+    await exam.back()
+    return
+  }
   try {
     await saveRecord(true)
     emit('back')
@@ -200,7 +265,10 @@ const nextPid = ref<string | null>(null)
 const prevPid = ref<string | null>(null)
 
 const currentId = ref<number>(1)
-const isLoadQuestion = ref<boolean>(false)
+const isLoadQuestion = ref<boolean>(examMode)
+watch(examBusy, (value) => {
+  if (examMode) isLoadQuestion.value = value
+})
 const loadFailed = ref(false)
 
 const isSheetsActive = ref<boolean>(false)
@@ -423,6 +491,12 @@ const debouncedGetQuestions = debounce(
 )
 
 const currentQuestion = computed(() => {
+  if (examMode) {
+    const question = examRecord.value?.questions[currentId.value - 1]
+    return question
+      ? ({ ...question, index: currentId.value } as unknown as Question)
+      : null
+  }
   return (
     questions.value.find((question) => question.index === currentId.value) ||
     null
@@ -430,12 +504,45 @@ const currentQuestion = computed(() => {
 })
 
 const resetQuestionComplete = () => {
-  graded.value = false
-  showAnswer.value = false
-  userChoice.value = []
+  graded.value = examMode && examSubmitted.value
+  showAnswer.value = examMode && examSubmitted.value
+  userChoice.value =
+    examMode && currentQuestion.value
+      ? JSON.parse(
+          JSON.stringify(
+            examRecord.value.answers[currentQuestion.value.pid] || [],
+          ),
+        )
+      : []
+  if (examMode && currentQuestion.value)
+    isAnswerCorrect.value =
+      examRecord.value.results[currentQuestion.value.pid] === true
 }
 
-watch(() => currentQuestion.value?.pid, resetQuestionComplete)
+watch([() => currentQuestion.value?.pid, examSubmitted], resetQuestionComplete)
+watch(
+  () => examRecord.value?.questions.length,
+  () => {
+    if (!examMode || !examRecord.value?.questions.length) return
+    sequence.value = examRecord.value.questions.map((question) => question.pid)
+    questionsInfo.value = {
+      ...userSetting.value,
+      total_questions: sequence.value.length,
+    }
+    currentId.value = Math.max(
+      1,
+      Math.min(sequence.value.length, examRecord.value.index + 1),
+    )
+    resetQuestionComplete()
+  },
+  { immediate: true },
+)
+watch(
+  () => examRecord.value?.index,
+  (index) => {
+    if (examMode && index !== undefined) currentId.value = index + 1
+  },
+)
 
 const prevQuestion = () => {
   toQuestionByIndex(currentId.value - 1)
@@ -472,6 +579,13 @@ const toQuestionByIndex = async (indexNumber: number) => {
     indexNumber > questionsInfo.value.total_questions
   )
     return
+  if (examMode) {
+    if (examBusy.value || exam.invalid.value) return
+    exam.setIndex(indexNumber - 1)
+    currentId.value = indexNumber
+    isSheetsActive.value = false
+    return
+  }
   const version = ++navigationVersion
   if (!questions.value.some((question) => question.index === indexNumber)) {
     await getQuestions({ index: indexNumber })
@@ -487,7 +601,7 @@ const toQuestionByIndex = async (indexNumber: number) => {
 }
 
 const debouncedWatchHandler = debounce((newVal, oldVal) => {
-  if (disposed || restoringSession) return
+  if (disposed || restoringSession || examMode) return
   const indices = questions.value.map((q) => q.index)
   minIndex.value = Math.min(...indices)
   maxIndex.value = Math.max(...indices)
@@ -523,7 +637,11 @@ watch(currentId, async (newVal, oldVal) => {
 })
 
 const addChoice = (id: number, type?: string, subOptionId?: number) => {
-  if (showAnswer.value) return
+  if (
+    showAnswer.value ||
+    (examMode && (examBusy.value || exam.invalid.value || examSubmitted.value))
+  )
+    return
 
   const stringId = id.toString()
 
@@ -555,6 +673,11 @@ const addChoice = (id: number, type?: string, subOptionId?: number) => {
       ;(userChoice.value as string[]).splice(index, 1)
     }
   }
+  if (examMode) exam.update(userChoice.value)
+}
+function updateWrittenDraft(answer: string[]) {
+  userChoice.value = answer
+  if (examMode) exam.update(answer)
 }
 
 const checkAnswerCorrect = () => {
@@ -613,6 +736,7 @@ const renderAnswerNumber = (
 }
 
 const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
+  if (examMode) return
   if (
     showAnswer.value ||
     graded.value ||
@@ -669,12 +793,14 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
 }
 
 const showQuestionAnswer = () => {
+  if (examMode && !examSubmitted.value) return
   showAnswer.value = !showAnswer.value
 }
 
 useQuestionKeyboard({
   disabled: () =>
     disposed ||
+    (examMode && (examBusy.value || exam.invalid.value)) ||
     isLoadQuestion.value ||
     preparingReload.value ||
     databaseReloadRequired.value,
@@ -687,6 +813,10 @@ useQuestionKeyboard({
     ),
   choose: addChoice,
   enter: () => {
+    if (examMode) {
+      if (!isArrayEmpty(userChoice.value)) nextQuestion()
+      return
+    }
     if (showAnswer.value) nextQuestion()
     else if (!isArrayEmpty(userChoice.value) && currentQuestion.value)
       checkAnswer()
@@ -763,6 +893,7 @@ function recordVisibility() {
   recordTick = Date.now()
 }
 onMounted(() => {
+  if (examMode) return
   recordTimer = setInterval(() => {
     if (practiceRecord?.questions.length) saveRecord()
   }, 5000)
@@ -785,6 +916,12 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
+    <div v-if="examError" role="alert" class="p-3 text-sm text-error">
+      {{ examError }}
+      <UButton color="neutral" variant="ghost" @click="exam.retry"
+        >重试</UButton
+      >
+    </div>
     <div
       v-if="!isLoadQuestion && !currentQuestion"
       class="p-5 text-sm text-(--color-base--subtle)"
@@ -827,6 +964,24 @@ onBeforeUnmount(() => {
         @back="leaveSession()"
         @navigate="toQuestionByIndex"
       />
+      <div v-if="examMode" class="flex flex-wrap items-center gap-2 text-sm">
+        <span
+          >{{
+            examRecord.mode === 'instant'
+              ? '即时反馈记录'
+              : examSubmitted
+                ? '模拟测试分析'
+                : '模拟测试'
+          }}
+        </span>
+        <span class="text-(--color-base--subtle)">{{
+          examSubmitted
+            ? examRecord.submittedAt
+              ? `交卷于 ${new Date(examRecord.submittedAt).toLocaleString()}`
+              : ''
+            : `已答 ${examAnswered} / ${questionsInfo.total_questions}`
+        }}</span>
+      </div>
       <div
         class="question-render-info__id"
         @click="activeSheets"
@@ -854,7 +1009,9 @@ onBeforeUnmount(() => {
             :ref="(el) => (questionRefs[n - 1] = el as HTMLElement)"
             :class="{
               current: currentId === n,
-              done: doneStatus.includes(sequence[n - 1]),
+              done: examMode
+                ? exam.complete(examRecord.questions[n - 1])
+                : doneStatus.includes(sequence[n - 1]),
             }"
             @click="toQuestionByIndex(n)"
             :pid="sequence[n - 1]"
@@ -904,6 +1061,14 @@ onBeforeUnmount(() => {
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
           :key="currentQuestion.pid"
           :question="currentQuestion"
+          :deferred="examMode"
+          :disabled="examMode && (examBusy || exam.invalid.value)"
+          :model-value="examMode ? (userChoice as string[]) : undefined"
+          :review="examMode && examSubmitted"
+          :review-correct="
+            examMode ? examRecord.results[currentQuestion.pid] : undefined
+          "
+          @update:model-value="updateWrittenDraft"
           @graded="checkAnswer"
         />
         <UButton
@@ -922,7 +1087,9 @@ onBeforeUnmount(() => {
           :choice="userChoice.flat()"
           :answer="currentQuestion.answer"
           :show-answer="showAnswer"
-          :disabled="showAnswer || isLoadQuestion"
+          :disabled="
+            showAnswer || isLoadQuestion || (examMode && examSubmitted)
+          "
           @choose="addChoice"
         />
         <div class="question-sub-options" v-else>
@@ -998,7 +1165,12 @@ onBeforeUnmount(() => {
         v-if="!isArrayEmpty(userChoice) && currentQuestion"
       >
         <QuestionAnswerComparison
-          v-if="showAnswer && currentQuestion && currentQuestion.answer?.length"
+          v-if="
+            showAnswer &&
+            currentQuestion &&
+            currentQuestion.answer?.length &&
+            (!examMode || ![3, 4].includes(currentQuestion.type))
+          "
           :choice="
             renderAnswerNumber(
               currentQuestion.type,
@@ -1019,7 +1191,7 @@ onBeforeUnmount(() => {
         />
         <UButton
           @click="checkAnswer()"
-          v-if="!showAnswer"
+          v-if="!showAnswer && !examMode"
           color="primary"
           variant="solid"
           class="question-answer-action"
@@ -1034,7 +1206,7 @@ onBeforeUnmount(() => {
         </UButton>
         <UButton
           @click="nextQuestion"
-          v-else
+          v-else-if="showAnswer || examMode"
           color="primary"
           variant="solid"
           class="question-answer-action"
@@ -1043,7 +1215,10 @@ onBeforeUnmount(() => {
           下一题
         </UButton>
       </div>
-      <div class="question-render-tools__buttons">
+      <div
+        class="question-render-tools__buttons"
+        :class="{ 'w-full': examMode && !examSubmitted }"
+      >
         <FontSizeControl />
         <QuestionShareButton :pid="currentQuestion?.pid" />
         <div
@@ -1064,6 +1239,7 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
+          v-if="!examMode"
           @click="showQuestionAnswer"
           content="显示答案"
           v-tippy="{ appendTo: 'parent' }"
@@ -1155,6 +1331,19 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
+        <UButton
+          v-if="examMode && !examSubmitted"
+          size="sm"
+          class="ml-auto shrink-0"
+          :disabled="
+            examBusy ||
+            !!examError ||
+            examAnswered !== questionsInfo.total_questions ||
+            !examAnswered
+          "
+          @click="exam.submit"
+          >交卷并批改</UButton
+        >
       </div>
     </div>
   </div>
