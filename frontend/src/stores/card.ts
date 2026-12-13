@@ -5,6 +5,7 @@ import { defineStore } from 'pinia'
 export const useCardStore = defineStore('card', {
   state: () => ({
     showLoginCard: false,
+    showQrScanner: false,
     mobileShowPanel: false,
     questionFocusMode: false,
   }),
@@ -14,6 +15,7 @@ export const useCardStore = defineStore('card', {
     },
     closeAllCard() {
       this.showLoginCard = false
+      this.showQrScanner = false
     },
   },
 })

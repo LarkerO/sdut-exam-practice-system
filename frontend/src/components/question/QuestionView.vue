@@ -654,7 +654,7 @@ const handleKeydown = (event: KeyboardEvent) => {
     return
   if (renderMode.value === 'single') {
     const cardStore = useCardStore()
-    if (!cardStore.isViewContainerOn()) {
+    if (!cardStore.isViewContainerOn() && !cardStore.showQrScanner) {
       const question = currentQuestion.value
       if (
         !event.repeat &&

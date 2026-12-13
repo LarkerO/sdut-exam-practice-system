@@ -18,6 +18,7 @@ export function useQuestionKeyboard(actions: QuestionKeyboardActions) {
     if (
       actions.disabled() ||
       cards.isViewContainerOn() ||
+      cards.showQrScanner ||
       event.repeat ||
       event.isComposing ||
       event.ctrlKey ||

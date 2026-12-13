@@ -28,7 +28,14 @@ export interface RecitationAnnotatedEvent {
   userUuid: string;
   annotationId: string;
 }
+// Server-only verified provider credential; never serialize into API responses or logs.
+export interface AuthingCredentialAvailableEvent {
+  userUuid: string;
+  idToken: string;
+  expiresAt: number;
+}
 interface ApplicationEvents {
+  'authing.credential-available': AuthingCredentialAvailableEvent;
   'memory.recorded': MemoryRecordedEvent;
   'study.records-cleared': StudyRecordsClearedEvent;
   'recitation.annotated': RecitationAnnotatedEvent;

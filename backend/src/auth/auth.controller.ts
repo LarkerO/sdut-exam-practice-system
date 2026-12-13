@@ -12,6 +12,7 @@ import { Request, Response } from 'express';
 import { ApiResponseUtil } from '../common/api.response';
 import { OidcService, OidcError } from './oidc.service';
 import { TokenService } from './token.service';
+import { EventBus } from '../common/events';
 import { UserService } from '../user/user.service';
 
 const cookie = (request: Request, name: string): string => {
@@ -54,6 +55,7 @@ export class AuthController {
     private readonly oidc: OidcService,
     private readonly tokens: TokenService,
     private readonly users: UserService,
+    private readonly events: EventBus,
   ) {}
   @Get('config')
   config() {
@@ -148,6 +150,10 @@ export class AuthController {
       const ticket = await this.oidc.createTicket(
         await this.tokens.generateTokens(user.uuid),
       );
+      await this.events.publish('authing.credential-available', {
+        userUuid: user.uuid,
+        ...result.providerCredential,
+      });
       const site = result.frontendOrigin;
       response.cookie('oidc_ticket', ticket, {
         httpOnly: true,

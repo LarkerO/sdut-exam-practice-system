@@ -39,7 +39,13 @@ export default defineComponent({
           break
       }
     },
+    openQrScanner(): void {
+      this.cardStore.closeAllCard()
+      this.cardStore.showQrScanner = true
+      this.cardStore.mobileShowPanel = false
+    },
     openLoginCard(): void {
+      this.cardStore.closeAllCard()
       this.cardStore.showLoginCard = true
       this.cardStore.mobileShowPanel = false
     },
@@ -222,6 +228,17 @@ export default defineComponent({
             }}
           </div>
           <div class="container-panel-profile__buttons">
+            <UButton
+              v-if="userStore.login.isLogged"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              icon="i-lucide-scan-line"
+              class="container-panel-profile__button"
+              aria-label="扫码登录另一台设备"
+              title="扫码登录"
+              @click="openQrScanner"
+            />
             <div
               class="container-panel-profile__button container-panel-profile__edit"
               @click="openLoginCard"

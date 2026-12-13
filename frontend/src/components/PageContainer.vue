@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import StudySpinner from '@/components/question/StudySpinner.vue'
 import type { Instance } from 'tippy.js'
-import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
+import {
+  ref,
+  onMounted,
+  onBeforeUnmount,
+  computed,
+  defineAsyncComponent,
+  nextTick,
+  watch,
+} from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
 import { useCardStore } from '@/stores/card'
@@ -12,6 +20,9 @@ import PageViewContainer from '@/components/PageViewContainer.vue'
 import { preloadStudyPage } from '@/router'
 import { pendingRoute, routeLoadError } from '@/services/route-loading'
 
+const QrLoginScanner = defineAsyncComponent(
+  () => import('./common/QrLoginScanner.vue'),
+)
 const cardStore = useCardStore()
 const userStore = useUserStore()
 
@@ -107,6 +118,7 @@ watch(
   () => route.fullPath,
   () => {
     dismissFocusHint()
+    cardStore.showQrScanner = false
     if (
       ['/', '/memory', '/practice', '/view'].includes(route.path) &&
       !cardStore.questionFocusMode
@@ -283,11 +295,13 @@ onBeforeUnmount(() => {
               <component
                 :is="Component"
                 :key="route.fullPath"
+                :inert="cardStore.showQrScanner"
                 :class="{ 'route-pending': !!pendingRoute }"
               />
             </keep-alive>
           </transition>
         </router-view>
+        <QrLoginScanner v-if="cardStore.showQrScanner" />
         <PageViewContainer />
       </div>
     </div>

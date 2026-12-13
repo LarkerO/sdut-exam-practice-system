@@ -205,6 +205,7 @@ export class OidcService {
     binding: string,
   ): Promise<{
     identity: OidcIdentity;
+    providerCredential: { idToken: string; expiresAt: number };
     returnTo: string;
     frontendOrigin: string;
   }> {
@@ -315,6 +316,7 @@ export class OidcService {
       }
     }
     return {
+      providerCredential: { idToken: tokens.id_token, expiresAt: claims.exp },
       identity: {
         issuer: metadata.issuer,
         subject: claims.sub,
