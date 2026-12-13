@@ -8,11 +8,11 @@
     .question-option-content,
     .question-sub-option__content {
       h1,
-      p {
+      p:not(.bank-markdown p) {
         margin: 0 !important;
 
         &,
-        span {
+        span:not(.katex):not(.katex *) {
           color: var(--color-base) !important;
           font-size: var(--study-font-size, 16px) !important;
           font-family: var(--font-family-base) !important;

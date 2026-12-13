@@ -12,6 +12,8 @@ import 'tippy.js/dist/tippy.css'
 import 'tippy.js/themes/light.css'
 import './assets/styles/main.scss'
 import './assets/styles/tippy.scss'
+import 'katex/dist/katex.min.css'
+import './assets/styles/bank-markdown.scss'
 import 'material-icons/iconfont/material-icons.css'
 
 import { startConsentedAnalytics } from '@/services/privacy'

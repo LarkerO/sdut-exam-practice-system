@@ -1,0 +1,42 @@
+{
+  "banks": [
+    {
+      "name": "计算思维与人工智能导论 (PTA)_V2611",
+      "subject": 1005,
+      "count": 414,
+      "pending": [
+        "3-84",
+        "3-85"
+      ],
+      "reviewOverrides": 0
+    },
+    {
+      "name": "思想道德与法治_V2609",
+      "subject": 1006,
+      "count": 518,
+      "pending": [
+        "第六章-单选题-10"
+      ],
+      "reviewOverrides": 1
+    },
+    {
+      "name": "无机化学_V2609",
+      "subject": 1007,
+      "count": 348,
+      "pending": [
+        "第四章-单选题-4",
+        "综合复习题Ⅲ-单选题-2",
+        "综合复习题Ⅳ-单选题-9"
+      ],
+      "reviewOverrides": 5
+    }
+  ],
+  "images": [
+    "pta_V2611/1-185.png",
+    "pta_V2611/1-190-1.png",
+    "pta_V2611/1-190-2.png",
+    "pta_V2611/1-190-3.png",
+    "pta_V2611/2-70.png",
+    "pta_V2611/2-89.png"
+  ]
+}

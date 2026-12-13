@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import QuestionContent from './QuestionContent.vue'
 import {
   optionLabel,
   questionOptionState,
@@ -32,9 +33,11 @@ const emit = defineEmits<{ choose: [id: number] }>()
       <span class="question-option-number">{{
         optionLabel(option, index, type)
       }}</span>
-      <span
+      <QuestionContent
+        as="span"
+        :copy-code="false"
         class="question-option-content min-w-0 break-words [&_img]:max-w-full"
-        v-html="option.txt"
+        :html="option.txt"
       />
     </button>
   </div>

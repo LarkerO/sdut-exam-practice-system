@@ -7,4 +7,11 @@ export const culturalSubjects = [
   { subject: 1002, id: 'sdut-information', name: '信息' },
   { subject: 1003, id: 'sdut-politics', name: '思政' },
   { subject: 1004, id: 'sdut-linear-algebra', name: '线代' },
+  {
+    subject: 1005,
+    id: 'sdut-pta-v2611',
+    name: '计算思维与人工智能导论 (PTA)_V2611',
+  },
+  { subject: 1006, id: 'sdut-morality-v2609', name: '思想道德与法治_V2609' },
+  { subject: 1007, id: 'sdut-chemistry-v2609', name: '无机化学_V2609' },
 ];

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-defineProps<{
+import QuestionContent from './QuestionContent.vue'
+const props = defineProps<{
   question: {
     type: number
     answer: string[]
@@ -9,13 +10,16 @@ defineProps<{
     pitfall?: string
   }
 }>()
+// Only the offline importer creates this wrapper with HTML disabled in Markdown.
+const importedHtml = () =>
+  props.question.explanation?.startsWith('<div class="bank-markdown">')
 </script>
 
 <template>
   <div
     class="mt-5 space-y-4 rounded-[10px] bg-(--color-surface-2) p-4 text-(--color-base)"
   >
-    <div v-if="question.type === 3 || question.type === 4">
+    <div v-if="!importedHtml() && (question.type === 3 || question.type === 4)">
       <div class="mb-2 flex items-center gap-2 font-medium">
         <UIcon
           name="i-lucide-check-check"
@@ -28,7 +32,8 @@ defineProps<{
         {{ question.answer.join(' / ') || '见下方参考解答' }}
       </p>
     </div>
-    <div v-if="question.explanation">
+    <QuestionContent v-if="importedHtml()" :html="question.explanation" />
+    <div v-else-if="question.explanation">
       <div class="mb-2 flex items-center gap-2 font-medium">
         <UIcon
           name="i-lucide-book-open"

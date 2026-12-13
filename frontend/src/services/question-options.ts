@@ -15,6 +15,8 @@ export interface ChoiceFeedback {
 export function questionOptionState(id: number, feedback: ChoiceFeedback) {
   const value = String(id)
   const selected = feedback.choice.includes(value)
+  if (!feedback.answer.length)
+    return { selected, answer: false, 'answer-hint': false, error: false }
   const correct = feedback.answer.includes(value)
   return {
     selected,

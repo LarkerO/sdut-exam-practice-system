@@ -1,0 +1,80 @@
+.bank-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  font-family: var(--font-family-base);
+  font-size: var(--study-font-size, 16px);
+
+  p + p,
+  pre,
+  ul,
+  ol,
+  blockquote,
+  h4 {
+    margin-block: 0.65em;
+  }
+  ul,
+  ol {
+    padding-inline-start: 1.5em;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  h4 {
+    font-weight: 600;
+  }
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.75em;
+    border-radius: 10px;
+    background: var(--color-surface-2);
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  code {
+    font-family: var(--font-family-base);
+    font-size: 0.9em;
+  }
+  pre {
+    font-family: var(--font-family-base);
+    font-size: inherit;
+    tab-size: 4;
+  }
+  blockquote {
+    border-color: var(--border-color-base);
+    color: var(--color-base--subtle);
+  }
+  :not(pre) > code {
+    color: inherit;
+    background: var(--color-surface-2);
+    border-color: var(--border-color-base);
+  }
+  img {
+    max-width: 100% !important;
+    height: auto;
+  }
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    border: 1px solid var(--border-color-base);
+    padding: 0.3em 0.6em;
+  }
+}

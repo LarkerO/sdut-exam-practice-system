@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import QuestionContent from './QuestionContent.vue'
 import {
   computed,
   nextTick,
@@ -223,6 +224,7 @@ async function next() {
       if (disposed || invalid.value) return
       if (
         question.course !== props.course ||
+        !question.answer?.length ||
         question.subject !== props.subject ||
         (props.type !== -1 && question.type !== props.type)
       ) {
@@ -417,7 +419,7 @@ onBeforeUnmount(() => {
           >
             {{ knowledgeLabel }}
           </p>
-          <div class="question-content" v-html="current.content" />
+          <QuestionContent class="question-content" :html="current.content" />
           <QuestionOptions
             :options="options"
             :type="current.type"

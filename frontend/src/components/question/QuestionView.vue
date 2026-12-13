@@ -947,7 +947,10 @@ onBeforeUnmount(() => {
             v-if="wrongOnly && currentQuestion"
             :pid="currentQuestion.pid"
           />
-          <div class="question-content" v-html="currentQuestion?.content"></div>
+          <QuestionContent
+            class="question-content"
+            :html="currentQuestion?.content"
+          />
           <div
             class="question-options"
             v-if="currentQuestion && currentQuestion.options"
@@ -979,7 +982,10 @@ onBeforeUnmount(() => {
                       : 'F'
                 }}
               </div>
-              <div class="question-option-content" v-html="option.txt"></div>
+              <QuestionContent
+                class="question-option-content"
+                :html="option.txt"
+              />
             </div>
           </div>
           <div class="question-sub-options" v-else>
@@ -1022,7 +1028,10 @@ onBeforeUnmount(() => {
                         : 'F'
                   }}
                 </div>
-                <div class="question-option-content" v-html="option.txt"></div>
+                <QuestionContent
+                  class="question-option-content"
+                  :html="option.txt"
+                />
               </div>
             </div>
           </div>
@@ -1099,7 +1108,7 @@ onBeforeUnmount(() => {
             {{ question.category }}
           </p>
           <WrongQuestionSources v-if="wrongOnly" :pid="question.pid" />
-          <div class="question-content" v-html="question.content"></div>
+          <QuestionContent class="question-content" :html="question.content" />
           <div class="question-options" v-if="question.options">
             <div
               class="question-option"
@@ -1127,7 +1136,10 @@ onBeforeUnmount(() => {
                       : 'F'
                 }}
               </div>
-              <div class="question-option-content" v-html="option.txt"></div>
+              <QuestionContent
+                class="question-option-content"
+                :html="option.txt"
+              />
             </div>
           </div>
 
@@ -1167,7 +1179,10 @@ onBeforeUnmount(() => {
                         : 'F'
                   }}
                 </div>
-                <div class="question-option-content" v-html="option.txt"></div>
+                <QuestionContent
+                  class="question-option-content"
+                  :html="option.txt"
+                />
               </div>
             </div>
           </div>

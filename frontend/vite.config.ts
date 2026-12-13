@@ -141,6 +141,7 @@ export default defineConfig({
     Markdown(),
     vueJsx(),
     ui({
+      prose: true,
       theme: {
         colors: [
           'primary',

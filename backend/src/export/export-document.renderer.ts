@@ -484,7 +484,10 @@ export class ExportDocumentRenderer {
         ]) {
           if (!text) continue;
           content.push(new Paragraph({ text: label + '：' }));
-          for (const line of text.split(/\r?\n/))
+          const renderedText = text.startsWith('<div class="bank-markdown">')
+            ? this.stripHtml(text)
+            : text;
+          for (const line of renderedText.split(/\r?\n/))
             content.push(new Paragraph({ text: line }));
         }
       }

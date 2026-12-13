@@ -585,6 +585,8 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     return
   graded.value = true
   showAnswer.value = true
+  // Unresolved source answers are readable, but must never produce a wrong attempt.
+  if (!currentQuestion.value.answer?.length) return
   isAnswerCorrect.value =
     typeof correct === 'boolean' ? correct : checkAnswerCorrect()
 
@@ -828,7 +830,10 @@ onBeforeUnmount(() => {
           v-if="wrongOnly && currentQuestion"
           :pid="currentQuestion.pid"
         />
-        <div class="question-content" v-html="currentQuestion?.content"></div>
+        <QuestionContent
+          class="question-content"
+          :html="currentQuestion?.content"
+        />
         <WrittenAnswer
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
           :key="currentQuestion.pid"
@@ -894,7 +899,10 @@ onBeforeUnmount(() => {
                       : 'F'
                 }}
               </div>
-              <div class="question-option-content" v-html="option.txt"></div>
+              <QuestionContent
+                class="question-option-content"
+                :html="option.txt"
+              />
             </div>
           </div>
         </div>
@@ -924,7 +932,7 @@ onBeforeUnmount(() => {
         v-if="!isArrayEmpty(userChoice) && currentQuestion"
       >
         <QuestionAnswerComparison
-          v-if="showAnswer && currentQuestion"
+          v-if="showAnswer && currentQuestion && currentQuestion.answer?.length"
           :choice="
             renderAnswerNumber(
               currentQuestion.type,
