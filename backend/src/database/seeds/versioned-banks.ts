@@ -12546,7 +12546,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国特色社会主义进入新时代，是我国发展新的历史方位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 新思想侧重理论内容，设问问的是历史方位。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>B：</strong> 新举措侧重具体措施，不对应历史方位。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>C：</strong> 新格局侧重发展布局，不是此处的历史方位关键词。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>D：</strong> 教材直接以“新时代”概括当前所处的历史方位。</p>\n<p>教材参照：依据1（第2页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第2页</strong></p>\n<blockquote>\n<p>新时代是我们理解当前所处历史方位的关键词。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-2",
@@ -12581,7 +12581,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材将思想道德素质和法治素养并列为基本素质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 思想政治素质没有完整对应本处并列概念。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>B：</strong> 本处与法治素养并列的是思想道德素质。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>C：</strong> 只写道德素质，漏掉了思想方面的要求。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>D：</strong> 个人修养范围较宽，不能替代教材在此使用的概念。</p>\n<p>教材参照：依据1（第10页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第10页</strong></p>\n<blockquote>\n<p>良好的思想道德素质和法治素养，是新时代大学生把握发展机遇、做好人生规划、书写时代华章的必备条件，需要在学习中养成、自律中锤炼、实践中升华。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-3",
@@ -12616,7 +12616,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学习、才能和见识共同体现过硬本领。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 引文把学习、才能和见识联系起来，强调练就本领。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>B：</strong> 担当侧重承担使命，引文重点是学习增长才干。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>C：</strong> 责任侧重应尽的职责，不是这段比喻的重点。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>D：</strong> 理想侧重奋斗目标，引文重点在实现目标所需的学识才干。</p>\n<p>教材参照：依据1（第7页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>大学生要下苦功夫、求真学问、练真本领，通过学习知识，掌握事物发展规律，丰富学识，增长见识，更好为国争光、为民造福。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>概言之，大学生应把学习作为首要任务，树立梦想从学习开始、事业靠本领成就的观念，让勤奋学习成为青春远航的动力，让增长本领成为青春搏击的能量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-4",
@@ -12651,7 +12651,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大学生应把学习作为首要任务，通过学习增长本领。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 教材明确要求把学习作为首要任务。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>B：</strong> 笃实强调落实行动，不能替代这里的首要任务。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>C：</strong> 立行侧重行动，设问所对应的教材表述是学习。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>D：</strong> 修德是成长要求之一，此处问的是首要任务。</p>\n<p>教材参照：依据1（第7页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>概言之，大学生应把学习作为首要任务，树立梦想从学习开始、事业靠本领成就的观念，让勤奋学习成为青春远航的动力，让增长本领成为青春搏击的能量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-5",
@@ -12686,7 +12686,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时代新人的使命是担当民族复兴大任。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附2023年版教材能支持使命内容，未检得“党的十九大提出”这一时间表述的直接原句。</p>\n<p><strong>A：</strong> 国家富强是发展目标，此处固定表述用民族复兴。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>B：</strong> “担当民族复兴大任”与时代新人的使命对应。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>C：</strong> 社会和谐没有完整对应这一使命表述。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>D：</strong> 国富民强不能替换题干所引的固定表述。</p>\n<p>教材参照：依据1（第1页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第1页</strong></p>\n<blockquote>\n<p>当代大学生要成为担当民族复兴大任的时代新人，必须有理想、敢担当、能吃苦、肯奋斗，不断提升思想道德素质和法治素养，不负时代，不负韶华，努力为新时代贡献青春力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-6",
@@ -12721,7 +12721,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>青春应在奋斗中实现价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> 第40页对应引语存在OCR粘连，以下选取同页完整句参照，不补写残损引语。</p>\n<p><strong>A：</strong> 单纯享受没有体现题目强调的进取行动。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>B：</strong> 实践是行动途径，但未对应本题“青春是用来奋斗的”这一表达。</p>\n<p>教材参照：依据1（第40页）。</p>\n<p><strong>C：</strong> 本题强调以奋斗创造有价值的青春和幸福生活。</p>\n<p>教材参照：依据1（第40页）、2（第40页）。</p>\n<p><strong>D：</strong> 梦想需要通过奋斗落实，不能用目标代替行动。</p>\n<p>教材参照：依据1（第40页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>一代人有一代人的责任和担当，青春的底色永远离不开“奋斗”两字。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>我们要享受眼前的幸福，更要不断奋斗，创造未来的幸福，在奋斗中创造幸福人生。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-7",
@@ -12756,7 +12756,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念是精神之钙，缺失便会产生精神上的软骨病。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 信仰与理想信念有关，但不能代替引文中的完整概念。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>B：</strong> 精神境界是精神状态的概括，未对应原句。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>C：</strong> 精神追求没有完整对应原句中的理想信念。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>D：</strong> 教材原句将缺少崇高理想信念与精神上的“软骨病”相联系。</p>\n<p>教材参照：依据1（第5页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第5页</strong></p>\n<blockquote>\n<p>没有崇高的理想信念，就会导致精神上的“软骨病”，人的勇气、意志与毅力都会出现严重问题，从而极易受到各种不良思想行为的诱惑、误导、传染，难以在时代洪流中成为砥柱新人，甚至被时代洪流所淘汰。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-8",
@@ -12791,7 +12791,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二者都具有规范和秩序功能，但领域、实现方式和载体并不相同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 共同发挥作用不等于调节领域相同。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>B：</strong> 教材明确说二者在调节方式上有很大不同。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>C：</strong> 共同的治理作用不能推出实施载体相同。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>D：</strong> 本项完整概括法律和道德共有的规范与秩序作用。</p>\n<p>教材参照：依据1（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>法律和道德都具有规范社会行为、调节社会关系、维护社会秩序的作用，在国家治理中都有其地位和功能。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-9",
@@ -12826,7 +12826,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德调节范围通常比法律广泛；违反道德未必违法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 所引为关系辨析的教材参照，不是对四个选项逐字作出的结论。</p>\n<p><strong>A：</strong> 把法律作为道德形成的基础，颠倒了道德与法律的价值联系。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>B：</strong> 道德谴责的范围更广，不能把一切失德行为都视为应受法律制裁。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>C：</strong> 把更广泛的调节范围归给法律，混淆了二者特点。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>D：</strong> 保留了“通常”的限定，反映法律禁止行为与道德否定评价的联系。</p>\n<p>教材参照：依据1（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德为法律的制定、发展和完善提供价值准则，是社会主义法律正当性和合理性的重要基础；思想道德能够促进人们自觉尊法学法守法用法，维护法律权威；思想道德调整社会关系的范围和方式更加广泛灵活，与法治建设共同促进良好社会秩序的形成。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-10",
@@ -12861,7 +12861,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第一个百年奋斗目标对应全面建成小康社会。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 全面建成小康社会对应第一个百年奋斗目标。</p>\n<p>教材参照：依据1（第3页）。</p>\n<p><strong>B：</strong> 现代化强国建设属于此后继续推进的任务。</p>\n<p>教材参照：依据1（第3页）。</p>\n<p><strong>C：</strong> 共同富裕是持续推进的目标，不能写成已经全面实现。</p>\n<p>教材参照：依据1（第3页）。</p>\n<p><strong>D：</strong> 脱贫攻坚是相关历史任务，但不能替换句中第一个百年奋斗目标的完整表述。</p>\n<p>教材参照：依据1（第3页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第3页</strong></p>\n<blockquote>\n<p>党的十八大以来，在奋进新时代的伟大实践中，以习近平同志为核心的党中央团结带领全国各族人民，完成了脱贫攻坚、全面建成小康社会的历史任务，实现了第一个百年奋斗目标，成功推进和拓展了中国式现代化。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-多选题-1",
@@ -12898,7 +12898,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材明确列出世界观、人生观、价值观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 世界观是教材直接列出的第一项。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>B：</strong> 人生观是教材直接列出的第二项。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>C：</strong> 价值观是教材直接列出的第三项。</p>\n<p>教材参照：依据1（第1页）。</p>\n<p><strong>D：</strong> 婚恋观属于具体生活领域，未对应本句列举的三种基本观念。</p>\n<p>教材参照：依据1（第1页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第1页</strong></p>\n<blockquote>\n<p>大学阶段，是人生发展的重要时期，是世界观、人生观、价值观形成的关键时期。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-多选题-2",
@@ -12936,7 +12936,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四个方面共同发展构成新时代的意义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 道路是原句所列的一个方面。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>B：</strong> 理论是原句所列的一个方面。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>C：</strong> 制度是原句所列的一个方面。</p>\n<p>教材参照：依据1（第2页）。</p>\n<p><strong>D：</strong> 文化同样在原句中，不能漏选。</p>\n<p>教材参照：依据1（第2页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第2页</strong></p>\n<blockquote>\n<p>这意味着近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来了实现中华民族伟大复兴的光明前景；意味着科学社会主义在21世纪的中国焕发出强大生机活力，在世界上高高举起了中国特色社会主义伟大旗帜；意味着中国特色社会主义道路、理论、制度、文化不断发展，拓展了发展中国家走向现代化的途径，给世界上那些既希望加快发展又希望保持自身独立性的国家和民族提供了全新选择，为解决人类问题贡献了中国智慧和中国方案。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-多选题-3",
@@ -12973,7 +12973,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用“有理想、有本领、有担当”的表述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 本题沿用习近平总书记对青年一代“有理想、有本领、有担当”的“三有”论述，教材第5页原句分别对应A、C、D。</p>\n<p><strong>A：</strong> 有理想对应青年应具备的目标追求。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>B：</strong> 有纪律本身是积极要求，但不在本题所问的这组三项表述中。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>C：</strong> 有本领对应成长成才所需的能力。</p>\n<p>教材参照：依据1（第5页）。</p>\n<p><strong>D：</strong> 有担当对应承担责任和使命。</p>\n<p>教材参照：依据1（第5页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第5页</strong></p>\n<blockquote>\n<p>青年一代有理想、有本领、有担当，国家就有前途，民族就有希望。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-多选题-4",
@@ -13011,7 +13011,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信念、梦想、奋斗和奉献共同支撑有意义的人生。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 未检得四项并列的完整同句。以下教材句子分别提供目标、奋斗和奉献方面的参照。</p>\n<p><strong>A：</strong> 信念使人生有坚定的方向，符合题意。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>B：</strong> 梦想体现目标追求，符合题意。</p>\n<p>教材参照：依据1（第32页）。</p>\n<p><strong>C：</strong> 奋斗使目标落实为行动，符合题意。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>D：</strong> 奉献使个人努力与他人、社会的需要相联系，符合题意。</p>\n<p>教材参照：依据1（第32页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第32页</strong></p>\n<blockquote>\n<p>只有跳出对狭隘个人利益的计较，关爱他人，热爱集体，真诚奉献，才能赢得他人和社会的尊重，创造有意义的人生。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>我们要享受眼前的幸福，更要不断奋斗，创造未来的幸福，在奋斗中创造幸福人生。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第1页</strong></p>\n<blockquote>\n<p>当代大学生要成为担当民族复兴大任的时代新人，必须有理想、敢担当、能吃苦、肯奋斗，不断提升思想道德素质和法治素养，不负时代，不负韶华，努力为新时代贡献青春力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-多选题-5",
@@ -13047,7 +13047,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材要求树立正确的政治方向和远大的人生志向，对应两个空，选AB。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>A：</strong> 第一个空直接对应“正确的政治方向”。</p>\n<p>教材参照：依据1（第6页）。</p>\n<p><strong>B：</strong> 第二个空直接对应“远大的人生志向”。</p>\n<p>教材参照：依据1（第6页）。</p>\n<p><strong>C：</strong> 价值取向与本处第一个空的原文不符。</p>\n<p>教材参照：依据1（第6页）。</p>\n<p><strong>D：</strong> 理想信念出现在后文，不能据此替换第二个空。</p>\n<p>教材参照：依据1（第6页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第6页</strong></p>\n<blockquote>\n<p>大学生要有作为中华儿女的骄傲和自豪，不断增强做中国人的志气、骨气、底气，树立正确的政治方向和远大的人生志向，坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信，把理想信念建立在对科学理论的理性认同上，建立在对历史规律的正确认识上，建立在对基本国情的准确把握上。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-判断题-1",
@@ -13072,7 +13072,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这一要求由党的十九大提出，题干时间错误。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p><strong>依据说明：</strong> 所附教材能支持使命内容，未检得可直接核对会议届次的原句。保留原题库判断，并标明这一证据边界。</p>\n<p>题目错在会议届次，原题所引要求应对应党的十九大，不能写成十八大。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第1页</strong></p>\n<blockquote>\n<p>当代大学生要成为担当民族复兴大任的时代新人，必须有理想、敢担当、能吃苦、肯奋斗，不断提升思想道德素质和法治素养，不负时代，不负韶华，努力为新时代贡献青春力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-判断题-2",
@@ -13097,7 +13097,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二者作用相互配合，但调节领域、方式、目标均存在区别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>共同服务经济基础不等于调节领域、方式和目标基本相同。题干将教材所说的“很大不同”改成“基本相同”，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-判断题-3",
@@ -13122,7 +13122,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合时代新人的要求；教材还用“有理想、敢担当、能吃苦、肯奋斗”表述新时代要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>有理想、有本领、有担当符合教材对青年一代的要求。新版还强调有理想、敢担当、能吃苦、肯奋斗，两组表述可以联系理解。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第5页</strong></p>\n<blockquote>\n<p>青年一代有理想、有本领、有担当，国家就有前途，民族就有希望。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第1页</strong></p>\n<blockquote>\n<p>当代大学生要成为担当民族复兴大任的时代新人，必须有理想、敢担当、能吃苦、肯奋斗，不断提升思想道德素质和法治素养，不负时代，不负韶华，努力为新时代贡献青春力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-判断题-4",
@@ -13147,7 +13147,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "绪论",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>思想道德和法律都是上层建筑的重要组成部分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>思想道德和法律都属于上层建筑。题干把思想道德排除在外，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-1",
@@ -13182,7 +13182,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>根本尺度是是否符合社会发展的客观规律、促进历史进步。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 个人发展只是观察角度之一，不是此处的根本尺度。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 教材原句直接要求考察是否符合社会发展的客观规律。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 促进生产力发展是具体方面，不能代替根本尺度的完整表述。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>D：</strong> 改善生产关系是具体方面，也不能代替完整表述。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价人生价值的根本尺度，是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-2",
@@ -13217,7 +13217,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>评价人生价值主要看对社会和人民的贡献。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 引文把对人类利益的增进置于个人取得之前，强调奉献。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>B：</strong> 索取着眼个人获得，与引文的评价重心不同。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>C：</strong> 存在本身没有说明对他人和社会的贡献。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>D：</strong> 享用着眼个人消费，没有体现题目强调的贡献。</p>\n<p>教材参照：依据1（第23页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>一个人确立了服务人民、奉献社会的人生追求，才能掌握正确的人生价值标准，才能懂得人生的价值首先在于奉献，自觉用真善美来塑造自己，不断培养高洁的操行和纯朴的情感，努力使自己成为一个高尚的人。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-3",
@@ -13252,7 +13252,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我价值的对象是个体自身的生存和发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 社会的尊重和满足是外部评价与支持，没有完整给出自我价值的定义。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 本项的价值对象是自己的生存和发展，直接对应定义。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>C：</strong> 国家的评价只是外部评价，不能替代自我价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 对社会和人民的贡献对应社会价值。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值，是个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-4",
@@ -13287,7 +13287,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>评价的基本尺度是劳动和贡献，不能只看能力、动机或索取。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 能力不能直接等同于实际贡献，教材明确反对这一简单判断。</p>\n<p>教材参照：依据2（第27页）。</p>\n<p><strong>B：</strong> 高尚动机还需转化为实际行动，不能单独作为价值大小的依据。</p>\n<p>教材参照：依据2（第27页）。</p>\n<p><strong>C：</strong> 以实际社会贡献衡量人生价值，符合本题要求。</p>\n<p>教材参照：依据3（第28页）。</p>\n<p><strong>D：</strong> 从社会得到多少着眼个人获得，不能代替社会贡献。</p>\n<p>教材参照：依据3（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价一个人的人生有无价值或价值大小，最根本的是看他对社会是否作出贡献及贡献大小。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>但是，不能简单地认为能力大的人人生价值就大，能力小的人人生价值就小。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-5",
@@ -13322,7 +13322,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>荣辱观以光荣与耻辱的价值判断引导行为。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 荣辱观通过光荣与耻辱的评价引导思想行为，直接对应原句。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>B：</strong> 生死观讨论生命与死亡，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>C：</strong> 顺逆观讨论顺境与逆境，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>D：</strong> 苦乐观讨论苦与乐，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第35页</strong></p>\n<blockquote>\n<p>荣辱观对个人的思想行为具有鲜明的导向和调节作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-6",
@@ -13357,7 +13357,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生观针对人生目的和意义；世界观针对整个世界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 对美好未来的向往与追求侧重理想，不是人生观的定义。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>B：</strong> 相互需要关系属于社会关系的描述，不是人生观。</p>\n<p>教材参照：依据3（第20页）。</p>\n<p><strong>C：</strong> 对整个世界的根本看法属于世界观。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>D：</strong> 本项抓住人生目的与意义，符合人生观的讨论范围。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生观的主要内容包括对人生目的、人生态度和人生价值等问题的根本看法。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-7",
@@ -13392,7 +13392,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“耻”“廉耻”对应荣辱判断。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 苦乐观关注苦与乐，与“知耻”的主题不同。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>B：</strong> 引文直接讨论知耻与廉耻，指向荣辱观。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>C：</strong> 生死观关注生命与死亡，与引文主题不同。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>D：</strong> 顺逆观关注境遇顺逆，与引文主题不同。</p>\n<p>教材参照：依据1（第35页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第35页</strong></p>\n<blockquote>\n<p>孔子提出“知耻近乎勇”，孟子认为“无羞恶之心，非人也”，管仲强调“礼义廉耻，国之四维”，把知耻之心与人的文明程度、社会的治乱安危紧密联系在一起。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-8",
@@ -13427,7 +13427,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会价值以社会和他人为价值对象。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 肯定自身存在着眼个人自身，未体现社会价值的对象。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>B：</strong> 满足自己生命活动的需要属于自我价值的角度。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 自我尊重和完善仍着眼个体自身。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>D：</strong> 实践活动对社会、他人的价值，直接对应社会价值定义。</p>\n<p>教材参照：依据1（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值，是个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-9",
@@ -13462,7 +13462,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的社会性决定个人与自身的关系也通过社会关系实现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 只说自身存在，遗漏人的社会关系和实践贡献。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>B：</strong> 本项没有说明引文所强调的相互依存关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 把人生价值归结为社会给予个人的满足，偏向单方面索取。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>D：</strong> 引文用“为别人”与“别人为他”说明个体通过社会关系实现自身。</p>\n<p>教材参照：依据2（第16页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>人的社会性决定了人只有在推动社会进步的过程中，才能实现自我的发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-10",
@@ -13497,7 +13497,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>奉献为索取提供社会基础，价值主要在责任和贡献。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 社会存在只是前提，没有说明人生价值的评价重心。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>B：</strong> 把个人需要的最大满足作为本质，忽略社会贡献。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 社会需要人人奉献，说明应以对社会的责任和贡献衡量价值。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>D：</strong> 社会的尊重和满足属于个人获得，不能替代奉献。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>①在今天，衡量人生价值的标准，最重要的就是看一个人是否用自己的劳动和聪明才智为国家和社会真诚奉献，为人民群众尽心尽力服务。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-11",
@@ -13532,7 +13532,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>马克思从现实社会关系说明人的本质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 自然属性是人存在的条件，不能据此概括人的本质。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>B：</strong> 抽象的自由没有说明现实社会关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 把自私当作人的本质，脱离了历史和社会条件。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>D：</strong> 本项直接对应马克思关于现实人的本质的表述。</p>\n<p>教材参照：依据1（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-12",
@@ -13567,7 +13567,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>世界观对人生观起决定作用，但不能据哲学标签机械推断具体人生观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 颠倒了世界观与人生观的决定关系。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>B：</strong> 教材明确说世界观决定人生观。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>C：</strong> 只凭一个哲学标签推定具体人生判断，表述过于绝对。</p>\n<p>教材参照：依据2（第20页）。</p>\n<p><strong>D：</strong> 同样把一般关系变成无条件保证，不能这样简单推断。</p>\n<p>教材参照：依据2（第20页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>同时，人生观又对世界观的巩固、发展和变化起着重要作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-13",
@@ -13602,7 +13602,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应依据实际责任和贡献评价。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 实际承担责任和作出贡献是评价的重点。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 获得的尊重和满足着眼个人所得，不能代替贡献。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 目标正确仍需付诸实践，不能单凭目标评价实际价值。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>D：</strong> 思想动机仍需转化为实际贡献。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价一个人的人生有无价值或价值大小，最根本的是看他对社会是否作出贡献及贡献大小。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>考察一个人的人生价值，既要看他对社会贡献的大小，也要看他所对应的职责及尽力的程度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-14",
@@ -13637,7 +13637,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>高尚人生目的应与人民群众根本利益一致。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 正当个人利益不应被一概放弃。</p>\n<p>教材参照：依据2（第21页）。</p>\n<p><strong>B：</strong> 以个人私利为目标，不能体现服务人民的方向。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>C：</strong> 把利己放在首位，没有体现人民立场。</p>\n<p>教材参照：依据2（第21页）。</p>\n<p><strong>D：</strong> 人生目的应与人民群众根本利益相一致。</p>\n<p>教材参照：依据2（第21页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第22页</strong></p>\n<blockquote>\n<p>服务人民、奉献社会的人生追求，以历史唯物主义关于人民群众是历史的创造者的基本观点为理论基础，指明了人在成长和发展过程中应确立的人生目标和方向。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第21页</strong></p>\n<blockquote>\n<p>马克思主义站在人民的立场探求人类自由解放的道路，坚持一切以人民为中心的价值追求，以实现最广大人民群众的根本利益为价值导向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-15",
@@ -13672,7 +13672,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关键词“心理倾向和精神状态”对应人生态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 人生观是更广的根本看法，题干特指心理倾向和精神状态。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>B：</strong> 人生目的回答为什么活着，不是题干所述状态。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>C：</strong> 本项直接对应教材定义。</p>\n<p>教材参照：依据1（第18页）、2（第17页）。</p>\n<p><strong>D：</strong> 人生价值讨论生命实践的作用与意义，不是心理倾向。</p>\n<p>教材参照：依据2（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生态度是指人们通过生活实践形成的对人生问题的一种相对稳定的心理倾向和精神状态。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-16",
@@ -13707,7 +13707,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>定义中的对象是自身生存和发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 价值对象是自身生存和发展，属于自我价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 社会价值的对象是社会和他人。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 经济价值不是本题按价值对象划分的概念。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>D：</strong> 文化价值也不是本处定义的概念。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值，是个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-17",
@@ -13742,7 +13742,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的本质在现实社会关系中形成，社会属性是本质属性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 把自然属性当本质，未抓住引文中的社会关系。</p>\n<p>教材参照：依据2（第15页）。</p>\n<p><strong>B：</strong> 一切社会关系的总和说明社会属性是本质属性。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 把自然属性也列为本质属性，与引文重点不符。</p>\n<p>教材参照：依据2（第15页）。</p>\n<p><strong>D：</strong> 否定社会属性的本质地位，与引文相反。</p>\n<p>教材参照：依据1（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第15页</strong></p>\n<blockquote>\n<p>人的社会关系的总和决定了人的本质。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-18",
@@ -13777,7 +13777,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生目的决定人生道路、人生态度和人生价值选择。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 人生目的决定人生的基本方向，在三者关系中起主导作用。</p>\n<p>教材参照：依据1（第17页）、2（第20页）。</p>\n<p><strong>B：</strong> 人生态度影响目的的持守，但不代替目的的主导地位。</p>\n<p>教材参照：依据1（第17页）、2（第20页）。</p>\n<p><strong>C：</strong> 人生价值制约目的和态度的选择，不是此处的核心答案。</p>\n<p>教材参照：依据1（第17页）、2（第20页）。</p>\n<p><strong>D：</strong> 本项不能替代教材三者关系中居于主导位置的人生目的。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>其中，人生目的决定着人们对待实际生活的态度和对人生价值的评判，人生态度影响着人们对人生目的的持守和人生价值的实现，人生价值制约着人们对人生目的和人生态度的选择。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-19",
@@ -13812,7 +13812,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我价值与社会价值相互联系，在服务社会的实践中统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 不能把个人抱负的实现作为创造社会价值的先决条件。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>B：</strong> 两种价值相互依存，不能简单设为单向因果。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>C：</strong> 否认二者的联系，与题意和教材均不符。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 个人抱负应融入时代和人民需要，体现两种价值相结合。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值和社会价值，既相互区别，又密切联系、相互依存。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>没有社会价值，人生的自我价值就无法存在。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-20",
@@ -13847,7 +13847,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人与他人的关系本质上体现社会关系，尤其是社会利益关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 所附教材未检得与本题完全相同的定义句，以下为社会关系和利益调节方面的间接参照。</p>\n<p><strong>A：</strong> 个人交往包含利益协调，社会利益关系符合本题的概括。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 政治关系只是社会关系中的具体方面。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 相互利用把正常交往窄化为功利算计。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 血缘关系只能说明部分人际关系，不能涵盖个人与他人的关系。</p>\n<p>教材参照：依据2（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>可以说，道德正是适应社会关系尤其是利益关系调节的需要而产生的。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-21",
@@ -13882,7 +13882,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>价值通过劳动创造和社会实践实现，观念和目标不能代替实践。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 正确人生观提供方向，还需实践才能实现价值。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>B：</strong> 主体意识是主观条件，不能代替实践途径。</p>\n<p>教材参照：依据1（第40页）。</p>\n<p><strong>C：</strong> 正确目标仍需转化为行动。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>D：</strong> 创造性的社会实践是把价值目标转化为现实的途径。</p>\n<p>教材参照：依据2（第40页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>社会实践是实现人生价值的必由之路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>崇高的人生价值目标要靠社会实践才能转化为现实，辉煌的人生价值只有在创造性的社会实践中才能实现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-22",
@@ -13917,7 +13917,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生态度是相对稳定的心理倾向和精神状态。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 总目标对应人生目的。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>B：</strong> 实践的作用与意义对应人生价值。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>C：</strong> 对目的和意义的根本看法属于人生观的总体描述。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>D：</strong> 心理倾向和精神状态直接对应人生态度。</p>\n<p>教材参照：依据1（第18页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生态度是指人们通过生活实践形成的对人生问题的一种相对稳定的心理倾向和精神状态。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-23",
@@ -13952,7 +13952,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>作用于自身生存和发展的价值属于自我价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 作用对象是自己，直接对应自我价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 群体价值着眼群体，不符题干的对象。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 外在价值未指明自身生存与发展这一对象。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 社会价值作用于社会和他人。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值，是个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-24",
@@ -13987,7 +13987,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>服务人民、奉献社会是科学高尚的人生追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 把金钱当作唯一目的，属于拜金主义。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>B：</strong> 把权力享乐作为目的，偏离服务人民的方向。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>C：</strong> 仅求温饱，缺少服务社会的积极追求。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>D：</strong> 服务人民、奉献社会符合教材倡导的高尚追求。</p>\n<p>教材参照：依据1（第22页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第22页</strong></p>\n<blockquote>\n<p>服务人民、奉献社会的思想以其科学而高尚的品质，代表了人类社会迄今最先进的人生追求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-25",
@@ -14022,7 +14022,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会价值主要以实际责任和贡献衡量。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 存在本身不等于已经作出社会贡献。</p>\n<p>教材参照：依据1（第28页）。</p>\n<p><strong>B：</strong> 动机需要经过实践体现，不能单独衡量实际价值。</p>\n<p>教材参照：依据1（第28页）。</p>\n<p><strong>C：</strong> 对社会的责任和贡献对应引文的评价重心。</p>\n<p>教材参照：依据1（第28页）。</p>\n<p><strong>D：</strong> 尊重和满足着眼个人获得，与引文强调的贡献不同。</p>\n<p>教材参照：依据1（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-26",
@@ -14057,7 +14057,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目强调在艰苦奋斗中获得真正快乐。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 题干写“只能”，教材原文写“往往”，两者强度不同。选项匹配不能证明题干的绝对表述成立。</p>\n<p><strong>A：</strong> 家庭安康可以带来幸福，但不是本题原句所填内容。</p>\n<p>教材参照：依据1（第32页）。</p>\n<p><strong>B：</strong> 事业成就可以带来快乐，题目所问是其背后的奋斗。</p>\n<p>教材参照：依据1（第32页）。</p>\n<p><strong>C：</strong> 爱情甜蜜不是本处教材表述。</p>\n<p>教材参照：依据1（第32页）。</p>\n<p><strong>D：</strong> “奋斗的艰苦”直接对应教材原句。</p>\n<p>教材参照：依据1（第32页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第32页</strong></p>\n<blockquote>\n<p>真正的快乐往往由奋斗的艰苦转化而来。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-27",
@@ -14092,7 +14092,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>以金钱为唯一尺度是拜金主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 享乐主义强调感官享受，题干强调金钱尺度。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>B：</strong> 个人主义强调个人利益，未特指金钱这一标准。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>C：</strong> 把金钱作为唯一标准正是拜金主义的表现。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>D：</strong> 实用主义不是本题给出的教材概念。</p>\n<p>教材参照：依据1（第36页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>拜金主义将金钱神秘化、神圣化，视金钱为圣物，往往把追逐和获取金钱作为人生的唯一目的和生活的全部意义，金钱成为衡量人生价值的唯一标准。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-28",
@@ -14127,7 +14127,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人主义把个人利益置于社会和集体利益之上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 未对应教材所指的阶级人生观核心。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>B：</strong> 未对应本句固定概念。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>C：</strong> 拜金主义是错误观念之一，但不是本句的答案。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>D：</strong> 教材原句直接点明个人主义。</p>\n<p>教材参照：依据1（第37页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第37页</strong></p>\n<blockquote>\n<p>个人主义是生产资料私有制的产物，是资产阶级人生观的核心。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-29",
@@ -14162,7 +14162,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论来自实践并由实践检验，青年也在实践中成长。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> 未检得题干完整同句，所引为实践与认识、人生价值关系的参照。</p>\n<p><strong>A：</strong> 研究方法不能替代理论和认识的实践来源。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>B：</strong> 改革创新需要实践，但不是本句所填的基础概念。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>C：</strong> 实践是认识的来源和检验场域，也为青年成长提供条件。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>D：</strong> 思辨属于认识活动，不能代替社会实践。</p>\n<p>教材参照：依据2（第40页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>马克思主义认为，人和人类社会是自然界长期发展的产物，人的一切认识都来自实践，并在实践中不断发展。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>社会实践是实现人生价值的必由之路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-30",
@@ -14197,7 +14197,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干集中列举以金钱为中心的腐败行为，对应拜金主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 没有抓住钱权交易背后的金钱至上。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>B：</strong> 享乐主义强调享受，不是本句特指的思想根源。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>C：</strong> 个人主义范围较宽，本句教材明确指拜金主义。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>D：</strong> 教材直接把这些腐败行为的思想根源归于拜金主义。</p>\n<p>教材参照：依据1（第36页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>拜金主义是引发钱权交易、行贿受贿、贪赃枉法等丑恶现象的重要思想根源。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-31",
@@ -14232,7 +14232,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这是人生观的定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 世界观针对整个世界，题干针对人生。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>B：</strong> 讨论人生目的与意义，对应人生观。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>C：</strong> 自然观针对自然界，范围与题干不同。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>D：</strong> 历史观针对社会历史，不是本题概念。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生观的主要内容包括对人生目的、人生态度和人生价值等问题的根本看法。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-32",
@@ -14267,7 +14267,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人与社会的关系是认识、处理人生问题的重要出发点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 个人与群众的关系未涵盖全部个人与社会关系。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>B：</strong> 本项直接对应教材所说的着眼点和出发点。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>C：</strong> 个人与国家关系是具体方面，未覆盖整体。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>D：</strong> 个人与集体关系也是具体方面，不能代替总体关系。</p>\n<p>教材参照：依据1（第15页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第15页</strong></p>\n<blockquote>\n<p>个人与社会的关系问题是认识和处理人生问题的重要着眼点和出发点。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-33",
@@ -14302,7 +14302,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>责任与贡献属于人生的社会价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 自我价值的对象是自身，不是对社会的责任贡献。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>B：</strong> 对社会和他人的贡献属于社会价值。</p>\n<p>教材参照：依据1（第19页）、2（第28页）。</p>\n<p><strong>C：</strong> 人生价值还包含自我价值，不能说这是全部。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>D：</strong> 本项没有回答这类价值的名称。</p>\n<p>教材参照：依据2（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-34",
@@ -14337,7 +14337,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“与历史同向”要求认识发展大势，把握历史规律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 认识发展大势与历史规律，对应与历史同向。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>B：</strong> 与祖国同行侧重把个人发展融入国家建设。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>C：</strong> 与人民同在侧重服务和依靠人民。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>D：</strong> 本项没有对应教材这一分项名称。</p>\n<p>教材参照：依据1（第38页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第38页</strong></p>\n<blockquote>\n<p>当代大学生要正确认识世界和中国的发展大势，尊重并顺应历史的选择和人民的选择，增强历史自觉，坚定历史自信，与历史同步伐，与时代共命运。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-35",
@@ -14372,7 +14372,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>科学的人生观以服务人民、奉献社会为高尚追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 自私自利把个人私利置于中心。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>B：</strong> 及时享乐缺少积极的社会责任。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>C：</strong> 服务人民、奉献社会符合教材倡导。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>D：</strong> 以利己为中心仍没有体现服务人民的立场。</p>\n<p>教材参照：依据1（第23页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>一个人确立了服务人民、奉献社会的人生追求，才能以正确的人生态度对待人生、解决实际生活中的各种问题，以人民利益为重，始终对祖国和人民怀有高度的责任感，在服务人民、奉献社会中实现自己的人生价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-36",
@@ -14407,7 +14407,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的全面发展是社会发展的根本目标。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 素质提高是重要基础，题目问根本目标。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>B：</strong> 人与自然和谐是发展要求，未对应原句。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>C：</strong> 教材直接将人的全面发展作为根本目标。</p>\n<p>教材参照：依据1（第15页）。</p>\n<p><strong>D：</strong> 物质财富是发展条件，不能代替人的发展目标。</p>\n<p>教材参照：依据1（第15页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第15页</strong></p>\n<blockquote>\n<p>社会成员素质的不断提高是社会发展的重要基础，推动和实现人的全面发展是社会发展的根本目标。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-37",
@@ -14442,7 +14442,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>劳动推动人类形成、社会关系发展和人的本质生成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 未在所附文字中检得“劳动发挥决定性作用”的直接同句。以下仅为人类形成与社会关系的相关参照。</p>\n<p><strong>A：</strong> 劳动在人的形成中发挥决定作用，本题按这一理论判断选择。</p>\n<p>教材参照：依据2（第14页）。</p>\n<p><strong>B：</strong> 工具在劳动中形成和使用，不能替代劳动本身。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>C：</strong> 文字产生较晚，不能解释最初从动物到人的转变。</p>\n<p>教材参照：依据2（第14页）。</p>\n<p><strong>D：</strong> 实践概念更宽，本题特指劳动。</p>\n<p>教材参照：依据1（第20页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>马克思主义认为，人和人类社会是自然界长期发展的产物，人的一切认识都来自实践，并在实践中不断发展。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-38",
@@ -14477,7 +14477,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>劳动创造对社会的贡献体现社会价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 社会存在没有说明实际贡献。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>B：</strong> 个人得到的尊重和满足不等同对社会的价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>C：</strong> 肯定自己生命存在属于自身角度。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>D：</strong> 劳动创造给社会带来的贡献，体现社会价值。</p>\n<p>教材参照：依据2（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-39",
@@ -14512,7 +14512,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>各行各业的劳动创造都能体现人生价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 不同职业都能通过劳动创造展现人生价值，切合“行行出状元”。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>B：</strong> 题目没有讨论创造力形成的外部条件。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>C：</strong> 题目没有以成败转化为主题。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>D：</strong> 本项范围较宽，未抓住不同职业都可成才的重点。</p>\n<p>教材参照：依据1（第146页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>各行各业的劳动者和建设者，只是社会分工不同，没有高低贵贱之分。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>只有让所学服务于正确的人生价值目标，并且踏踏实实地去劳动创造，才能实现最大的人生价值，才能实现人生自我价值与社会价值的统一。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-40",
@@ -14547,7 +14547,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>正确价值观应同时符合客观规律和人民根本利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 教材引文提供判断方向的参照，不涉及题干所引兰德公司调查的事实核验。</p>\n<p><strong>A：</strong> 价值观可以反映社会存在，但反映并不自动保证正确。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 反映客观联系仍不足以说明其是否符合人的利益。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 只看经济增长，遗漏对人的利益与发展方向的判断。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>D：</strong> 同时考察客观规律和人的根本利益，判断标准较完整。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价人生价值的根本尺度，是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第21页</strong></p>\n<blockquote>\n<p>马克思主义站在人民的立场探求人类自由解放的道路，坚持一切以人民为中心的价值追求，以实现最广大人民群众的根本利益为价值导向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-41",
@@ -14582,7 +14582,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>只顾享受会耗费青春、消磨进取精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 说明思想来源，未解释引文所指出的青春耗损。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>B：</strong> 只概括及时享乐，未指出其危害。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>C：</strong> 把享乐当目的会消磨进取精神，切合引文。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>D：</strong> 引文没有讨论把快乐建立在他人痛苦之上。</p>\n<p>教材参照：依据1（第36页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>享乐主义是一种把享乐作为人生目的，主张人生就在于满足感官的需求与快乐的思想观念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-42",
@@ -14617,7 +14617,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干侧重科技活动的价值方向和人类根本利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 实事求是是认识方法，未直接回答科技服务谁。</p>\n<p>教材参照：依据1（第21页）。</p>\n<p><strong>B：</strong> 科学思维侧重方法，未直接回答价值方向。</p>\n<p>教材参照：依据1（第21页）。</p>\n<p><strong>C：</strong> 科技活动应服务人的根本利益，切合题干。</p>\n<p>教材参照：依据1（第21页）。</p>\n<p><strong>D：</strong> 理论实践结合属于方法要求，不是设问重心。</p>\n<p>教材参照：依据1（第21页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第21页</strong></p>\n<blockquote>\n<p>马克思主义站在人民的立场探求人类自由解放的道路，坚持一切以人民为中心的价值追求，以实现最广大人民群众的根本利益为价值导向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-43",
@@ -14652,7 +14652,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>认真体现为以负责态度对待人生和社会责任。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 务实强调从实际出发，题干突出负责。</p>\n<p>教材参照：依据2（第24页）。</p>\n<p><strong>B：</strong> 对自己和社会负责，体现认真的人生态度。</p>\n<p>教材参照：依据1（第25页）。</p>\n<p><strong>C：</strong> 乐观强调积极看待境遇，非本句重点。</p>\n<p>教材参照：依据2（第24页）。</p>\n<p><strong>D：</strong> 进取强调不断努力，非本句重点。</p>\n<p>教材参照：依据2（第24页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第25页</strong></p>\n<blockquote>\n<p>大学生要学会对自己负责，对亲人负责，对周围的人和更多的人负责，进而对民族、国家、社会负责，做一个有担当、负责任的人。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第24页</strong></p>\n<blockquote>\n<p>走好人生之路，需要大学生正确认识、处理生活中各种各样的困难和问题，保持认真务实、乐观向上、积极进取的人生态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-44",
@@ -14687,7 +14687,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生价值主要看贡献，不能仅由个人所得判断。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 存在本身不能说明价值贡献的大小。</p>\n<p>教材参照：依据2（第27页）。</p>\n<p><strong>B：</strong> 个人需要的满足不是此处的评价重心。</p>\n<p>教材参照：依据2（第27页）。</p>\n<p><strong>C：</strong> 题干已说明未得到充分尊重仍可有价值，不能以此衡量。</p>\n<p>教材参照：依据2（第27页）。</p>\n<p><strong>D：</strong> 即使个人所得有限，实际责任和贡献仍能体现价值。</p>\n<p>教材参照：依据1（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价一个人的人生有无价值或价值大小，最根本的是看他对社会是否作出贡献及贡献大小。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-单选题-45",
@@ -14722,7 +14722,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对人生境遇的心理反应和精神状态体现人生态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 人生目的回答为什么活着。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>B：</strong> 面对境遇的心理倾向和精神状态体现人生态度。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>C：</strong> 理想着眼未来目标，未直接描述对境遇的态度。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>D：</strong> 信念侧重确信与坚持，不是题干的概括对象。</p>\n<p>教材参照：依据1（第18页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生态度是指人们通过生活实践形成的对人生问题的一种相对稳定的心理倾向和精神状态。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-1",
@@ -14759,7 +14759,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生观由人生目的、人生态度和人生价值三个方面构成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 人生价值是主要内容之一。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>B：</strong> 生活水平是现实条件，不是人生观三项内容之一。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>C：</strong> 人生态度是主要内容之一。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>D：</strong> 人生目的是主要内容之一。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生观的主要内容包括对人生目的、人生态度和人生价值等问题的根本看法。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-2",
@@ -14797,7 +14797,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这些都是教材讨论的人生矛盾；还包括幸福观、顺逆观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 本条总论句未逐项列尽全部人生矛盾，各项依据需结合本章对应小节理解。</p>\n<p><strong>A：</strong> 生死是需要辩证认识的人生问题。</p>\n<p>教材参照：依据1（第31页）。</p>\n<p><strong>B：</strong> 得失需要辩证看待，不能计较一时得失。</p>\n<p>教材参照：依据3（第31页）。</p>\n<p><strong>C：</strong> 苦乐需要辩证认识，奋斗的艰苦也可带来快乐。</p>\n<p>教材参照：依据4（第32页）。</p>\n<p><strong>D：</strong> 荣辱关系到知耻与行为选择。</p>\n<p>教材参照：依据2（第35页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第31页</strong></p>\n<blockquote>\n<p>大学生要在科学高尚的人生观指引下，正确对待人生矛盾，自觉抵制错误观念，努力提升人生境界，成就出彩人生。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第35页</strong></p>\n<blockquote>\n<p>孔子提出“知耻近乎勇”，孟子认为“无羞恶之心，非人也”，管仲强调“礼义廉耻，国之四维”，把知耻之心与人的文明程度、社会的治乱安危紧密联系在一起。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第31页</strong></p>\n<blockquote>\n<p>其次，不要惧怕或斤斤计较一时的“失”。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第32页</strong></p>\n<blockquote>\n<p>真正的快乐往往由奋斗的艰苦转化而来。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-3",
@@ -14834,7 +14834,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材评价方法列举贡献与尽力、物质与精神贡献、社会贡献与自身完善三方面，选ABC。D虽有一般道理，但不在此处考查的三项方法内。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 贡献大小要与职责和尽力程度结合考察。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 物质贡献与精神贡献都应受到尊重。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>C：</strong> 社会贡献与自身完善应一并考察。</p>\n<p>教材参照：依据3（第29页）。</p>\n<p><strong>D：</strong> 动机效果统一有一般方法意义，但不是本处列出的三项评价方法。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>考察一个人的人生价值，既要看他对社会贡献的大小，也要看他所对应的职责及尽力的程度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>既要尊重物质贡献，也要尊重精神贡献。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第29页</strong></p>\n<blockquote>\n<p>因此，衡量人生价值，既要看他对社会贡献的大小，也要看他自身完善的程度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-4",
@@ -14872,7 +14872,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>高尚人生目的有助于把握方向、端正态度和正确评价人生价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 高尚追求帮助把握人生奋斗目标。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>B：</strong> 高尚追求帮助理解为何而活以及应走的道路。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>C：</strong> 服务人民的追求能引导正确的人生态度。</p>\n<p>教材参照：依据2（第23页）。</p>\n<p><strong>D：</strong> 以奉献为重能帮助确立正确价值标准。</p>\n<p>教材参照：依据3（第23页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>①一个人确立了服务人民、奉献社会的人生追求，才能清楚地把握人生的奋斗目标，深刻理解人为了什么而活、应走什么样的人生之路等道理。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>一个人确立了服务人民、奉献社会的人生追求，才能以正确的人生态度对待人生、解决实际生活中的各种问题，以人民利益为重，始终对祖国和人民怀有高度的责任感，在服务人民、奉献社会中实现自己的人生价值。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>一个人确立了服务人民、奉献社会的人生追求，才能掌握正确的人生价值标准，才能懂得人生的价值首先在于奉献，自觉用真善美来塑造自己，不断培养高洁的操行和纯朴的情感，努力使自己成为一个高尚的人。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-5",
@@ -14908,7 +14908,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材要求人生须认真、当务实、应乐观、要进取。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> A把“认真”和“务实”两项要求合为“认真务实”，均符合教材要求。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>B：</strong> 若把享受作为总体态度，不能替代认真务实的要求。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>C：</strong> C把“乐观”和“进取”两项要求合为“乐观进取”，均符合教材要求。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>D：</strong> 怀疑批判可用于具体认识活动，不是此处概括的人生态度。</p>\n<p>教材参照：依据1（第24页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第24页</strong></p>\n<blockquote>\n<p>走好人生之路，需要大学生正确认识、处理生活中各种各样的困难和问题，保持认真务实、乐观向上、积极进取的人生态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-6",
@@ -14945,7 +14945,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>前三项分别对应人生目的、人生价值和人生态度；社会发展规律属于历史观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 回答为什么活着，属于人生目的。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>B：</strong> 讨论怎样才有价值，属于人生价值。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>C：</strong> 讨论如何面对困难，属于人生态度。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>D：</strong> 社会发展规律属于社会历史观的研究范围。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-7",
@@ -14981,7 +14981,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会价值以社会和他人为对象，通过贡献体现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C、D。</p>\n<p><strong>A：</strong> 社会存在是前提，未直接说明对社会的价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 社会给予个人的满足着眼个人获得。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>C：</strong> 对象是社会和他人，符合社会价值定义。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 劳动创造对社会的贡献体现社会价值。</p>\n<p>教材参照：依据2（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-8",
@@ -15018,7 +15018,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生观主要决定人生道路、人生态度和人生价值选择；D不属该处列举内容。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> 题干写“人生观”，教材本处三个“决定”直接以“人生目的”为主语，应注意表述范围。保留题库答案ABC。</p>\n<p><strong>A：</strong> 人生道路受人生观中的人生目的引导。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>B：</strong> 人生态度受人生目的影响。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>C：</strong> 价值选择受人生目的影响。</p>\n<p>教材参照：依据3（第17页）。</p>\n<p><strong>D：</strong> 人生意义是人生观讨论的问题，不能仅凭“决定”二字增列为教材的并列条目。</p>\n<p>教材参照：依据1（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>首先，人生目的决定人生道路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>其次，人生目的决定人生态度。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>最后，人生目的决定人生价值选择。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-9",
@@ -15055,7 +15055,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材本章列举的要求是与历史同向、与祖国同行、与人民同在；D虽属积极表述，但不是该处并列要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 与历史同向是原句直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>B：</strong> 与祖国同行是原句直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>C：</strong> 与人民同在是原句直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>D：</strong> 这一表达本身积极，但不是设问所对应的三项原文，不应据此说其思想内容错误。</p>\n<p>教材参照：依据1（第38页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第38页</strong></p>\n<blockquote>\n<p>青年的人生目标会有不同，职业选择也有差异，但只有把自己的小我融入祖国的大我、人民的大我之中，与历史同向、与祖国同行、与人民同在，才能更好地实现人生价值、升华人生境界。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-10",
@@ -15092,7 +15092,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>积极态度有利于实现目的、价值并调整人生道路；好高骛远不属积极进取。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 积极进取应脚踏实地，不能等同好高骛远。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>B：</strong> 积极态度帮助克服困难和实现价值。</p>\n<p>教材参照：依据2（第26页）。</p>\n<p><strong>C：</strong> 积极态度是实现崇高追求的重要条件。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>D：</strong> 面对困难主动进取，有助于调整行动与人生道路。</p>\n<p>教材参照：依据2（第26页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第24页</strong></p>\n<blockquote>\n<p>没有积极进取的人生态度，再崇高的人生追求也难以真正实现。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第26页</strong></p>\n<blockquote>\n<p>唯有树立积极面对、主动进取的人生态度，才能够克服前进道路上的种种困难。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-11",
@@ -15129,7 +15129,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>世界观决定人生观，人生观反过来影响世界观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 人生观在世界观指导下形成，属于其人生领域的具体展开。</p>\n<p>教材参照：依据2（第20页）。</p>\n<p><strong>B：</strong> 教材明确说明世界观决定人生观。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>C：</strong> 颠倒了决定关系。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>D：</strong> 人生观对世界观也有反作用，不能忽略。</p>\n<p>教材参照：依据2（第20页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>同时，人生观又对世界观的巩固、发展和变化起着重要作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-12",
@@ -15166,7 +15166,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>现代化强国建设、民族复兴、发展中国特色社会主义均属当代中国的重要社会实践，选BCD；全面建成小康社会已经完成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 全面建成小康社会已作为历史任务完成，不是此后尚待实现的目标。</p>\n<p>教材参照：依据1（第57页）、2（第3页）。</p>\n<p><strong>B：</strong> 建设现代化强国是继续推进的任务。</p>\n<p>教材参照：依据1（第57页）。</p>\n<p><strong>C：</strong> 民族复兴是新时代的总任务之一。</p>\n<p>教材参照：依据1（第57页）。</p>\n<p><strong>D：</strong> 坚持和发展中国特色社会主义贯穿这一实践。</p>\n<p>教材参照：依据1（第57页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第57页</strong></p>\n<blockquote>\n<p>新时代坚持和发展中国特色社会主义，总任务是实现社会主义现代化和中华民族伟大复兴，在全面建成小康社会的基础上，分两步走，到本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国，以中国式现代化推进中华民族伟大复兴。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第3页</strong></p>\n<blockquote>\n<p>党的十八大以来，在奋进新时代的伟大实践中，以习近平同志为核心的党中央团结带领全国各族人民，完成了脱贫攻坚、全面建成小康社会的历史任务，实现了第一个百年奋斗目标，成功推进和拓展了中国式现代化。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-13",
@@ -15204,7 +15204,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>与人民同在既要学习群众、联系群众，也要维护人民利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 与人民群众结合是原句的直接要求。</p>\n<p>教材参照：依据1（第39页）。</p>\n<p><strong>B：</strong> 向群众学习是原句的直接要求。</p>\n<p>教材参照：依据1（第39页）。</p>\n<p><strong>C：</strong> 从群众中汲取营养是原句的直接要求。</p>\n<p>教材参照：依据1（第39页）。</p>\n<p><strong>D：</strong> 维护最广大人民根本利益是原句的直接要求。</p>\n<p>教材参照：依据1（第39页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第39页</strong></p>\n<blockquote>\n<p>只有走与人民群众相结合的道路，向人民群众学习，从人民群众中汲取营养，做中国最广大人民群众根本利益的维护者，才能使自己的人生大有作为。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-14",
@@ -15240,7 +15240,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>顺境不骄、逆境不馁，化压力为动力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C、D。</p>\n<p><strong>A：</strong> 顺境中骄矜会放松努力，不是正确态度。</p>\n<p>教材参照：依据1（第33页）。</p>\n<p><strong>B：</strong> 自满自足会妨碍继续进取。</p>\n<p>教材参照：依据2（第75页）。</p>\n<p><strong>C：</strong> 逆境中保持奋斗，符合积极顺逆观。</p>\n<p>教材参照：依据1（第33页）。</p>\n<p><strong>D：</strong> 把压力转为行动动力，符合主动应对逆境的要求。</p>\n<p>教材参照：依据1（第33页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第33页</strong></p>\n<blockquote>\n<p>在逆境中奋斗，需要付出更大的努力和更多的艰辛才可能成功，但也会有顺境中难以得到的获得感和成就感。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第75页</strong></p>\n<blockquote>\n<p>百余年来，中国共产党始终坚守共产主义、社会主义的理想信念，既锚定远大目标，又脚踏实地，在逆境中拼搏奋斗，在顺境中继续奋斗，以昂扬奋进的精神状态创造了无数人间奇迹。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-15",
@@ -15276,7 +15276,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将金钱视为最高或万能价值属于拜金主义；C侧重享乐主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>A：</strong> 把财富置于生命价值之上，体现金钱至上。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>B：</strong> 把金钱绝对化，符合拜金主义特征。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>C：</strong> 及时享乐主要体现享乐主义，应区分。</p>\n<p>教材参照：依据2（第36页）。</p>\n<p><strong>D：</strong> 包含人与人互助的表达，不能据此判为金钱至上。</p>\n<p>教材参照：依据1（第36页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>拜金主义将金钱神秘化、神圣化，视金钱为圣物，往往把追逐和获取金钱作为人生的唯一目的和生活的全部意义，金钱成为衡量人生价值的唯一标准。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>享乐主义是一种把享乐作为人生目的，主张人生就在于满足感官的需求与快乐的思想观念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-16",
@@ -15313,7 +15313,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>得失应辩证看待，不拘泥个人和一时得失；D是正确做法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 题目问“不要”，过度拘泥个人得失应排除。</p>\n<p>教材参照：依据2（第31页）。</p>\n<p><strong>B：</strong> 满足一时之得会停止努力，应避免。</p>\n<p>教材参照：依据2（第31页）。</p>\n<p><strong>C：</strong> 惧怕一时之失会束缚行动，应避免。</p>\n<p>教材参照：依据3（第31页）。</p>\n<p><strong>D：</strong> 积极进取是正确态度，不在“不要”的范围内。</p>\n<p>教材参照：依据1（第31页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第31页</strong></p>\n<blockquote>\n<p>首先，不要过于看重一时的“得”。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第31页</strong></p>\n<blockquote>\n<p>一个阶段的成绩或收获只是继续前进的基础，一个人如果总是满足于一时的“得”，往往会停步在小小的成功和已有的成绩之上，放弃接下来的努力，造成最后的失败。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第31页</strong></p>\n<blockquote>\n<p>其次，不要惧怕或斤斤计较一时的“失”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-17",
@@ -15351,7 +15351,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>幸福包含生活、职业、道德和人格等多方面。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 未检得题干四项并列的完整同句，所引为幸福不只限于物质方面及奉献人生的间接参照。</p>\n<p><strong>A：</strong> 家庭和睦是美好生活的组成部分。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>B：</strong> 职业成就可以带来发展与社会认同。</p>\n<p>教材参照：依据2（第32页）。</p>\n<p><strong>C：</strong> 正当行为有助于形成有意义的生活。</p>\n<p>教材参照：依据2（第32页）。</p>\n<p><strong>D：</strong> 人格完善是精神生活与自身发展的体现。</p>\n<p>教材参照：依据1（第37页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第37页</strong></p>\n<blockquote>\n<p>人的幸福不能仅仅局限于物质方面，精神需要的满足、精神生活的充实也是幸福的重要方面。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第32页</strong></p>\n<blockquote>\n<p>只有跳出对狭隘个人利益的计较，关爱他人，热爱集体，真诚奉献，才能赢得他人和社会的尊重，创造有意义的人生。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-18",
@@ -15388,7 +15388,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生目的决定人生道路、态度和价值选择；世界观决定人生观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 应由世界观决定人生观，不能反过来由人生目的决定世界观。</p>\n<p>教材参照：依据4（第20页）。</p>\n<p><strong>B：</strong> 人生目的决定人生道路。</p>\n<p>教材参照：依据1（第17页）。</p>\n<p><strong>C：</strong> 人生目的决定人生态度。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>D：</strong> 人生目的影响价值判断与选择，对应本题所说的标准。</p>\n<p>教材参照：依据3（第17页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>首先，人生目的决定人生道路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>其次，人生目的决定人生态度。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>最后，人生目的决定人生价值选择。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-19",
@@ -15426,7 +15426,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项共同构成积极进取的人生态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 认真对待人生，体现负责的态度。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>B：</strong> 务实要求从实际出发，落实行动。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>C：</strong> 乐观要求积极看待生活与困难。</p>\n<p>教材参照：依据1（第24页）。</p>\n<p><strong>D：</strong> 进取要求主动努力，不消极无为。</p>\n<p>教材参照：依据1（第24页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第24页</strong></p>\n<blockquote>\n<p>走好人生之路，需要大学生正确认识、处理生活中各种各样的困难和问题，保持认真务实、乐观向上、积极进取的人生态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-多选题-20",
@@ -15462,7 +15462,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>诗句体现为国奉献；不应将其绝对化为完全排除个人利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 为国家利益不计个人祸福，体现社会贡献的价值。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>B：</strong> 不计个人祸福不等于否认一切正当个人利益。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>C：</strong> 按本题评价口径，实际贡献是价值大小的主要依据。</p>\n<p>教材参照：依据2（第28页）。</p>\n<p><strong>D：</strong> 不能把先获得社会尊重作为奉献的前提。</p>\n<p>教材参照：依据2（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>西汉贾谊提出“国而忘家，公而忘私”，清代林则徐提出“苟利国家生死以，岂因祸福避趋之”，都体现了强烈的为国家、为民族献身的精神。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-1",
@@ -15487,7 +15487,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这是人生价值的定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干完整对应教材对人生价值的定义，既包括社会，也包括个人。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生价值是指人的生命及其实践活动对于社会和个人所具有的作用和意义。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-2",
@@ -15512,7 +15512,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>利益关系构成个人与社会关系的核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材原句，利益关系是个人与社会关系的根本方面。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>个人与社会的关系，最根本的是个人利益与社会利益的关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-3",
@@ -15537,7 +15537,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最重要的是看是否为国家和社会作出贡献，不能仅看个人发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>题干把“为国家和社会真诚奉献、为人民群众服务”换成了只为个人发展努力，缩小了评价标准，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>①在今天，衡量人生价值的标准，最重要的就是看一个人是否用自己的劳动和聪明才智为国家和社会真诚奉献，为人民群众尽心尽力服务。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-4",
@@ -15562,7 +15562,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合马克思关于人的本质的论述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>引文与教材关于人的现实本质的论述一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-5",
@@ -15587,7 +15587,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的本质属性是社会属性，“人性”不能替代这一确定概念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>前半句符合教材。后半句应明确为社会属性，不能用抽象“人性”替代，整题应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>任何人都是处在一定的社会关系中从事社会实践活动的人。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第15页</strong></p>\n<blockquote>\n<p>因此，认识人的本质，只能立足于具体的、历史的社会关系中从事社会实践的人，而不能从抽象的人性论出发，更不能依靠所谓神的启示。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-6",
@@ -15612,7 +15612,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材的准确概念是“人生目的”，题干将其替换为人生追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>教材作为人生观核心的准确概念是人生目的，题干改成了人生追求，应按术语辨析判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的是对人为什么活着这一人生根本问题的认识和回答，是人生观的核心，在人生实践中具有重要的作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-7",
@@ -15637,7 +15637,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合人生价值评价的根本尺度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干保留了符合客观规律、促进历史进步的判断，按本题口径判对。教材原句的主语对象是“实践活动”，应记住这一准确表述。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价人生价值的根本尺度，是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-8",
@@ -15662,7 +15662,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生态度是心理倾向和精神状态，对行为具有影响。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>人生态度是相对稳定的心理倾向和精神状态，会影响目的的持守和价值的实现，题干判断成立。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生态度是指人们通过生活实践形成的对人生问题的一种相对稳定的心理倾向和精神状态。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>其中，人生目的决定着人们对待实际生活的态度和对人生价值的评判，人生态度影响着人们对人生目的的持守和人生价值的实现，人生价值制约着人们对人生目的和人生态度的选择。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第一章-判断题-9",
@@ -15687,7 +15687,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第一章",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>错误。人生价值制约着人们对人生目的和人生态度的选择，题目把关系主体换成了人生目的。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>题干调换了关系主体。教材说人生价值制约目的和态度的选择，人生目的则决定对生活的态度和价值评判，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>其中，人生目的决定着人们对待实际生活的态度和对人生价值的评判，人生态度影响着人们对人生目的的持守和人生价值的实现，人生价值制约着人们对人生目的和人生态度的选择。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-1",
@@ -15722,7 +15722,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“未来目标的向往与追求”是理想的定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 对未来发展目标的向往与追求，直接对应理想。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>B：</strong> 志向与目标有关，但不是本句完整定义的术语。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>C：</strong> 信念强调坚信并身体力行。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>D：</strong> 信仰是最高层次的信念，与未来目标的定义不同。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第43—44页</strong></p>\n<blockquote>\n<p>理想是人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是人们的世界观、人生观和价值观在奋斗目标上的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-2",
@@ -15757,7 +15757,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>受时代制约并随时代发展，体现时代性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 超越性强调超越现实，不是本句重点。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 实践性强调与实践的联系，不是本句重点。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 受时代制约又随时代发展，正是时代性。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>D：</strong> 多样性不能替代本句的时代性。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>理想的时代性，不仅体现为它受时代条件的制约，而且体现为它随着时代的发展而发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-3",
@@ -15792,7 +15792,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>党的领导是中国特色社会主义最本质的特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 改革开放是发展动力，未对应最本质特征。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>B：</strong> 依法治国是治理要求，未对应最本质特征。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>C：</strong> 教材明确将党的领导作为最本质特征。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>D：</strong> 人民当家作主与党的领导紧密相联，但不是此处原句的答案。</p>\n<p>教材参照：依据1（第204页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第204页</strong></p>\n<blockquote>\n<p>党的领导是中国特色社会主义最本质的特征，是社会主义法治最根本的保证。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-4",
@@ -15827,7 +15827,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>固定表述指中国特色社会主义道路。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 和平发展道路没有完整对应本句的特指道路。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 本项与教材原句完全对应。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 社会主义道路范围较宽，本句特指中国特色社会主义道路。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 共产主义是远大理想，不是此处的现实道路名称。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国特色社会主义道路是实现社会主义现代化、指引中国人民创造自己美好生活的必由之路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-5",
@@ -15862,7 +15862,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国特色社会主义是改革开放以来党的全部理论和实践的主题。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 科学社会主义没有对应改革开放以来主题的完整名称。</p>\n<p>教材参照：依据1（第57页）。</p>\n<p><strong>B：</strong> 马克思主义是指导思想，不是本句所填的事业主题。</p>\n<p>教材参照：依据1（第57页）。</p>\n<p><strong>C：</strong> 中国特色社会主义直接对应教材原句。</p>\n<p>教材参照：依据1（第57页）。</p>\n<p><strong>D：</strong> 共产主义是远大理想，不是本句答案。</p>\n<p>教材参照：依据1（第57页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第57页</strong></p>\n<blockquote>\n<p>中国特色社会主义是改革开放以来党的全部理论和实践的主题，是党和人民历尽千辛万苦、付出巨大代价才取得的根本成就。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-6",
@@ -15897,7 +15897,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国共产党以实现共产主义为远大理想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 社会主义未对应此处远大理想的名称。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>B：</strong> 中国特色社会主义是共同理想，应与远大理想区分。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>C：</strong> 中国共产党从成立起确立的远大理想是共产主义。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>D：</strong> 马克思主义是科学理论与信仰对象，不是本句的远大理想名称。</p>\n<p>教材参照：依据1（第55页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第55页</strong></p>\n<blockquote>\n<p>中国共产党从成立之日起，就确立了共产主义的远大理想，始终团结带领中国人民朝着这个伟大理想前行。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-7",
@@ -15932,7 +15932,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据所附教材引文，本题答案为D. 马克思主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 社会主义不是本句比喻所指的理论。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>B：</strong> 中国特色社会主义不是本句的直接主语。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>C：</strong> 共产主义不是本句所填的概念。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>D：</strong> “根本”“泉源”直接指向马克思主义。</p>\n<p>教材参照：依据1（第54页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>马克思主义是党和人民事业不断发展的参天大树之根本，是党和人民不断奋进的万里长河之泉源。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-8",
@@ -15967,7 +15967,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按该题原有教材表述，所指为中国特色社会主义理论体系；C是其重要组成部分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 范围过宽，未对应引文的完整术语。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 本项与教材原句中的理论名称一致。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 是相关理论发展的重要成果，不能在本句替代整个理论体系名称。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 不是本句所用的规范名称。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国特色社会主义理论体系是指导党和人民沿着中国特色社会主义道路实现中华民族伟大复兴的正确理论，是立于时代前沿、与时俱进的科学理论。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-9",
@@ -16002,7 +16002,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人理想与社会理想对应个人与社会关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 公民与国家突出政治法律关系，未对应原句。</p>\n<p>教材参照：依据1（第64—65页）。</p>\n<p><strong>B：</strong> 原句的主体是个人，不是限定为公民。</p>\n<p>教材参照：依据1（第64—65页）。</p>\n<p><strong>C：</strong> 个人理想和社会理想对应个人与社会关系。</p>\n<p>教材参照：依据1（第64—65页）。</p>\n<p><strong>D：</strong> 个人与集体只是相关具体关系，未对应原句。</p>\n<p>教材参照：依据1（第64—65页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第64—65页</strong></p>\n<blockquote>\n<p>个人理想与社会理想的关系实质上是个人与社会关系在理想层面的反映。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-10",
@@ -16037,7 +16037,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念是思想修养、精神境界的核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 基础不是本句使用的定位词。</p>\n<p>教材参照：依据1（第50页）。</p>\n<p><strong>B：</strong> 本质不是本句使用的定位词。</p>\n<p>教材参照：依据1（第50页）。</p>\n<p><strong>C：</strong> 教材原句明确写理想信念这个核心。</p>\n<p>教材参照：依据1（第50页）。</p>\n<p><strong>D：</strong> 关键意思接近，但不能替代原句的核心。</p>\n<p>教材参照：依据1（第50页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第50页</strong></p>\n<blockquote>\n<p>加强思想修养、提高精神境界，必须牢牢把握理想信念这个核心。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-11",
@@ -16072,7 +16072,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>马克思主义是不断发展的科学理论。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 社会主义不是本题所指的理论名称。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>B：</strong> 马克思主义不断发展、立于时代前沿，具有相应理论品格。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>C：</strong> 共产主义不是此处理论名称。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>D：</strong> 中国特色社会主义不是本句的特指理论名称。</p>\n<p>教材参照：依据1（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>马克思主义是不断发展的开放的理论，始终站在时代前沿。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-12",
@@ -16107,7 +16107,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>坚信不疑并身体力行是信念的定义要点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 信仰是信念的最高层次，题干定义的是一般信念。</p>\n<p>教材参照：依据2（第46页）。</p>\n<p><strong>B：</strong> 意志只是信念包含的心理成分之一。</p>\n<p>教材参照：依据2（第46页）。</p>\n<p><strong>C：</strong> 坚信不疑并身体力行，直接对应信念。</p>\n<p>教材参照：依据1（第45页）、2（第46页）。</p>\n<p><strong>D：</strong> 理想强调未来目标的向往与追求。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念是人们在一定的认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信仰是最高层次的信念，具有最大的统摄力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-13",
@@ -16142,7 +16142,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念是衡量精神境界的重要标尺。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 道德品质与精神境界有关，但不是本句所填概念。</p>\n<p>教材参照：依据1（第49页）。</p>\n<p><strong>B：</strong> 理想信念直接对应教材原句。</p>\n<p>教材参照：依据1（第49页）。</p>\n<p><strong>C：</strong> 政治信仰不能替代理想信念这一完整概念。</p>\n<p>教材参照：依据1（第49页）。</p>\n<p><strong>D：</strong> 修养品性范围不同，未对应原句。</p>\n<p>教材参照：依据1（第49页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第49页</strong></p>\n<blockquote>\n<p>理想信念是衡量一个人精神境界高下的重要标尺。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-14",
@@ -16177,7 +16177,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会理想在理想体系中居于统摄地位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 社会理想在整个体系中最根本、最重要。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>B：</strong> 个人理想从属于社会理想。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>C：</strong> 共同理想是特定共同目标，不是本题按个人和社会划分的概念。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>D：</strong> 共产主义理想内容崇高，但本句讨论的是理想体系的一般关系。</p>\n<p>教材参照：依据1（第65页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>在整个理想体系中，社会理想是最根本、最重要的，个人理想则从属于社会理想。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-15",
@@ -16212,7 +16212,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人理想依赖社会理想提供的社会条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 题干写“实现为前提和基础”，所附教材直接写“依赖于社会理想的指引”。不能由此推成所有社会理想都须先实现。</p>\n<p><strong>A：</strong> 个人理想依赖社会理想的指引和社会条件。</p>\n<p>教材参照：依据1（第65页）、2（第66页）。</p>\n<p><strong>B：</strong> 社会主义理想属于具体内容，不能替代这里的一般概念。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>C：</strong> 共产主义理想是远大理想，未对应本句的分类层次。</p>\n<p>教材参照：依据2（第66页）。</p>\n<p><strong>D：</strong> 共同理想与社会理想相关，但不是此处原句术语。</p>\n<p>教材参照：依据1（第65页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>换句话说，个人理想的确立要以社会理想为导向，个人理想的实现依赖于社会理想的指引。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第66页</strong></p>\n<blockquote>\n<p>大学生要在社会理想的指引下，珍惜韶华、奋发有为，勇于追求个人理想，在实现社会理想的过程中努力实现个人理想。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-16",
@@ -16247,7 +16247,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>共产主义既是社会理想，也是实现这一理想的现实运动。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 马克思主义是理论体系，未对应本句。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>B：</strong> 共产主义既是崇高社会理想，也是一种现实运动。</p>\n<p>教材参照：依据1（第55页）、2（第55页）。</p>\n<p><strong>C：</strong> 教材本句指共产主义，不能用社会主义替换。</p>\n<p>教材参照：依据2（第55页）。</p>\n<p><strong>D：</strong> 中国特色社会主义不是本句的直接概念。</p>\n<p>教材参照：依据2（第55页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第55页</strong></p>\n<blockquote>\n<p>共产主义是现实运动和长远目标相统一的过程。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第55页</strong></p>\n<blockquote>\n<p>共产主义是崇高的社会理想，是关于无产阶级解放的学说，同时也是一种现实运动。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-17",
@@ -16282,7 +16282,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信仰居于信念的最高层次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 志向不是信念层次中的这一术语。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>B：</strong> 信仰是最高层次的信念，具有最大统摄力。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>C：</strong> 理想侧重目标追求，不是最高层次信念的名称。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>D：</strong> 意志是心理成分，不是该层次名称。</p>\n<p>教材参照：依据1（第46页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信仰是最高层次的信念，具有最大的统摄力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-单选题-18",
@@ -16317,7 +16317,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>科学性和革命性是马克思主义的鲜明特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> 所附2023年版教材分别论述科学、人民、实践、开放等特征，未检得“科学性和革命性的统一”同句。保留旧题答案并列出相关理论参照。</p>\n<p><strong>A：</strong> 阶级性与实践性没有对应题库此处的配对表述。</p>\n<p>教材参照：依据2（第52页）。</p>\n<p><strong>B：</strong> 逻辑性不是本题所用的特征搭配。</p>\n<p>教材参照：依据1（第52页）。</p>\n<p><strong>C：</strong> 科学性与革命性构成本题所考的统一关系。</p>\n<p>教材参照：依据1（第52页）。</p>\n<p><strong>D：</strong> 理论性与战斗性不是本题的规范搭配。</p>\n<p>教材参照：依据1（第52页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第52页</strong></p>\n<blockquote>\n<p>马克思主义是科学的理论，创造性地揭示了人类社会发展规律。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第52页</strong></p>\n<blockquote>\n<p>马克思主义第一次站在人民的立场探求人类自由解放的道路，以科学的理论为最终建立一个没有压迫、没有剥削、人人平等、人人自由的理想社会指明了方向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-1",
@@ -16353,7 +16353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>历史证明只有社会主义才能救中国，只有中国特色社会主义才能发展中国。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、D。</p>\n<p><strong>A：</strong> 把救中国阶段的规范表述替换为中国特色社会主义，不符本题历史分段。</p>\n<p>教材参照：依据1（第56—57页）。</p>\n<p><strong>B：</strong> 对应本题“社会主义才能救中国”的判断。</p>\n<p>教材参照：依据1（第56—57页）。</p>\n<p><strong>C：</strong> 本题发展中国所对应的完整表述是中国特色社会主义。</p>\n<p>教材参照：依据1（第56—57页）。</p>\n<p><strong>D：</strong> 对应本题“中国特色社会主义才能发展中国”的判断。</p>\n<p>教材参照：依据1（第56—57页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第56—57页</strong></p>\n<blockquote>\n<p>历史和现实都告诉我们，只有社会主义才能救中国，只有中国特色社会主义才能发展中国。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-2",
@@ -16390,7 +16390,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信念是认知、情感和意志的有机统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 认知是信念的组成部分。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 情感是信念的组成部分。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 道德不是本处所列的心理组成部分。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>D：</strong> 意志是信念的组成部分。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念是认知、情感和意志的有机统一体，为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-3",
@@ -16427,7 +16427,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材概括理想的特征为超越性、实践性、时代性；可能性在定义中出现，但不是此处并列特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 超越性是教材直接列出的特征。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>B：</strong> 理想与现实实践相联系，实践性属于教材特征。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>C：</strong> 有实现可能性属于定义要素，本题按章节列举特征不选。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>D：</strong> 受时代制约并随时代发展，体现时代性。</p>\n<p>教材参照：依据2（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>理想具有超越性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>理想的时代性，不仅体现为它受时代条件的制约，而且体现为它随着时代的发展而发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-4",
@@ -16464,7 +16464,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>坚定信念使行为、态度、情绪和精神状态相互统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 坚定不移是原句对行为的描述。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 充满热情是原句对态度的描述。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 原句未列“情绪积极强烈”，不能以情绪强烈代替坚定信念。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>D：</strong> 高度集中是原句对精神状态的描述。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>当一个人抱有坚定的信念时，他就会全身心投入为实现目标而努力奋斗的事业中，精神上高度集中，态度上充满热情，行为上坚定不移。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-5",
@@ -16501,7 +16501,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均是这一制度的特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> 本处并列特征为鲜明中国特色、明显制度优势和强大自我完善能力，分别对应B、C、A，故选ABC。D不属于这组三项并列特征。</p>\n<p><strong>A：</strong> 强大自我完善能力是原句列举的制度特征。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 鲜明中国特色是原句列举的制度特征。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 明显制度优势是原句列举的制度特征。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 充满生机活力是积极评价，但未在本句三项特征中列出。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国特色社会主义制度是当代中国发展进步的根本制度保障，是具有鲜明中国特色、明显制度优势、强大自我完善能力的先进制度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-6",
@@ -16537,7 +16537,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材概括信念具有执着性、多样性；超越性、实践性主要用于概括理想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 多样性是教材明确列出的信念特点。</p>\n<p>教材参照：依据2（第46页）。</p>\n<p><strong>B：</strong> 超越性在本章用来概括理想。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 执着性是教材明确列出的信念特点。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>D：</strong> 实践性在本题特征分类中对应理想，不与信念身体力行的要求混同。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念具有执着性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信念具有多样性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-7",
@@ -16573,7 +16573,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>初心使命的规范表述是为中国人民谋幸福、为中华民族谋复兴。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 为中华民族谋复兴是初心使命的组成部分。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 全心全意为人民服务是宗旨，未对应此处两项固定表述。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 为中国人民谋幸福是初心使命的组成部分。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 中国梦与民族复兴相联系，但不是本句两项表述之一。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国共产党自诞生之日起，就把为中国人民谋幸福、为中华民族谋复兴作为自己的初心和使命，并团结带领全国各族人民不懈奋斗，战胜各种艰难险阻，不断取得革命、建设、改革的伟大胜利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-8",
@@ -16609,7 +16609,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“志”一指目标向往，二指实现目标的顽强意志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、D。</p>\n<p><strong>A：</strong> 对未来目标的向往是第一层含义。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>B：</strong> 没有对应原句的两层含义。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>C：</strong> 探索真理与成长有关，但不是此处“志”的两层解释。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>D：</strong> 实现目标的顽强意志是第二层含义。</p>\n<p>教材参照：依据1（第66页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第66页</strong></p>\n<blockquote>\n<p>这里的“志”具有双重含义：一是对未来目标的向往，二是实现奋斗目标的顽强意志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-9",
@@ -16647,7 +16647,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道路、理论、制度、文化共同构成根本成就。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 开辟道路是原句的一项。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 形成理论体系是原句的一项。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 发展文化是原句的一项。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 确立制度是原句的一项。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是：开辟了中国特色社会主义道路，形成了中国特色社会主义理论体系，确立了中国特色社会主义制度，发展了中国特色社会主义文化。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-10",
@@ -16684,7 +16684,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实现理想需要长期奋斗，应认识困难、曲折和复杂性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>依据说明：</strong> 旧解析提到复杂性，容易使人误选C。本次按教材列举的三项解释ABD。</p>\n<p><strong>A：</strong> 实现理想要克服困难，具有艰巨性。</p>\n<p>教材参照：依据1（第63页）。</p>\n<p><strong>B：</strong> 过程不会总是直线推进，具有曲折性。</p>\n<p>教材参照：依据1（第63页）。</p>\n<p><strong>C：</strong> 复杂性在一般描述中可以成立，但不是本处列举的三项概念。</p>\n<p>教材参照：依据1（第63页）。</p>\n<p><strong>D：</strong> 理想实现需要持续努力，具有长期性。</p>\n<p>教材参照：依据1（第63页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第63页</strong></p>\n<blockquote>\n<p>实现理想的长期性、艰巨性和曲折性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-11",
@@ -16722,7 +16722,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项共同描述共产主义社会的基本特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 物质财富极大丰富是原句第一项。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>B：</strong> 按需分配是原句列出的分配特征。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>C：</strong> 精神境界极大提高是原句第三项。</p>\n<p>教材参照：依据1（第55页）。</p>\n<p><strong>D：</strong> 每个人自由而全面发展是原句第四项。</p>\n<p>教材参照：依据1（第55页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第55页</strong></p>\n<blockquote>\n<p>共产主义社会是物质财富极大丰富、实现按需分配、人的精神境界极大提高、每个人自由而全面发展的社会。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-12",
@@ -16759,7 +16759,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>马克思主义必须结合国情、时代和人民实践不断发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>依据说明：</strong> 题库采用国情、时代、人民的表述。所附2023年版第54页直接写同中国具体实际、同中华优秀传统文化相结合，不应将其冒充为BCD的逐字出处。</p>\n<p><strong>A：</strong> 未对应本题所用的三项旧版表述。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>B：</strong> 同本国实际结合，体现理论联系具体条件。</p>\n<p>教材参照：依据2（第54页）。</p>\n<p><strong>C：</strong> 与时代同进步，体现理论不断发展。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>D：</strong> 与人民共命运，体现人民立场。</p>\n<p>教材参照：依据1（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>马克思主义是不断发展的开放的理论，始终站在时代前沿。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>马克思主义只有同中国具体实际相结合、同中华优秀传统文化相结合，才能焕发出强大的生命力、创造力和感召力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-13",
@@ -16795,7 +16795,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>高层次信念具有统摄力，低层次信念服从高层次信念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、D。</p>\n<p><strong>A：</strong> 高层次决定低层次，关系正确。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>B：</strong> 颠倒了决定关系。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>C：</strong> 颠倒了服从关系。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>D：</strong> 低层次服从高层次，关系正确。</p>\n<p>教材参照：依据1（第46页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>在信念体系中，高层次的信念决定低层次的信念，低层次的信念服从高层次的信念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-14",
@@ -16833,7 +16833,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于新时代大学生的理想信念要求与实践要求；A并非错误干扰项，保留ABCD，不因资料答案漏A继续挂疑点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 理想需要忠实实践，化为现实。</p>\n<p>教材参照：依据1（第61页）。</p>\n<p><strong>B：</strong> 大学生应增强对马克思主义的信仰。</p>\n<p>教材参照：依据2（第51—52页）。</p>\n<p><strong>C：</strong> 共产主义远大理想是教材明确要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<p><strong>D：</strong> 中国特色社会主义共同理想是教材明确要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第61页</strong></p>\n<blockquote>\n<p>走好新时代的长征路，大学生要不断增强中国特色社会主义道路自信、理论自信、制度自信、文化自信，自觉做共产主义远大理想和中国特色社会主义共同理想的坚定信仰者、忠实实践者，为崇高理想信念而矢志奋斗。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第51—52页</strong></p>\n<blockquote>\n<p>新时代的青年大学生肩负建成社会主义现代化强国、实现中华民族伟大复兴的中国梦的时代使命，需要全面、准确、科学地认识马克思主义，把握马克思主义的科学价值和实践意义，增强对马克思主义的信仰。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-多选题-15",
@@ -16869,7 +16869,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>名言突出实践性和改造世界的使命。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、D。</p>\n<p><strong>A：</strong> 不能将这句话缩窄为只对哲学家提出的要求。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>B：</strong> “改变世界”突出实践的重要性。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>C：</strong> 引文不是对所有哲学家的共同特点作概括。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>D：</strong> 以改造世界为己任，直接对应教材解释。</p>\n<p>教材参照：依据2（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>在伦敦海格特公墓的马克思墓碑上，镌刻着马克思的一句名言：“哲学家们只是用不同的方式解释世界，问题在于改变世界。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>①这鲜明地表明了马克思主义重视实践、以改造世界为己任的基本特征。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-判断题-1",
@@ -16894,7 +16894,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会理想是汇聚和升华，同时是个人理想的指引，后半句颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>前半句正确，后半句颠倒指引关系。应是个人理想以社会理想为指引，整题判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>社会理想是个人理想的汇聚和升华。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>个人理想以社会理想为指引。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-判断题-2",
@@ -16919,7 +16919,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>共产主义是远大理想，中国特色社会主义是共同理想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>共产主义是远大理想，中国特色社会主义是共同理想。题干把二者都归为远大理想，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第61页</strong></p>\n<blockquote>\n<p>走好新时代的长征路，大学生要不断增强中国特色社会主义道路自信、理论自信、制度自信、文化自信，自觉做共产主义远大理想和中国特色社会主义共同理想的坚定信仰者、忠实实践者，为崇高理想信念而矢志奋斗。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-判断题-3",
@@ -16944,7 +16944,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>树立远大社会理想，有助于实现个人的具体理想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>本章用这句话说明把个人目标融入国家民族目标，在实现社会理想中实现个人理想，应按此含义判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第64页</strong></p>\n<blockquote>\n<p>坚持个人奋斗目标与国家、民族的奋斗目标相统一，把个人理想融入社会理想之中，在为实现社会理想而奋斗的过程中实现个人理想，这是大学生成长成才的必由之路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第66页</strong></p>\n<blockquote>\n<p>大学生要在社会理想的指引下，珍惜韶华、奋发有为，勇于追求个人理想，在实现社会理想的过程中努力实现个人理想。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-判断题-4",
@@ -16969,7 +16969,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材此处的准确概念为共产主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>教材此句主语是共产主义。题干换成社会主义，按概念辨析应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第55页</strong></p>\n<blockquote>\n<p>共产主义是现实运动和长远目标相统一的过程。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第二章-判断题-5",
@@ -16994,7 +16994,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第二章",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这是共产党人坚定理想信念的基本内容。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干所述信仰和信念与教材关于共产党人政治灵魂的表述一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>①对马克思主义的信仰，对社会主义和共产主义的信念，是共产党人的政治灵魂，是共产党人经受住任何考验的精神支柱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-1",
@@ -17029,7 +17029,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国精神是兴国强国之魂。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 中国精神直接对应兴国强国之魂。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>B：</strong> 优秀传统文化是重要精神资源，不能替代本句的中国精神。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>C：</strong> 中国共产党是领导力量，不是此处所填概念。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>D：</strong> 中国人民是实践主体，不是此处所填精神概念。</p>\n<p>教材参照：依据1（第70页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>中国精神作为兴国强国之魂，是实现中华民族伟大复兴不可或缺的精神支撑。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-2",
@@ -17064,7 +17064,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材明确以中国共产党为这一论述的主体。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 中华民族是广泛主体，本句特指中国共产党。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>B：</strong> 中国人民是广泛主体，不能替换此处明确主语。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>C：</strong> 教材直接把中国共产党称为忠实继承者和坚定弘扬者。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>D：</strong> 先进知识分子不是本句的明确主语。</p>\n<p>教材参照：依据1（第75页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第75页</strong></p>\n<blockquote>\n<p>作为中国精神的忠实继承者和坚定弘扬者，一代又一代中国共产党人继承和弘扬中国精神，在长期奋斗中构建起中国共产党人的精神谱系，锤炼出鲜明的政治品格，极大丰富了中国精神的内涵。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-3",
@@ -17099,7 +17099,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>深厚感情与依存关系是爱国主义的内涵。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 对祖国的深厚感情和依存关系直接属于爱国主义。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 民族精神范围更广，爱国主义是其核心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 时代精神以改革创新为核心，不是此处定义。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 改革创新未直接对应个人对祖国的感情和依存关系。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-4",
@@ -17134,7 +17134,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>民族精神以爱国主义为核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 勤劳勇敢是精神品质，不是此处的核心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 自强不息是精神品质，不是此处的核心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 改革创新是时代精神的核心。</p>\n<p>教材参照：依据2（第70页）。</p>\n<p><strong>D：</strong> 爱国主义是民族精神的核心。</p>\n<p>教材参照：依据1（第79页）、2（第70页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>在5000多年的历史发展进程中，中华民族形成了以爱国主义为核心的伟大民族精神。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-5",
@@ -17169,7 +17169,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干是民族精神的定义，括注是资料编辑备注，不改变定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 爱国主义是民族精神的核心，不能替代整体定义。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 集体主义是道德原则，不是本段定义的概念。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 文化传统与民族精神相联系，但不等同于此定义。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 本项完整对应题干定义，括注不改变题意。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>民族精神是一个民族在长期共同生活和社会实践中形成的，为本民族大多数成员所认同的价值取向、思维方式、道德规范、精神气质的总和，是一个民族赖以生存和发展的精神支柱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-6",
@@ -17204,7 +17204,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>崇尚精神是中华民族的优秀传统。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 本题要求对应教材所说的崇尚对象，物质生活未对应原句用词。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>B：</strong> 精神生活直接对应教材原句。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>C：</strong> 文化生活没有对应此处的准确概念。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>D：</strong> 政治生活未对应本句表述。</p>\n<p>教材参照：依据1（第71页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>重视并崇尚精神生活，是中国古代思想家们的主流观点。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-7",
@@ -17239,7 +17239,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按单选题主旨和资料答案取C：C重在修身为本，A、D直接表达志向与担当；B体现墨家兼爱互利的理想追求，不再过度延伸其与C的争议。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> 本题B的归类具有解释空间，所附教材未给出四项的逐一排除判断。保留题库单选答案C，不把B解释成与争议无关的绝对结论。</p>\n<p><strong>A：</strong> 杀身成仁体现对理想与道义的坚守。</p>\n<p>教材参照：依据2（第71页）。</p>\n<p><strong>B：</strong> 兼爱互利体现墨家的社会理想，本题按这一角度理解。</p>\n<p>教材参照：依据2（第71页）。</p>\n<p><strong>C：</strong> 本句直接强调修身为本，属于品格养成，因此按否定设问选此项。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>D：</strong> 为天地与生民立心立命，表达宏大理想和担当。</p>\n<p>教材参照：依据2（第71页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第72页</strong></p>\n<blockquote>\n<p>中国古人认为“自天子以至于庶人，壹是皆以修身为本”，教化的目的是“明人伦”，是培养有道德的人。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>矢志不渝地追求和坚守理想，是中国古人崇尚精神的典型体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-8",
@@ -17274,7 +17274,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>工程设计和技术成就体现创造精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 巧妙设计与持续发挥效益，突出创造精神。</p>\n<p>教材参照：依据3（第72页）。</p>\n<p><strong>B：</strong> 工程建设离不开奋斗，但题干重心是设计与技术成就。</p>\n<p>教材参照：依据3（第72页）。</p>\n<p><strong>C：</strong> 团结可能是建设条件，材料没有以协作为重点。</p>\n<p>教材参照：依据3（第72页）。</p>\n<p><strong>D：</strong> 梦想侧重目标追求，未抓住材料的工程创造。</p>\n<p>教材参照：依据3（第72页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第73页</strong></p>\n<blockquote>\n<p>部江堰设计巧妙，成效卓著，是闻名世界的水利工程「，它将岷江水引入成都平原腹地，打开了成都平原与长江的通道，并在战国以后逐渐演变成以灌溉为主的水利工程。</p>\n</blockquote>\n<p>转录说明：按所附pages.json逐字转录；其中可能含OCR错字、漏字或标点粘连，未依据书页图片校正。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第73页</strong></p>\n<blockquote>\n<p>都江堰在2000多年中持续使用，消除了岷江水患，使成都平原成为水旱从人、沃野千里的“天府之国”。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第72页</strong></p>\n<blockquote>\n<p>伟大创造精神、伟大奋斗精神、伟大团结精神、伟大梦想精神，传承中华民族的宝贵精神基因，汲取时代的丰厚精神滋养，是中国精神内涵的生动展现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-9",
@@ -17309,7 +17309,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>携带故土及心脏归国体现对故土河山的依恋；参考答案选A。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 所引为爱国主义内涵的教材参照，所附教材未检得肖邦事例的直接同段文字。</p>\n<p><strong>A：</strong> 携带祖国泥土、希望回归故土，突出对国土河山的依恋。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 材料没有以同胞间的关爱为中心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 材料没有以文化传承为中心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 爱自己的国家是更广的概括，题目特指故土感情。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>祖国的大好河山，不只是自然风光，还是主权、财富、民族发展和进步的基本载体。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-10",
@@ -17344,7 +17344,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>为人民鞠躬尽瘁体现对骨肉同胞的热爱。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 材料中心是为人民服务，不是国土景观。</p>\n<p>教材参照：依据2（第79页）。</p>\n<p><strong>B：</strong> 甘为人民大众的“牛”，体现对骨肉同胞的热爱。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 材料没有以文化传承为中心。</p>\n<p>教材参照：依据2（第79页）。</p>\n<p><strong>D：</strong> 爱国家是总体要求，设问更具体地指向人民同胞。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>二是爱自己的骨肉同胞。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-11",
@@ -17379,7 +17379,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国主义包含归属感、认同感、尊严感与荣誉感。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 题干用“种族”，所附教材用“民族”，引用按教材文字保留。</p>\n<p><strong>A：</strong> 自豪感意思相近，但不是本句并列概念。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 认同感与归属感、尊严感、荣誉感共同构成原句。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 自信心不是本句列举的概念。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 自尊心不能替代原句中的认同感。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-12",
@@ -17414,7 +17414,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按原题表述指爱国主义与爱社会主义的一致性；海外及港澳台同胞还须结合拥护祖国统一的要求理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 本题后半句的适用范围需注意港澳台和海外同胞的具体情形，不能由这一旧题概括作无条件推论。</p>\n<p><strong>A：</strong> 本题固定表述对应爱社会主义。</p>\n<p>教材参照：依据1（第83页）、2（第82页）。</p>\n<p><strong>B：</strong> 党的领导同样重要，但未对应本题采用的句式。</p>\n<p>教材参照：依据1（第83页）。</p>\n<p><strong>C：</strong> 爱人民政府未对应此处的规范表述。</p>\n<p>教材参照：依据1（第83页）。</p>\n<p><strong>D：</strong> 爱人民是爱国的重要内容，但不是本句所填内容。</p>\n<p>教材参照：依据1（第83页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第83页</strong></p>\n<blockquote>\n<p>爱国主义与爱社会主义的统一是中国历史发展的必然结果。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>当代中国，爱国主义的本质就是坚持爱国和爱党、爱社会主义高度统一。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-13",
@@ -17449,7 +17449,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国精神统合民族精神和时代精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 爱国主义是民族精神核心，不能代替中国精神整体。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>B：</strong> 民族精神是中国精神组成部分。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>C：</strong> 时代精神也是中国精神组成部分。</p>\n<p>教材参照：依据1（第70页）。</p>\n<p><strong>D：</strong> 中国精神整体对应兴国强国之魂。</p>\n<p>教材参照：依据1（第70页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>中国精神作为兴国强国之魂，是实现中华民族伟大复兴不可或缺的精神支撑。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-14",
@@ -17484,7 +17484,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>针对港澳台海外同胞，应强调爱国与拥护祖国统一相一致。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附教材未检得题干邓小平引语的完整同段文字，以下为祖国统一要求的间接参照。</p>\n<p><strong>A：</strong> 材料明确不要求所有同胞都拥护社会主义，不能选此项概括。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>B：</strong> 针对港澳台和海外同胞，材料强调爱国与维护祖国统一。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>C：</strong> 材料没有要求以拥护政党作为此处的统一标准。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>D：</strong> 材料没有以理论信仰作此处的统一标准。</p>\n<p>教材参照：依据1（第82页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>大力弘扬新时代爱国主义，必须坚持爱国爱党爱社会主义相统一、维护祖国统一和民族团结、尊重和传承中华民族历史文化、坚持立足中国又面向世界。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>维护祖国领土的完整和统一，是每个人的神圣使命和义不容辞的责任。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-15",
@@ -17519,7 +17519,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国应维护统一和团结，对中外文化均应科学取舍。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 拒绝一切外来事物违背面向世界的要求。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>B：</strong> 维护统一和民族团结是教材明确要求。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>C：</strong> 传统文化需要取其精华，不能全面接受一切内容。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>D：</strong> 不加辨别地全面接轨，不能体现立足中国的要求。</p>\n<p>教材参照：依据1（第82页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>大力弘扬新时代爱国主义，必须坚持爱国爱党爱社会主义相统一、维护祖国统一和民族团结、尊重和传承中华民族历史文化、坚持立足中国又面向世界。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-16",
@@ -17554,7 +17554,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>水土和国土的比喻突出祖国的大好河山。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 水土与国土直接指向祖国的大好河山。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 骨肉同胞侧重人民关系，未对应水土比喻。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 文化侧重精神传承，未对应土地载体。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 国家是总体概念，本题特指国土河山。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>祖国的大好河山，不只是自然风光，还是主权、财富、民族发展和进步的基本载体。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-17",
@@ -17589,7 +17589,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>总体国家安全观以政治安全为根本。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 人民安全是宗旨。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 政治安全是根本。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 经济安全是基础。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 军事安全属于保障方面，不能替代根本。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>当前，我国国家安全内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂，必须坚持总体国家安全观，坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-18",
@@ -17624,7 +17624,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>解决台湾问题的基本方针为和平统一、一国两制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 没有对应解决台湾问题的完整方针。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>B：</strong> 这是一般团结用语，不是基本方针名称。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>C：</strong> 不放弃使用武力不是题目所填的基本方针。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>D：</strong> 和平统一、一国两制直接对应教材表述。</p>\n<p>教材参照：依据1（第86页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第86页</strong></p>\n<blockquote>\n<p>“和平统一、一国两制”方针是实现两岸统一的最佳方式，对两岸同胞和中华民族最有利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-19",
@@ -17659,7 +17659,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>历史文化滋养民族生命和认同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> 依据1是教材小标题，原文没有句末标点，未擅加句号。依据2为完整正文句。</p>\n<p><strong>A：</strong> 人类文明范围宽于本题所指的民族历史文化。</p>\n<p>教材参照：依据1（第90页）。</p>\n<p><strong>B：</strong> 社会发展是过程，未对应文化滋养。</p>\n<p>教材参照：依据1（第90页）。</p>\n<p><strong>C：</strong> 历史文化直接对应教材第90页小标题。</p>\n<p>教材参照：依据1（第90页）、2（第79页）。</p>\n<p><strong>D：</strong> 政治进步不是本句强调的文化根基。</p>\n<p>教材参照：依据1（第90页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第90页</strong></p>\n<blockquote>\n<p>（一）历史文化是民族生生不息的丰厚滋养</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱祖国的灿烂文化，体现为对祖国优秀历史文化传统的认同和尊重、传承和发扬。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-20",
@@ -17694,7 +17694,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放是当代中国的显著特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 改革开放直接对应教材原句。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>B：</strong> 民族复兴是奋斗目标，未对应此处特色。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>C：</strong> 爱国主义是民族精神核心，未对应此处特色。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>D：</strong> 共产主义是远大理想，未对应此处特色。</p>\n<p>教材参照：依据1（第97页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>改革开放是当代中国最鲜明的特色。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-21",
@@ -17729,7 +17729,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时代精神以改革创新为核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 实事求是是重要思想方法，不是时代精神核心的名称。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>B：</strong> 与时俱进是重要品格，不是本处核心名称。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>C：</strong> 改革创新是时代精神核心。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>D：</strong> 艰苦奋斗是重要品质，未对应此处核心。</p>\n<p>教材参照：依据1（第80页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-22",
@@ -17764,7 +17764,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国精神由民族精神与时代精神共同构成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 爱国主义是民族精神核心，不能涵盖两种精神整体。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 民族精神与时代精神都是中国精神组成部分。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 民族素质不是二者统一的规范名称。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>D：</strong> 共同理想属于理想目标，与精神构成不同。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-23",
@@ -17799,7 +17799,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>创新能力决定国际竞争优势。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 民族复兴是目标，不是本句竞争优势的具体体现。</p>\n<p>教材参照：依据1（第99页）。</p>\n<p><strong>B：</strong> 创新能力直接对应教材原句。</p>\n<p>教材参照：依据1（第99页）。</p>\n<p><strong>C：</strong> 社会变革没有对应此处的能力概念。</p>\n<p>教材参照：依据1（第99页）。</p>\n<p><strong>D：</strong> 经济发展是综合结果，不是此处特指的优势体现。</p>\n<p>教材参照：依据1（第99页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第99页</strong></p>\n<blockquote>\n<p>创新能力是当今国际竞争新优势的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-24",
@@ -17834,7 +17834,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>总体国家安全观以经济安全为基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 政治安全是根本。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 国防安全不能替代原句的经济安全。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 经济安全是基础。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 科技安全属于保障方面，不能替代基础。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>当前，我国国家安全内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂，必须坚持总体国家安全观，坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-单选题-25",
@@ -17869,7 +17869,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自主创新能力是实施创新驱动发展战略的根本。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 激发科技潜能是相关任务，题目问最根本。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>B：</strong> 破除体制机制障碍对应最紧迫。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>C：</strong> 增强自主创新能力对应最根本。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>D：</strong> 打通转化通道是相关任务，未对应最根本。</p>\n<p>教材参照：依据1（第101页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第101页</strong></p>\n<blockquote>\n<p>实施创新驱动发展战略，必须把创新摆在国家发展全局的核心位置，最根本的是要增强自主创新能力，最紧迫的是要破除体制机制障碍，最大限度地解放和激发科技作为第一生产力所蕴含的巨大潜能，打通从科技强到产业强、经济强、国家强的通道，让改革释放创新活力，让一切创新源泉充分涌流。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-1",
@@ -17907,7 +17907,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成伟大建党精神的完整内涵。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 坚持真理、坚守理想是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>B：</strong> 践行初心、担当使命是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>C：</strong> 不怕牺牲、英勇斗争是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>D：</strong> 对党忠诚、不负人民是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第75页</strong></p>\n<blockquote>\n<p>在庆祝中国共产党成立100周年大会上，习近平精辟概括伟大建党精神的深刻内涵，指出：“一百年前，中国共产党的先驱们创建了中国共产党，形成了坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民的伟大建党精神，这是中国共产党的精神之源。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-2",
@@ -17945,7 +17945,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国主义包含国土、同胞、文化和国家四方面。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 对国土河山的热爱是基本内容。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 对骨肉同胞的热爱是基本内容。</p>\n<p>教材参照：依据2（第79页）。</p>\n<p><strong>C：</strong> 对灿烂文化的热爱是基本内容。</p>\n<p>教材参照：依据3（第79页）。</p>\n<p><strong>D：</strong> 这些方面都同国家相联系，爱自己的国家也是基本内容。</p>\n<p>教材参照：依据4（第79—80页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>祖国的大好河山，不只是自然风光，还是主权、财富、民族发展和进步的基本载体。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>二是爱自己的骨肉同胞。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>三是爱祖国的灿烂文化。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第79—80页</strong></p>\n<blockquote>\n<p>祖国的大好河山，自己的骨肉同胞，民族的灿烂文化，都是同我们的国家联系在一起的，我们每个人的发展也都时刻同国家的发展进步紧密关联。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-3",
@@ -17983,7 +17983,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四种伟大精神共同构成中国人民的精神特质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 创造精神是四种伟大精神之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>B：</strong> 奋斗精神是四种伟大精神之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>C：</strong> 团结精神是四种伟大精神之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>D：</strong> 梦想精神是四种伟大精神之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第72页</strong></p>\n<blockquote>\n<p>伟大创造精神、伟大奋斗精神、伟大团结精神、伟大梦想精神，传承中华民族的宝贵精神基因，汲取时代的丰厚精神滋养，是中国精神内涵的生动展现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-4",
@@ -18020,7 +18020,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规范表述为爱国和爱党、爱社会主义高度统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 爱国是原句内容。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>B：</strong> 爱人民是重要价值要求，但不替代此处固定表述中的爱党或爱社会主义。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>C：</strong> 爱党是原句内容。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>D：</strong> 爱社会主义是原句内容。</p>\n<p>教材参照：依据1（第82页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>当代中国，爱国主义的本质就是坚持爱国和爱党、爱社会主义高度统一。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-5",
@@ -18057,7 +18057,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A、C、D体现坚韧自强；B强调和睦友善。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 教材引文提供精神含义与分类参照，未检得对全部四个典故逐项归类的同段文字。</p>\n<p><strong>A：</strong> 不为富贵贫贱威武所动，体现坚毅自强。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>B：</strong> 亲仁善邻侧重和睦友善，不是本题所问自强不息。</p>\n<p>教材参照：依据3（第154页）。</p>\n<p><strong>C：</strong> 治水中克服困难、持续努力，体现奋斗自强。</p>\n<p>教材参照：依据2（第63页）。</p>\n<p><strong>D：</strong> 不畏艰险、持之以恒，体现奋斗自强。</p>\n<p>教材参照：依据2（第63页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>古人所说的“先天下之忧而忧，后天下之乐而乐”的政治抱负，“位卑未敢忘忧国”、“苟利国家生死以，岂因祸福避趋之”的才艮国情怀，“富贵不能淫，贫贱不能移，威武不能屈”的浩然正气，“人生自古谁无死，留取丹心照汗青”、“鞠躬尽瘁，死而后已”的献身精神等，都体现了中华民族的优秀传统文化和民族精神，我们都应该继承和发扬。</p>\n</blockquote>\n<p>转录说明：按所附pages.json逐字转录；其中可能含OCR错字、漏字或标点粘连，未依据书页图片校正。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第63页</strong></p>\n<blockquote>\n<p>我们的国家，我们的民族，从积贫积弱一步一步走到今天的发展繁荣，靠的就是一代又一代人的顽强拼搏，靠的就是中华民族自强不息的奋斗精神。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第154页</strong></p>\n<blockquote>\n<p>从仁爱精神出发，古人强调社会和谐，讲求和睦友善，倡导团结互助，追求和平共处。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-6",
@@ -18094,7 +18094,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材从精神纽带、精神动力、精神支柱三方面说明中国精神的意义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 创新创造需要精神动力，属于教材论述。</p>\n<p>教材参照：依据2（第78页）。</p>\n<p><strong>B：</strong> 凝聚力量需要精神纽带，属于教材论述。</p>\n<p>教材参照：依据1（第78页）。</p>\n<p><strong>C：</strong> 复兴伟业需要精神支柱，属于教材论述。</p>\n<p>教材参照：依据3（第78页）。</p>\n<p><strong>D：</strong> 政治文明建设不是本处列举的中国精神三方面作用。</p>\n<p>教材参照：依据1（第78页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第78页</strong></p>\n<blockquote>\n<p>凝聚中国力量的精神纽带。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第78页</strong></p>\n<blockquote>\n<p>激发创新创造的精神动力。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第78页</strong></p>\n<blockquote>\n<p>推进复兴伟业的精神支柱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-7",
@@ -18132,7 +18132,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>坚持一个中国原则、推进交流合作、促进同胞团结和反对台独均有利于统一，维持ABCD；资料漏选C。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 一个中国原则是维护统一的政治基础。</p>\n<p>教材参照：依据4（第84—85页）。</p>\n<p><strong>B：</strong> 交流合作有助于两岸关系和平发展。</p>\n<p>教材参照：依据2（第86页）。</p>\n<p><strong>C：</strong> 同胞团结奋斗有助于共同推进统一。</p>\n<p>教材参照：依据3（第86页）。</p>\n<p><strong>D：</strong> 反对分裂图谋是维护统一的直接要求。</p>\n<p>教材参照：依据4（第84—85页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第86页</strong></p>\n<blockquote>\n<p>“和平统一、一国两制”方针是实现两岸统一的最佳方式，对两岸同胞和中华民族最有利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第86页</strong></p>\n<blockquote>\n<p>其次，推进两岸交流合作。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第86页</strong></p>\n<blockquote>\n<p>最后，促进两岸同胞团结奋斗。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第84—85页</strong></p>\n<blockquote>\n<p>弘扬新时代爱国主义，要坚持以维护祖国统一和民族团结为着力点，维护全国各族人民大团结的政治局面，巩固和发展最广泛的爱国统一战线，不断增强对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的认同，坚决维护国家主权、安全、发展利益，旗帜鲜明反对分裂国家的图谋、破坏民族团结的言行，筑牢国家统一、民族团结、社会稳定的铜墙铁壁。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-8",
@@ -18170,7 +18170,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四种情感共同表达爱国主义的情感基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 归属感是原句列出的情感。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 认同感是原句列出的情感。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 尊严感是原句列出的情感。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 荣誉感是原句列出的情感。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-9",
@@ -18207,7 +18207,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时代精神是民族精神的时代性体现，C颠倒关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 二者都是民族生存发展的精神支撑。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 二者都是中国精神的组成部分。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 颠倒关系，应从时代精神体现新的时代条件来理解。</p>\n<p>教材参照：依据2（第80页）。</p>\n<p><strong>D：</strong> 教材明确说明二者紧密关联。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-10",
@@ -18245,7 +18245,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成民族精神定义的完整内容。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 价值取向在定义中直接列出。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 思维方式在定义中直接列出。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 道德规范在定义中直接列出。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 精神气质在定义中直接列出。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>民族精神是一个民族在长期共同生活和社会实践中形成的，为本民族大多数成员所认同的价值取向、思维方式、道德规范、精神气质的总和，是一个民族赖以生存和发展的精神支柱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-11",
@@ -18282,7 +18282,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>三不朽是立德、立功、立言。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 立德是三不朽之首。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>B：</strong> 立功是三不朽之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>C：</strong> 立言是三不朽之一。</p>\n<p>教材参照：依据1（第72页）。</p>\n<p><strong>D：</strong> 教材列举的是立言，不能用立书替换。</p>\n<p>教材参照：依据1（第72页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第72页</strong></p>\n<blockquote>\n<p>中国传统文化十分强调道德修养和道德教化，将“立德”置于“三不朽”（立德、立功、立言）之首。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-12",
@@ -18320,7 +18320,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项共同构成树立正确历史观的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 理解历史是原句要求。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>B：</strong> 把握历史是原句要求。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>C：</strong> 增强历史自觉是原句要求。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>D：</strong> 增强历史自信是原句要求。</p>\n<p>教材参照：依据1（第92页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第92页</strong></p>\n<blockquote>\n<p>新时代大学生要树立大历史观和正确党史观，准确把握党的历史发展的主题主线、主流本质，深刻领悟中国共产党为什么能、马克思主义为什么行、中国特色社会主义为什么好的历史逻辑、理论逻辑、实践逻辑，真正理解历史、把握历史，增强历史自觉和历史自信。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-13",
@@ -18357,7 +18357,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材列举基础、思维、实践三项能力要求；D侧重创新意识，按分项口径不选。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 夯实基础是能力本领的要求。</p>\n<p>教材参照：依据1（第103页）。</p>\n<p><strong>B：</strong> 培养创新思维是能力本领的要求。</p>\n<p>教材参照：依据2（第103页）、3（第104页）。</p>\n<p><strong>C：</strong> 投身实践能把知识能力用于创新。</p>\n<p>教材参照：依据4（第102页）。</p>\n<p><strong>D：</strong> 大胆想象侧重自觉意识，本题按教材分项不归入列出的三项能力要求。</p>\n<p>教材参照：依据3（第104页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>夯实创新基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>培养创新思维。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第104页</strong></p>\n<blockquote>\n<p>大学生在专业学习与社会实践中应自觉培养创新思维，勤于思考，善于发现，勇于创新。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>大学生要以时不我待、只争朝夕的紧迫感投身改革创新的实践，服务人民，奉献社会，实现人生价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-多选题-14",
@@ -18394,7 +18394,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>C颠倒关系，应为时代精神是民族精神的时代性体现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 二者都是精神支撑，判断正确。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 二者都是中国精神组成部分，判断正确。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 把时代性体现的关系倒置，应排除。</p>\n<p>教材参照：依据2（第80页）。</p>\n<p><strong>D：</strong> 二者紧密关联，判断正确。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-1",
@@ -18419,7 +18419,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国精神是实现民族复兴的重要精神支撑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>教材直接提出实现民族复兴必须弘扬中国精神，题干判断成立。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-2",
@@ -18444,7 +18444,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这段描述对应时代精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p><strong>依据说明：</strong> 未检得题干完整同句，所引为时代精神定义与形成过程的参照。</p>\n<p>题干描述新的时代潮流，应对应时代精神。用民族精神直接替换这一概念，按本题口径判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>时代精神是一个国家和民族在新的历史条件下形成和发展的，体现民族特质并顺应时代潮流的思想观念、价值取向、精神风貌和社会风尚的总和。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-3",
@@ -18469,7 +18469,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国应落实为自觉责任和行动。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>爱国关系个人与祖国之间的道德要求、政治原则和法律规范，应落实为自觉责任，题干判断成立。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>维护祖国领土的完整和统一，是每个人的神圣使命和义不容辞的责任。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-4",
@@ -18494,7 +18494,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>经济全球化不等于政治、文化一体化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>经济全球化不意味着政治一体化，不能把经济联系扩大推成政治文化完全相同，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第93页</strong></p>\n<blockquote>\n<p>经济全球化不等于政治全球化，更不意味着政治一体化，只要国家存在，爱国主义就有坚实的基础和丰富的意义。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-5",
@@ -18519,7 +18519,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时代精神的核心是改革创新，民族精神的核心是爱国主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>题干混淆两种核心。爱国主义是民族精神核心，改革创新是时代精神核心，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-6",
@@ -18544,7 +18544,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>尊重和传承历史文化是新时代爱国主义的重要要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>尊重和传承历史文化是新时代爱国主义的明确要求。题干予以否定，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>大力弘扬新时代爱国主义，必须坚持爱国爱党爱社会主义相统一、维护祖国统一和民族团结、尊重和传承中华民族历史文化、坚持立足中国又面向世界。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第90页</strong></p>\n<blockquote>\n<p>我们必须尊重和传承中华民族历史文化，以时代精神激活中华优秀传统文化的生命力，不断推进中华优秀传统文化创造性转化和创新性发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-7",
@@ -18569,7 +18569,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合二者关系及其在核心价值体系中的地位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p><strong>依据说明：</strong> 所附教材未检得题干关于核心价值体系的完整同句，不能把下列参照当作逐字引用。</p>\n<p>时代精神在继承民族精神基础上形成，二者共同构成中国精神。题干的关系方向符合本章论述，按题库判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值观是社会主义核心价值体系的精神内核，它体现了社会主义核心价值体系的根本性质和基本特征，反映了社会主义核心价值体系的丰富内涵和实践要求，是社会主义核心价值体系的高度凝练和集中表达。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-判断题-8",
@@ -18594,7 +18594,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国主义是民族精神的核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干与教材关于爱国主义的民族心、民族魂和精神财富的论述一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义是中华民族的民族心、民族魂，是中华民族最重要的精神财富，深深植根于中华民族心中，维系着中华大地上各个民族的团结统一，激励着一代又一代中华儿女为祖国发展繁荣而自强不息、不懈奋斗。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第三章-论述题-1",
@@ -18608,7 +18608,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第三章",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 4,
-    "explanation": "<div class=\"bank-markdown\"><h4>参考答案</h4>\n<p>树立改革创新的自觉意识，增强改革创新的能力本领：增强责任感、树立敢于突破陈规的意识和大胆探索未知的勇气；夯实创新基础，培养创新思维，投身改革创新实践。结合专业学习、科研训练、社会实践等具体经历说明。</p>\n<h4>解析</h4>\n<p>从意识与能力两方面展开，结合自身实际，避免只复述材料。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>参考作答</h4>\n<p>先说明改革创新既要有自觉意识，也要有实际能力。意识方面写责任感、突破陈规和探索未知的勇气，能力方面写知识基础、创新思维和实践训练。再结合自己的课程设计、实验、社会实践等真实经历，交代发现了什么问题、尝试了什么方法以及如何改进。不能把航天成就简单复述成自己的经历，参考作答仍需按个人实际展开。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>树立敢于突破陈规的意识。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>敢于大胆突破陈规甚至常规，敢于大胆探索尝试，善于观察发现、思考批判，不唯书、不唯上、只唯实，这是大学生在学习与实践中创新创造的重要前提。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>树立大胆探索未知领域的信心。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>夯实创新基础。</p>\n</blockquote>\n<p><strong>依据5 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>培养创新思维。</p>\n</blockquote>\n<p><strong>依据6 · 思想道德与法治（2023年版）第104页</strong></p>\n<blockquote>\n<p>大学生在专业学习与社会实践中应自觉培养创新思维，勤于思考，善于发现，勇于创新。</p>\n</blockquote>\n<p><strong>依据7 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>大学生要以时不我待、只争朝夕的紧迫感投身改革创新的实践，服务人民，奉献社会，实现人生价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-1",
@@ -18643,7 +18643,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>这段定义针对核心价值观这一一般概念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 社会主义核心价值观是具体形态，本句定义的是一般的核心价值观。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>B：</strong> 本项直接对应定义的主语。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>C：</strong> 荣辱观着重荣辱评价，不能替代一般核心价值观。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>D：</strong> 中国梦是奋斗目标，未对应本句定义。</p>\n<p>教材参照：依据1（第107页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第107页</strong></p>\n<blockquote>\n<p>核心价值观，承载着一个民族、一个国家的精神追求，体现着一个社会评判是非曲直的价值标准。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-2",
@@ -18678,7 +18678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>2018年宪法修正案由十三届全国人大一次会议通过。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 党内全会不直接行使全国人大修改宪法的职权。</p>\n<p>教材参照：依据1（第220页）。</p>\n<p><strong>B：</strong> 党内全会与全国人大会议不能混同。</p>\n<p>教材参照：依据1（第220页）。</p>\n<p><strong>C：</strong> 2018年宪法修正案由十三届全国人大一次会议通过。</p>\n<p>教材参照：依据1（第220页）。</p>\n<p><strong>D：</strong> 二次会议与该次修宪时间不符。</p>\n<p>教材参照：依据1（第220页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第220页</strong></p>\n<blockquote>\n<p>2018年，十三届全国人大一次会议通过宪法修正案，反映了党的十九大确定的重大理论观点和重大方针政策，以及党和国家事业发展的新成就新经验新要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-3",
@@ -18713,7 +18713,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中华优秀传统文化是重要历史文化滋养。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 中华优秀传统文化直接对应汲取营养的来源。</p>\n<p>教材参照：依据1（第125页）。</p>\n<p><strong>B：</strong> 马克思主义是指导思想，不是本句所填的文化源泉。</p>\n<p>教材参照：依据1（第125页）。</p>\n<p><strong>C：</strong> 传统美德是优秀传统文化的一部分，不能替代此处整体概念。</p>\n<p>教材参照：依据1（第125页）。</p>\n<p><strong>D：</strong> 理想信念不是本句所填的历史文化来源。</p>\n<p>教材参照：依据1（第125页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第125页</strong></p>\n<blockquote>\n<p>培育和弘扬社会主义核心价值观，必须从中华优秀传统文化中汲取丰富营养，深入中华民族历久弥新的精神世界，把长期以来我们民族形成的积极向上向善的思想文化充分继承和弘扬起来，推动中华优秀传统文化创造性转化和创新性发展，激活其生命力，增强其影响力和感召力，把跨越时空、超越国度、富有永恒魅力、具有当代价值的文化精神弘扬起来，把继承优秀传统文化又弘扬时代精神、立足本国又面向世界的当代中国文化创新成果传播出去。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-4",
@@ -18748,7 +18748,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心价值观根植于中华优秀传统文化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 本项直接对应教材“重要源泉”的表述。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>B：</strong> 理论指导与历史文化源泉是不同角度。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>C：</strong> 传统美德范围较窄，未对应本句完整概念。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>D：</strong> 理想信念未对应本句的涵养源泉。</p>\n<p>教材参照：依据1（第124页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>中华优秀传统文化是涵养社会主义核心价值观的重要源泉。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-5",
@@ -18783,7 +18783,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>敬业体现对劳动和职业的价值态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 爱国侧重对祖国的责任，不是劳动价值态度的特指概念。</p>\n<p>教材参照：依据1（第116页）。</p>\n<p><strong>B：</strong> 诚信侧重诚实守信，不是本句概念。</p>\n<p>教材参照：依据1（第116页）。</p>\n<p><strong>C：</strong> 敬业直接对应对生产劳动和人类生存的价值态度。</p>\n<p>教材参照：依据1（第116页）。</p>\n<p><strong>D：</strong> 友善侧重人际关系，不是本句概念。</p>\n<p>教材参照：依据1（第116页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第116页</strong></p>\n<blockquote>\n<p>敬业是对待生产劳动和人类生存的一种根本价值态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-6",
@@ -18818,7 +18818,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人民性体现人民至上的根本价值立场。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 先进性是显著特征之一，题目问根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>B：</strong> 人民性直接对应根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>C：</strong> 真实性是显著特征之一，未对应根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>D：</strong> 实践性不能替代本句明确的人民性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第126页</strong></p>\n<blockquote>\n<p>人民性是社会主义核心价值观的根本特性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-7",
@@ -18853,7 +18853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自由、平等、公正、法治是社会层面的价值要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 本组对应国家层面。</p>\n<p>教材参照：依据2（第110页）。</p>\n<p><strong>B：</strong> 本组对应公民层面。</p>\n<p>教材参照：依据2（第110页）。</p>\n<p><strong>C：</strong> 并非核心价值观社会层面的四项规范表述。</p>\n<p>教材参照：依据2（第110页）。</p>\n<p><strong>D：</strong> 自由、平等、公正、法治直接对应美好社会的价值要求。</p>\n<p>教材参照：依据1（第113页）、2（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第113页</strong></p>\n<blockquote>\n<p>自由、平等、公正、法治，反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>富强、民主、文明、和谐，自由、平等、公正、法治，爱国、敬业、诚信、友善，是社会主义核心价值观的基本内容。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-8",
@@ -18888,7 +18888,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>其现实基础是中国特色社会主义建设的整体实践。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 经济建设只是整体实践的一部分。</p>\n<p>教材参照：依据1（第123页）。</p>\n<p><strong>B：</strong> 政治建设只是整体实践的一部分。</p>\n<p>教材参照：依据1（第123页）。</p>\n<p><strong>C：</strong> 中国特色社会主义建设包含各方面实践，范围完整。</p>\n<p>教材参照：依据1（第123页）。</p>\n<p><strong>D：</strong> 文化建设只是整体实践的一部分。</p>\n<p>教材参照：依据1（第123页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第123页</strong></p>\n<blockquote>\n<p>社会主义核心价值观生成于中国特色社会主义建设实践，同当今中国最鲜明的时代主题相适应，是中国特色社会主义本质规定的价值表达。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-9",
@@ -18923,7 +18923,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>历史底蕴体现为根植中华优秀传统文化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 社会主义先进文化不是本句所指的历史底蕴来源。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>B：</strong> 大众文化未对应本句所指的优秀文化积淀。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>C：</strong> 中华优秀传统文化直接对应历史底蕴。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>D：</strong> 中国特色社会主义文化范围更广，未对应本句的历史根基。</p>\n<p>教材参照：依据1（第124页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>源远流长的中华优秀传统文化，是中华民族发展壮大的独特优势，也是社会主义核心价值观历史底蕴的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-10",
@@ -18958,7 +18958,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>建设实践证明核心价值观的现实生命力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 只列经济建设，缩小了整体建设实践。</p>\n<p>教材参照：依据2（第123页）。</p>\n<p><strong>B：</strong> 只列政治建设，缩小了整体建设实践。</p>\n<p>教材参照：依据2（第123页）。</p>\n<p><strong>C：</strong> 中国特色社会主义建设的成功验证核心价值观的现实生命力。</p>\n<p>教材参照：依据2（第123页）。</p>\n<p><strong>D：</strong> 只列文化建设，缩小了整体建设实践。</p>\n<p>教材参照：依据2（第123页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第129页</strong></p>\n<blockquote>\n<p>中国特色社会主义的成功也验证了社会主义核心价值观的正确性、可信性，使得社会主义核心价值观可以而且能够成为真切、具体、广泛的现实。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第123页</strong></p>\n<blockquote>\n<p>社会主义核心价值观生成于中国特色社会主义建设实践，同当今中国最鲜明的时代主题相适应，是中国特色社会主义本质规定的价值表达。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-11",
@@ -18993,7 +18993,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心价值观是文化软实力的灵魂。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 核心价值观直接对应文化软实力的灵魂和重点。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>B：</strong> 民族精神是重要内容，不能替代本句主语。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>C：</strong> 文化承载力不是教材此处术语。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>D：</strong> 优秀传统文化是重要资源，不能替代本句主语。</p>\n<p>教材参照：依据1（第120页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第120页</strong></p>\n<blockquote>\n<p>“核心价值观是文化软实力的灵魂、文化软实力建设的重点。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-12",
@@ -19028,7 +19028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>引文突出德的基础地位，对应崇德修身。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 教材直接把崇德修身列为做人做事第一位。</p>\n<p>教材参照：依据1（第143页）。</p>\n<p><strong>B：</strong> 志存高远强调目标，未抓住德的基础性。</p>\n<p>教材参照：依据1（第143页）。</p>\n<p><strong>C：</strong> 明辨是非是修养要求，未对应本句的完整概念。</p>\n<p>教材参照：依据1（第143页）。</p>\n<p><strong>D：</strong> 自强自立强调能力与意志，未对应德的基础性。</p>\n<p>教材参照：依据1（第143页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>道德之于个人、之于社会，都具有基础性意义，做人做事第一位的是崇德修身。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-13",
@@ -19063,7 +19063,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人民是党执政的根基。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 发展不是本句所指的主体。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>B：</strong> 制度是重要保障，不是本句所填主体。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>C：</strong> 人民直接对应执政基础和底气。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>D：</strong> 共同富裕是目标，不是本句所填主体。</p>\n<p>教材参照：依据1（第126页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第126页</strong></p>\n<blockquote>\n<p>人民是中国共产党执政的最深厚基础和最大底气，人民至上是社会主义核心价值观鲜明的价值立场。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-14",
@@ -19098,7 +19098,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>公正体现社会进步与制度本质要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 公正直接对应社会进步标尺与制度本质要求。</p>\n<p>教材参照：依据1（第115页）。</p>\n<p><strong>B：</strong> 友善侧重人际相处，不是本句概念。</p>\n<p>教材参照：依据1（第115页）。</p>\n<p><strong>C：</strong> 爱国侧重个人与祖国关系，不是本句概念。</p>\n<p>教材参照：依据1（第115页）。</p>\n<p><strong>D：</strong> 敬业侧重劳动价值态度，不是本句概念。</p>\n<p>教材参照：依据1（第115页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第115页</strong></p>\n<blockquote>\n<p>公正是人类社会进步的标尺，是社会主义制度的本质要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-单选题-15",
@@ -19133,7 +19133,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调实践下功夫，对应笃实。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 肯下功夫、落实行动，体现笃实。</p>\n<p>教材参照：依据2（第135页）。</p>\n<p><strong>B：</strong> 修德侧重品德修养，题目重心是实践用功。</p>\n<p>教材参照：依据1（第135页）。</p>\n<p><strong>C：</strong> 诚信侧重诚实守信，未对应引文重点。</p>\n<p>教材参照：依据1（第135页）。</p>\n<p><strong>D：</strong> 爱国侧重祖国情感与责任，未对应引文重点。</p>\n<p>教材参照：依据1（第135页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第135页</strong></p>\n<blockquote>\n<p>有人说：“圣人是肯做工夫的庸人，庸人是不肯做工夫的圣人。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第135页</strong></p>\n<blockquote>\n<p>于实处用力，做到知行合一，核心价值观才能内化为人们的精神追求，外化为人们的自觉行动。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-1",
@@ -19171,7 +19171,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项说明其取向、要求、贯穿领域和精神地位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 核心价值观表达社会主义的价值方向。</p>\n<p>教材参照：依据2（第110页）。</p>\n<p><strong>B：</strong> 核心价值观体现制度本质要求。</p>\n<p>教材参照：依据1（第123页）。</p>\n<p><strong>C：</strong> 原句明确说渗透于各方面建设。</p>\n<p>教材参照：依据1（第123页）。</p>\n<p><strong>D：</strong> 原句明确称其为制度的内在精神之魂。</p>\n<p>教材参照：依据1（第123页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第123页</strong></p>\n<blockquote>\n<p>社会主义核心价值观清晰地展现了社会主义的基本特征和根本追求，渗透于经济、政治、文化、社会、生态文明建设的各个方面，是我国社会主义制度的内在精神之魂。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>同时，社会主义核心价值观与社会主义核心价值体系具有内在一致性，都体现了社会主义意识形态的本质要求，体现了社会主义制度在思想和精神层面的质的规定性，是全面建成社会主义现代化强国、实现第二个百年奋斗目标的价值引领。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-2",
@@ -19208,7 +19208,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二者紧密联系、互为依存、相辅相成，并非简单的新旧替代。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 二者有内在一致性，不能相互割裂。</p>\n<p>教材参照：依据2（第110页）。</p>\n<p><strong>B：</strong> 不能只解释为旧概念被新概念取代的继承关系。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>C：</strong> 核心价值观是价值体系的精神内核，二者紧密联系。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>D：</strong> 价值观的凝练表达与价值体系的丰富内涵相互支撑。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值观是社会主义核心价值体系的精神内核，它体现了社会主义核心价值体系的根本性质和基本特征，反映了社会主义核心价值体系的丰富内涵和实践要求，是社会主义核心价值体系的高度凝练和集中表达。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>同时，社会主义核心价值观与社会主义核心价值体系具有内在一致性，都体现了社会主义意识形态的本质要求，体现了社会主义制度在思想和精神层面的质的规定性，是全面建成社会主义现代化强国、实现第二个百年奋斗目标的价值引领。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-3",
@@ -19245,7 +19245,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材列举生命力、凝聚力、感召力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 生命力是原句列出的方面。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>B：</strong> 凝聚力是原句列出的方面。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>C：</strong> 向心力意思相关，但不是本句列举的三项。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>D：</strong> 感召力是原句列出的方面。</p>\n<p>教材参照：依据1（第120页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第120页</strong></p>\n<blockquote>\n<p>①一个国家的文化软实力，从根本上说，取决于其核心价值观的生命力、凝聚力、感召力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-4",
@@ -19281,7 +19281,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>初心使命为人民谋幸福、为民族谋复兴。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、D。</p>\n<p><strong>A：</strong> 为人民谋幸福对应初心使命。</p>\n<p>教材参照：依据1（第127页）。</p>\n<p><strong>B：</strong> 谋和谐没有对应此处固定表述。</p>\n<p>教材参照：依据1（第127页）。</p>\n<p><strong>C：</strong> 谋团结没有对应此处固定表述。</p>\n<p>教材参照：依据1（第127页）。</p>\n<p><strong>D：</strong> 为中华民族谋复兴对应初心使命。</p>\n<p>教材参照：依据1（第127页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第127页</strong></p>\n<blockquote>\n<p>为中国人民谋幸福、为中华民族谋复兴，是中国共产党人的初心和使命，也是党领导现代化建设的出发点和落脚点。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-5",
@@ -19318,7 +19318,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对应国家、社会、公民三个层面。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 社会层面回答建设什么样的社会。</p>\n<p>教材参照：依据1（第110—111页）。</p>\n<p><strong>B：</strong> 国家层面回答建设什么样的国家。</p>\n<p>教材参照：依据1（第110—111页）。</p>\n<p><strong>C：</strong> 公民层面回答培育什么样的公民。</p>\n<p>教材参照：依据1（第110—111页）。</p>\n<p><strong>D：</strong> 政府不是此处三个层面的分类项。</p>\n<p>教材参照：依据1（第110—111页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110—111页</strong></p>\n<blockquote>\n<p>它把涉及国家、社会、公民的价值要求融为一体，体现了社会主义本质要求，继承了中华优秀传统文化，吸收了世界文明有益成果，体现了时代精神，是对我们要建设什么样的国家、建设什么样的社会、培育什么样的公民等重大问题的深刻解答。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-6",
@@ -19355,7 +19355,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国梦的基本内涵是国家富强、民族振兴、人民幸福。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 社会进步是相关追求，但不在中国梦这组三项基本内涵中。</p>\n<p>教材参照：依据1（第133页）。</p>\n<p><strong>B：</strong> 国家富强是原句列出的目标。</p>\n<p>教材参照：依据1（第133页）。</p>\n<p><strong>C：</strong> 民族振兴是原句列出的目标。</p>\n<p>教材参照：依据1（第133页）。</p>\n<p><strong>D：</strong> 人民幸福是原句列出的目标。</p>\n<p>教材参照：依据1（第133页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第133页</strong></p>\n<blockquote>\n<p>大学生要坚持由易到难、由近及远，从现在做起，从自己做起，努力把核心价值观的要求变成日常的行为准则，形成自觉奉行的信念理念，并身体力行大力将其推广到全社会去，为实现国家富强、民族振兴、人民幸福的中国梦凝聚强大的青春能量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-7",
@@ -19393,7 +19393,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心价值观自信为四个自信提供价值支撑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 未检得“价值内核”完整同句，所引为弘扬核心价值观与坚定四个自信关系的参照。</p>\n<p><strong>A：</strong> 道路自信需要明确的价值方向。</p>\n<p>教材参照：依据1（第119—120页）。</p>\n<p><strong>B：</strong> 理论自信与核心价值观立场相联系。</p>\n<p>教材参照：依据1（第119—120页）。</p>\n<p><strong>C：</strong> 制度自信与核心价值观立场相联系。</p>\n<p>教材参照：依据1（第119—120页）。</p>\n<p><strong>D：</strong> 文化自信与核心价值观立场相联系。</p>\n<p>教材参照：依据1（第119—120页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第119—120页</strong></p>\n<blockquote>\n<p>在全社会大力弘扬社会主义核心价值观，明确中国特色社会主义事业到底追求什么、反对什么，要朝着什么方向走、不能朝什么方向走，坚守我们的价值观立场，坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信，为社会的有序运行、良性发展提供明确价值准则，保证中国特色社会主义事业始终沿着正确方向前进，是中国特色社会主义的铸魂工程。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-8",
@@ -19429,7 +19429,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据所附教材引文，本题答案为A. 最先进；B. 最广泛。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>A：</strong> 最先进是原句使用的评价。</p>\n<p>教材参照：依据1（第119页）。</p>\n<p><strong>B：</strong> 最广泛是原句使用的评价。</p>\n<p>教材参照：依据1（第119页）。</p>\n<p><strong>C：</strong> 最真实不是本句列出的词。</p>\n<p>教材参照：依据1（第119页）。</p>\n<p><strong>D：</strong> 最突出不是本句列出的词。</p>\n<p>教材参照：依据1（第119页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第119页</strong></p>\n<blockquote>\n<p>马克思主义提出在生产力高度发展和生产资料公有制的基础上，建立真正实现人人平等的公平正义的社会，是迄今为止人类最先进、最广泛的价值追求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-9",
@@ -19467,7 +19467,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>指导思想、共同理想、中国精神、荣辱观构成核心价值体系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 民族精神是核心价值体系的重要内容。</p>\n<p>教材参照：依据1（第110页）、2（第70页）。</p>\n<p><strong>B：</strong> 时代精神与民族精神共同构成相关精神内容。</p>\n<p>教材参照：依据1（第110页）、2（第70页）。</p>\n<p><strong>C：</strong> 社会主义荣辱观在本处列举中。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>D：</strong> 中国特色社会主义共同理想在本处列举中。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-多选题-10",
@@ -19503,7 +19503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据所附教材引文，本题答案为A. 基本特征；C. 根本性质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 基本特征直接对应“体现”的内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>B：</strong> 本质属性不是此处与根本性质并列的原词。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>C：</strong> 根本性质直接对应“体现”的内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>D：</strong> 原句后面写“反映丰富内涵和实践要求”，不能以基本要求替代此处答案。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值观是社会主义核心价值体系的精神内核，它体现了社会主义核心价值体系的根本性质和基本特征，反映了社会主义核心价值体系的丰富内涵和实践要求，是社会主义核心价值体系的高度凝练和集中表达。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-判断题-1",
@@ -19528,7 +19528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合社会主义核心价值观的性质和地位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材关于社会主义核心价值观根本价值导向的论述，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第119页</strong></p>\n<blockquote>\n<p>社会主义核心价值观，集中体现了马克思主义所倡导的价值理念，是中国特色社会主义的根本价值导向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-判断题-2",
@@ -19553,7 +19553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>正确。这里的“进步性”对应教材所说的先进性，体现社会主义核心价值观代表社会前进方向的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> 此题沿用语义判断口径，与其他术语替换题的判分尺度并不完全一致，解析明确提示而不擅改答案。</p>\n<p>题库将进步性作为先进性的近义表达判对。教材在此的准确术语是先进性，复习时应记住原词。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第122页</strong></p>\n<blockquote>\n<p>社会主义核心价值观的先进性，集中体现在它是社会主义所坚持和追求的价值理念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-判断题-3",
@@ -19578,7 +19578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>吸收借鉴人类文明有益成果。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>吸收世界文明有益成果符合教材要求。“借鉴”需要选择精华，不能理解为全盘照搬，应按此含义判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第125页</strong></p>\n<blockquote>\n<p>社会主义核心价值观吸纳了世界文明的有益成果。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第125页</strong></p>\n<blockquote>\n<p>博采众长、兼容并蓄是中华文明的气质，社会主义核心价值观以海纳百川的气度广泛吸收借鉴了包括资本主义文明成果在内的人类一切文明成果，萃取精华、融会贯通，形成了具有世界视野、中国气派的价值观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第四章-判断题-4",
@@ -19603,7 +19603,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第四章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现传统文化滋养与当代发展要求相结合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干体现优秀传统文化滋养与当代发展要求相联系，按题库判对。列举词语并非全部与所附教材逐字一致，不应当作同一句原文背诵。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>中华优秀传统文化源远流长、博大精深，是中华文明的智慧结晶，其中蕴含的天下为公、民为邦本、为政以德、革故鼎新、任人唯贤、天人合一、自强不息、厚德载物、讲信修睦、亲仁善邻等，是中国人民在长期生产生活中积累的宇宙观、天下观、社会观、道德观的重要体现，同科学社会主义价值观主张具有高度契合性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>中华优秀传统文化是涵养社会主义核心价值观的重要源泉。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-1",
@@ -19638,7 +19638,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从社会生产方式和实践说明道德起源。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 把道德归于神启，不能说明社会实践中的起源。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>B：</strong> 把道德视为先天赋予，没有从历史社会条件解释。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 仅从情感欲望出发，忽略生产和社会关系。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 从物质生产方式和劳动实践说明道德起源，符合马克思主义道德观。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>马克思主义道德观认为，人类社会的实际情况是，“物质生活的生产方式制约着整个社会生活、政治生活和精神生活的过程”①。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>劳动是道德起源的首要前提。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-2",
@@ -19673,7 +19673,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>劳动是道德产生的首要前提。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 实践范围较宽，此处教材特指劳动。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 自我意识是主观条件，不是首要前提。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>C：</strong> 社会关系是客观条件，不是本题所问前提名称。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>D：</strong> 劳动直接对应道德起源的首要前提。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>劳动是道德起源的首要前提。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-3",
@@ -19708,7 +19708,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会关系是道德产生的客观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 社会关系直接对应道德产生的客观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 自我意识是主观条件。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>C：</strong> 生产方式制约精神生活，但不是本句所填的客观条件概念。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 生产力不能替代本句明确的社会关系。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>社会关系是道德赖以产生的客观条件。</p>\n</blockquote>\n<p>转录说明：所附文字将前一句末尾标点识别错误并粘连；此处摘取后面的完整判断句，未改原字。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-4",
@@ -19743,7 +19743,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我意识形成是道德产生的主观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 人的自我意识直接对应主观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 语言与意识形成有关，但不是此处概念。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 思维能力是相关能力，未对应此处准确术语。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 判断能力也不是教材在此使用的术语。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-5",
@@ -19778,7 +19778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德本质上是社会利益关系的特殊调节方式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 经济关系对应道德反映的内容，本题问特殊调节方式所针对的关系。</p>\n<p>教材参照：依据2（第141页）。</p>\n<p><strong>B：</strong> 社会利益关系直接对应原句。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>C：</strong> 政治形态不是此处调节的关系对象。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>D：</strong> 意识形态描述道德的性质，不是此处调节对象。</p>\n<p>教材参照：依据2（第141页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>道德是社会利益关系的特殊调节方式。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>道德是反映社会经济关系的特殊意识形态。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-6",
@@ -19813,7 +19813,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德反映社会经济关系并由经济基础决定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 政治关系没有对应本句所强调的经济基础。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>B：</strong> 社会经济关系直接对应教材原句。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>C：</strong> 文化关系未对应本句的基础关系。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>D：</strong> 舆论是道德发挥作用的方式之一，不是其反映的根本关系。</p>\n<p>教材参照：依据1（第141页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>道德是反映社会经济关系的特殊意识形态。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-7",
@@ -19848,7 +19848,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德以指导并落实到行为为目的，要求知行合一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 道德以指导行为为目的，要求认识与行动统一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>B：</strong> 主客观一致没有准确对应本句特指的知行关系。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>C：</strong> 不是教材此处的规范表述。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>D：</strong> 不是教材此处的规范表述。</p>\n<p>教材参照：依据1（第142页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第142页</strong></p>\n<blockquote>\n<p>具体来说，道德是一种以指导人的行为为目的、以形成人的正确行为方式为内容的精神，在本质上是知行合一的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-8",
@@ -19883,7 +19883,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>公私之辨是传统道德诸多论辩的核心和本质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 义利之辨是相关论辩，但其核心本质指向公私。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>B：</strong> 理欲之辨也是相关论辩，不是此处核心答案。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>C：</strong> 公私之辨直接对应原句。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>D：</strong> 生死之辨没有对应本句的核心论辩。</p>\n<p>教材参照：依据1（第153页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>传统道德中的义利之辨、理欲之辨，其核心和本质是公私之辨。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-9",
@@ -19918,7 +19918,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应批判继承、创新发展，反对全盘否定或复古。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 应立足当代社会主义道德建设，不能简单复古。</p>\n<p>教材参照：依据1（第158页）。</p>\n<p><strong>B：</strong> 全盘否定忽视优秀传统道德的现实价值。</p>\n<p>教材参照：依据2（第157页）。</p>\n<p><strong>C：</strong> 整体否定与批判继承的要求不符。</p>\n<p>教材参照：依据1（第158页）。</p>\n<p><strong>D：</strong> 文化自觉自信与继承创新相结合，符合教材要求。</p>\n<p>教材参照：依据1（第158页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第158页</strong></p>\n<blockquote>\n<p>我们要树立高度的文化自觉和文化自信，深入挖掘中华优秀传统文化蕴含的思想观念、人文精神、道德规范，结合时代要求继承创新，让中华文化展现出永久魅力和时代风采。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第157页</strong></p>\n<blockquote>\n<p>在对待传统道德的问题上，要反对两种错误思潮。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-10",
@@ -19953,7 +19953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>萌芽于五四运动前后，形成发展于革命实践。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 土地革命战争是后续发展阶段。</p>\n<p>教材参照：依据1（第158页）。</p>\n<p><strong>B：</strong> 党成立以后是发端阶段，题目问萌芽。</p>\n<p>教材参照：依据1（第158页）。</p>\n<p><strong>C：</strong> 五四运动前后直接对应萌芽时间。</p>\n<p>教材参照：依据1（第158页）。</p>\n<p><strong>D：</strong> 抗日战争是后续发展阶段。</p>\n<p>教材参照：依据1（第158页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第158页</strong></p>\n<blockquote>\n<p>中国革命道德萌芽于五四运动前后，发端于中国共产党成立以后蓬勃发展的伟大工人运动和农民运动，经过土地革命战争、抗日战争、解放战争和社会主义革命、建设、改革的长期发展，逐渐形成并不断发扬光大。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-11",
@@ -19988,7 +19988,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心是为人民服务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 只为政党服务缩小了服务对象。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>B：</strong> 为人民服务是社会主义道德的核心。</p>\n<p>教材参照：依据2（第148页）。</p>\n<p><strong>C：</strong> 只为军队服务缩小了服务对象。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>D：</strong> 为群众服务意思相关，但此处规范名称是为人民服务。</p>\n<p>教材参照：依据2（第148页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>为什么人服务是道德的核心问题，决定并体现着道德建设的根本性质和发展方向，规定并制约着道德领域中的所有道德现象。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第148页</strong></p>\n<blockquote>\n<p>为人民服务作为社会主义道德的核心，是社会主义道德区别和优越于其他社会形态道德的显著标志。</p>\n</blockquote>\n<p>转录说明：所附文字将上方图片说明与正文粘连；此处从正文判断句起引，未改原字。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-12",
@@ -20023,7 +20023,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会主义道德以集体主义为原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 集体主义直接对应社会主义道德原则。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>B：</strong> 个人主义与集体主义的价值取向不同。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>C：</strong> 整体主义不能替代本处规范术语。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>D：</strong> 国家主义不能替代本处规范术语。</p>\n<p>教材参照：依据1（第149页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第149页</strong></p>\n<blockquote>\n<p>社会主义道德的原则是集体主义。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-13",
@@ -20058,7 +20058,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调三者辩证统一；B未限定“正当利益”，表述不严。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 三种利益的辩证统一是教材直接表述。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>B：</strong> 教材保护的是正当个人利益，缺少限定会扩大到不正当利益。</p>\n<p>教材参照：依据2（第149页）。</p>\n<p><strong>C：</strong> 集体利益高于个人利益，不能说始终同等重要。</p>\n<p>教材参照：依据2（第149页）。</p>\n<p><strong>D：</strong> 本位主义维护局部私利，不能与集体主义等同。</p>\n<p>教材参照：依据2（第149页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第149页</strong></p>\n<blockquote>\n<p>集体主义强调国家利益、社会整体利益和个人利益的辩证统一。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第149页</strong></p>\n<blockquote>\n<p>集体主义强调国家利益、社会整体利益高于个人利益。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-14",
@@ -20093,7 +20093,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最基本层次面向所有公民，区别于较高和最高层次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 无私奉献、一心为公是最高层次。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>B：</strong> 先公后私、先人后己是较高层次。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>C：</strong> 本项直接对应全体公民最基本的要求。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>D：</strong> 所列是不同生活领域的规范，未对应本题层次划分。</p>\n<p>教材参照：依据1（第151页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>三是顾全大局、遵纪守法、热爱祖国、诚实劳动，以正当合法的手段保障个人利益。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>这是对公民最基本的道德要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-15",
@@ -20128,7 +20128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材以开放性和透明性区别私人生活。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 封闭性和隐秘性是私人生活的相对特点。</p>\n<p>教材参照：依据2（第166页）。</p>\n<p><strong>B：</strong> 开放性和透明性直接对应公共生活特点。</p>\n<p>教材参照：依据1（第166页）。</p>\n<p><strong>C：</strong> 虽与公共生活有关，但未对应本句准确表述。</p>\n<p>教材参照：依据1（第166页）。</p>\n<p><strong>D：</strong> 群体性丰富性没有对应此处原句。</p>\n<p>教材参照：依据2（第166页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第166页</strong></p>\n<blockquote>\n<p>在公共生活中，一个人的行为必定与他人发生直接或间接的联系，具有鲜明的开放性和透明性，对社会的影响更为直接和广泛。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第166页</strong></p>\n<blockquote>\n<p>私人生活以家庭内部活动和个人活动为主要领域，私人空间里人们的行为是相对独立的，因而具有一定的封闭性和隐秘性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-16",
@@ -20163,7 +20163,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>职业既是谋生手段，也是实现人生价值和服务社会的途径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 否认职业活动的价值与奉献意义，是本题的错误项。</p>\n<p>教材参照：依据1（第174页）。</p>\n<p><strong>B：</strong> 兼顾个人意愿与社会需要，方向正确。</p>\n<p>教材参照：依据1（第174页）。</p>\n<p><strong>C：</strong> 创业勇气和能力是成长所需，方向正确。</p>\n<p>教材参照：依据1（第174页）。</p>\n<p><strong>D：</strong> 本题用来肯定各职业劳动的价值，应结合职业实践理解，不把成功理解为脱离条件的保证。</p>\n<p>教材参照：依据1（第174页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第174页</strong></p>\n<blockquote>\n<p>职业活动不仅是人们谋生的手段，也是人们奉献社会、完善自身的必要条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-17",
@@ -20198,7 +20198,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>家庭教育最重要的是品德教育。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 心理健康很重要，但未对应本句“最重要”的内容。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>B：</strong> 品德教育直接对应教材原句。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>C：</strong> 智力开发不能替代如何做人的教育。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>D：</strong> 情商培育不是本句首要内容。</p>\n<p>教材参照：依据1（第176页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第176页</strong></p>\n<blockquote>\n<p>家庭教育涉及很多方面，但最重要的是品德教育，是如何做人的教育，也就是古人说的“爱子，教之以义方”“爱之不以道，适所以害之也”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-18",
@@ -20233,7 +20233,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人格平等、责任和文明相爱是基本规范，财务是否完全独立不是统一道德要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 尊重人格平等是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>B：</strong> 自觉承担责任是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>C：</strong> 财务安排需要双方协商，不能把点滴独立设为统一道德要求。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>D：</strong> 文明相亲相爱是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第177页</strong></p>\n<blockquote>\n<p>恋爱中的道德规范主要有尊重人格平等、自觉承担责任和文明相亲相爱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-19",
@@ -20268,7 +20268,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人品德具有稳定性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 一般的没有说明品德的稳定特点。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>B：</strong> 一定的不能准确概括稳定性。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>C：</strong> 特殊的不是此处定义用词。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>D：</strong> 稳定的直接对应教材定义。</p>\n<p>教材参照：依据1（第181页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第181页</strong></p>\n<blockquote>\n<p>个人品德是通过社会道德教育和个人自觉的道德修养所形成的稳定的心理状态和行为习惯。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-单选题-20",
@@ -20303,7 +20303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>无人监督时仍能自觉守德，体现慎独自律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 隐微处仍自觉守德，体现慎独自律。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>B：</strong> 省察克治强调反省并克服不良倾向。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>C：</strong> 学思并重强调学习与思考。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>D：</strong> 积善成德强调持续积累善行。</p>\n<p>教材参照：依据1（第183页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第183页</strong></p>\n<blockquote>\n<p>学思并重，即通过虚心学习，积极思索，辨别善恶，学善戒恶，以涵养良好的德行；省察克治，即通过反省检验以发现自己思想与行为中的不良倾向，并及时对它们进行抑制和克服；慎独自律，强调在“隐”和“微”上下功夫，是对个人内心深处比较隐蔽的意识、情绪进行管理和自律的一种修养方式；知行合一，即把提高道德认识与躬行道德实践统一起来，以促进道德要求内化为个人的道德品质，外化为实际的道德行为；积善成德，即通过积累善行或美德，使之巩固强化，以逐渐凝结成优良的品德。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-1",
@@ -20340,7 +20340,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会主义道德反映新的经济基础并批判继承优秀资源；道德不以国家强制力维持。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 反映社会主义经济基础，是进步性表现。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>B：</strong> 批判继承和创新发展优秀道德资源，是进步性表现。</p>\n<p>教材参照：依据2（第146页）。</p>\n<p><strong>C：</strong> 克服以往阶级社会道德局限，是进步性表现。</p>\n<p>教材参照：依据3（第146页）。</p>\n<p><strong>D：</strong> 道德不能以国家强制力维持作为其一般机制，此项混入法律的特点。</p>\n<p>教材参照：依据3（第146页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>首先，社会主义道德是社会主义经济基础的反映。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>其次，社会主义道德是对人类优秀道德资源的批判继承和创新发展。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>最后，社会主义道德克服了以往阶级社会道德的片面性和局限性，坚持以为人民服务为核心，坚持以集体主义为原则，展现出真实而强大的道义力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-2",
@@ -20377,7 +20377,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材概括主要功能为认识、规范、调节。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 认识功能是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>B：</strong> 导向功能存在，但不在最基本的三项中。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>C：</strong> 规范功能是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>D：</strong> 调节功能是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第142页</strong></p>\n<blockquote>\n<p>在道德的功能系统中，认识功能、规范功能、调节功能是最基本的功能。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>道德的作用是指道德的认识、规范、调节、激励、导向、教育等功能的发挥和实现所产生的社会影响及实际效果。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-3",
@@ -20414,7 +20414,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A、C、D体现公义与奉献；B体现修身自省。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 夙夜在公强调勤于公事，体现责任奉献。</p>\n<p>教材参照：依据3（第152页）。</p>\n<p><strong>B：</strong> 见贤思齐侧重个人修养与反省，不是本题分类。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>C：</strong> 以公心克服私欲，体现整体利益。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>D：</strong> 为国家不计生死祸福，体现献身精神。</p>\n<p>教材参照：依据2（第153页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>《尚书》也有“以公灭私，民其允怀”的思想，认为朝廷官员应当以公心灭除自己的私欲，这样就可以得到老百姓的信任和依附。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>西汉贾谊提出“国而忘家，公而忘私”，清代林则徐提出“苟利国家生死以，岂因祸福避趋之”，都体现了强烈的为国家、为民族献身的精神。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第152页</strong></p>\n<blockquote>\n<p>重视整体利益，强调责任奉献。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-4",
@@ -20450,7 +20450,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应反对文化复古主义和历史虚无主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 把落后全归于儒家失落，倾向复古，属于应反对的思潮。</p>\n<p>教材参照：依据1（第157页）。</p>\n<p><strong>B：</strong> 吸收优秀成果是正确态度，否定设问不选。</p>\n<p>教材参照：依据2（第158页）。</p>\n<p><strong>C：</strong> 全盘西化并否定自身历史，属于应反对的思潮。</p>\n<p>教材参照：依据1（第157页）。</p>\n<p><strong>D：</strong> 古为今用、推陈出新体现继承创新，是正确态度。</p>\n<p>教材参照：依据2（第158页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第157页</strong></p>\n<blockquote>\n<p>在对待传统道德的问题上，要反对两种错误思潮。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第158页</strong></p>\n<blockquote>\n<p>我们要树立高度的文化自觉和文化自信，深入挖掘中华优秀传统文化蕴含的思想观念、人文精神、道德规范，结合时代要求继承创新，让中华文化展现出永久魅力和时代风采。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-5",
@@ -20488,7 +20488,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均表达仁爱及由己及人的关怀。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 由自己想有所成而帮助他人，体现仁爱。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>B：</strong> 由爱亲人推及人民与万物，体现仁爱。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>C：</strong> 重视人格自爱，属于教材列举。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>D：</strong> 兼爱互利，属于教材列举。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153—154页</strong></p>\n<blockquote>\n<p>孔子强调“己欲立而立人，己欲达而达人”，孟子强调“亲亲而仁民，仁民而爱物”，荀子强调“仁者自爱”，墨子则提出“兼相爱，交相利”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-6",
@@ -20526,7 +20526,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于革命道德的内容；还包括为理想奋斗等。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 为人民服务贯穿革命道德。</p>\n<p>教材参照：依据1（第160页）。</p>\n<p><strong>B：</strong> 革命利益优先是主要内容。</p>\n<p>教材参照：依据2（第161页）。</p>\n<p><strong>C：</strong> 社会新风与新型人际关系是主要内容。</p>\n<p>教材参照：依据3（第161页）。</p>\n<p><strong>D：</strong> 修身自律和保持节操属于革命者自身修养要求。</p>\n<p>教材参照：依据2（第161页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第160页</strong></p>\n<blockquote>\n<p>可以说，全心全意为人民服务作为贯穿中国革命道德始终的一根红线，是中国共产党在中国革命实践中的一个伟大创造，对中国的革命、建设、改革事业产生了极其重大的推动作用。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第161页</strong></p>\n<blockquote>\n<p>始终把革命利益放在首位。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第161页</strong></p>\n<blockquote>\n<p>树立社会新风，建立新型人际关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-7",
@@ -20563,7 +20563,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>B、C、D体现忧国担当与献身精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 强调尽力与天命，没有直接表达为国家整体利益献身。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>B：</strong> 地位低微仍忧国，体现国家责任。</p>\n<p>教材参照：依据2（第71页）。</p>\n<p><strong>C：</strong> 国家兴亡人人有责，体现使命担当。</p>\n<p>教材参照：依据2（第71页）。</p>\n<p><strong>D：</strong> 不因个人祸福趋避国家责任，体现献身精神。</p>\n<p>教材参照：依据1（第153页）、2（第71页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>西汉贾谊提出“国而忘家，公而忘私”，清代林则徐提出“苟利国家生死以，岂因祸福避趋之”，都体现了强烈的为国家、为民族献身的精神。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>古人所说的“先天下之忧而忧，后天下之乐而乐”的政治抱负，“位卑未敢忘忧国”、“苟利国家生死以，岂因祸福避趋之”的才艮国情怀，“富贵不能淫，贫贱不能移，威武不能屈”的浩然正气，“人生自古谁无死，留取丹心照汗青”、“鞠躬尽瘁，死而后已”的献身精神等，都体现了中华民族的优秀传统文化和民族精神，我们都应该继承和发扬。</p>\n</blockquote>\n<p>转录说明：按所附pages.json逐字转录；其中可能含OCR错字、漏字或标点粘连，未依据书页图片校正。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-8",
@@ -20600,7 +20600,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>前三项依次体现集体主义不同层次的道德要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 属于最高层次要求。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>B：</strong> 属于较高层次要求。</p>\n<p>教材参照：依据2（第151页）。</p>\n<p><strong>C：</strong> 属于对公民最基本的要求。</p>\n<p>教材参照：依据3（第151页）。</p>\n<p><strong>D：</strong> 个人发展有正当性，但不是此处三层集体主义要求的分项。</p>\n<p>教材参照：依据1（第151页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>根据我国现阶段经济社会生活和人们思想道德的实际，集体主义可分为三个层次的道德要求。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>二是先公后私、先人后己。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>三是顾全大局、遵纪守法、热爱祖国、诚实劳动，以正当合法的手段保障个人利益。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-9",
@@ -20637,7 +20637,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>选ACD，即个人、集体、国家。照片末尾的说明性半句不完整，但不影响设问；整理版删除残句，保留可独立作答的完整题干。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 本题按个人、集体、国家三者关系选择ACD。所附教材未见这一分类的直接同句，以下引文为相关概念参照。</p>\n<p><strong>A：</strong> 个人是本题三者关系之一。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>B：</strong> 本题固定组合用集体，不用社会替换。</p>\n<p>教材参照：依据1（第149页）、2（第110页）。</p>\n<p><strong>C：</strong> 集体是本题三者关系之一。</p>\n<p>教材参照：依据1（第149页）。</p>\n<p><strong>D：</strong> 国家是本题三者关系之一。</p>\n<p>教材参照：依据1（第149页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第149页</strong></p>\n<blockquote>\n<p>长期以来，集体主义已经成为调节国家利益、社会整体利益和个人利益关系的基本原则。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-10",
@@ -20674,7 +20674,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应与市场经济适应、法律协调、传统美德承接。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材未检得BCD三项完整并列同句，以下分列其相关论述。</p>\n<p><strong>A：</strong> 道德建设应立足本国社会实际，不能以符合西方主流为标准。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>B：</strong> 道德与法律相互配合，需要协调。</p>\n<p>教材参照：依据2（第147页）。</p>\n<p><strong>C：</strong> 道德建设应适应社会主义经济发展要求。</p>\n<p>教材参照：依据2（第147页）。</p>\n<p><strong>D：</strong> 与优秀传统美德相承接是教材直接要求。</p>\n<p>教材参照：依据1（第146页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>以当代中国的社会主义道德体系为例，我们今天倡导的社会主义道德规范，不仅与中华传统美德相承接，与中国共产党人在革命战争年代创立的革命道德相延续，同时也是对人类优秀道德成果的吸收和借鉴。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第147页</strong></p>\n<blockquote>\n<p>为人民服务与社会主义市场经济并不必然对立。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-11",
@@ -20711,7 +20711,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德依靠信念、舆论和习俗发挥作用，区别于法律强制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 内心信念是道德发挥作用的力量。</p>\n<p>教材参照：依据1（第138页）、2（第143页）。</p>\n<p><strong>B：</strong> 社会舆论是道德发挥作用的力量。</p>\n<p>教材参照：依据1（第138页）、2（第143页）。</p>\n<p><strong>C：</strong> 国家强制力是法律实施的重要保障，不是道德的一般维持方式。</p>\n<p>教材参照：依据2（第143页）。</p>\n<p><strong>D：</strong> 传统习俗是道德发挥作用的力量。</p>\n<p>教材参照：依据1（第138页）、2（第143页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第138页</strong></p>\n<blockquote>\n<p>道德是一种特殊的社会意识形态，它是以善恶为评价方式，主要依靠社会舆论、传统习俗和内心信念来发挥作用的行为规范的总和。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>道德评价是道德调节的主要形式，社会舆论、传统习俗和人们的内心信念是道德调节所赖以发挥作用的力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-12",
@@ -20748,7 +20748,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>集体利益为个人利益实现提供保障，但不排斥正当个人利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 个人利益实现依赖社会集体条件，符合引文。</p>\n<p>教材参照：依据3（第151页）。</p>\n<p><strong>B：</strong> 集体主义保障正当个人利益，不排斥个性自由。</p>\n<p>教材参照：依据2（第151页）。</p>\n<p><strong>C：</strong> 集体奋斗为个人正当利益提供实现条件。</p>\n<p>教材参照：依据2（第151页）。</p>\n<p><strong>D：</strong> 集体事业发展有助于保障个人利益。</p>\n<p>教材参照：依据3（第151页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第150页</strong></p>\n<blockquote>\n<p>只有在国家、社会中个人才能获得全面发展，才可能有个人自由。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>对于集体主义来说，只有个人的价值、尊严得到实现，个人的正当利益得到保证，集体才能有更强大的生命力和凝聚力。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>即自觉把集体利益放在个人利益之上，在维护集体利益的前提下，实现个人的正当利益。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-13",
@@ -20786,7 +20786,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成题目采用的战略布局。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材未在同句完整列出四项，相关引文只作布局与现代化建设的参照。</p>\n<p><strong>A：</strong> 全面建设现代化国家是本题采用的战略目标表述。</p>\n<p>教材参照：依据2（第198页）。</p>\n<p><strong>B：</strong> 全面深化改革是战略布局之一。</p>\n<p>教材参照：依据1（第202页）。</p>\n<p><strong>C：</strong> 全面依法治国是战略布局之一。</p>\n<p>教材参照：依据1（第202页）、2（第198页）。</p>\n<p><strong>D：</strong> 全面从严治党是战略布局之一。</p>\n<p>教材参照：依据1（第202页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第202页</strong></p>\n<blockquote>\n<p>党的十八大以来，以习近平同志为核心的党中央把全面依法治国作为新时代坚持和发展中国特色社会主义“四个全面”战略布局的重要组成部分，始终强调加强党的集中统一领导，坚持党领导立法、保证执法、支持司法、带头守法，在新时代不断坚持和拓展了中国特色社会主义法治道路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第198页</strong></p>\n<blockquote>\n<p>全面依法治国，必须坚持以习近平法治思想为指导，坚定不移走中国特色社会主义法治道路，建设中国特色社会主义法治体系，建设社会主义法治国家，为全面建设社会主义现代化国家、实现中华民族伟大复兴的中国梦提供有力法治保障。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-14",
@@ -20823,7 +20823,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材固定表述为传播文明、引领风尚、营造和谐。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> 未检得ABC完整并列的同句，所引为志愿服务社会作用的间接参照。</p>\n<p><strong>A：</strong> 传播文明与志愿服务的社会作用一致。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>B：</strong> 引领风尚与志愿服务的示范作用一致。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>C：</strong> 营造和谐与服务他人、关爱社会的作用一致。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>D：</strong> 道德模范是另一类称谓，不在本题三项固定表述中。</p>\n<p>教材参照：依据1（第184页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>当前，志愿服务已经成为大学生参与社会实践、成长成才的重要舞台，成为大学生关爱他人、传播青春正能量的重要途径。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-15",
@@ -20861,7 +20861,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>助人为乐、见义勇为、诚实守信、孝老爱亲均为道德模范的可学品德，维持ABCD；资料漏选C。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 助人为乐、关爱他人在原句中明确列出。</p>\n<p>教材参照：依据1（第183—184页）。</p>\n<p><strong>B：</strong> 见义勇为、勇于担当在原句中明确列出。</p>\n<p>教材参照：依据1（第183—184页）。</p>\n<p><strong>C：</strong> 以诚待人、守信践诺同样明确列出，不能漏选。</p>\n<p>教材参照：依据1（第183—184页）。</p>\n<p><strong>D：</strong> 孝老爱亲、血脉相依在原句中明确列出。</p>\n<p>教材参照：依据1（第183—184页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第183—184页</strong></p>\n<blockquote>\n<p>大学生学习道德模范，就是要学习他们助人为乐、关爱他人的高尚情怀，在关心他人、帮助他人的过程中创造人生价值；学习他们见义勇为、勇于担当的无畏精神，在危难和紧急关头挺身而出；学习他们以诚待人、守信践诺的崇高品格，老老实实做人、踏踏实实做事；学习他们敬业奉献、勤勉做事的职业操守，干一行爱一行，爱一行钻一行，钻一行精一行；学习他们孝老爱亲、血脉相依的至美真情，常怀感恩之心、敬爱之情。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-16",
@@ -20898,7 +20898,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>创业要求思想准备、勇气和能力，雄厚学历不是必要条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 思想准备是原句明确要求。</p>\n<p>教材参照：依据1（第175页）。</p>\n<p><strong>B：</strong> 敢于创业体现勇气要求。</p>\n<p>教材参照：依据2（第175页）。</p>\n<p><strong>C：</strong> 善于创业需要提高能力。</p>\n<p>教材参照：依据2（第175页）。</p>\n<p><strong>D：</strong> 高学历不是教材规定的创业必要条件。</p>\n<p>教材参照：依据1（第175页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第175页</strong></p>\n<blockquote>\n<p>大学生不仅要树立正确的择业观，还应当树立正确的创业观，要有积极创业的思想准备，积极关注经济社会发展的趋势，了解国家鼓励大学生自主创业的有关政策，为今后自主创业打下良好的基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第175页</strong></p>\n<blockquote>\n<p>大学生既要敢于创业，又要善于创业，努力提高自主创业的能力，做一个真正的创业者。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-17",
@@ -20935,7 +20935,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自愿、一夫一妻和法定婚龄是条件，身体健康不是概括性的法定必备条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> 所附教材只在此提及依法定条件结婚，未检得各项条件的详细原句。不能把这一教材参照当成完整法律条文。</p>\n<p><strong>A：</strong> 本题把双方自愿列为结婚条件。</p>\n<p>教材参照：依据1（第180页）。</p>\n<p><strong>B：</strong> 本题把一夫一妻列为结婚条件。</p>\n<p>教材参照：依据1（第180页）。</p>\n<p><strong>C：</strong> 本题把达到法定婚龄列为结婚条件。</p>\n<p>教材参照：依据1（第180页）。</p>\n<p><strong>D：</strong> 身体健康不能概括为一项无差别的法定结婚门槛。</p>\n<p>教材参照：依据2（第178页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第180页</strong></p>\n<blockquote>\n<p>在校大学生如果符合我国法律规定的结婚条件可以结婚，但对结婚成家需持谨慎、理性的态度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第178页</strong></p>\n<blockquote>\n<p>婚姻是指由法律所确认的男女两性的结合以及由此而产生的夫妻关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-18",
@@ -20972,7 +20972,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>恋爱应尊重人格、承担责任、文明相爱，不能爱情至上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 爱情不能凌驾于学习、责任和社会生活之上。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>B：</strong> 尊重人格平等是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>C：</strong> 自觉承担责任是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>D：</strong> 文明相亲相爱是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第177页</strong></p>\n<blockquote>\n<p>恋爱中的道德规范主要有尊重人格平等、自觉承担责任和文明相亲相爱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-19",
@@ -21009,7 +21009,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传统表述为劳动者自主择业、市场调节就业、政府促进就业。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>依据说明：</strong> 所附2023年版教材未检得这组三项就业方针的同句，以下仅为就业与择业的相关参照，不作现行政策说明。</p>\n<p><strong>A：</strong> 自主择业属于本题采用的就业方针。</p>\n<p>教材参照：依据1（第173—174页）。</p>\n<p><strong>B：</strong> 市场调节属于本题采用的就业方针。</p>\n<p>教材参照：依据1（第173—174页）。</p>\n<p><strong>C：</strong> 单位引导不在这组三项表述中。</p>\n<p>教材参照：依据1（第173—174页）。</p>\n<p><strong>D：</strong> 政府促进属于本题采用的就业方针。</p>\n<p>教材参照：依据1（第173—174页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173—174页</strong></p>\n<blockquote>\n<p>就业是最大的民生。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第174页</strong></p>\n<blockquote>\n<p>择业和创业固然要考虑个人的兴趣和意愿，同时也要充分考虑社会的需要和现实的可能性，把自己对职业的期望与社会的需要、现实的可能结合起来。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-20",
@@ -21046,7 +21046,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>网络生活是公共生活的重要领域，不能作为与前三者并列的基本划分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 公共生活是本章讨论的基本领域。</p>\n<p>教材参照：依据1（第166页）、2（第166页）。</p>\n<p><strong>B：</strong> 职业生活是本章讨论的基本领域。</p>\n<p>教材参照：依据3（第172页）。</p>\n<p><strong>C：</strong> 婚姻家庭生活是本章讨论的基本领域。</p>\n<p>教材参照：依据1（第166页）。</p>\n<p><strong>D：</strong> 网络公共生活是公共生活向网络空间的扩展，不是同级新增分类。</p>\n<p>教材参照：依据2（第166页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第166页</strong></p>\n<blockquote>\n<p>公共生活是相对于私人生活而言的。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第166页</strong></p>\n<blockquote>\n<p>公共生活的场所和领域不断扩展、空间不断扩大，特别是互联网技术使公共生活进一步扩展到网络空间。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第172页</strong></p>\n<blockquote>\n<p>职业生活中的道德规范即职业道德，是指从事一定职业的人在职业生活中应当遵循的具有职业特征的道德要求和行为准则，涵盖了从业人员与服务对象、职业与职工、职业与职业之间的关系。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第178页</strong></p>\n<blockquote>\n<p>婚姻是指由法律所确认的男女两性的结合以及由此而产生的夫妻关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-21",
@@ -21082,7 +21082,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基本手段是道德和法律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>A：</strong> 道德通过规范与评价维护公共秩序。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>B：</strong> 法律通过规范与制度保障维护公共秩序。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>C：</strong> 舆论是道德发挥作用的方式之一，不在本题两种基本手段的分类层次。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>D：</strong> 政策能够影响秩序，但不是本题基本手段的并列答案。</p>\n<p>教材参照：依据1（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律都是调节人们思想行为、协调人际关系、维护社会秩序的重要手段。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-22",
@@ -21119,7 +21119,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按教材弘扬家庭美德的具体要求选ABC；D是社会效果，不是这里列举的具体要求。题干补齐“美德”二字，不再保留语病疑点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> 本题考查弘扬家庭美德的具体要求。促进社会和谐是其社会效果，不属于此处所列的具体分项。</p>\n<p><strong>A：</strong> 认识家庭美德的重要性是践行的认识基础。</p>\n<p>教材参照：依据2（第179页）。</p>\n<p><strong>B：</strong> 营造家风是家庭文明建设的明确要求。</p>\n<p>教材参照：依据2（第179页）。</p>\n<p><strong>C：</strong> 家庭生活需要遵守相关法律规范。</p>\n<p>教材参照：依据3（第180页）。</p>\n<p><strong>D：</strong> 促进社会和谐是家庭美德的社会作用，不是本题列举的具体分项。</p>\n<p>教材参照：依据2（第179页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第175页</strong></p>\n<blockquote>\n<p>家庭是社会的基本细胞，是人生的第一所学校。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第179页</strong></p>\n<blockquote>\n<p>家庭应当树立优良家风，弘扬家庭美德，重视家庭文明建设。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第180页</strong></p>\n<blockquote>\n<p>在校大学生如果符合我国法律规定的结婚条件可以结婚，但对结婚成家需持谨慎、理性的态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-23",
@@ -21156,7 +21156,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>职业道德修养包括规范学习、意识提高和实践能力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材提供职业道德的定义和规范，未检得本题三项修养要求完整同句。</p>\n<p><strong>A：</strong> 学习规范是职业道德修养的基础。</p>\n<p>教材参照：依据2（第173页）。</p>\n<p><strong>B：</strong> 社会公德与职业道德分属不同生活领域，不替代本题分项。</p>\n<p>教材参照：依据1（第172页）。</p>\n<p><strong>C：</strong> 提高意识有助于形成自觉的职业操守。</p>\n<p>教材参照：依据1（第172页）。</p>\n<p><strong>D：</strong> 践行能力使规范落实为工作行为。</p>\n<p>教材参照：依据1（第172页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第172页</strong></p>\n<blockquote>\n<p>职业生活中的道德规范即职业道德，是指从事一定职业的人在职业生活中应当遵循的具有职业特征的道德要求和行为准则，涵盖了从业人员与服务对象、职业与职工、职业与职业之间的关系。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业、诚实守信、办事公道、热情服务和奉献社会是职业生活中的基本道德规范。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业体现的是从业者热爱工作岗位、对工作极端负责、敬重自己所从事职业的道德操守，是从业者对工作勤奋努力、恪尽职守的行为表现；诚实守信要求从业者在职业生活中诚实劳动、合法经营、信守承诺、讲求信誉，体现着从业者的道德操守和人格力量，也是在行业中扎根立足的基础；办事公道要求从业人员做到公平、公正，不损公肥私，不以权谋私，不假公济私，无论对人对己都要出于公心，遵循道德和法律规范来处事待人；热情服务要求每个人无论从事什么工作、能力如何，都应该在本职岗位上通过不同形式为群众服务，形成人人都是服务者、人人又都是服务对象的良好秩序与和谐状态；奉献社会要求从业人员在工作岗位上兢兢业业地为社会和他人作贡献，是社会主义职业道德中最高层次的要求，体现了社会主义职业道德的最高目标指向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-24",
@@ -21193,7 +21193,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规范表述为注重家庭、家教、家风。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 家庭是原句列出的建设重点。</p>\n<p>教材参照：依据1（第175—176页）。</p>\n<p><strong>B：</strong> 家教是原句列出的建设重点。</p>\n<p>教材参照：依据1（第175—176页）。</p>\n<p><strong>C：</strong> 家风是原句列出的建设重点。</p>\n<p>教材参照：依据1（第175—176页）。</p>\n<p><strong>D：</strong> 家训可以是家庭教育形式，但不是此处三项原词。</p>\n<p>教材参照：依据1（第175—176页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第175—176页</strong></p>\n<blockquote>\n<p>不论时代发生多大变化，生活格局发生多大变化，都要重视家庭建设，注重家庭、家教、家风。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-25",
@@ -21229,7 +21229,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人与人关系突出举止文明、尊重他人。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C、D。</p>\n<p><strong>依据说明：</strong> 未检得题干这一层面划分的完整同句，以下为公共生活和道德关系的参照。</p>\n<p><strong>A：</strong> 爱护公物主要关联公共资源和社会生活。</p>\n<p>教材参照：依据1（第166页）。</p>\n<p><strong>B：</strong> 公共秩序属于人与社会层面的要求。</p>\n<p>教材参照：依据2（第143页）。</p>\n<p><strong>C：</strong> 文明举止直接体现与他人相处的规范。</p>\n<p>教材参照：依据1（第166页）。</p>\n<p><strong>D：</strong> 尊重他人直接体现人与人关系的要求。</p>\n<p>教材参照：依据2（第143页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第166页</strong></p>\n<blockquote>\n<p>在公共生活中，一个人的行为必定与他人发生直接或间接的联系，具有鲜明的开放性和透明性，对社会的影响更为直接和广泛。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>道德的调节功能主要是通过调节人与人、人与社会、人与自然以及人与自身之间关系而使之逐步完善和谐。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-26",
@@ -21265,7 +21265,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人与自然关系要求热爱自然、保护环境。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、D。</p>\n<p><strong>A：</strong> 热爱自然直接针对人与自然关系。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>B：</strong> 公物主要属于公共资源管理，不是此分类的自然环境对象。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>C：</strong> 尊重他人针对人与人关系。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>D：</strong> 保护环境直接针对人与自然关系。</p>\n<p>教材参照：依据2（第168页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第195页</strong></p>\n<blockquote>\n<p>生态文明建设方面，我国法律遵循尊重自然、顺应自然、保护自然的要求，践行绿水青山就是金山银山的理念，推动绿色发展，推进环境污染防治，促进人与自然和谐共生。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>这一活动引起热烈反响，反映了人们对于保护环境这一社会公德的关注。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-27",
@@ -21303,7 +21303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均为网络道德实践的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 健康交往有助于维护网络公共秩序。</p>\n<p>教材参照：依据1（第168页）。</p>\n<p><strong>B：</strong> 正确使用网络工具是明确要求。</p>\n<p>教材参照：依据2（第169页）。</p>\n<p><strong>C：</strong> 自律使道德要求落实为自觉行动。</p>\n<p>教材参照：依据1（第168页）。</p>\n<p><strong>D：</strong> 避免沉迷网络是明确要求。</p>\n<p>教材参照：依据3（第170页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>网络生活中的道德要求，是人们在网络生活中为了维护正常的网络公共秩序需要共同遵守的基本道德准则，是社会公德在网络空间的运用和扩展。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第169页</strong></p>\n<blockquote>\n<p>正确使用网络工具。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第170页</strong></p>\n<blockquote>\n<p>其次，自觉避免沉迷网络。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-28",
@@ -21324,7 +21324,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 3,
         "xx": "C",
-        "txt": "<div class=\"bank-markdown\"><p>综合型</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>综合性</p>\n</div>"
       },
       {
         "id": 4,
@@ -21340,7 +21340,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人品德具有实践性、综合性和稳定性；C照片作“综合型”，按原字保留。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材直接支持稳定性，未检得实践性、综合性、稳定性三项完整并列同句。B、C依据为概念分析，不能冒充逐字引文。</p>\n<p><strong>A：</strong> 共同性不是本题列出的个人品德特点。</p>\n<p>教材参照：依据2（第181页）。</p>\n<p><strong>B：</strong> 个人品德要在行为实践中体现。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>C：</strong> 个人品德综合反映个体在不同道德领域的修养，具有综合性。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>D：</strong> 稳定性直接见个人品德定义。</p>\n<p>教材参照：依据1（第181页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第181页</strong></p>\n<blockquote>\n<p>个人品德是通过社会道德教育和个人自觉的道德修养所形成的稳定的心理状态和行为习惯。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第181页</strong></p>\n<blockquote>\n<p>无论是社会的和谐有序，还是个人的人格健全，都有赖于个人品德的不断提升。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-29",
@@ -21378,7 +21378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项组成志愿服务精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 奉献是志愿服务精神之一。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>B：</strong> 友爱是志愿服务精神之一。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>C：</strong> 互助是志愿服务精神之一。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>D：</strong> 进步是志愿服务精神之一。</p>\n<p>教材参照：依据1（第184页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>志愿服务的精神是奉献、友爱、互助、进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-多选题-30",
@@ -21404,7 +21404,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><p>调解的有限性</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>调节的有限性</p>\n</div>"
       }
     ],
     "answer": [
@@ -21415,7 +21415,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>职业性、规范性、调节有限性为共同特点；惩罚性不是道德的普遍特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材未见这三项共同特点的完整同句，以下结合职业规范的适用范围与作用方式作概念参照。</p>\n<p><strong>A：</strong> 职业规范具有明确的职业适用范围。</p>\n<p>教材参照：依据3（第170页）。</p>\n<p><strong>B：</strong> 道德不以严厉惩罚作为共同特征，不能把法律特点普遍化。</p>\n<p>教材参照：依据2（第143页）。</p>\n<p><strong>C：</strong> 道德和法律都通过行为规范发挥作用。</p>\n<p>教材参照：依据2（第143页）。</p>\n<p><strong>D：</strong> 职业领域的规范在特定关系和适用范围内发挥调节作用。</p>\n<p>教材参照：依据1（第172页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第172页</strong></p>\n<blockquote>\n<p>职业生活中的道德规范即职业道德，是指从事一定职业的人在职业生活中应当遵循的具有职业特征的道德要求和行为准则，涵盖了从业人员与服务对象、职业与职工、职业与职业之间的关系。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>从道德的特征来说，道德和法律一样，都是通过规范人的行为发挥作用。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第170页</strong></p>\n<blockquote>\n<p>职业生活中的道德规范，不仅对各行各业的从业者具有引导和约束作用，而且也是促进社会持续、健康、有序发展的必要条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-1",
@@ -21440,7 +21440,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有序公共生活保障社会生产正常进行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>有序公共生活为生产活动提供基础，题干直接对应教材原句，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第167页</strong></p>\n<blockquote>\n<p>有序的公共生活是社会生产活动的重要基础，是提高社会成员生活质量的基本保障，更是社会文明的重要标志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-2",
@@ -21465,7 +21465,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>归根到底由社会经济基础决定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>道德和法律不能归根到底由统治者个人意志决定。应从社会物质生活条件和经济关系解释，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>马克思主义道德观认为，人类社会的实际情况是，“物质生活的生产方式制约着整个社会生活、政治生活和精神生活的过程”①。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>道德是反映社会经济关系的特殊意识形态。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-3",
@@ -21490,7 +21490,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱岗敬业是职业道德的基础要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>爱岗敬业是职业生活的基本道德规范，要求热爱岗位、勤奋尽责，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业、诚实守信、办事公道、热情服务和奉献社会是职业生活中的基本道德规范。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业体现的是从业者热爱工作岗位、对工作极端负责、敬重自己所从事职业的道德操守，是从业者对工作勤奋努力、恪尽职守的行为表现；诚实守信要求从业者在职业生活中诚实劳动、合法经营、信守承诺、讲求信誉，体现着从业者的道德操守和人格力量，也是在行业中扎根立足的基础；办事公道要求从业人员做到公平、公正，不损公肥私，不以权谋私，不假公济私，无论对人对己都要出于公心，遵循道德和法律规范来处事待人；热情服务要求每个人无论从事什么工作、能力如何，都应该在本职岗位上通过不同形式为群众服务，形成人人都是服务者、人人又都是服务对象的良好秩序与和谐状态；奉献社会要求从业人员在工作岗位上兢兢业业地为社会和他人作贡献，是社会主义职业道德中最高层次的要求，体现了社会主义职业道德的最高目标指向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-4",
@@ -21515,7 +21515,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>劳动是道德产生的首要前提。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应道德起源的首要前提，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>劳动是道德起源的首要前提。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-5",
@@ -21540,7 +21540,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会关系是客观条件，自我意识是主观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>社会关系是客观条件，人的自我意识是主观条件。题干把两者混淆，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>社会关系是道德赖以产生的客观条件。</p>\n</blockquote>\n<p>转录说明：所附文字将前一句末尾标点识别错误并粘连；此处摘取后面的完整判断句，未改原字。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-6",
@@ -21565,7 +21565,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我意识使人能自觉评价和调节行为。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干与教材关于主观条件的表述一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-7",
@@ -21590,7 +21590,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干通常指人的自我意识；未加限定，需复核。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>教材第140页明确写“意识是道德产生的思想认识前提”，题干与原句一致，故判正确。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>意识是道德产生的思想认识前提。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-8",
@@ -21615,7 +21615,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德受经济基础决定，同时具有相对独立性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>道德具有相对独立性，体现在历史继承与能动反作用，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>其四，作为社会意识的道德一经产生，便有相对独立性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>这种相对独立性既表现为道德的历史继承性，也表现为道德对社会发展具有能动的反作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-9",
@@ -21640,7 +21640,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合道德本质的表述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材对道德调节对象和方式的概括，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>道德是社会利益关系的特殊调节方式。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-10",
@@ -21665,7 +21665,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应将个人兴趣与社会需要、现实条件相结合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>择业创业既考虑兴趣意愿，也考虑社会需要和现实可能。题干否定后两项，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第174页</strong></p>\n<blockquote>\n<p>择业和创业固然要考虑个人的兴趣和意愿，同时也要充分考虑社会的需要和现实的可能性，把自己对职业的期望与社会的需要、现实的可能结合起来。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-11",
@@ -21690,7 +21690,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现以公义克服私欲、重视整体利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材对中华传统美德根本要求的表述，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>“公义胜私欲”是中华传统美德的根本要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-12",
@@ -21715,7 +21715,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现共产主义道德与共产主义事业的联系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材引述列宁的话，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第159页</strong></p>\n<blockquote>\n<p>列宁指出：“为巩固和完成共产主义事业而斗争，这就是共产主义道德的基础。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-13",
@@ -21740,7 +21740,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国革命道德要求始终把革命利益放在首位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>教材直接说明革命活动以革命利益为目标，个人利益服从革命利益，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第161页</strong></p>\n<blockquote>\n<p>共产党人和革命者从事革命活动的目的就是要为革命利益而奋斗，在个人利益与革命利益发生矛盾时，要“以革命利益为第一生命，以个人利益服从革命利益”①。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-14",
@@ -21765,7 +21765,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“显著标志”的教材表述对应以为人民服务为核心；集体主义是原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>“显著标志”在教材中对应为人民服务这一核心，集体主义是原则。题干混淆两者定位，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第148页</strong></p>\n<blockquote>\n<p>为人民服务作为社会主义道德的核心，是社会主义道德区别和优越于其他社会形态道德的显著标志。</p>\n</blockquote>\n<p>转录说明：所附文字将上方图片说明与正文粘连；此处从正文判断句起引，未改原字。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第165页</strong></p>\n<blockquote>\n<p>弘扬社会主义道德，必须坚持以为人民服务为核心、以集体主义为原则，推进社会公德、职业道德、家庭美德、个人品德建设。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-15",
@@ -21790,7 +21790,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最高层次是无私奉献、一心为公；题干是较高层次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>无私奉献、一心为公是最高层次，先公后私、先人后己是较高层次，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>一是无私奉献、一心为公。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>这是集体主义的最高层次，是优秀共产党员、先进分子应努力达到的道德目标。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>二是先公后私、先人后己。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-16",
@@ -21815,7 +21815,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱护公物体现公共责任和文明素质。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>教材在爱护公物的说明中明确提到社会文明水平的重要标志，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第167—168页</strong></p>\n<blockquote>\n<p>文明礼貌是调整和规范人际关系的行为准则，与日常生活密切相关，自觉讲文明、憧礼貌、守礼仪，可以塑造真诚待人的良好形象；助人为乐是把帮助他人视为自己应做之事，以力所能及的方式关心和关爱他人，并从中收获实现人生价值的快乐；爱护公物是对社会共同劳动成果的珍惜和爱护，是每个公民应该承担的责任义务，既显示出个人的道德修养水平，也是社会文明水平的重要标志；保护环境要求尊重自然、顺应自然、保护自然，像对待生命一样对待生态环境，为建设美丽中国作出自己应有的贡献；遵纪守法是全体公民都必须遵循的基本行为准则，是维护公共生活秩序的重要条件，每个社会成员既要遵守国家颁布的有关法律、法规，也要遵守特定公共场所和单位的有关纪律规定。</p>\n</blockquote>\n<p>转录说明：本句跨第167—168页，续接时跳过旁栏引语的署名“—恩格斯”，正文原字未改。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-17",
@@ -21840,7 +21840,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>过度依赖网络交往可能弱化现实交往能力，须辩证理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p><strong>依据说明：</strong> 未检得题干完整同句，所引为健康网络交往和防止沉迷的间接参照。</p>\n<p>本题应理解为过度依赖网络可能影响现实交往能力，不能推成所有网络使用都会弱化能力。按这一有限含义保留正确判断。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>从本质上说，网络交往仍然是人与人的现实交往，网络生活也是人的真实生活。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第170页</strong></p>\n<blockquote>\n<p>首先，进行健康网络交往。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第170页</strong></p>\n<blockquote>\n<p>其次，自觉避免沉迷网络。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-18",
@@ -21865,7 +21865,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>就业关系劳动者生活和发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材原句，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173—174页</strong></p>\n<blockquote>\n<p>就业是最大的民生。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-19",
@@ -21890,7 +21890,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学生身份本身不构成禁止结婚的条件，仍须满足法定条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>教材明确说符合规定条件的在校大学生可以结婚。题干以学生身份作绝对禁止，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第180页</strong></p>\n<blockquote>\n<p>在校大学生如果符合我国法律规定的结婚条件可以结婚，但对结婚成家需持谨慎、理性的态度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第五章-判断题-20",
@@ -21915,7 +21915,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第五章",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>网络交往同样具有社会性，需要道德与法律约束。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>网络交往仍是人与人的真实交往，需要遵守维护网络秩序的道德准则。虚拟空间不能免除道德约束，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>从本质上说，网络交往仍然是人与人的现实交往，网络生活也是人的真实生活。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>网络生活中的道德要求，是人们在网络生活中为了维护正常的网络公共秩序需要共同遵守的基本道德准则，是社会公德在网络空间的运用和扩展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-1",
@@ -21950,7 +21950,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律产生于特定社会物质生活条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 物质生活条件直接对应法律产生的社会基础。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>B：</strong> 文化生活条件不是本句的根本基础表述。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>C：</strong> 政治权力不能替代法律产生的物质条件。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>D：</strong> 统治阶级意志也受物质生活条件制约，不能作为最终解释。</p>\n<p>教材参照：依据1（第190页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>法律作为上层建筑的重要组成部分，不是凭空出现的，而是产生于特定社会物质生活条件基础之上。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-2",
@@ -21985,7 +21985,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律体现上升为国家意志的统治阶级意志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 全民意志不能替代法律体现的国家意志。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>B：</strong> 只有上升为国家意志的部分才通过法律体现。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>C：</strong> 党的意志与国家意志不能在这一一般定义中混同。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>D：</strong> 工人阶级意志不是本句对一切法律的一般概括。</p>\n<p>教材参照：依据1（第190页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>法律所体现的统治阶级意志，并不是统治阶级意志的全部，仅仅是上升为国家意志的那部分意志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-3",
@@ -22020,7 +22020,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会主义法律的经济基础和阶级本质不同于剥削阶级法律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 本题按社会主义法律体现人民意志理解，此项正确。</p>\n<p>教材参照：依据1（第193页）。</p>\n<p><strong>B：</strong> 社会主义法律为人民当家作主提供制度保证，此项正确。</p>\n<p>教材参照：依据1（第193页）。</p>\n<p><strong>C：</strong> 经济基础和阶级本质不同，写成相同即错误。</p>\n<p>教材参照：依据1（第193页）。</p>\n<p><strong>D：</strong> 法律内容与生产关系相适应，此项正确。</p>\n<p>教材参照：依据1（第193页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第193页</strong></p>\n<blockquote>\n<p>社会主义法律是新型的法律制度，有着与以往剥削阶级类型法律制度不同的经济基础与阶级本质。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第191页</strong></p>\n<blockquote>\n<p>奴隶制法律、封建制法律、资本主义法律都是建立在私有制经济基础之上的剥削阶级类型法律，而社会主义法律则是人类历史上以公有制为基础的新型法律。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-4",
@@ -22055,7 +22055,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>国务院根据宪法和法律制定行政法规。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 宪法和法律两者共同构成教材列出的依据。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>B：</strong> 只写宪法，漏掉法律。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>C：</strong> 只写法律，漏掉宪法。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>D：</strong> 党的决定不能替代本处制定行政法规的法定依据。</p>\n<p>教材参照：依据1（第196页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第196页</strong></p>\n<blockquote>\n<p>国务院有权根据宪法和法律制定行政法规。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-5",
@@ -22090,7 +22090,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人民是社会主义立法意志的主体。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 只列各政党，缩小立法表达意志的主体范围。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>B：</strong> 人民直接对应教材原句。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>C：</strong> 各阶级不能替代我国立法的人民主体表述。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>D：</strong> 全体社会成员与政治意义上的人民不能直接等同。</p>\n<p>教材参照：依据1（第196页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第196页</strong></p>\n<blockquote>\n<p>我国立法贯彻公正、公平、公开原则，坚持科学立法、民主立法、依法立法，表达人民的共同意志和诉求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-6",
@@ -22125,7 +22125,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>现行宪法制定于1982年，后经修正。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 1954年对应新中国第一部宪法，不是现行宪法制定年份。</p>\n<p>教材参照：依据1（第219页）。</p>\n<p><strong>B：</strong> 1975年不是现行宪法制定年份。</p>\n<p>教材参照：依据1（第219页）。</p>\n<p><strong>C：</strong> 1982年直接对应现行宪法。</p>\n<p>教材参照：依据1（第219页）。</p>\n<p><strong>D：</strong> 2018年是修正年份，不是重新制定年份。</p>\n<p>教材参照：依据1（第219页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第219页</strong></p>\n<blockquote>\n<p>我国现行宪法即1982年宪法就是在这个历史背景下产生的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-7",
@@ -22160,7 +22160,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>制定良法对应科学立法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> “立善法”突出制定良法，对应科学立法。</p>\n<p>教材参照：依据2（第196页）。</p>\n<p><strong>B：</strong> 执法是实施法律，不是制定法律。</p>\n<p>教材参照：依据1（第214页）。</p>\n<p><strong>C：</strong> 司法是依法裁判，不是制定法律。</p>\n<p>教材参照：依据2（第196页）。</p>\n<p><strong>D：</strong> 守法是遵守法律，不是制定法律。</p>\n<p>教材参照：依据1（第214页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第214页</strong></p>\n<blockquote>\n<p>“立善法于天下，则天下治；立善法于一国，则一国治。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第196页</strong></p>\n<blockquote>\n<p>我国立法贯彻公正、公平、公开原则，坚持科学立法、民主立法、依法立法，表达人民的共同意志和诉求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-8",
@@ -22195,7 +22195,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目以公平正直强调公正司法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 立法是制定法律，不是此处公平正直所对应的分项。</p>\n<p>教材参照：依据1（第216页）。</p>\n<p><strong>B：</strong> 执法不是本题对应的教材分项。</p>\n<p>教材参照：依据1（第216页）。</p>\n<p><strong>C：</strong> 教材在公正司法部分引用这句话。</p>\n<p>教材参照：依据2（第216页）。</p>\n<p><strong>D：</strong> 守法不是本题对应的教材分项。</p>\n<p>教材参照：依据1（第216页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第216页</strong></p>\n<blockquote>\n<p>“理国要道，在于公平正直。”</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第216页</strong></p>\n<blockquote>\n<p>公正司法是维护社会公平正义的最后一道防线。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-9",
@@ -22230,7 +22230,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>司法活动依法独立行使职权，同时接受监督；“依靠人民群众的监督”表述不准确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> C按原题库答案解释，不应由此推成司法活动不接受人民监督。教材同时要求司法机关依法独立公正行使司法权。</p>\n<p><strong>A：</strong> 宪法实施和监督是原句列出的重点内容。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>B：</strong> 对行政权力制约监督是原句列出的重点内容。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>C：</strong> 原句要求“加强对司法活动的监督”，不能将其改成司法活动以群众监督为依据。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>D：</strong> 深化监察体制改革和建立反腐败工作机构是原句列出的重点内容。</p>\n<p>教材参照：依据1（第211页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第211页</strong></p>\n<blockquote>\n<p>完善法治监督体系的重点内容包括：健全宪法实施和监督制度；强化对行政权力的制约和监督；加强对司法活动的监督；发挥党内监督、人大监督、民主监督、行政监督、司法监督、审计监督、社会监督、舆论监督的合力，推进法治监督工作规范化、程序化、制度化，形成对法治运行全过程全方位的监督；深化国家监察体制改革，依法建立党统一领导的反腐败工作机构，构建集中统一、权威高效的国家监察体系，实现对所有行使公权力的公职人员监察全覆盖；加强党对法治监督工作的集中统一领导，把法治监督作为党和国家监督体系的重要内容，保证行政权、监察权、审判权、检察权得到依法正确行使，推进对法治工作的全面监督。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第197页</strong></p>\n<blockquote>\n<p>司法原则主要有：司法公正；公民在法律面前一律平等；以事实为根据，以法律为准绳；司法机关依法独立公正行使司法权等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-11",
@@ -22265,7 +22265,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目考查既定历史目标节点建党100周年。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附2023年版教材引文支持建设内容，未检得建党100周年这一时间限定的原句。</p>\n<p><strong>A：</strong> 99周年不是本题历史目标节点。</p>\n<p>教材参照：依据1（第212页）。</p>\n<p><strong>B：</strong> 本题所考历史目标节点为建党100周年。</p>\n<p>教材参照：依据1（第212页）。</p>\n<p><strong>C：</strong> 改革开放50周年不是本题节点。</p>\n<p>教材参照：依据1（第212页）。</p>\n<p><strong>D：</strong> 建国80周年不是本题节点。</p>\n<p>教材参照：依据1（第212页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第212页</strong></p>\n<blockquote>\n<p>加强党内法规体系建设，就是要形成完善的党内法规制度体系、高效的党内法规制度实施体系、有力的党内法规制度建设保障体系，党依据党内法规管党治党的能力和水平显著提高。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-12",
@@ -22300,7 +22300,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>平等保护合法权利不等于无条件认可任何诉求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 公民权利义务的平等符合原则。</p>\n<p>教材参照：依据1（第207页）。</p>\n<p><strong>B：</strong> 违法行为应依法平等追究，符合原则。</p>\n<p>教材参照：依据1（第207页）。</p>\n<p><strong>C：</strong> 漏掉“正当”的限定，不能对任何诉求不加区分。</p>\n<p>教材参照：依据1（第207页）。</p>\n<p><strong>D：</strong> 合法权益应依法平等保护，直接对应原句。</p>\n<p>教材参照：依据1（第207页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第207页</strong></p>\n<blockquote>\n<p>只要是正当权益诉求，就应当在法律上得到平等对待；只要是合法权益，就应当依法得到平等保护。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-13",
@@ -22335,7 +22335,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法定表述的主体是国家工作人员。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> “所有机关工作人员”扩大了本句主体范围。</p>\n<p>教材参照：依据1（第232页）。</p>\n<p><strong>B：</strong> 党的机关工作人员不是本句直接规定的主体。</p>\n<p>教材参照：依据1（第232页）。</p>\n<p><strong>C：</strong> “党和国家”不是此处原句用语。</p>\n<p>教材参照：依据1（第232页）。</p>\n<p><strong>D：</strong> 国家工作人员就职时依法公开宣誓，直接对应原句。</p>\n<p>教材参照：依据1（第232页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第232页</strong></p>\n<blockquote>\n<p>国家工作人员就职时应当按照法律规定公开进行宪法宣誓。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-14",
@@ -22370,7 +22370,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>权力监督不限于法律监督部门，还包括多种监督形式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 职权来自法律授权，符合权力法定要求。</p>\n<p>教材参照：依据3（第233页）。</p>\n<p><strong>B：</strong> 权力与职责责任相对应，方向正确。</p>\n<p>教材参照：依据2（第233页）。</p>\n<p><strong>C：</strong> 监督具有多种形式，不能限于法律监督部门。</p>\n<p>教材参照：依据2（第233页）。</p>\n<p><strong>D：</strong> 违法用权应受追究，符合原句。</p>\n<p>教材参照：依据3（第233页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第232页</strong></p>\n<blockquote>\n<p>权力制约包括权力由法定、有权必有责、用权受监督、违法受追究四项要求。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第233页</strong></p>\n<blockquote>\n<p>用权受监督，是指国家权力的运行和行使必须接受各种形式的监督，让人民监督权力，让权力在阳光下运行。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第233页</strong></p>\n<blockquote>\n<p>违法受追究，是指国家工作人员违法行使权力必须受到法律的追究和制裁。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-15",
@@ -22405,7 +22405,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>行为依法、不违法是遵守法律的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 信仰法律侧重敬畏和认同。</p>\n<p>教材参照：依据1（第247页）。</p>\n<p><strong>B：</strong> 以法律为行为依据、不违反规范，对应遵守法律。</p>\n<p>教材参照：依据1（第247页）。</p>\n<p><strong>C：</strong> 服从法律侧重接受约束和履行义务。</p>\n<p>教材参照：依据1（第247页）。</p>\n<p><strong>D：</strong> 维护法律侧重捍卫权威和公平正义，不是本句分项名称。</p>\n<p>教材参照：依据1（第247页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第247页</strong></p>\n<blockquote>\n<p>尊重法律权威，就要信仰法律，对法律常怀敬畏之心；就要遵守法律，用实际行动捍卫法律尊严，保障法律实施；就要服从法律，拥护法律的规定，接受法律的约束，履行法定的义务，服从依法进行的管理，承担相应的法律责任；就要维护法律，争当法律权威的守望者、公平正义的守护者、具有良知的护法者。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第249页</strong></p>\n<blockquote>\n<p>大学生参与社会活动，实施个人行为，都要以法律为依据，不得违反法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-16",
@@ -22440,7 +22440,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>固定表述对应全面依法治国。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 全面从严治党不是本句所填概念。</p>\n<p>教材参照：依据1（第198页）。</p>\n<p><strong>B：</strong> 全面依法治国直接对应原句。</p>\n<p>教材参照：依据1（第198页）。</p>\n<p><strong>C：</strong> 全面深化改革不是本句特指概念。</p>\n<p>教材参照：依据1（第198页）。</p>\n<p><strong>D：</strong> 全面制定方针政策不是本句规范表述。</p>\n<p>教材参照：依据1（第198页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第198页</strong></p>\n<blockquote>\n<p>全面依法治国是坚持和发展中国特色社会主义的本质要求和重要保障，是国家治理的一场深刻变革。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-17",
@@ -22475,7 +22475,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>此处采用十一个坚持的概括。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 十一个坚持直接对应2020年会议的系统阐释。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>B：</strong> 数量与名称均未对应原句。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>C：</strong> 新突破不是原句的概括名称。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>D：</strong> 十一个创新不是原句的概括名称。</p>\n<p>教材参照：依据1（第200页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第200页</strong></p>\n<blockquote>\n<p>2020年11月，习近平在中央全面依法治国工作会议上的重要讲话中，用“十一个坚持”对全面依法治国进行了系统阐释、部署。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-18",
@@ -22510,7 +22510,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会主义国家性质决定法治道路的根本方向。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 社会主义国家性质直接对应原句。</p>\n<p>教材参照：依据1（第203页）。</p>\n<p><strong>B：</strong> 社会制度相关，但不是本句的准确概念。</p>\n<p>教材参照：依据1（第203页）。</p>\n<p><strong>C：</strong> 人民主体地位是相关要求，不能替代原句。</p>\n<p>教材参照：依据1（第203页）。</p>\n<p><strong>D：</strong> 经济制度是相关基础，未对应本句术语。</p>\n<p>教材参照：依据1（第203页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第203页</strong></p>\n<blockquote>\n<p>走中国特色社会主义法治道路，是由我国社会主义国家性质决定的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-19",
@@ -22545,7 +22545,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中华法系形成于秦朝，到隋唐时期逐步成熟。题目问形成时期，选A。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 秦朝直接对应教材的形成时期。</p>\n<p>教材参照：依据1（第208—209页）。</p>\n<p><strong>B：</strong> 汉朝不是原句列出的形成节点。</p>\n<p>教材参照：依据1（第208—209页）。</p>\n<p><strong>C：</strong> 隋唐时期对应逐步成熟，不能与形成混同。</p>\n<p>教材参照：依据1（第208—209页）。</p>\n<p><strong>D：</strong> 新中国成立远晚于中华法系的历史形成。</p>\n<p>教材参照：依据1（第208—209页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第208—209页</strong></p>\n<blockquote>\n<p>中华法系形成于秦朝，到隋唐时期逐步成熟，《唐律疏议》是代表性的法典，清末以后中华法系影响日渐衰微。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-20",
@@ -22580,7 +22580,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法集中体现党和人民意志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 根本制度是宪法规定的内容，不是本句的意志主体。</p>\n<p>教材参照：依据1（第222页）。</p>\n<p><strong>B：</strong> 民族团结不是此处“集中体现”的意志主体。</p>\n<p>教材参照：依据1（第222页）。</p>\n<p><strong>C：</strong> 党和人民意志直接对应教材原句。</p>\n<p>教材参照：依据1（第222页）。</p>\n<p><strong>D：</strong> 政治体制是制度内容，不是此处意志主体。</p>\n<p>教材参照：依据1（第222页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第222页</strong></p>\n<blockquote>\n<p>我国宪法是国家的根本法，是党和人民意志的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-1",
@@ -22617,7 +22617,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律是一定历史条件下的产物。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 法律有历史条件，非从来即有或永恒存在。</p>\n<p>教材参照：依据1（第191页）。</p>\n<p><strong>B：</strong> 否认法律历史性，与教材相反。</p>\n<p>教材参照：依据1（第191页）。</p>\n<p><strong>C：</strong> 随着私有制、阶级和国家产生而产生。</p>\n<p>教材参照：依据2（第191页）。</p>\n<p><strong>D：</strong> 随其消亡而消亡，属于教材的历史发展论述。</p>\n<p>教材参照：依据2（第191页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第191页</strong></p>\n<blockquote>\n<p>法律不是从来就有的，也不是永恒存在的。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第191页</strong></p>\n<blockquote>\n<p>它随着私有制、阶级和国家的产生而产生，也将随着私有制、阶级和国家的消亡而消亡。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-2",
@@ -22655,7 +22655,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均为奴隶制法律的历史特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 原始习惯残留是第一项特征。</p>\n<p>教材参照：依据1（第191页）。</p>\n<p><strong>B：</strong> 否认奴隶法律人格是第二项特征。</p>\n<p>教材参照：依据1（第191页）。</p>\n<p><strong>C：</strong> 严格等级划分是第三项特征。</p>\n<p>教材参照：依据1（第191页）。</p>\n<p><strong>D：</strong> 残酷刑罚是第四项特征。</p>\n<p>教材参照：依据1（第191页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第191页</strong></p>\n<blockquote>\n<p>奴隶制法律通常采用最极端的经济剥削和政治压迫的方式，其基本特征有：一是具有明显的原始习惯残留痕迹，二是否认奴隶的法律人格，三是存在严格的等级划分，四是刑罚方式极其残酷。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-3",
@@ -22693,7 +22693,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均体现封建法律制度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 农民对地主的人身依附是基本特征。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>B：</strong> 维护专制皇权是基本特征。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>C：</strong> 封建等级制度是基本特征。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>D：</strong> 严酷刑罚是基本特征。</p>\n<p>教材参照：依据1（第192页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第192页</strong></p>\n<blockquote>\n<p>封建制法律的基本特征有：一是确立农民对封建地主的人身依附关系，二是实行封建等级制度，三是维护专制皇权，四是刑罚严酷。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-4",
@@ -22731,7 +22731,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项概括资本主义法律基本特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 私有财产原则与资本主义私有制对应。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>B：</strong> 契约自由与市场经济对应。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>C：</strong> 形式上的法律平等与民主政治对应。</p>\n<p>教材参照：依据1（第192页）。</p>\n<p><strong>D：</strong> 人权保障与资产阶级人道主义对应。</p>\n<p>教材参照：依据1（第192页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第192页</strong></p>\n<blockquote>\n<p>资本主义法律的基本特征主要体现为四个原则：一是与资本主义私有制相适应的私有财产神圣不可侵犯原则，二是与资本主义市场经济相适应的契约自由原则，三是与资本主义民主政治相适应的法律面前人人平等原则，四是与资产阶级人道主义相适应的人权保障原则。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-5",
@@ -22769,7 +22769,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成基本立法程序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 提出法律案是第一个环节。</p>\n<p>教材参照：依据1（第196—197页）。</p>\n<p><strong>B：</strong> 审议法律案是第二个环节。</p>\n<p>教材参照：依据1（第196—197页）。</p>\n<p><strong>C：</strong> 表决法律案是第三个环节。</p>\n<p>教材参照：依据1（第196—197页）。</p>\n<p><strong>D：</strong> 公布法律是第四个环节。</p>\n<p>教材参照：依据1（第196—197页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第196—197页</strong></p>\n<blockquote>\n<p>就全国人民代表大会的立法程序而言，大体包括法律案的提出、法律案的审议、法律案的表决和法律的公布四个环节。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-6",
@@ -22807,7 +22807,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均为行政执法应遵循的原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 合法性是教材列出的原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>B：</strong> 合理性是教材列出的原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>C：</strong> 信赖保护是教材列出的原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>D：</strong> 效率是教材列出的原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第197页</strong></p>\n<blockquote>\n<p>行政执法是法律实施和实现的重要环节，必须坚持合法性、合理性、信赖保护、效率等基本原则。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-7",
@@ -22845,7 +22845,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>司法应做到正确、合法、合理、及时。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 正确是司法基本要求之一。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>B：</strong> 合法是司法基本要求之一。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>C：</strong> 合理是司法基本要求之一。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>D：</strong> 及时是司法基本要求之一。</p>\n<p>教材参照：依据1（第197页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第197页</strong></p>\n<blockquote>\n<p>司法的基本要求是正确、合法、合理、及时。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-8",
@@ -22883,7 +22883,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属司法原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 司法公正直接列入原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>B：</strong> 法律面前平等直接列入原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>C：</strong> 事实根据与法律准绳直接列入原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<p><strong>D：</strong> 司法机关依法独立公正行使司法权直接列入原则。</p>\n<p>教材参照：依据1（第197页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第197页</strong></p>\n<blockquote>\n<p>司法原则主要有：司法公正；公民在法律面前一律平等；以事实为根据，以法律为准绳；司法机关依法独立公正行使司法权等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-9",
@@ -22921,13 +22921,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成十六字方针。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材能支持多党合作和政治协商的制度地位，未检得十六字方针完整原句。</p>\n<p><strong>A：</strong> 长期共存属于本题所考十六字方针。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>B：</strong> 互相监督属于本题所考十六字方针。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>C：</strong> 肝胆相照属于本题所考十六字方针。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>D：</strong> 荣辱与共属于本题所考十六字方针。</p>\n<p>教材参照：依据1（第206页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>必须始终牢牢把握坚持党的领导、人民当家作主、依法治国有机统一，不断发展社会主义民主政治并使之法治化、制度化，坚持和完善人民代表大会制度以及中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度等人民当家作主的制度体系。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第223页</strong></p>\n<blockquote>\n<p>我国宪法确立了工人阶级领导的、以工农联盟为基础的人民民主专政的国体，确立了社会主义制度是中华人民共和国的根本制度，确立了人民代表大会制度的政体，确立了中国共产党领导的多党合作和政治协商制度、民族区域自治制度以及基层群众自治制度，确立了公有制为主体、多种所有制经济共同发展，按劳分配为主体、多种分配方式并存，社会主义市场经济体制等社会主义基本经济制度。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-10",
     "subject": 1006,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>民族区域自治制度体现了国家的集中统一和民族区域自治的正确结合，体现了全国各族人民的共同利益和少数民族特殊利益的正确结合。它可以（ ）。民族区域自治制度体现了国家的集中统一和民族区域自治的正确结合，体现了全国各族人民的共同利益和少数民族特殊利益的正确结合。它可以保证少数民族当家作主，更好地管理本民族的内部事务；它可以促进少数民族地区尽快地发展，促进全国各族的共同繁荣昌盛；它可以促进民族团结，保证国家的统一，有利于加强边疆建设和巩固国防。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>民族区域自治制度体现了国家的集中统一和民族区域自治的正确结合，体现了全国各族人民的共同利益和少数民族特殊利益的正确结合。它可以（ ）。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -22959,7 +22959,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均为民族区域自治制度的作用；原资料重复说明文字已保留。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 地区发展符合共同繁荣的要求。</p>\n<p>教材参照：依据3（第244页）。</p>\n<p><strong>B：</strong> 各民族共同繁荣符合制度目的。</p>\n<p>教材参照：依据1（第88页）。</p>\n<p><strong>C：</strong> 团结统一与边疆巩固相联系。</p>\n<p>教材参照：依据1（第88页）。</p>\n<p><strong>D：</strong> 民族区域自治为管理本民族内部事务提供制度条件。</p>\n<p>教材参照：依据2（第206页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第88页</strong></p>\n<blockquote>\n<p>处理好民族问题、促进民族团结，是关系祖国统一和边疆巩固的大事，是关系民族团结和社会稳定的大事，是关系国家长治久安和中华民族繁荣昌盛的大事。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>必须始终牢牢把握坚持党的领导、人民当家作主、依法治国有机统一，不断发展社会主义民主政治并使之法治化、制度化，坚持和完善人民代表大会制度以及中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度等人民当家作主的制度体系。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第244页</strong></p>\n<blockquote>\n<p>在维护和促进民族团结方面，要尊重少数民族的风俗与文化习惯，参与乃至帮助不发达地区少数民族进行政治经济文化等方面的建设与发展，同一切危害民族团结的言论与行为作斗争，做有利于促进各民族文化交流的事。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-11",
@@ -22995,7 +22995,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>节约资源、保护生态环境共同构成绿色原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>依据说明：</strong> 所附教材未检得民事绿色原则的直接条文，以下仅为生态文明和民事秩序的参照。</p>\n<p><strong>A：</strong> 节约资源属于本题所问绿色原则。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>B：</strong> 保护生态环境与节约资源共同构成该原则。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>C：</strong> 赔礼道歉是责任承担方式，不是基本原则。</p>\n<p>教材参照：依据1（第195页）。</p>\n<p><strong>D：</strong> 罪刑法定属于刑法原则，不是民事活动原则。</p>\n<p>教材参照：依据1（第195页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第195页</strong></p>\n<blockquote>\n<p>生态文明建设方面，我国法律遵循尊重自然、顺应自然、保护自然的要求，践行绿水青山就是金山银山的理念，推动绿色发展，推进环境污染防治，促进人与自然和谐共生。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第241页</strong></p>\n<blockquote>\n<p>此外，行使权利不得破坏公序良俗，妨碍法律的社会功能和法律价值的实现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-12",
@@ -23033,7 +23033,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均体现行政法的基本原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材未检得这四项行政法原则完整同句，以下为依法制约行政权和保障权利的间接参照。</p>\n<p><strong>A：</strong> 行政职权应有法定依据。</p>\n<p>教材参照：依据2（第234页）。</p>\n<p><strong>B：</strong> 权力行使应遵循法定程序。</p>\n<p>教材参照：依据1（第232页）。</p>\n<p><strong>C：</strong> 行政活动应公正公开。</p>\n<p>教材参照：依据2（第234页）。</p>\n<p><strong>D：</strong> 行政权运行应受到有效监督。</p>\n<p>教材参照：依据1（第232页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第232页</strong></p>\n<blockquote>\n<p>权力制约是指国家机关的权力必须受到法律的规制和约束。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第234页</strong></p>\n<blockquote>\n<p>行政保障是权利保障的关键环节，行政机关在行使行政管理权的过程中必然要涉及处置社会成员的利益问题，很容易发生损害或侵犯公民权利的现象。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-13",
@@ -23071,7 +23071,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于社会法调整领域。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附文字未检得社会法四个领域的直接定义句。下引仅能说明部门法律体系，不能逐项证明本题分类。</p>\n<p><strong>A：</strong> 劳动关系属于本题所考社会法调整领域。</p>\n<p>教材参照：依据1（第210页）。</p>\n<p><strong>B：</strong> 社会保障属于社会法调整领域。</p>\n<p>教材参照：依据1（第210页）。</p>\n<p><strong>C：</strong> 社会福利属于社会法调整领域。</p>\n<p>教材参照：依据1（第210页）。</p>\n<p><strong>D：</strong> 特殊群体权益保障属于社会法调整领域。</p>\n<p>教材参照：依据1（第210页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第210页</strong></p>\n<blockquote>\n<p>法律规范体系，是以宪法为核心，由部门齐全、结构严谨、内部协调、体例科学、调整有效的法律及其配套法规所构成的法律规范系统。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-14",
@@ -23108,7 +23108,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>刑法三项基本原则为罪刑法定、法律面前人人平等、罪刑相适应。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>依据说明：</strong> 所附文字未检得刑法三原则的完整原句，引用只直接支持法律平等的一般要求，不作完整刑法条文出处。</p>\n<p><strong>A：</strong> 保障人权是重要价值目标，但不是本题列举的三项刑法基本原则。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>B：</strong> 罪刑法定属于本题基本原则。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>C：</strong> 法律面前人人平等属于本题基本原则。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>D：</strong> 罪刑相适应属于本题基本原则。</p>\n<p>教材参照：依据1（第206页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>坚持法律面前人人平等，对于坚持走中国特色社会主义法治道路具有十分重要的意义。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-15",
@@ -23145,7 +23145,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>剥夺政治权利属于附加刑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>依据说明：</strong> 所附教材提及这些刑罚，但未给出完整主刑附加刑分类表，以下例句不能独立证明全部分类。</p>\n<p><strong>A：</strong> 管制属于本题所考主刑。</p>\n<p>教材参照：依据2（第245页）。</p>\n<p><strong>B：</strong> 剥夺政治权利属于附加刑，应排除。</p>\n<p>教材参照：依据1（第245页）、2（第245页）。</p>\n<p><strong>C：</strong> 有期徒刑属于主刑。</p>\n<p>教材参照：依据1（第245页）。</p>\n<p><strong>D：</strong> 拘役属于主刑。</p>\n<p>教材参照：依据2（第245页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第245页</strong></p>\n<blockquote>\n<p>2019年12月，舟山市中级人民法院以为境外非法提供国家秘密罪判处庄某有期徒刑5年6个月，剥夺政治权利1年。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第245页</strong></p>\n<blockquote>\n<p>有严重生理缺陷或者严重残疾不适合服兵役的人，免服兵役；依照法律被剥夺政治权利的人，不得服兵役；应征公民是维持家庭生活唯一劳动力的，可以缓征；应征公民正在被依法侦查、起诉、审判的或者被判处徒刑、拘役、管制正在服刑的，不征集；普通高等学校毕业生的征集年龄可以放宽至24周岁。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-16",
@@ -23183,7 +23183,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>各项共同构成这条法治道路的基本要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 党的领导是明确要求。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>B：</strong> 人民主体地位与法律平等均是明确要求。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>C：</strong> 法治与德治相结合是明确要求。</p>\n<p>教材参照：依据1（第204页）。</p>\n<p><strong>D：</strong> 从中国实际出发是明确要求。</p>\n<p>教材参照：依据1（第204页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第204页</strong></p>\n<blockquote>\n<p>走中国特色社会主义法治道路，必须坚持中国共产党的领导，坚持人民主体地位，坚持法律面前人人平等，坚持依法治国和以德治国相结合，坚持从中国实际出发。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-17",
@@ -23221,7 +23221,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项体现以人民为中心的法治建设。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附原句直接列出为了人民、依靠人民，其他两项需结合权益保障的论述理解，不能冒充四项同句。</p>\n<p><strong>A：</strong> 为了人民体现价值目的。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>B：</strong> 依靠人民体现建设力量。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>C：</strong> 造福人民体现成果归属。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>D：</strong> 保护人民体现权益保障。</p>\n<p>教材参照：依据3（第195页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>全面依法治国最广泛、最深厚的基础是人民，必须坚持为了人民、依靠人民。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>我国社会主义制度保证了人民当家作主的主体地位，也保证了人民在全面推进依法治国中的主体地位。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第195页</strong></p>\n<blockquote>\n<p>政治建设方面，我国法律维护和巩固社会主义政治制度，保障全过程人民民主顺利推进，保证人民享有广泛的民主权利和自由，坚持人民民主专政的国体和人民代表大会制度的政体不动摇。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-18",
@@ -23259,7 +23259,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项概括法治思维的特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附文字中规范性思维的对应句存在缺漏，B依据为本题概念分析。</p>\n<p><strong>A：</strong> 以法治价值为指导，体现正当性。</p>\n<p>教材参照：依据1（第230页）。</p>\n<p><strong>B：</strong> 依法定规则处理问题，体现规范性。</p>\n<p>教材参照：依据2（第231页）。</p>\n<p><strong>C：</strong> 依托法律手段和方法分析问题，体现逻辑思维。</p>\n<p>教材参照：依据2（第231页）。</p>\n<p><strong>D：</strong> 尊重事实规律，体现科学思维。</p>\n<p>教材参照：依据3（第231页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第230页</strong></p>\n<blockquote>\n<p>第一，法治思维以法治价值和法治精神为指导，蕴含着公正、平等、民主、人权等法治理念，是一种正当性思维。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第231页</strong></p>\n<blockquote>\n<p>第三，法治思维以法律手段与法律方法为依托分析问题、处理问题、解决纠纷，是一种逻辑思维。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第231页</strong></p>\n<blockquote>\n<p>第四，法治思维是一种符合规律、尊重事实的科学思维。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-19",
@@ -23297,7 +23297,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四个方面共同影响法律权威。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 未在所附文字中检得四要素完整原句，下引为法律权威与尊崇要求的相关参照。</p>\n<p><strong>A：</strong> 治理地位和作用影响法律权威。</p>\n<p>教材参照：依据2（第223页）。</p>\n<p><strong>B：</strong> 法律本身是否科学影响认同基础。</p>\n<p>教材参照：依据2（第223页）。</p>\n<p><strong>C：</strong> 实践实施程度影响实际权威。</p>\n<p>教材参照：依据1（第247页）。</p>\n<p><strong>D：</strong> 社会成员尊崇程度影响法律权威。</p>\n<p>教材参照：依据1（第247页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第247页</strong></p>\n<blockquote>\n<p>尊重法律权威，就要信仰法律，对法律常怀敬畏之心；就要遵守法律，用实际行动捍卫法律尊严，保障法律实施；就要服从法律，拥护法律的规定，接受法律的约束，履行法定的义务，服从依法进行的管理，承担相应的法律责任；就要维护法律，争当法律权威的守望者、公平正义的守护者、具有良知的护法者。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第223页</strong></p>\n<blockquote>\n<p>我国宪法具有最高的法律地位、法律权威、法律效力，具有根本性、全局性、稳定性、长期性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-20",
@@ -23335,7 +23335,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项分别涉及权利的物质制约、制度差异、法律保障和行使边界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 物质生活条件制约权利的内容和实现。</p>\n<p>教材参照：依据1（第236页）。</p>\n<p><strong>B：</strong> 制度与法律差异会影响权利分配实现。</p>\n<p>教材参照：依据2（第236页）。</p>\n<p><strong>C：</strong> 法律规定认可并维护保障权利。</p>\n<p>教材参照：依据3（第236页）。</p>\n<p><strong>D：</strong> 行使权利必须依法，不能不择手段。</p>\n<p>教材参照：依据4（第236页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>一是法律权利的内容、种类和实现程度受社会物质生活条件的制约。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>二是法律权利的内容、分配和实现方式因社会制度和国家法律的不同而存在差异。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>三是法律权利不仅由法律规定或认可，而且受法律维护或保障，具有不可侵犯性。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>四是法律权利必须依法行使，不能不择手段地行使法律权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-21",
@@ -23361,7 +23361,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><p>法律义务可能发生变化法律义务可能发生变化</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>法律义务可能发生变化</p>\n</div>"
       }
     ],
     "answer": [
@@ -23373,7 +23373,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属法律义务的特征；D原资料重复文字照录。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 法律义务具有历史性。</p>\n<p>教材参照：依据1（第236页）。</p>\n<p><strong>B：</strong> 现实需要是法律义务形成的基础。</p>\n<p>教材参照：依据2（第236页）。</p>\n<p><strong>C：</strong> 法律义务应依法设定。</p>\n<p>教材参照：依据3（第237页）。</p>\n<p><strong>D：</strong> 法律义务可以随相应条件和法律规范的变化而发生变化。</p>\n<p>教材参照：依据4（第237页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>第一，法律义务是历史的。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第236页</strong></p>\n<blockquote>\n<p>第二，法律义务源于现实需要。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第237页</strong></p>\n<blockquote>\n<p>第三，法律义务必须依法设定。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第237页</strong></p>\n<blockquote>\n<p>第四，法律义务可能发生变化。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-22",
@@ -23410,7 +23410,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人身自由权属于人身权利。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 选举权属于政治权利。</p>\n<p>教材参照：依据1（第238页）。</p>\n<p><strong>B：</strong> 表达权属于政治权利。</p>\n<p>教材参照：依据2（第238页）。</p>\n<p><strong>C：</strong> 民主管理权属于政治权利。</p>\n<p>教材参照：依据3（第238页）。</p>\n<p><strong>D：</strong> 人身自由属于人身权利，不属于本题政治权利分类。</p>\n<p>教材参照：依据4（第238页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>一是选举权，即选举权与被选举权，是指人们依法享有的参加创设或组织国家权力机关、代表机关的权利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>二是表达权，即公民依法享有的表达自己对国家公共生活的看法、观点、意见的权利。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>三是民主管理权，即公民根据宪法法律规定，管理国家事务、经济和文化事业以及社会事务的权利。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>人身权利，是指公民的人身不受非法侵犯的权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-23",
@@ -23448,7 +23448,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于人身权利。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 生命健康权属于人身权利。</p>\n<p>教材参照：依据1（第238页）。</p>\n<p><strong>B：</strong> 人格尊严权属于人身权利。</p>\n<p>教材参照：依据2（第239页）。</p>\n<p><strong>C：</strong> 通信自由权属于人身权利。</p>\n<p>教材参照：依据3（第239页）。</p>\n<p><strong>D：</strong> 住宅安全权属于人身权利。</p>\n<p>教材参照：依据4（第239页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>一是生命健康权，即维持生命存在的权利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>三是人格尊严权，即与人身有密切联系的名誉、姓名、肖像等不容侵犯的权利。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>五是通信自由权，即公民通过书信、电报、传真、电话及其他通信手段，根据自己的意愿进行通信，不受他人干涉的权利。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>四是住宅安全权，也称住宅不受侵犯权，即公民居住、生活、休息的场所不受非法侵入或搜查的权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-24",
@@ -23486,7 +23486,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项是财产权的基本权能。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 所附转录将上一条隐私定义与本条粘连，以下仅摘录财产权利的完整定义，未改原字。</p>\n<p><strong>A：</strong> 占有是财产权能之一。</p>\n<p>教材参照：依据1（第239—240页）。</p>\n<p><strong>B：</strong> 使用是财产权能之一。</p>\n<p>教材参照：依据1（第239—240页）。</p>\n<p><strong>C：</strong> 收益是财产权能之一。</p>\n<p>教材参照：依据1（第239—240页）。</p>\n<p><strong>D：</strong> 处分是财产权能之一。</p>\n<p>教材参照：依据1（第239—240页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第239—240页</strong></p>\n<blockquote>\n<p>财产权利，是指公民、法人或其他组织通过劳动或其他合法方式取得财产和占有、使用、收益、处分财产的权利。</p>\n</blockquote>\n<p>转录说明：所附文字将上一条隐私定义与本条粘连；此处仅引财产权利的完整定义，未改原字。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-多选题-25",
@@ -23524,7 +23524,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于社会经济权利。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 劳动权属于社会经济权利。</p>\n<p>教材参照：依据2（第240页）。</p>\n<p><strong>B：</strong> 休息权与劳动权密切联系，属于社会经济权利。</p>\n<p>教材参照：依据2（第240页）。</p>\n<p><strong>C：</strong> 社会保障权属于社会经济权利。</p>\n<p>教材参照：依据3（第240页）。</p>\n<p><strong>D：</strong> 物质帮助权属于社会经济权利。</p>\n<p>教材参照：依据4（第240页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第240页</strong></p>\n<blockquote>\n<p>社会经济权利，是指公民要求国家根据社会经济的发展状况，积极采取措施干预社会经济生活，加强社会建设，提供社会服务，以促进公民的自由和幸福，保障公民过上健康而有尊严的生活的权利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第240页</strong></p>\n<blockquote>\n<p>二是休息权，是指劳动者在付出一定的劳动以后所享有的休息和休养的权利，是劳动权存在和发展的基础。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第240页</strong></p>\n<blockquote>\n<p>三是社会保障权，是指公民享有的要求国家提供维持有尊严的生活条件的权利，如我国宪法规定的退休人员生活受到国家和社会的保障、国家建立健全同经济发展水平相适应的社会保障制度等。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第240页</strong></p>\n<blockquote>\n<p>四是物质帮助权，是指公民在法定条件下有从国家和社会获得物质帮助的权利，如国家发展为公民享受这些权利所需要的社会保险、社会救济和医疗卫生事业等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-1",
@@ -23549,7 +23549,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律具有国家强制性，道德主要依靠舆论、习俗和信念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>法律具有国家强制性，道德主要依靠舆论、习俗和信念。题干把国家强制性普遍归给道德，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>也就是说，法律具有国家强制性，这既表现为国家对合法行为的肯定和保护，也表现为国家对违法行为的否定和制裁。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>作为一种调整人与人、人与社会、人与自然以及人与自身之间关系的特殊的行为规范，道德与法律规范、政治规范的不同之处在于，它是用善恶标准去评价，依靠社会舆论、传统习俗、内心信念来维持的，因此是一种非强制性的规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-2",
@@ -23574,7 +23574,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有权必有责是公权力与职责责任相对应，不是把国家机关的权力责任直接等同公民的权利义务关系，确定为错误。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>有权必有责讨论国家机关的公权力和职责责任。不能直接换成公民权利义务相一致，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第232—233页</strong></p>\n<blockquote>\n<p>有权必有责，是指国家机关在获得权力的同时必须承担相应的职责和责任。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-3",
@@ -23599,7 +23599,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>还包括平等履行义务、违法受到平等追究。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>平等不仅指享有权利，也包括依法履行义务和承担法律责任。题干用“就是”将范围缩小，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第198页</strong></p>\n<blockquote>\n<p>一切组织和个人都必须遵守宪法和法律，任何公民享有宪法和法律规定的权利，同时必须履行宪法和法律规定的义务。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第207页</strong></p>\n<blockquote>\n<p>只要是正当权益诉求，就应当在法律上得到平等对待；只要是合法权益，就应当依法得到平等保护。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-4",
@@ -23624,7 +23624,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>受教育兼具权利与义务属性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p><strong>依据说明：</strong> 所附教材直接介绍受教育权，未检得“公民有受教育的权利和义务”完整同句，后引仅为权利义务关系参照。</p>\n<p>本题按受教育兼有权利和义务属性判对，不能理解为只享有而无相应义务。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第241页</strong></p>\n<blockquote>\n<p>受教育权是公民在教育领域享有的基本权利，是公民接受文化、科学等方面训练的权利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第198页</strong></p>\n<blockquote>\n<p>一切组织和个人都必须遵守宪法和法律，任何公民享有宪法和法律规定的权利，同时必须履行宪法和法律规定的义务。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-5",
@@ -23649,7 +23649,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>司法救济在权利救济中具有终局性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p><strong>依据说明：</strong> 所附文字未检得“终局性救济”直接同句，以下只说明救济公平，不能当作终局性的直接证明。</p>\n<p>本题按司法救济在权利救济体系中的终局地位判对，不等于每一份司法决定都不能上诉。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第233页</strong></p>\n<blockquote>\n<p>救济公平是指为权利受到侵害或处于弱势地位的公民提供平等有效的救济。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第233页</strong></p>\n<blockquote>\n<p>救济公平包括：司法救济公平，即司法要公正对待每一个当事人，致力于实现司法公正；行政救济公平，即政府对需要救济的社会成员提供的救济服务要一律平等，不得区别对待；社会救济公平，即社会对需要救济的社会成员提供的社会救济服务要一律平等，不得厚此薄彼。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-6",
@@ -23674,7 +23674,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合宪法关于宗教信仰自由的规定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>宗教信仰依公民内心自愿选择，既包括信教，也包括不信教的自由。题干维护这一自主选择，按题库判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>宗教信仰自由，是指公民依据内心的信念，自愿地信仰宗教的自由。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>公民既有信仰宗教的自由，也有不信仰宗教的自由；既有信仰这种宗教的自由，也有信仰那种宗教的自由；在同一宗教里，既有信仰这个教派的自由，也有信仰那个教派的自由；既有过去信教而现在不信教的自由，也有过去不信教而现在信教的自由。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-7",
@@ -23699,7 +23699,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>公民享有通信自由及通信秘密的保护，题目并未宣称这种权利绝对不受依法限制，判正确。“通讯”统一为教材用语“通信”。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>公民享有通信自由及秘密的保护，题干应判对。该判断不意味着通信权利在任何法定情形下都不得限制。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>五是通信自由权，即公民通过书信、电报、传真、电话及其他通信手段，根据自己的意愿进行通信，不受他人干涉的权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-8",
@@ -23724,7 +23724,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法治保障公民依法享有自由、平等。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>规范权力、保障公民权利体现宪法法律的基本精神，题干关于依法保障自由平等的判断成立。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第225页</strong></p>\n<blockquote>\n<p>我国宪法将“国家尊重和保障人权”规定为一项基本原则，对公民的基本权利和自由作出全面规定，依法保障公民的生存权和发展权。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第224页</strong></p>\n<blockquote>\n<p>我国宪法的基本原则集中反映了规范权力运行、保障公民权利的基本精神，体现了社会主义法治的根本性质。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-9",
@@ -23749,7 +23749,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>全民守法是基础，严格执法是关键。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>严格执法是关键，全民守法是基础。题干把关键写成基础，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第214页</strong></p>\n<blockquote>\n<p>科学立法是全面依法治国的前提，严格执法是全面依法治国的关键，公正司法是全面依法治国的重点，全民守法是全面依法治国的基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-10",
@@ -23774,7 +23774,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二者共同规范行为、维护秩序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>道德与法律共同规范行为、调整关系和维护秩序，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律都是调节人们思想行为、协调人际关系、维护社会秩序的重要手段。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>法律和道德都具有规范社会行为、调节社会关系、维护社会秩序的作用，在国家治理中都有其地位和功能。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-11",
@@ -23799,7 +23799,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>言论自由应依法行使，不得损害国家、社会、集体和他人合法权益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>言论自由依法受到保护，也须依法行使。题干由保护推到绝对自由，超出了权利边界，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第242页</strong></p>\n<blockquote>\n<p>言论自由不是绝对的，公民在行使言论自由权时必须遵守我国宪法法律的有关规定：不得以造谣、诽谤或者其他方式煽动颠覆国家政权、推翻社会主义制度；不得捏造事实诬告陷害其他公民；不得用言论侮辱、诽谤、诋毁其他公民的人格尊严；不得泄露国家秘密、商业秘密和个人隐私；不得教唆他人实施违法犯罪行为；不得发表猥亵性、淫秽性的言论；不得编造、故意传播虚假恐怖信息。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第242页</strong></p>\n<blockquote>\n<p>我国宪法规定：“中华人民共和国公民在行使自由和权利的时候，不得损害国家的、社会的、集体的利益和其他公民的合法的自由和权利。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-12",
@@ -23824,7 +23824,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自由、平等、公正、法治是社会层面；公民层面是爱国、敬业、诚信、友善。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>自由平等公正法治对应社会层面，爱国敬业诚信友善对应公民层面。题干混淆层面，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第113页</strong></p>\n<blockquote>\n<p>自由、平等、公正、法治，反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第115页</strong></p>\n<blockquote>\n<p>爱国、敬业、诚信、友善，这一价值追求回答了我们要培育什么样的公民的重大问题，涵盖了社会公德、职业道德、家庭美德、个人品德等各个方面，是每个公民都应当遵守的价值规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-判断题-13",
@@ -23849,7 +23849,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>答案正确，主要知识点已标为第四章。按原卷位置保留在第六章分类即可，分类位置与知识点不同不构成答案疑点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>核心价值观的生命力、凝聚力、感召力影响文化软实力，竞争本质的表述与教材一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第120页</strong></p>\n<blockquote>\n<p>文化软实力的竞争，本质上是不同文化所代表的核心价值观的竞争。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第120页</strong></p>\n<blockquote>\n<p>①一个国家的文化软实力，从根本上说，取决于其核心价值观的生命力、凝聚力、感召力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-1",
@@ -23884,7 +23884,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>思想道德素质和法治素养影响社会适应和人生价值实现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 崇高目标是成长要求，未对应本句关键条件的完整概念。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>B：</strong> 担当精神是重要品质，未对应本句完整概念。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>C：</strong> 本项直接对应教材原句。</p>\n<p>教材参照：依据1（第10页）。</p>\n<p><strong>D：</strong> 才干重要，但不能替代本句所指的两种基本素质。</p>\n<p>教材参照：依据1（第10页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第10页</strong></p>\n<blockquote>\n<p>是否具备良好的思想道德素质和法治素养，是一个人能否被社会接纳并更好实现自身价值和社会价值的关键。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-2",
@@ -23919,7 +23919,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学习是增长本领的首要任务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 学习是大学阶段首要任务。</p>\n<p>教材参照：依据1（第7页）、2（第7页）。</p>\n<p><strong>B：</strong> 厚德是修养要求，未对应本句所问首要任务。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>C：</strong> 立行侧重行动，未对应原句。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>D：</strong> 笃实侧重落实，未对应原句。</p>\n<p>教材参照：依据1（第7页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>概言之，大学生应把学习作为首要任务，树立梦想从学习开始、事业靠本领成就的观念，让勤奋学习成为青春远航的动力，让增长本领成为青春搏击的能量。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>大学生要下苦功夫、求真学问、练真本领，通过学习知识，掌握事物发展规律，丰富学识，增长见识，更好为国争光、为民造福。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-3",
@@ -23954,7 +23954,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律通过制度和强制力保障道德要求落实。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 以下说明法德关系，不核验材料中法律通过日期及立法机关的细节。</p>\n<p><strong>A：</strong> 法律为道德建设提供保障，不宜简单说成一切道德的前提。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>B：</strong> 道德要求上升为法律制度，体现法律对道德的支撑。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>C：</strong> 国家强制力不是由道德提供。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>D：</strong> 制度保障主要由法治提供，不能把方向颠倒。</p>\n<p>教材参照：依据2（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>法律有效实施有赖于道德支持，道德践行也离不开法律约束。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-4",
@@ -23989,13 +23989,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实践是认识来源、检验标准和价值实现途径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 理想信念提供方向，不能代替实践。</p>\n<p>教材参照：依据1（第40页）。</p>\n<p><strong>B：</strong> 自我提升仍需经过实践。</p>\n<p>教材参照：依据1（第40页）。</p>\n<p><strong>C：</strong> 社会实践既支持认识发展，也是价值实现的必由之路。</p>\n<p>教材参照：依据1（第40页）。</p>\n<p><strong>D：</strong> 明确要求属于认识准备，不能替代实践活动。</p>\n<p>教材参照：依据1（第40页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>社会实践是实现人生价值的必由之路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>马克思主义认为，人和人类社会是自然界长期发展的产物，人的一切认识都来自实践，并在实践中不断发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-5",
     "subject": 1006,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>马克思说：“人只有为同时代的人的完美、为他们的幸福而工作，自己才能达到完美。如果一个人只为自己劳动，他也许能够成为著名的学者、伟大哲人、卓越的使人，然而他永远不能成为完美的、真正伟大的人物。”这表明（ ）。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>马克思说：“人只有为同时代的人的完美、为他们的幸福而工作，自己才能达到完美。如果一个人只为自己劳动，他也许能够成为著名的学者、伟大哲人、卓越的诗人，然而他永远不能成为完美的、真正伟大的人物。”这表明（ ）。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -24024,7 +24024,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>为他人和社会工作有助于自身完善，体现两种价值统一；照片“使人”疑为“诗人”。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 二者相互依存，不是简单单向因果。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>B：</strong> 他人认可不能代替实际社会贡献的评价。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 两种价值各有作用，不能相互取代。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>D：</strong> 为他人工作同时完善自身，体现自我价值与社会价值统一。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>如果一个人只为自己劳动，他也许能够成为著名的学者、伟大的哲人、卓越的诗人，然而他永远不能成为完美的、真正伟大的人物。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值和社会价值，既相互区别，又密切联系、相互依存。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-6",
@@ -24059,7 +24059,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的本质是现实社会关系的总和。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 经济关系只是社会关系的一部分，范围过窄。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>B：</strong> 自然关系不能替代人的现实社会关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 引文明确反对孤立抽象理解。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>D：</strong> 一切社会关系的总和直接对应原句。</p>\n<p>教材参照：依据1（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-7",
@@ -24094,7 +24094,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>是否符合社会规律、推动历史进步，属于历史标准。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 仅从经济维度评价，范围不足。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 符合社会规律并促进历史进步，属于本题所称历史标准。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 政治角度不能代替根本尺度整体。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>D：</strong> 文化角度不能代替根本尺度整体。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价人生价值的根本尺度，是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-8",
@@ -24129,7 +24129,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“心理倾向和精神状态”对应人生态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 总目标对应人生目的。</p>\n<p>教材参照：依据2（第17页）。</p>\n<p><strong>B：</strong> 作用和意义对应人生价值。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>C：</strong> 根本看法对应人生观总体。</p>\n<p>教材参照：依据1（第18页）。</p>\n<p><strong>D：</strong> 心理倾向和精神状态对应人生态度。</p>\n<p>教材参照：依据1（第18页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第18页</strong></p>\n<blockquote>\n<p>人生态度是指人们通过生活实践形成的对人生问题的一种相对稳定的心理倾向和精神状态。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第17页</strong></p>\n<blockquote>\n<p>人生目的回答人为什么活着，人生态度回答人应当如何活着，人生价值回答什么样的人生才有价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-9",
@@ -24164,7 +24164,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>羞耻心和荣辱判断相联系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 羞耻心直接联系荣辱判断。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>B：</strong> 引文未讨论苦乐关系。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>C：</strong> 引文未讨论生死关系。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>D：</strong> 引文未讨论得失关系。</p>\n<p>教材参照：依据1（第35页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第35页</strong></p>\n<blockquote>\n<p>孔子提出“知耻近乎勇”，孟子认为“无羞恶之心，非人也”，管仲强调“礼义廉耻，国之四维”，把知耻之心与人的文明程度、社会的治乱安危紧密联系在一起。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-10",
@@ -24199,7 +24199,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想超越现状，提供高于现实的奋斗目标。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 目标高于现实、指引努力，体现超越性。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>B：</strong> 实践性强调实现途径，非本题重点。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>C：</strong> 理想应有现实可能性，不能概括为盲目。</p>\n<p>教材参照：依据2（第44页）。</p>\n<p><strong>D：</strong> 不平衡性不是此处理想特征的概念。</p>\n<p>教材参照：依据1（第44页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>理想具有超越性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>理想之所以能够成为一种推动人们创造美好生活的巨大力量，就在于它不仅源于现实，而且超越现实。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-11",
@@ -24234,7 +24234,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>结合具体国情和优秀文化体现开放发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 科学性强调揭示规律，非材料最直接重点。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>B：</strong> 人民性强调人民立场，非材料最直接重点。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>C：</strong> 实践性强调改造世界，非此处最直接分类。</p>\n<p>教材参照：依据2（第53页）。</p>\n<p><strong>D：</strong> 同实际和文化结合并发展，体现开放发展品格。</p>\n<p>教材参照：依据2（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>马克思主义只有同中国具体实际相结合、同中华优秀传统文化相结合，才能焕发出强大的生命力、创造力和感召力。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>马克思主义是不断发展的开放的理论，始终站在时代前沿。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-12",
@@ -24269,7 +24269,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调行动实践对实现目标的必要性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 信念有支持作用，引文直接强调行动。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>B：</strong> 动力不能替代行动本身。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>C：</strong> 不行不至、不为不成直接强调实践。</p>\n<p>教材参照：依据1（第44页）。</p>\n<p><strong>D：</strong> 督促是外部条件，不是本句重点。</p>\n<p>教材参照：依据1（第44页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>理想的实现，同样也离不开实践。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-13",
@@ -24304,7 +24304,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中国梦就是实现中华民族伟大复兴。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 民族独立是重要历史任务，未完整对应最伟大梦想。</p>\n<p>教材参照：依据1（第59页）。</p>\n<p><strong>B：</strong> 国家富强是中国梦内容之一。</p>\n<p>教材参照：依据1（第59页）。</p>\n<p><strong>C：</strong> 和平安定没有概括本句完整目标。</p>\n<p>教材参照：依据1（第59页）。</p>\n<p><strong>D：</strong> 民族伟大复兴直接对应原句。</p>\n<p>教材参照：依据1（第59页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第59页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴，是中华民族近代以来最伟大的梦想。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-14",
@@ -24339,7 +24339,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人理想要结合社会发展和时代要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 材料讨论适应社会变化，不是立志时间早晚。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>B：</strong> 个人理想应顺应社会发展规律与趋势。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>C：</strong> 专业调整不能推出所有传统学科无存在必要。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>D：</strong> 专业变化反映社会发展需要，不能据此否定规律。</p>\n<p>教材参照：依据1（第65页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>追求个人理想的实践活动都是在社会中进行的，个人理想的确立不能只凭个人的主观愿望，而要顺应社会发展的客观规律和趋势要求；个人理想的实现不仅仅是个人奋斗的事情，而是要担当时代赋予的社会责任和历史使命。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-15",
@@ -24374,7 +24374,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>突出最后阶段仍须坚韧奋斗，不可松懈。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 题干“越到最后越困难”是该比喻的题库解释，不宜推成所有理想实现过程的普遍规律。</p>\n<p><strong>A：</strong> 引文重在坚持到底，不是目标高度。</p>\n<p>教材参照：依据2（第45页）。</p>\n<p><strong>B：</strong> 最后阶段仍需信心毅力，最切合引文。</p>\n<p>教材参照：依据1（第63页）。</p>\n<p><strong>C：</strong> 没有直接讨论志向大小。</p>\n<p>教材参照：依据1（第63页）。</p>\n<p><strong>D：</strong> 过程性虽相关，但未突出最后阶段的坚持。</p>\n<p>教材参照：依据2（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第63页</strong></p>\n<blockquote>\n<p>实现理想、创造未来，必须有战胜种种艰难险阻的坚定不移的信心和坚忍不拔的毅力。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>任何一种理想的实现都不是轻而易举的，会遇到各种各样的困难和波折，人必须有坚定不移的决心和坚忍不拔的意志，才能不断战胜困难，把理想变为现实。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-16",
@@ -24409,7 +24409,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想实现需要长期奋斗，不能一蹴而就。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 理想不会无需努力就自发实现。</p>\n<p>教材参照：依据2（第63页）。</p>\n<p><strong>B：</strong> 材料明确反对轻易实现的想象。</p>\n<p>教材参照：依据2（第63页）。</p>\n<p><strong>C：</strong> 实现理想需要一点一滴奋斗，体现长期性。</p>\n<p>教材参照：依据2（第63页）。</p>\n<p><strong>D：</strong> 不能把实现主要寄托于偶然机会。</p>\n<p>教材参照：依据2（第63页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第67页</strong></p>\n<blockquote>\n<p>漫长征途需要一步一步地走，崇高理想的实现需要一点一滴地奋斗。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第63页</strong></p>\n<blockquote>\n<p>实现理想的长期性、艰巨性和曲折性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-17",
@@ -24444,7 +24444,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时代精神核心为改革创新。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 勤劳勇敢是重要品质，不是时代精神核心名称。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>B：</strong> 自强不息是重要品质，不是时代精神核心名称。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>C：</strong> 改革创新是教材明确指出的核心。</p>\n<p>教材参照：依据1（第80页）。</p>\n<p><strong>D：</strong> 爱国主义是民族精神核心。</p>\n<p>教材参照：依据1（第80页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第80页</strong></p>\n<blockquote>\n<p>改革开放以来，党带领人民在继承和弘扬伟大民族精神的基础上，立足新的时代条件，形成了以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-18",
@@ -24479,7 +24479,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“山山水水”侧重祖国国土河山。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 山山水水指向国土河山，最切合材料。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 同胞强调人的关系，非本句直接对象。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 文化强调精神传承，非本句直接对象。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 国家是总体概念，本句更具体指向河山。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>祖国的大好河山，不只是自然风光，还是主权、财富、民族发展和进步的基本载体。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-19",
@@ -24514,7 +24514,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>D将精神道义置于不义财富之上，直接体现物质与精神的关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 强调理想抱负，不是物质与精神关系的直接对举。</p>\n<p>教材参照：依据2（第71页）。</p>\n<p><strong>B：</strong> 强调道德修养的首要地位，不是本题直接重点。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>C：</strong> 强调自省修养，不是本题直接重点。</p>\n<p>教材参照：依据1（第71页）。</p>\n<p><strong>D：</strong> 拒绝不义富贵，直接体现道义高于物质诱惑。</p>\n<p>教材参照：依据1（第71页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>古人认为“不义而富且贵，于我如浮云”，强调“道德当身，故不以物惑”，崇尚“一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐”的精神追求。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第71页</strong></p>\n<blockquote>\n<p>中华民族崇尚精神的优秀传统，首先表现为对物质生活与精神生活相互关系的独到理解。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-20",
@@ -24549,7 +24549,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>增强自主创新能力是青年创新本领的重要要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 教材原句讨论创新驱动发展战略，题干将主体改为大学生，应注意引用范围。</p>\n<p><strong>A：</strong> 自主创新能力对应教材最根本的要求。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>B：</strong> 改革开放是发展进程，不是本句所填能力。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>C：</strong> 与时俱进是品格，未对应原句特指能力。</p>\n<p>教材参照：依据1（第101页）。</p>\n<p><strong>D：</strong> 破除陈规侧重意识，不是原句最根本要求。</p>\n<p>教材参照：依据1（第101页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第101页</strong></p>\n<blockquote>\n<p>实施创新驱动发展战略，必须把创新摆在国家发展全局的核心位置，最根本的是要增强自主创新能力，最紧迫的是要破除体制机制障碍，最大限度地解放和激发科技作为第一生产力所蕴含的巨大潜能，打通从科技强到产业强、经济强、国家强的通道，让改革释放创新活力，让一切创新源泉充分涌流。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-21",
@@ -24584,7 +24584,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放是当代中国的鲜明特色。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 未对应本句过去未来依靠的具体动力。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>B：</strong> 中国梦是目标，未对应这里的发展依靠。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>C：</strong> 改革开放直接对应原句。</p>\n<p>教材参照：依据1（第97页）、2（第97页）。</p>\n<p><strong>D：</strong> 与时俱进不能替代本句明确的改革开放。</p>\n<p>教材参照：依据1（第97页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>我国过去40多年的快速发展靠的是改革开放，我国未来发展也必须坚定不移依靠改革开放。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>改革开放是当代中国最鲜明的特色。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-22",
@@ -24619,7 +24619,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>着力点是维护祖国统一和民族团结。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 中国梦是主题目标，题目问着力点。</p>\n<p>教材参照：依据1（第84—85页）。</p>\n<p><strong>B：</strong> 法治德治结合是治理要求，未对应本题分项。</p>\n<p>教材参照：依据1（第84—85页）。</p>\n<p><strong>C：</strong> 祖国统一和民族团结对应着力点。</p>\n<p>教材参照：依据1（第84—85页）。</p>\n<p><strong>D：</strong> 立足中国面向世界是要求之一，未对应本题所问。</p>\n<p>教材参照：依据1（第84—85页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第84—85页</strong></p>\n<blockquote>\n<p>弘扬新时代爱国主义，要坚持以维护祖国统一和民族团结为着力点，维护全国各族人民大团结的政治局面，巩固和发展最广泛的爱国统一战线，不断增强对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的认同，坚决维护国家主权、安全、发展利益，旗帜鲜明反对分裂国家的图谋、破坏民族团结的言行，筑牢国家统一、民族团结、社会稳定的铜墙铁壁。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-23",
@@ -24645,7 +24645,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><p>具备改革创新的能力本领答案</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>具备改革创新的能力本领</p>\n</div>"
       }
     ],
     "answer": [
@@ -24654,7 +24654,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革创新责任感提供积极进取的内在驱动；D末尾“答案”为照片文字。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 突破陈规是意识要求，但不是本句直接答案。</p>\n<p>教材参照：依据1（第102页）。</p>\n<p><strong>B：</strong> 对社会发展负责的担当是两种选择的重要差别。</p>\n<p>教材参照：依据1（第102页）。</p>\n<p><strong>C：</strong> 创新思维属于能力方面，未对应本句。</p>\n<p>教材参照：依据2（第102页）。</p>\n<p><strong>D：</strong> 能力本领是完成任务的条件，题干问的是推动进取选择的责任担当。</p>\n<p>教材参照：依据2（第102页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>这两种不同选择的根源，除了信心和勇气外，更在于是否具有为推动社会发展进步贡献力量的责任担当。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>增强改革创新的责任感。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-24",
@@ -24689,7 +24689,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>扣子比喻青年价值观形成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 健康体魄不是扣子比喻所指。</p>\n<p>教材参照：依据2（第133页）。</p>\n<p><strong>B：</strong> 专业知识不是本句比喻所指。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>C：</strong> 第一粒扣子比喻青年价值观的确立。</p>\n<p>教材参照：依据2（第133页）。</p>\n<p><strong>D：</strong> 德才兼备范围更宽，未抓住比喻直接对象。</p>\n<p>教材参照：依据1（第107页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第107页</strong></p>\n<blockquote>\n<p>大学生要深刻领会社会主义核心价值观的重要意义和科学内涵，扣好人生的扣子，从日常点滴做起，从细微之处做起，成为社会主义核心价值观的坚定信仰者、积极传播者、模范践行者。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第133页</strong></p>\n<blockquote>\n<p>这就像穿衣服扣扣子一样，如果第一粒扣子扣错了，剩余的扣子都会扣错。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-25",
@@ -24724,7 +24724,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>文明体现社会进步和现代化国家的重要特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 富强侧重国家富裕强盛。</p>\n<p>教材参照：依据1（第112页）。</p>\n<p><strong>B：</strong> 民主侧重人民当家作主。</p>\n<p>教材参照：依据1（第112页）。</p>\n<p><strong>C：</strong> 文明直接对应社会进步标志与现代化特征。</p>\n<p>教材参照：依据1（第112页）。</p>\n<p><strong>D：</strong> 和谐侧重协调有序，不是本句特指概念。</p>\n<p>教材参照：依据1（第112页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第112页</strong></p>\n<blockquote>\n<p>文明是社会进步的重要标志，也是社会主义现代化国家的重要特征。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-26",
@@ -24759,7 +24759,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对应社会层面的价值要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 根本尺度比原文“重要标志”更强，不能替换。</p>\n<p>教材参照：依据1（第113页）。</p>\n<p><strong>B：</strong> 原句没有将其作为社会性质的主要判别标准。</p>\n<p>教材参照：依据1（第113页）。</p>\n<p><strong>C：</strong> 根本内容不是本句表述。</p>\n<p>教材参照：依据1（第113页）。</p>\n<p><strong>D：</strong> 重要标志与教材原句完整对应。</p>\n<p>教材参照：依据1（第113页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第113页</strong></p>\n<blockquote>\n<p>自由、平等、公正、法治，反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-27",
@@ -24794,7 +24794,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调现实制度保障和实际解决问题，体现真实性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 先进性强调价值理念的社会方向，非此处重点。</p>\n<p>教材参照：依据1（第128页）。</p>\n<p><strong>B：</strong> 人民性强调人民立场，材料重点是制度实现。</p>\n<p>教材参照：依据2（第129页）。</p>\n<p><strong>C：</strong> 普适性不是本章此处三项显著特征的概念。</p>\n<p>教材参照：依据2（第129页）。</p>\n<p><strong>D：</strong> 制度保障与实际解决问题体现真实可信。</p>\n<p>教材参照：依据1（第128页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第128页</strong></p>\n<blockquote>\n<p>社会主义核心价值观不仅真正地与社会主义制度相契合，与保障人民的根本利益相一致，而且因其真实可信而具有强大的道义力量。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第129页</strong></p>\n<blockquote>\n<p>中国的民主制度不是装饰品，不是用来做摆设的，而是用来解决人民需要解决的问题的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-28",
@@ -24829,7 +24829,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>先进性体现为社会主义坚持追求的价值理念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 本项直接对应先进性的集中体现。</p>\n<p>教材参照：依据1（第122页）。</p>\n<p><strong>B：</strong> 吸纳文明成果是相关内容，未对应本句集中体现。</p>\n<p>教材参照：依据1（第122页）。</p>\n<p><strong>C：</strong> 真切具体的现实更侧重真实性。</p>\n<p>教材参照：依据1（第122页）。</p>\n<p><strong>D：</strong> 传统文化根基体现历史底蕴，未对应本句集中体现。</p>\n<p>教材参照：依据1（第122页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第122页</strong></p>\n<blockquote>\n<p>社会主义核心价值观的先进性，集中体现在它是社会主义所坚持和追求的价值理念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-29",
@@ -24864,13 +24864,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自由是社会活力之源。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 富强不是本句所填概念。</p>\n<p>教材参照：依据1（第114页）。</p>\n<p><strong>B：</strong> 自由直接对应社会活力之源。</p>\n<p>教材参照：依据1（第114页）。</p>\n<p><strong>C：</strong> 和谐不是本句所填概念。</p>\n<p>教材参照：依据1（第114页）。</p>\n<p><strong>D：</strong> 公正不是本句所填概念。</p>\n<p>教材参照：依据1（第114页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第114页</strong></p>\n<blockquote>\n<p>自由是社会活力之源，是社会主义的价值理想。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-30",
     "subject": 1006,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>中国的民主制度不是装饰品，不是用来做摆设的，而是用来解决人民需要解决的问题的，并不注重形式上的“人一票”，而更注重内容和结果。这体现的是中国特色社会主义民主具有（ ）。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>中国的民主制度不是装饰品，不是用来做摆设的，而是用来解决人民需要解决的问题的，并不注重形式上的“一人一票”，而更注重内容和结果。这体现的是中国特色社会主义民主具有（ ）。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -24899,7 +24899,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>注重内容与实际效果体现真实性；“人一票”为照片原字。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 先进性是相关特征，材料直接突出真实效果。</p>\n<p>教材参照：依据1（第128页）。</p>\n<p><strong>B：</strong> 人民性是相关特征，材料直接突出制度内容与结果。</p>\n<p>教材参照：依据1（第128页）。</p>\n<p><strong>C：</strong> 普适性不是本题所考显著特征。</p>\n<p>教材参照：依据2（第129页）。</p>\n<p><strong>D：</strong> 注重实际解决问题，体现真实性。</p>\n<p>教材参照：依据2（第129页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第128页</strong></p>\n<blockquote>\n<p>以民主选举制度为例，与西方民主制度“一人一票”注重形式不同，中国特色社会主义民主更注重内容和结果。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第129页</strong></p>\n<blockquote>\n<p>中国的民主制度不是装饰品，不是用来做摆设的，而是用来解决人民需要解决的问题的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-31",
@@ -24934,7 +24934,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我意识是道德产生的主观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 利益矛盾属于社会关系中的客观问题。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>B：</strong> 人的自我意识直接对应主观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 社会关系是客观条件。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>D：</strong> 语言不是教材本处明确的主观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>社会关系是道德赖以产生的客观条件。</p>\n</blockquote>\n<p>转录说明：所附文字将前一句末尾标点识别错误并粘连；此处摘取后面的完整判断句，未改原字。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-32",
@@ -24969,7 +24969,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应批判继承、创造性转化和创新性发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 不能把当代道德建设变成以旧传统为主体的复古。</p>\n<p>教材参照：依据1（第156页）。</p>\n<p><strong>B：</strong> 全盘否定忽略其中有当代价值的内容。</p>\n<p>教材参照：依据1（第156页）。</p>\n<p><strong>C：</strong> 科学鉴别后创造性转化和创新性发展，符合教材。</p>\n<p>教材参照：依据1（第156页）。</p>\n<p><strong>D：</strong> “所有资源”忽略了需要剔除的时代局限成分。</p>\n<p>教材参照：依据1（第156页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第156页</strong></p>\n<blockquote>\n<p>弘扬中华传统美德，必须通过科学的分析和鉴别，把其中带有阶级和时代局限性的成分剔除出去，把其中具有当代价值的道德精神挖掘出来，总结传统美德中丰富的思想道德资源，对中华传统美德的德目、观点进行新的诠释和激活，结合现代生活赋予其新的时代内涵，努力推动中华传统美德的创造性转化和创新性发展。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第156页</strong></p>\n<blockquote>\n<p>中华传统美德是经过漫长的社会发展而形成的，不可避免地打上了传统社会的印记，在内容和形式上或多或少地存在着与今天的现实生活不相适应的地方。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-33",
@@ -25004,7 +25004,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德要求知行合一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 指导行为并落实为行动，要求知行合一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>B：</strong> 主客观一致没有准确对应本句。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>C：</strong> 不是本句的规范术语。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>D：</strong> 不是本句的规范术语。</p>\n<p>教材参照：依据1（第142页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第142页</strong></p>\n<blockquote>\n<p>具体来说，道德是一种以指导人的行为为目的、以形成人的正确行为方式为内容的精神，在本质上是知行合一的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-34",
@@ -25039,7 +25039,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心和本质的论辩为公私之辨。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 义利之辨的核心本质进一步指向公私之辨。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>B：</strong> 理欲之辨也不是本题最终所问的核心本质。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>C：</strong> 公私之辨直接对应原句。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>D：</strong> 生死之辨未对应本句。</p>\n<p>教材参照：依据1（第153页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>传统道德中的义利之辨、理欲之辨，其核心和本质是公私之辨。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-35",
@@ -25074,7 +25074,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念是革命道德的灵魂。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>依据说明：</strong> 第159—160页的定义跨页，并夹有上一句的脚注，已依正文顺序续接，未增加附件之外的文字。</p>\n<p><strong>A：</strong> 社会主义和共产主义理想信念对应革命道德的灵魂。</p>\n<p>教材参照：依据1（第159—160页）。</p>\n<p><strong>B：</strong> 为人民服务是贯穿始终的红线，不是本句所填灵魂。</p>\n<p>教材参照：依据2（第160页）。</p>\n<p><strong>C：</strong> 革命利益优先是重要内容，不是此处灵魂名称。</p>\n<p>教材参照：依据3（第161页）。</p>\n<p><strong>D：</strong> 修身自律是个人修养内容，不是此处灵魂名称。</p>\n<p>教材参照：依据1（第159—160页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第159—160页</strong></p>\n<blockquote>\n<p>坚持社会主义和共产主义理想信念是革命道德的灵魂。</p>\n</blockquote>\n<p>转录说明：本句从第159页续至第160页，续接正文时跳过第159页列宁引语的脚注与脚注标记。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第160页</strong></p>\n<blockquote>\n<p>可以说，全心全意为人民服务作为贯穿中国革命道德始终的一根红线，是中国共产党在中国革命实践中的一个伟大创造，对中国的革命、建设、改革事业产生了极其重大的推动作用。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第161页</strong></p>\n<blockquote>\n<p>始终把革命利益放在首位。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-36",
@@ -25109,7 +25109,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>奉献是志愿服务精神的精髓。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 友爱是志愿服务精神内容，未对应此处精髓。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>B：</strong> 互助是内容之一，未对应此处精髓。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>C：</strong> 进步是内容之一，未对应此处精髓。</p>\n<p>教材参照：依据1（第184页）。</p>\n<p><strong>D：</strong> 主动付出、不计回报的奉献对应本题所问精髓。</p>\n<p>教材参照：依据1（第184页）、2（第184页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>志愿服务的精神是奉献、友爱、互助、进步。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>其中，奉献精神是精髓。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-37",
@@ -25144,7 +25144,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>个人品德是社会道德建设的基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 社会公德属于公共领域规范，不是本句基础性主体。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>B：</strong> 职业道德属于职业领域规范。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>C：</strong> 家庭美德属于家庭领域规范。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>D：</strong> 个人品德直接对应社会道德建设的基础性作用。</p>\n<p>教材参照：依据1（第181页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第181页</strong></p>\n<blockquote>\n<p>个人品德在社会道德建设中具有基础性作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-38",
@@ -25179,7 +25179,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>物质资料生产方式是根本决定因素。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 地理环境是物质条件之一，不是根本决定因素。</p>\n<p>教材参照：依据2（第190页）。</p>\n<p><strong>B：</strong> 物质资料生产方式直接对应根本因素。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>C：</strong> 人口素质不是本句根本因素。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>D：</strong> 统治阶级意志也受物质生产方式制约。</p>\n<p>教材参照：依据2（第190页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>其中，物质资料生产方式既是决定社会面貌、性质和发展的根本因素，也是决定法律本质、内容和发展方向的根本因素。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>社会物质生活条件是指与人类生存相关的物质资料生产方式、地理环境和人口因素等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-39",
@@ -25214,7 +25214,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>司法公正是维护公平正义的最后防线。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> “决定因素”比本句的具体定位更绝对。</p>\n<p>教材参照：依据1（第216页）。</p>\n<p><strong>B：</strong> 最终目的不是本句对司法地位的概括。</p>\n<p>教材参照：依据1（第216页）。</p>\n<p><strong>C：</strong> 最后一道防线直接对应教材。</p>\n<p>教材参照：依据1（第216页）。</p>\n<p><strong>D：</strong> 唯一标准排除了其他制度和社会因素，过于绝对。</p>\n<p>教材参照：依据1（第216页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第216页</strong></p>\n<blockquote>\n<p>公正司法是维护社会公平正义的最后一道防线。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-单选题-40",
@@ -25249,7 +25249,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法权威和生命力植根于人民真诚信仰。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 监督机制重要，但不是本句伟力的来源。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>B：</strong> 社会舆论不能替代人民内心认同。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>C：</strong> 国家意志不是本句强调的信仰基础。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>D：</strong> 人民真诚信仰直接对应教材原句。</p>\n<p>教材参照：依据1（第229页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第229页</strong></p>\n<blockquote>\n<p>宪法的根基在于人民发自内心的拥护，宪法的伟力在于人民出自真诚的信仰。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-41",
@@ -25286,7 +25286,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二者相辅相成，道德调节范围通常更广。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>依据说明：</strong> A只能理解为共同社会作用，不等于调节领域、方式、目标完全相同。第9页明确说明三方面存在很大不同。</p>\n<p><strong>A：</strong> 在共同服务经济基础和维护秩序的意义上，二者有共同目标。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>B：</strong> 道德与法律相互补充配合，符合题意。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>C：</strong> 道德调节通常更广泛灵活。</p>\n<p>教材参照：依据1（第9页）。</p>\n<p><strong>D：</strong> 将更广的范围归给法律，与本题比较口径相反。</p>\n<p>教材参照：依据1（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-42",
@@ -25322,7 +25322,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>科学高尚的人生追求是服务人民、奉献社会。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C。</p>\n<p><strong>A：</strong> 热情丰富不是本句的人生追求名称。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>B：</strong> 服务人民是原句明确内容。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>C：</strong> 奉献社会是原句明确内容。</p>\n<p>教材参照：依据1（第23页）。</p>\n<p><strong>D：</strong> 实事求是是重要方法，不是本句并列的人生追求内容。</p>\n<p>教材参照：依据1（第23页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第23页</strong></p>\n<blockquote>\n<p>①一个人确立了服务人民、奉献社会的人生追求，才能清楚地把握人生的奋斗目标，深刻理解人为了什么而活、应走什么样的人生之路等道理。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-43",
@@ -25359,7 +25359,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信念具有精神支撑作用、执着性和多样性，不具有唯一性，选ABD。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>依据说明：</strong> 本章直接列举执着性和多样性，A在本题按作用扩展理解，不冒充章节特征标题。</p>\n<p><strong>A：</strong> 信念能提供精神动力，具有支撑作用。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 执着性是教材明确特征。</p>\n<p>教材参照：依据2（第45页）。</p>\n<p><strong>C：</strong> 信念有不同类型层次，不能说具有唯一性。</p>\n<p>教材参照：依据2（第45页）。</p>\n<p><strong>D：</strong> 多样性是教材明确特征。</p>\n<p>教材参照：依据3（第46页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念是认知、情感和意志的有机统一体，为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念具有执着性。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信念具有多样性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-44",
@@ -25396,7 +25396,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想指引目标、提供动力、提高境界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 理想为行动提供目标方向。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 理想产生于实践，不是纯由主观意志形成的判断。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 理想信念影响精神境界。</p>\n<p>教材参照：依据2（第49页）。</p>\n<p><strong>D：</strong> 理想信念为持续行动提供精神动力。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念是认知、情感和意志的有机统一体，为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第49页</strong></p>\n<blockquote>\n<p>理想信念是衡量一个人精神境界高下的重要标尺。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第162页</strong></p>\n<blockquote>\n<p>如果没有精神、没有理想信念的支持，一个人的一生只能庸庸碌碌、无所作为，甚至会对国家和社会造成危害。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-45",
@@ -25433,7 +25433,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>经济安全是基础，C把基础改成核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 人民安全为宗旨，表述正确。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 政治安全为根本，表述正确。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 经济安全是基础，不是核心。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 所列军事文化社会安全属于保障方面，教材还列科技安全。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>当前，我国国家安全内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂，必须坚持总体国家安全观，坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-46",
@@ -25470,7 +25470,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>前三项是创新自觉意识的具体要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 责任感是创新自觉意识要求。</p>\n<p>教材参照：依据1（第102页）。</p>\n<p><strong>B：</strong> 敢于突破陈规是创新自觉意识要求。</p>\n<p>教材参照：依据2（第102页）。</p>\n<p><strong>C：</strong> 敢于探索未知是创新自觉意识要求。</p>\n<p>教材参照：依据3（第103页）。</p>\n<p><strong>D：</strong> 忠诚爱国是广泛要求，不是本题列出的创新意识分项。</p>\n<p>教材参照：依据1（第102页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>增强改革创新的责任感。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第102页</strong></p>\n<blockquote>\n<p>树立敢于突破陈规的意识。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第103页</strong></p>\n<blockquote>\n<p>树立大胆探索未知领域的信心。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-47",
@@ -25508,7 +25508,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成社会主义核心价值体系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 马克思主义指导思想属于体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>B：</strong> 中国特色社会主义共同理想属于体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>C：</strong> 民族精神与时代精神属于体系内容。</p>\n<p>教材参照：依据1（第110页）、2（第70页）。</p>\n<p><strong>D：</strong> 社会主义荣辱观属于体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-48",
@@ -25546,7 +25546,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项共同体现仁爱及和谐思想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 由己及人，体现仁爱。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>B：</strong> 由亲及民，体现仁爱。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>C：</strong> 仁者自爱是教材列举的仁爱表达。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<p><strong>D：</strong> 兼爱互利是教材列举的仁爱表达。</p>\n<p>教材参照：依据1（第153—154页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153—154页</strong></p>\n<blockquote>\n<p>孔子强调“己欲立而立人，己欲达而达人”，孟子强调“亲亲而仁民，仁民而爱物”，荀子强调“仁者自爱”，墨子则提出“兼相爱，交相利”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-49",
@@ -25583,7 +25583,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德依靠舆论、习俗、信念维持。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 管理制度不是本句道德维持力量的三项之一。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>B：</strong> 社会舆论是道德维持力量。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>C：</strong> 传统习俗是道德维持力量。</p>\n<p>教材参照：依据1（第141页）。</p>\n<p><strong>D：</strong> 内心信念是道德维持力量。</p>\n<p>教材参照：依据1（第141页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第141页</strong></p>\n<blockquote>\n<p>作为一种调整人与人、人与社会、人与自然以及人与自身之间关系的特殊的行为规范，道德与法律规范、政治规范的不同之处在于，它是用善恶标准去评价，依靠社会舆论、传统习俗、内心信念来维持的，因此是一种非强制性的规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-多选题-50",
@@ -25620,7 +25620,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>我国不采用分权制衡作为宪法基本原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 人民当家作主是宪法基本原则。</p>\n<p>教材参照：依据1（第225页）。</p>\n<p><strong>B：</strong> 尊重和保障人权是宪法基本原则。</p>\n<p>教材参照：依据2（第225页）。</p>\n<p><strong>C：</strong> 我国不将分权制衡列为这一组宪法基本原则。</p>\n<p>教材参照：依据3（第224页）。</p>\n<p><strong>D：</strong> 社会主义法治是本题所考基本原则。</p>\n<p>教材参照：依据3（第224页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第225页</strong></p>\n<blockquote>\n<p>我国宪法体现了人民当家作主原则，强调国家的一切权力属于人民。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第225页</strong></p>\n<blockquote>\n<p>我国宪法将“国家尊重和保障人权”规定为一项基本原则，对公民的基本权利和自由作出全面规定，依法保障公民的生存权和发展权。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第224页</strong></p>\n<blockquote>\n<p>我国宪法的基本原则集中反映了规范权力运行、保障公民权利的基本精神，体现了社会主义法治的根本性质。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-51",
@@ -25645,7 +25645,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>正确。按本题课程表述，拜金主义以私有制和资本主义发展为社会基础，是资产阶级人生观的核心表现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> 答案与教材冲突：题库判为正确，但按所附第37页原句应判错误。本次仅改解析，保留原判分答案并列入复核清单，不能继续用旧解析为其背书。</p>\n<p>教材明确把这一定位归于个人主义，题干换成拜金主义，与所附原句不符。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第37页</strong></p>\n<blockquote>\n<p>个人主义是生产资料私有制的产物，是资产阶级人生观的核心。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-52",
@@ -25670,7 +25670,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生价值在持续实践中不断创造。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干与教材原句一致，强调人生价值在实践中持续创造，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>人生价值没有一个绝对的顶点，人生价值的创造也没有一个绝对的终点。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>不断地在实践中创造，才能够实现更大的人生价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-53",
@@ -25695,7 +25695,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想联系实践并有实现可能性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>理想与实践相联系，能够通过实践实现，区别于脱离现实根据的空想，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>理想具有实践性。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第44页</strong></p>\n<blockquote>\n<p>人们只有在改造客观世界和主观世界的实践过程中才能化理想为现实。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-54",
@@ -25720,7 +25720,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念指导实践，反对空谈不等于否定理想。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>这句话强调以实干实现理想，不能由反对空谈推成理想信念妨碍实践，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第67页</strong></p>\n<blockquote>\n<p>大学生要牢记“空谈误国、实干兴邦”，志存高远、脚踏实地、埋头苦干，充分展现自己的抱负和激情，在“真刀真枪”的实干中成就一番事业。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-55",
@@ -25745,7 +25745,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>确定为错误。教材的四项为伟大创造、伟大奋斗、伟大团结、伟大梦想精神，题目将创造和梦想改成了创新与理想，属于固定知识点替换。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>教材四项为创造、奋斗、团结、梦想。题干把创造和梦想换成创新与理想，按固定表述辨析应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第72页</strong></p>\n<blockquote>\n<p>伟大创造精神、伟大奋斗精神、伟大团结精神、伟大梦想精神，传承中华民族的宝贵精神基因，汲取时代的丰厚精神滋养，是中国精神内涵的生动展现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-56",
@@ -25770,7 +25770,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>友善也应体现于人与自然的相处。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>友善不仅要求善待他人，也要求与自然和谐共处。题干排除人与自然，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第118页</strong></p>\n<blockquote>\n<p>友善要求人们善待亲友、他人，对社会抱有善意，与自然和谐共处。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-57",
@@ -25795,7 +25795,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>公正体现社会主义的价值追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材原句，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第115页</strong></p>\n<blockquote>\n<p>公正是人类社会进步的标尺，是社会主义制度的本质要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-58",
@@ -25820,7 +25820,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应科学借鉴而非照搬。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>借鉴要以我为主、为我所用，经过批判吸收，题干应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第164页</strong></p>\n<blockquote>\n<p>借鉴和吸收人类文明优秀道德成果，必须秉承正确的态度和科学的方法。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第164页</strong></p>\n<blockquote>\n<p>要坚持以我为主、为我所用，批判吸收其他国家的道德成果。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-59",
@@ -25845,7 +25845,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>同一行为兼具权利和义务属性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>接受义务教育同时是权利行为和义务行为，直接体现复合性关系，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第237页</strong></p>\n<blockquote>\n<p>有些法律权利和法律义务具有复合性的关系，即一个行为可以同时是权利行为和义务行为，如劳动的权利和义务、接受义务教育的权利和义务等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-判断题-60",
@@ -25870,7 +25870,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>言论自由须在法律规定范围内行使。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>言论自由有法律边界，不能因受到保护而称为绝对自由，题干应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第242页</strong></p>\n<blockquote>\n<p>言论自由不是绝对的，公民在行使言论自由权时必须遵守我国宪法法律的有关规定：不得以造谣、诽谤或者其他方式煽动颠覆国家政权、推翻社会主义制度；不得捏造事实诬告陷害其他公民；不得用言论侮辱、诽谤、诋毁其他公民的人格尊严；不得泄露国家秘密、商业秘密和个人隐私；不得教唆他人实施违法犯罪行为；不得发表猥亵性、淫秽性的言论；不得编造、故意传播虚假恐怖信息。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第242页</strong></p>\n<blockquote>\n<p>任何权利的行使都不是绝对的，都有其相应的限度，必须依照法律规定的限度来行使权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅰ-材料分析题-61",
@@ -25884,7 +25884,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅰ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 5,
-    "explanation": "<div class=\"bank-markdown\"><h4>参考答案</h4>\n<p>（1）个人理想与社会理想相互联系，社会理想规定、指引个人理想，个人理想的实现依赖社会理想提供的条件；社会理想又是个人理想的汇聚和升华。应将专业选择和个人成长融入中国特色社会主义共同理想，在服务人民中实现自身价值。<br>\n（2）坚定理想信念、立志民族复兴，把个人理想与国家和人民需要结合；科学把握理想和现实的辩证关系，认识实现理想的长期性、艰巨性、曲折性；勤奋学习、提高本领，增强创新意识、投身实践，不畏困难、脚踏实地、艰苦奋斗。结合专业实践和社会观察举例，说明个人成长如何服务发展需要。</p>\n<h4>解析</h4>\n<p>参考答案为作答提纲，正式作答应结合本人经历展开至原题字数要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>参考作答</h4>\n<p>（1）材料1把职业选择同他人幸福联系起来，可用来说明个人理想应以社会理想为指引。中国特色社会主义共同理想提供个人成长的社会方向和条件，个人奋斗又为共同理想贡献力量。社会理想是个人理想的汇聚与升华，不能把服从社会理想误写成抹杀个人理想。（2）材料2要求青年把个人成长融入民族复兴。作答可依次说明确立目标、认识现实条件与困难、通过学习实践提高本领、在服务社会中检验和调整行动。最后结合自己真实的课程学习或实践经历说明准备怎样行动，不能编造已经取得的经历与成果。本题原要求不少于800字，现有参考答案是提纲，正式作答仍须展开论证。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>个人理想以社会理想为指引。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>社会理想是个人理想的汇聚和升华。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第64页</strong></p>\n<blockquote>\n<p>坚持个人奋斗目标与国家、民族的奋斗目标相统一，把个人理想融入社会理想之中，在为实现社会理想而奋斗的过程中实现个人理想，这是大学生成长成才的必由之路。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第63页</strong></p>\n<blockquote>\n<p>实现理想的长期性、艰巨性和曲折性。</p>\n</blockquote>\n<p><strong>依据5 · 思想道德与法治（2023年版）第67页</strong></p>\n<blockquote>\n<p>漫长征途需要一步一步地走，崇高理想的实现需要一点一滴地奋斗。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-1",
@@ -25919,7 +25919,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调学习、才能和见识，指向本领才干。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 理想信念侧重方向，引文强调学习和才能。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>B：</strong> 品格修养重要，但不是引文直接重点。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>C：</strong> 通过学习增长才干，直接对应增强本领。</p>\n<p>教材参照：依据1（第7页）。</p>\n<p><strong>D：</strong> 担当侧重责任使命，未对应引文直接重点。</p>\n<p>教材参照：依据1（第7页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>大学生要下苦功夫、求真学问、练真本领，通过学习知识，掌握事物发展规律，丰富学识，增长见识，更好为国争光、为民造福。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第7页</strong></p>\n<blockquote>\n<p>概言之，大学生应把学习作为首要任务，树立梦想从学习开始、事业靠本领成就的观念，让勤奋学习成为青春远航的动力，让增长本领成为青春搏击的能量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-2",
@@ -25954,7 +25954,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>担当体现青年的责任和价值追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 所附文字把“砝码”识别为“慈码”，引用保留转录疑点。</p>\n<p><strong>A：</strong> 本领是能力条件，不是本句所填原词。</p>\n<p>教材参照：依据1（第8页）。</p>\n<p><strong>B：</strong> 理想是目标追求，不是本句所填原词。</p>\n<p>教材参照：依据1（第8页）。</p>\n<p><strong>C：</strong> 道德是品格要求，不是本句所填原词。</p>\n<p>教材参照：依据1（第8页）。</p>\n<p><strong>D：</strong> 教材直接以担当说明青年的价值责任。</p>\n<p>教材参照：依据1（第8页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第8页</strong></p>\n<blockquote>\n<p>青春至美是担当，青年的担当是决定人生价值的最大慈码。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-3",
@@ -25989,7 +25989,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>根本尺度是社会发展规律和历史进步。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 只看个人愿望，遗漏客观规律和历史进步。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>B：</strong> 财富地位不能直接等同人生价值。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>C：</strong> 劳动创造是重要依据，但未完整概括根本尺度。</p>\n<p>教材参照：依据1（第27页）。</p>\n<p><strong>D：</strong> 本项完整对应符合规律、促进历史进步的根本尺度。</p>\n<p>教材参照：依据1（第27页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第27页</strong></p>\n<blockquote>\n<p>评价人生价值的根本尺度，是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-4",
@@ -26024,7 +26024,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>科学高尚的人生追求是服务人民、奉献社会。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 服务人民、奉献社会直接对应教材的高尚追求。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>B：</strong> 自身发展是正当需要，不能代替整体价值方向。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>C：</strong> 社会需要还需具体辨析，未对应本句完整表述。</p>\n<p>教材参照：依据1（第22页）。</p>\n<p><strong>D：</strong> 民族进步是相关目标，未对应本题准确概念。</p>\n<p>教材参照：依据1（第22页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第22页</strong></p>\n<blockquote>\n<p>服务人民、奉献社会的思想以其科学而高尚的品质，代表了人类社会迄今最先进的人生追求。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第22页</strong></p>\n<blockquote>\n<p>人民群众是社会历史的主体，是社会物质财富和精神财富的创造者，是社会变革的决定力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-5",
@@ -26059,7 +26059,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的本质在现实性上是一切社会关系的总和。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 教材明确反对将人的本质看成孤立抽象物。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>B：</strong> 一切社会关系的总和直接对应原句。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 以先天善解释本质，脱离具体历史关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>D：</strong> 以先天恶解释本质，同样脱离具体历史关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-6",
@@ -26094,7 +26094,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我价值与社会价值在服务社会的实践中统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 不能把个人抱负的实现作为创造社会价值的先决条件。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>B：</strong> 两种价值相互依存，不能简单设为单向因果。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>C：</strong> 否认二者的联系，与题意和教材均不符。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 个人抱负应融入时代和人民需要，体现两种价值相结合。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值和社会价值，既相互区别，又密切联系、相互依存。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>没有社会价值，人生的自我价值就无法存在。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-7",
@@ -26129,7 +26129,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>句子集中体现生死观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 得失不是这些名句的直接主题。</p>\n<p>教材参照：依据1（第34页）。</p>\n<p><strong>B：</strong> 苦乐不是这些名句的直接主题。</p>\n<p>教材参照：依据1（第34页）。</p>\n<p><strong>C：</strong> 杀身、舍生与生命意义直接指向生死观。</p>\n<p>教材参照：依据1（第34页）。</p>\n<p><strong>D：</strong> 顺逆不是这些名句的直接主题。</p>\n<p>教材参照：依据1（第34页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第34页</strong></p>\n<blockquote>\n<p>孔子谓“杀身成仁”，孟子曰“舍生取义”，司马迁讲“人固有一死，或重于泰山，或轻于鸿毛”，这些千古名句说明，人的生命价值在于个体生命付出背后的意义。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-8",
@@ -26164,7 +26164,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>本题要求反对消极退缩，树立进取态度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 反对消极退缩，符合材料方向。</p>\n<p>教材参照：依据2（第26页）。</p>\n<p><strong>B：</strong> 将主动放弃合理化，与材料对问题的分析相反，是本题错误项。</p>\n<p>教材参照：依据2（第26页）。</p>\n<p><strong>C：</strong> 与教材对题中躺平状态的描述一致。</p>\n<p>教材参照：依据2（第26页）。</p>\n<p><strong>D：</strong> 积极进取有助于面对压力，符合教材要求。</p>\n<p>教材参照：依据1（第26页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第26页</strong></p>\n<blockquote>\n<p>“躺平”作为一种生活态度，往往与年轻人在压力面前主动选择放弃、回避与退却有关。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第26页</strong></p>\n<blockquote>\n<p>人们在成长的过程中，总会面临各种各样的现实压力，甚至还会遭遇挫折，以“躺平”的方式主动退缩、选择放弃，无益于解决问题，甚至会使问题更加复杂和严重。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-9",
@@ -26199,7 +26199,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>利益关系是个人与社会关系的核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 价值关系是相关方面，不是本句最根本关系的用词。</p>\n<p>教材参照：依据1（第16页）。</p>\n<p><strong>B：</strong> 需要关系是相关方面，未对应原句。</p>\n<p>教材参照：依据1（第16页）。</p>\n<p><strong>C：</strong> 个人利益与社会利益直接对应原句。</p>\n<p>教材参照：依据1（第16页）。</p>\n<p><strong>D：</strong> 梦想关系是理想层面的反映，不能替代根本利益关系。</p>\n<p>教材参照：依据1（第16页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>个人与社会的关系，最根本的是个人利益与社会利益的关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-10",
@@ -26234,7 +26234,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>定义中的集中体现是在奋斗目标上；题干以理想信念代替理想，概念略宽。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 题干将定义主语“理想”写成“理想信念”，概念范围扩大，应记住教材准确主语。</p>\n<p><strong>A：</strong> 职业规划是具体内容，不是定义中的集中体现。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>B：</strong> 人生追求意思相关，但不是本句原词。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>C：</strong> 事业前途是具体对象，不是本句原词。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<p><strong>D：</strong> 奋斗目标直接对应理想定义。</p>\n<p>教材参照：依据1（第43—44页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第43—44页</strong></p>\n<blockquote>\n<p>理想是人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是人们的世界观、人生观和价值观在奋斗目标上的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-11",
@@ -26269,7 +26269,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>强调实践及改造世界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 理论不是本句空格原词。</p>\n<p>教材参照：依据2（第52页）。</p>\n<p><strong>B：</strong> 发展不是本句空格原词。</p>\n<p>教材参照：依据1（第53页）。</p>\n<p><strong>C：</strong> 改变世界强调实践，直接对应教材解释。</p>\n<p>教材参照：依据1（第53页）、2（第52页）。</p>\n<p><strong>D：</strong> 科学不是本句空格原词。</p>\n<p>教材参照：依据1（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>①这鲜明地表明了马克思主义重视实践、以改造世界为己任的基本特征。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第52页</strong></p>\n<blockquote>\n<p>马克思主义是实践的理论，指引着人民改造世界的行动。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-12",
@@ -26304,7 +26304,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>不同时代条件对应不同理想，体现时代性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 超越性侧重高于现实，不是年代变化的重点。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>B：</strong> 理想受时代条件制约并随之发展，体现时代性。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>C：</strong> 实践性侧重形成和实现的途径。</p>\n<p>教材参照：依据1（第45页）。</p>\n<p><strong>D：</strong> 丰富性不能替代本处教材特征。</p>\n<p>教材参照：依据1（第45页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>理想的时代性，不仅体现为它受时代条件的制约，而且体现为它随着时代的发展而发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-13",
@@ -26339,7 +26339,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>马克思主义的根本旨归是为人类求解放。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 共同富裕是重要目标，未对应本句根本概括。</p>\n<p>教材参照：依据1（第52页）。</p>\n<p><strong>B：</strong> 改造世界体现实践性，未对应本句原词。</p>\n<p>教材参照：依据1（第52页）。</p>\n<p><strong>C：</strong> 揭示方向体现科学性，未对应本句原词。</p>\n<p>教材参照：依据1（第52页）。</p>\n<p><strong>D：</strong> 为人类求解放直接对应教材原句。</p>\n<p>教材参照：依据1（第52页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第52页</strong></p>\n<blockquote>\n<p>马克思主义博大精深，归根到底就是一句话，为人类求解放。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-14",
@@ -26374,7 +26374,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最本质特征是中国共产党领导。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 中国共产党领导直接对应最本质特征。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 共产主义是远大理想。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 人民当家作主是社会主义民主要求，未对应本句答案。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 为人民服务是宗旨，未对应本句答案。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势，是党和国家的根本所在、命脉所在，是全国各族人民的利益所系、命运所系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-15",
@@ -26409,7 +26409,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>“志”包括未来目标与实现目标的意志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 伟大成就不是此处第一层含义原词。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>B：</strong> 未来目标直接对应原句。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>C：</strong> 人生价值是相关问题，未对应原句。</p>\n<p>教材参照：依据1（第66页）。</p>\n<p><strong>D：</strong> 精神境界是相关状态，未对应原句。</p>\n<p>教材参照：依据1（第66页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第66页</strong></p>\n<blockquote>\n<p>这里的“志”具有双重含义：一是对未来目标的向往，二是实现奋斗目标的顽强意志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-16",
@@ -26444,7 +26444,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会理想指引个人理想，C颠倒了指引关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 社会理想是个人理想汇聚升华，关系正确。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>B：</strong> 个人理想受社会理想规定与引导，方向正确。</p>\n<p>教材参照：依据1（第65页）。</p>\n<p><strong>C：</strong> 把个人理想设为社会理想的指引，颠倒关系，是本题错误项。</p>\n<p>教材参照：依据2（第65页）。</p>\n<p><strong>D：</strong> 社会理想为个人理想确立提供导向，关系正确。</p>\n<p>教材参照：依据2（第65页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>社会理想是个人理想的汇聚和升华。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第65页</strong></p>\n<blockquote>\n<p>换句话说，个人理想的确立要以社会理想为导向，个人理想的实现依赖于社会理想的指引。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-17",
@@ -26479,7 +26479,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人民群众是历史主体。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 中国共产党是领导力量，不是本句主体力量的完整概念。</p>\n<p>教材参照：依据1（第78页）。</p>\n<p><strong>B：</strong> 历史人物只能指部分个人。</p>\n<p>教材参照：依据1（第78页）。</p>\n<p><strong>C：</strong> 杰出人物的作用不能替代群众的历史主体地位。</p>\n<p>教材参照：依据1（第78页）。</p>\n<p><strong>D：</strong> 人民群众直接对应历史发展和社会进步的主体力量。</p>\n<p>教材参照：依据1（第78页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第78页</strong></p>\n<blockquote>\n<p>人民群众是历史发展和社会进步的主体力量，团结奋斗是中国人民创造历史伟业的必由之路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-18",
@@ -26514,7 +26514,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放中的创新奋斗典型体现时代精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 爱国主义与榜样精神有关，但未对应本句直接分类。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 改革开放中涌现的榜样直接被教材归入时代精神。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 民族精神是历史传承的精神整体，未对应本句特指分类。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>D：</strong> 崇高理想不能替代本句的时代精神。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>改革开放进程中涌现的一系列时代楷模和榜样群体，生动展示了当代中国的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-19",
@@ -26549,7 +26549,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>国家安全是民族复兴的根基。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 社会稳定对应国家强盛的前提。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 民族团结是重要要求，未对应本句根基。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 祖国统一是重要要求，未对应本句根基。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 国家安全直接对应民族复兴的根基。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>国家安全是民族复兴的根基，社会稳定是国家强盛的前提。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-20",
@@ -26584,7 +26584,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>否定民族历史传统属于历史虚无主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 否定历史传统、割断精神命脉，对应应反对的历史虚无主义。</p>\n<p>教材参照：依据2（第91页）。</p>\n<p><strong>B：</strong> 空想社会主义不是材料所批评的历史态度。</p>\n<p>教材参照：依据2（第91页）。</p>\n<p><strong>C：</strong> 侵略有功论是具体错误观点，未完整概括材料主题。</p>\n<p>教材参照：依据1（第91页）。</p>\n<p><strong>D：</strong> 本项不是此处对待本民族历史的直接概念。</p>\n<p>教材参照：依据2（第91页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第91页</strong></p>\n<blockquote>\n<p>抛弃传统、丢掉根本，就等于割断了自己的精神命脉。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第91页</strong></p>\n<blockquote>\n<p>我们不是历史虚无主义者，也不是文化虚无主义者，不能数典忘祖、妄自菲薄。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-21",
@@ -26619,7 +26619,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>和平统一、一国两制是实现统一的最佳方式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 两岸一家亲是理念，不是本句所填方针。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>B：</strong> 和平统一、一国两制直接对应最佳方式。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>C：</strong> 港人治港、澳人治澳针对香港澳门。</p>\n<p>教材参照：依据1（第86页）。</p>\n<p><strong>D：</strong> 九二共识是两岸关系政治基础的相关要求，不是本句方针。</p>\n<p>教材参照：依据1（第86页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第86页</strong></p>\n<blockquote>\n<p>“和平统一、一国两制”方针是实现两岸统一的最佳方式，对两岸同胞和中华民族最有利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-22",
@@ -26654,7 +26654,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>政治安全是根本，经济安全是基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 把根本与宗旨的位置混淆。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 政治安全为根本、经济安全为基础，两空均正确。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 把经济安全写作根本，位置错误。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 第二空应为经济安全，不是国民安全。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>当前，我国国家安全内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂，必须坚持总体国家安全观，坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-23",
@@ -26689,7 +26689,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放激发当代中国发展活力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 人民当家作主不是此处活力之源的特指概念。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>B：</strong> 依法治国不是本句所填发展动力。</p>\n<p>教材参照：依据1（第97页）。</p>\n<p><strong>C：</strong> 改革开放直接对应活力之源与最鲜明特色。</p>\n<p>教材参照：依据1（第97页）、2（第97页）。</p>\n<p><strong>D：</strong> 党的领导重要，但未对应本句的具体表述。</p>\n<p>教材参照：依据2（第97页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>实践充分证明，改革开放是当代中国发展进步的活力之源，它只有进行时，没有完成时。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>改革开放是当代中国最鲜明的特色。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-24",
@@ -26724,7 +26724,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>富强强调发展生产力和增强综合国力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 公正侧重公平正义。</p>\n<p>教材参照：依据1（第111页）。</p>\n<p><strong>B：</strong> 敬业侧重劳动价值态度。</p>\n<p>教材参照：依据1（第111页）。</p>\n<p><strong>C：</strong> 诚信侧重诚实守信。</p>\n<p>教材参照：依据1（第111页）。</p>\n<p><strong>D：</strong> 富强的物质基础意义体现生产力标准要求。</p>\n<p>教材参照：依据1（第111页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第111页</strong></p>\n<blockquote>\n<p>富强是促进社会进步、人的自由全面发展的物质基础，体现了马克思主义唯物史观生产力标准的根本要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-25",
@@ -26759,7 +26759,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>共同核心价值观提供深层持久的精神力量。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 全社会共同认可的核心价值观直接对应原句。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>B：</strong> 文明水平不是本句所指深层力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>C：</strong> 科技水平不是本句所指深层力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>D：</strong> 生产力水平不是本句所指深层精神力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第107页</strong></p>\n<blockquote>\n<p>人类社会发展的历史表明，对一个民族、一个国家来说，最持久、最深层的力量是全社会共同认可的核心价值观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-26",
@@ -26794,7 +26794,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会主义荣辱观是核心价值体系的组成部分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 传统文化是精神资源，不是该列举最后一项。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>B：</strong> 公民道德规范未对应本处体系分项名称。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>C：</strong> 社会主义荣辱观直接对应本处列举。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>D：</strong> 理想信念未对应此处已列共同理想后的另一项。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-27",
@@ -26829,7 +26829,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>坚持党的领导、人民当家作主、依法治国有机统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 司法依法独立不能替代此处人民当家作主。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>B：</strong> 依法执政不是此处三者统一中的独立一项。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>C：</strong> 党的领导、人民当家作主、依法治国构成原句。</p>\n<p>教材参照：依据1（第206页）。</p>\n<p><strong>D：</strong> 为人民服务不能替代此处制度层面的人民当家作主。</p>\n<p>教材参照：依据1（第206页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第206页</strong></p>\n<blockquote>\n<p>必须始终牢牢把握坚持党的领导、人民当家作主、依法治国有机统一，不断发展社会主义民主政治并使之法治化、制度化，坚持和完善人民代表大会制度以及中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度等人民当家作主的制度体系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-28",
@@ -26864,7 +26864,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法修正案写入社会主义核心价值观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附第118页对应转录有缺损，未完整呈现写入宪法的同句。所引分别支持修宪时间和价值观名称。</p>\n<p><strong>A：</strong> 教育战略不是本题所填概念。</p>\n<p>教材参照：依据2（第109页）。</p>\n<p><strong>B：</strong> 本题所考写入宪法的内容为社会主义核心价值观。</p>\n<p>教材参照：依据2（第109页）。</p>\n<p><strong>C：</strong> 核心价值体系与核心价值观应区分。</p>\n<p>教材参照：依据2（第109页）。</p>\n<p><strong>D：</strong> 法治体系不是本题所填内容。</p>\n<p>教材参照：依据2（第109页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第220页</strong></p>\n<blockquote>\n<p>2018年，十三届全国人大一次会议通过宪法修正案，反映了党的十九大确定的重大理论观点和重大方针政策，以及党和国家事业发展的新成就新经验新要求。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第109页</strong></p>\n<blockquote>\n<p>党的十八大提出，要倡导富强、民主、文明、和谐，倡导自由、平等、公正、法治，倡导爱国、敬业、诚信、友善，积极培育和践行社会主义核心价值观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-29",
@@ -26899,7 +26899,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心价值观具有中华优秀传统文化的深厚滋养，不能归结为唯一基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> “完全建立”忽略其他理论和文明来源。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>B：</strong> 优秀传统文化是重要源泉，符合材料。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>C：</strong> 不能直接用文化的精神命脉定位替代核心价值观。</p>\n<p>教材参照：依据1（第124页）。</p>\n<p><strong>D：</strong> 不能将一个国家的价值观直接设为所有民族根本遵循。</p>\n<p>教材参照：依据2（第122页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>中华优秀传统文化是涵养社会主义核心价值观的重要源泉。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第122页</strong></p>\n<blockquote>\n<p>社会主义核心价值观具有超越以往一切社会核心价值观的先进性，它集中体现了社会主义的本质属性，扎根于中华优秀传统文化的土壤，吸收借鉴了一切人类优秀文化的先进价值，是反映人类社会发展进步的价值理念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-30",
@@ -26934,7 +26934,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>文化软实力的灵魂是核心价值观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 传统文化是重要资源，不是本句所指竞争核心。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>B：</strong> 文化承载力不是本句概念。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>C：</strong> 民族精神不是本句所指灵魂的准确概念。</p>\n<p>教材参照：依据1（第120页）。</p>\n<p><strong>D：</strong> 核心价值观直接对应竞争本质。</p>\n<p>教材参照：依据1（第120页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第120页</strong></p>\n<blockquote>\n<p>文化软实力的竞争，本质上是不同文化所代表的核心价值观的竞争。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-31",
@@ -26969,7 +26969,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我意识是主观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 人的自我意识直接对应主观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 语言与意识形成有关，但不是此处概念。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 思维能力是相关能力，未对应此处准确术语。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 判断能力也不是教材在此使用的术语。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-32",
@@ -27004,7 +27004,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>为人民服务是社会主义道德的核心和显著标志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 为人民服务作为核心直接对应显著标志。</p>\n<p>教材参照：依据2（第165页）。</p>\n<p><strong>B：</strong> 集体主义是原则，与核心区分。</p>\n<p>教材参照：依据2（第165页）。</p>\n<p><strong>C：</strong> 吸收优秀成果是发展方法，不是本句显著标志。</p>\n<p>教材参照：依据1（第148页）。</p>\n<p><strong>D：</strong> 党的领导重要，但不是此处道德核心定位。</p>\n<p>教材参照：依据2（第165页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第148页</strong></p>\n<blockquote>\n<p>为人民服务作为社会主义道德的核心，是社会主义道德区别和优越于其他社会形态道德的显著标志。</p>\n</blockquote>\n<p>转录说明：所附文字将上方图片说明与正文粘连；此处从正文判断句起引，未改原字。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第165页</strong></p>\n<blockquote>\n<p>弘扬社会主义道德，必须坚持以为人民服务为核心、以集体主义为原则，推进社会公德、职业道德、家庭美德、个人品德建设。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-33",
@@ -27039,7 +27039,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>家庭教育最重要的是品德教育。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 心理健康很重要，但未对应本句“最重要”的内容。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>B：</strong> 品德教育直接对应教材原句。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>C：</strong> 智力开发不能替代如何做人的教育。</p>\n<p>教材参照：依据1（第176页）。</p>\n<p><strong>D：</strong> 情商培育不是本句首要内容。</p>\n<p>教材参照：依据1（第176页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第176页</strong></p>\n<blockquote>\n<p>家庭教育涉及很多方面，但最重要的是品德教育，是如何做人的教育，也就是古人说的“爱子，教之以义方”“爱之不以道，适所以害之也”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-34",
@@ -27074,7 +27074,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>为革命事业牺牲个人利益，体现革命利益至上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 材料重点不是新型人际关系。</p>\n<p>教材参照：依据1（第161页）。</p>\n<p><strong>B：</strong> 材料重点不是个人节操的保持。</p>\n<p>教材参照：依据1（第161页）。</p>\n<p><strong>C：</strong> 本项属于传统精神追求的概括，未切合革命利益与个人选择的关系。</p>\n<p>教材参照：依据1（第161页）。</p>\n<p><strong>D：</strong> 为革命牺牲个人团聚，体现革命利益优先。</p>\n<p>教材参照：依据1（第161页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第161页</strong></p>\n<blockquote>\n<p>共产党人和革命者从事革命活动的目的就是要为革命利益而奋斗，在个人利益与革命利益发生矛盾时，要“以革命利益为第一生命，以个人利益服从革命利益”①。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-35",
@@ -27109,7 +27109,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自觉承担责任体现爱情的本质要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附教材直接列出责任规范，未检得“体现爱情的本质”的完整定位句。</p>\n<p><strong>A：</strong> 人格平等是基本规范，但本题特指责任。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>B：</strong> 自觉承担责任对应爱情中关心照顾对方的义务。</p>\n<p>教材参照：依据1（第177页）、2（第178页）。</p>\n<p><strong>C：</strong> 文明相爱是相关规范，未对应本句特指内容。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>D：</strong> 男女平等与人格平等有关，未对应此处承担责任。</p>\n<p>教材参照：依据1（第177页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第177页</strong></p>\n<blockquote>\n<p>恋爱中的道德规范主要有尊重人格平等、自觉承担责任和文明相亲相爱。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第178页</strong></p>\n<blockquote>\n<p>二是自觉承担责任。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-36",
@@ -27144,7 +27144,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>马克思主义道德观坚持唯物史观。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 核心价值观提供价值引领，不是本句所填的历史观方法。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>B：</strong> 共产主义是社会理想，不是此处基本原理名称。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>C：</strong> 唯物史观直接对应教材原句。</p>\n<p>教材参照：依据1（第181页）。</p>\n<p><strong>D：</strong> 唯心主义不能科学说明道德的社会历史条件。</p>\n<p>教材参照：依据1（第181页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第181页</strong></p>\n<blockquote>\n<p>形成正确的道德认知和道德判断，最根本的就是要坚持以唯物史观的基本原理来看待道德。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-37",
@@ -27179,7 +27179,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大学生应积极传播正能量，正确引导网络舆论。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 网络生活仍是真实生活，表述正确。</p>\n<p>教材参照：依据2（第168页）。</p>\n<p><strong>B：</strong> 教材要求带头引导网络舆论，本项予以否定，是错误项。</p>\n<p>教材参照：依据1（第170页）。</p>\n<p><strong>C：</strong> 抵制造谣诽谤是网络自律要求。</p>\n<p>教材参照：依据1（第170页）。</p>\n<p><strong>D：</strong> 提高信息能力有助于正确使用网络，方向正确。</p>\n<p>教材参照：依据2（第168页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第170页</strong></p>\n<blockquote>\n<p>大学生一方面要加强网络道德自律，自觉抵制网络欺诈、造谣、诽谤、谩骂、歧视、色情、低俗等内容，反对网络暴力行为，维护网络道德秩序；另一方面应当带头引导网络舆论，对模糊认识要及时廓清，对怨气怨言要及时化解，对错误看法要及时纠正，促进网络空间日益清朗。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第168页</strong></p>\n<blockquote>\n<p>从本质上说，网络交往仍然是人与人的现实交往，网络生活也是人的真实生活。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-38",
@@ -27214,7 +27214,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>国务院依法制定行政法规。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 不同立法主体的权限不能混为制定行政法规。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>B：</strong> 国务院直接对应制定行政法规的主体。</p>\n<p>教材参照：依据1（第196页）。</p>\n<p><strong>C：</strong> 全国人大常委会行使国家立法权，不是行政法规制定主体。</p>\n<p>教材参照：依据2（第196页）。</p>\n<p><strong>D：</strong> 中央军委制定军事法规，不是此处行政法规主体。</p>\n<p>教材参照：依据1（第196页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第196页</strong></p>\n<blockquote>\n<p>国务院有权根据宪法和法律制定行政法规。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第196页</strong></p>\n<blockquote>\n<p>根据宪法规定，全国人民代表大会和全国人民代表大会常务委员会行使国家立法权，全国人民代表大会负责修改宪法、制定基本法律，全国人民代表大会常务委员会负责解释宪法、制定其他法律。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-39",
@@ -27249,7 +27249,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用十一个坚持的概括。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 九二共识属于两岸关系，不是法治思想的此项概括。</p>\n<p>教材参照：依据2（第200页）。</p>\n<p><strong>B：</strong> 四个全面是战略布局，不是此处概括。</p>\n<p>教材参照：依据2（第200页）。</p>\n<p><strong>C：</strong> 十一个坚持直接对应原句。</p>\n<p>教材参照：依据1（第200页）、2（第200页）。</p>\n<p><strong>D：</strong> 五位一体是总体布局，不是此处概括。</p>\n<p>教材参照：依据2（第200页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第200页</strong></p>\n<blockquote>\n<p>2020年11月，习近平在中央全面依法治国工作会议上的重要讲话中，用“十一个坚持”对全面依法治国进行了系统阐释、部署。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第200页</strong></p>\n<blockquote>\n<p>这“十一个坚持”涉及的都是全面依法治国方向性、根本性、全局性的重大问题，从全面依法治国的政治方向、战略地位、工作布局、主要任务、重大关系、重要保障等方面提出了一系列新理念新观点新论断，构成了习近平法治思想的主要内容。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-单选题-40",
@@ -27284,7 +27284,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法权威植根人民拥护。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 没有明确对应人民这一社会主体。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>B：</strong> 舆论导向不是本句根基的直接表述。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>C：</strong> 国家意志不能代替人民拥护。</p>\n<p>教材参照：依据1（第229页）。</p>\n<p><strong>D：</strong> 人民发自内心的拥护直接对应宪法根基。</p>\n<p>教材参照：依据1（第229页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第229页</strong></p>\n<blockquote>\n<p>宪法的根基在于人民发自内心的拥护，宪法的伟力在于人民出自真诚的信仰。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-1",
@@ -27321,7 +27321,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材列举与历史同向、与祖国同行、与人民同在。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 与历史同向是本处直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>B：</strong> 与祖国同行是本处直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>C：</strong> 与人民同在是本处直接要求。</p>\n<p>教材参照：依据1（第38页）。</p>\n<p><strong>D：</strong> 与时代同步表达积极，但不是本处三项列举，不能把不选解释为内容本身错误。</p>\n<p>教材参照：依据1（第38页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第38页</strong></p>\n<blockquote>\n<p>青年的人生目标会有不同，职业选择也有差异，但只有把自己的小我融入祖国的大我、人民的大我之中，与历史同向、与祖国同行、与人民同在，才能更好地实现人生价值、升华人生境界。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-2",
@@ -27357,7 +27357,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>B、C把金钱置于支配性地位，A侧重享乐主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C。</p>\n<p><strong>A：</strong> 今朝有酒侧重享乐主义。</p>\n<p>教材参照：依据2（第36页）。</p>\n<p><strong>B：</strong> 把金钱视为无所不能，体现拜金主义。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>C：</strong> 把财富置于生命之上，体现拜金主义。</p>\n<p>教材参照：依据1（第36页）。</p>\n<p><strong>D：</strong> 互助表达不能据此归为金钱至上。</p>\n<p>教材参照：依据1（第36页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>拜金主义将金钱神秘化、神圣化，视金钱为圣物，往往把追逐和获取金钱作为人生的唯一目的和生活的全部意义，金钱成为衡量人生价值的唯一标准。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第36页</strong></p>\n<blockquote>\n<p>享乐主义是一种把享乐作为人生目的，主张人生就在于满足感官的需求与快乐的思想观念。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-3",
@@ -27394,7 +27394,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学习立场观点方法、把握时代、以科学信念指导人生，符合坚定信仰的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 学习立场观点方法是原句要求。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>B：</strong> 结合实际有一般意义，但不是本句列出的最重要三项。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>C：</strong> 把握时代潮流是原句要求。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>D：</strong> 以科学理想信念指引人生是原句要求。</p>\n<p>教材参照：依据1（第54页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>大学生坚定马克思主义信仰，最重要的是学习和掌握马克思主义的立场、观点、方法，准确把握时代发展潮流，以科学的理想信念指引人生前进的道路和方向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-4",
@@ -27432,7 +27432,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项是完整内涵。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 坚持真理、坚守理想是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>B：</strong> 践行初心、担当使命是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>C：</strong> 不怕牺牲、英勇斗争是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<p><strong>D：</strong> 对党忠诚、不负人民是完整内涵之一。</p>\n<p>教材参照：依据1（第75页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第75页</strong></p>\n<blockquote>\n<p>在庆祝中国共产党成立100周年大会上，习近平精辟概括伟大建党精神的深刻内涵，指出：“一百年前，中国共产党的先驱们创建了中国共产党，形成了坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民的伟大建党精神，这是中国共产党的精神之源。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-5",
@@ -27468,7 +27468,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>坚持立足中国又面向世界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 立足中国是这一辩证关系的一端。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>B：</strong> 不忘本来是相关文化态度，未对应本句两端。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>C：</strong> 面向世界是另一端。</p>\n<p>教材参照：依据1（第92页）。</p>\n<p><strong>D：</strong> 面向未来未对应本句两端。</p>\n<p>教材参照：依据1（第92页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第92页</strong></p>\n<blockquote>\n<p>弘扬新时代的爱国主义，要求我们正确处理立足中国与面向世界的辩证统一关系，既要尊重各国的历史特点、文化传统，尊重各国人民选择的发展道路，从不同文明中寻求智慧、汲取营养，增强中华文明生机活力，又要积极倡导求同存异、交流互鉴，促进不同国度、不同文明相互借鉴、共同进步，共同推动人类文明发展进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-6",
@@ -27505,7 +27505,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依次为科技、人才、创新。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 科技对应第一生产力。</p>\n<p>教材参照：依据1（第100页）。</p>\n<p><strong>B：</strong> 人才对应第一资源。</p>\n<p>教材参照：依据1（第100页）。</p>\n<p><strong>C：</strong> 本句第一动力用创新，不用改革替代。</p>\n<p>教材参照：依据1（第100页）。</p>\n<p><strong>D：</strong> 创新对应第一动力。</p>\n<p>教材参照：依据1（第100页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第100页</strong></p>\n<blockquote>\n<p>要坚持科技是第一生产力、人才是第一资源、创新是第一动力，深入实施科教兴国战略、人才强国战略、创新驱动发展战略，开辟发展新领域新赛道，不断塑造发展新动能新优势。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-7",
@@ -27542,7 +27542,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>诚信是核心价值观及职业道德要求，也是立身处世规范；D对应为人民服务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C。</p>\n<p><strong>A：</strong> 诚实守信是职业道德规范。</p>\n<p>教材参照：依据1（第173页）。</p>\n<p><strong>B：</strong> 诚信是公民层面核心价值观内容。</p>\n<p>教材参照：依据3（第117页）。</p>\n<p><strong>C：</strong> 诚信是个人立身处世基本规范。</p>\n<p>教材参照：依据3（第117页）。</p>\n<p><strong>D：</strong> 贯穿革命道德的红线是为人民服务，不是诚信。</p>\n<p>教材参照：依据4（第160页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业、诚实守信、办事公道、热情服务和奉献社会是职业生活中的基本道德规范。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第115页</strong></p>\n<blockquote>\n<p>爱国、敬业、诚信、友善，这一价值追求回答了我们要培育什么样的公民的重大问题，涵盖了社会公德、职业道德、家庭美德、个人品德等各个方面，是每个公民都应当遵守的价值规范。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第117页</strong></p>\n<blockquote>\n<p>诚信是个人立身处世的基本价值规范，是社会存续发展的重要价值基石。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第160页</strong></p>\n<blockquote>\n<p>可以说，全心全意为人民服务作为贯穿中国革命道德始终的一根红线，是中国共产党在中国革命实践中的一个伟大创造，对中国的革命、建设、改革事业产生了极其重大的推动作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-8",
@@ -27579,7 +27579,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本资料“最基本”采用认识、规范、调节三项；若限定核心功能则为调节，需辨析题目口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C、D。</p>\n<p><strong>A：</strong> 认识是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>B：</strong> 导向存在，但不在本句最基本三项内。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>C：</strong> 规范是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<p><strong>D：</strong> 调节是最基本功能之一。</p>\n<p>教材参照：依据1（第142页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第142页</strong></p>\n<blockquote>\n<p>在道德的功能系统中，认识功能、规范功能、调节功能是最基本的功能。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第143页</strong></p>\n<blockquote>\n<p>道德的作用是指道德的认识、规范、调节、激励、导向、教育等功能的发挥和实现所产生的社会影响及实际效果。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-9",
@@ -27615,7 +27615,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A、C强调公义；B、D侧重仁爱。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、C。</p>\n<p><strong>A：</strong> 勤于公事体现公义和责任。</p>\n<p>教材参照：依据2（第153页）。</p>\n<p><strong>B：</strong> 由亲及民侧重仁爱。</p>\n<p>教材参照：依据3（第153—154页）。</p>\n<p><strong>C：</strong> 以公心克服私欲直接对应公义。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>D：</strong> 兼爱互利在本题分类中侧重仁爱。</p>\n<p>教材参照：依据3（第153—154页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>《尚书》也有“以公灭私，民其允怀”的思想，认为朝廷官员应当以公心灭除自己的私欲，这样就可以得到老百姓的信任和依附。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>“公义胜私欲”是中华传统美德的根本要求。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第153—154页</strong></p>\n<blockquote>\n<p>孔子强调“己欲立而立人，己欲达而达人”，孟子强调“亲亲而仁民，仁民而爱物”，荀子强调“仁者自爱”，墨子则提出“兼相爱，交相利”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-多选题-10",
@@ -27653,7 +27653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项均属于人身权利。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 生命健康权属于人身权利。</p>\n<p>教材参照：依据1（第238页）。</p>\n<p><strong>B：</strong> 人身自由权属于人身权利。</p>\n<p>教材参照：依据2（第239页）。</p>\n<p><strong>C：</strong> 人格尊严权属于人身权利。</p>\n<p>教材参照：依据3（第239页）。</p>\n<p><strong>D：</strong> 通信自由权属于人身权利。</p>\n<p>教材参照：依据4（第239页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第238页</strong></p>\n<blockquote>\n<p>一是生命健康权，即维持生命存在的权利。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>二是人身自由权，即公民的人身自由不受非法搜查、拘禁、逮捕等行为侵犯的权利。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>三是人格尊严权，即与人身有密切联系的名誉、姓名、肖像等不容侵犯的权利。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第239页</strong></p>\n<blockquote>\n<p>五是通信自由权，即公民通过书信、电报、传真、电话及其他通信手段，根据自己的意愿进行通信，不受他人干涉的权利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-1",
@@ -27678,7 +27678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>世界观决定人生观，题干颠倒关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>世界观决定和指导人生观，题干把基础与从属方向颠倒，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>树立正确的人生观，思考人生为了什么、该如何对待人生、怎样的人生才有意义等问题，离不开马克思主义科学世界观的指导。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-2",
@@ -27703,7 +27703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我发展与价值实现相互联系，不能作题干的单向先后关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>人的社会性要求在推动社会进步中实现自身发展，不能改成先实现自我价值再发展自己的单向顺序，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>人的社会性决定了人只有在推动社会进步的过程中，才能实现自我的发展。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第29页</strong></p>\n<blockquote>\n<p>人生自我完善的过程，既是人生自我价值实现的过程，也是为社会创造价值的过程。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-3",
@@ -27728,7 +27728,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信念是认知、情感、意志的有机统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>信念统一的是认知、情感、意志。题干把意志换成精神，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>信念是认知、情感和意志的有机统一体，为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-4",
@@ -27753,7 +27753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现马克思主义中国化时代化的两个结合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材两个结合的表述，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>马克思主义只有同中国具体实际相结合、同中华优秀传统文化相结合，才能焕发出强大的生命力、创造力和感召力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-5",
@@ -27778,7 +27778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最根本的是增强自主创新能力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>最根本是增强自主创新能力，破除体制机制障碍对应最紧迫。题干混淆定位，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第101页</strong></p>\n<blockquote>\n<p>实施创新驱动发展战略，必须把创新摆在国家发展全局的核心位置，最根本的是要增强自主创新能力，最紧迫的是要破除体制机制障碍，最大限度地解放和激发科技作为第一生产力所蕴含的巨大潜能，打通从科技强到产业强、经济强、国家强的通道，让改革释放创新活力，让一切创新源泉充分涌流。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-6",
@@ -27803,7 +27803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现优秀传统文化的根基作用。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应优秀传统文化的精神命脉与根基作用，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第90页</strong></p>\n<blockquote>\n<p>中华优秀传统文化是中华民族的精神命脉，其中蕴含着中华民族世世代代形成和积累的思想营养和实践智慧，是中华民族得以延续的文化基因，也是我们在世界文化激荡中站稳脚跟的根基。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-7",
@@ -27828,7 +27828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应为共同的价值目标；利益目标不能替代共同价值追求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>教材强调共同的价值目标。题干换成利益目标，不能准确说明共同精神纽带，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第121页</strong></p>\n<blockquote>\n<p>历史和现实一再表明，只有建立共同的价值目标，一个国家和民族才会有赖以维系的精神纽带，才会有统一的意志和行动，才会有强大的凝聚力、向心力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-8",
@@ -27853,7 +27853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干描述的是办事公道。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>公平公正、不谋私利描述的是办事公道，爱岗敬业侧重热爱岗位、勤奋尽责。题干概念错置，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业体现的是从业者热爱工作岗位、对工作极端负责、敬重自己所从事职业的道德操守，是从业者对工作勤奋努力、恪尽职守的行为表现；诚实守信要求从业者在职业生活中诚实劳动、合法经营、信守承诺、讲求信誉，体现着从业者的道德操守和人格力量，也是在行业中扎根立足的基础；办事公道要求从业人员做到公平、公正，不损公肥私，不以权谋私，不假公济私，无论对人对己都要出于公心，遵循道德和法律规范来处事待人；热情服务要求每个人无论从事什么工作、能力如何，都应该在本职岗位上通过不同形式为群众服务，形成人人都是服务者、人人又都是服务对象的良好秩序与和谐状态；奉献社会要求从业人员在工作岗位上兢兢业业地为社会和他人作贡献，是社会主义职业道德中最高层次的要求，体现了社会主义职业道德的最高目标指向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-9",
@@ -27878,7 +27878,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法治思维依循法律逻辑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>法治思维依托法律手段方法分析和解决问题，具有逻辑思维特征，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第231页</strong></p>\n<blockquote>\n<p>第三，法治思维以法律手段与法律方法为依托分析问题、处理问题、解决纠纷，是一种逻辑思维。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-判断题-10",
@@ -27903,7 +27903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目混用旧居住期限且将征税所得范围表述为仅境内，不能据此概括居民纳税义务；本题按资料历史判断，非税务操作建议。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p><strong>依据说明：</strong> 第246页转录仍用“居住满一年”，这一时间口径不能直接作为现行纳税规则。此处仅辨析题干与教材，不提供纳税操作结论。</p>\n<p>即使按所附教材这句历史性表述，范围也包括境内和境外所得。题干改成仅境内，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第246页</strong></p>\n<blockquote>\n<p>根据我国个人所得税法的规定，在中国境内有住所，或者无住所而在境内居住满一年的个人，从中国境内和境外取得的所得，依法缴纳个人所得税。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅱ-材料分析题-1",
@@ -27917,7 +27917,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅱ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 5,
-    "explanation": "<div class=\"bank-markdown\"><h4>参考答案</h4>\n<p>（1）材料1体现先进性：反映人类社会发展进步的价值理念，以社会主义本质要求为引领，吸收中华优秀传统文化和人类文明成果；材料2体现人民性：坚持人民至上，以人民利益和美好生活需要为出发点、落脚点。三项显著特征还包括真实性，即价值理念有现实制度和实践支撑。<br>\n（2）坚定价值观自信，把国家、社会、公民三个层面的要求融入学习生活；勤学、修德、明辨、笃实；注重道德修养，分辨是非，向英雄榜样学习；从小事和身边事做起，参加志愿服务、专业实践、创新活动，在爱国、敬业、诚信、友善的具体行动中落实价值追求。结合本人实践说明对社会需要的回应。</p>\n<h4>解析</h4>\n<p>参考答案为展开提纲；正式作答应紧扣材料、联系实际，满足800字要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>参考作答</h4>\n<p>（1）材料1把社会主义本质、优秀传统文化与文明成果联系起来，主要说明先进性。材料2以人民需要和民生保障为中心，主要说明人民性。解释时分别交代价值理念为何代表社会前进方向、为何坚持人民至上。真实性则说明价值理念有制度和实践支撑，不要只列三个名称。（2）先说明坚定价值观自信，再把国家、社会、公民三个层面的要求落实到学习生活。可结合勤学、修德、明辨、笃实，写出专业学习、诚信履责、志愿服务和辨别是非的具体行动。联系材料中的就业、民生或乡村振兴需要，解释个人所学如何回应社会问题。最后用本人真实经历展开，满足原题不少于800字的要求，不能把提纲当作完整答卷。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第122页</strong></p>\n<blockquote>\n<p>社会主义核心价值观具有超越以往一切社会核心价值观的先进性，它集中体现了社会主义的本质属性，扎根于中华优秀传统文化的土壤，吸收借鉴了一切人类优秀文化的先进价值，是反映人类社会发展进步的价值理念。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第126页</strong></p>\n<blockquote>\n<p>人民性是社会主义核心价值观的根本特性。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第128页</strong></p>\n<blockquote>\n<p>社会主义核心价值观不仅真正地与社会主义制度相契合，与保障人民的根本利益相一致，而且因其真实可信而具有强大的道义力量。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第107页</strong></p>\n<blockquote>\n<p>大学生要深刻领会社会主义核心价值观的重要意义和科学内涵，扣好人生的扣子，从日常点滴做起，从细微之处做起，成为社会主义核心价值观的坚定信仰者、积极传播者、模范践行者。</p>\n</blockquote>\n<p><strong>依据5 · 思想道德与法治（2023年版）第133页</strong></p>\n<blockquote>\n<p>大学生要坚持由易到难、由近及远，从现在做起，从自己做起，努力把核心价值观的要求变成日常的行为准则，形成自觉奉行的信念理念，并身体力行大力将其推广到全社会去，为实现国家富强、民族振兴、人民幸福的中国梦凝聚强大的青春能量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-1",
@@ -27952,7 +27952,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "绪论 担当复兴大任 成就时代新人",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>道德通常调节范围更广，违德未必违法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>依据说明：</strong> 所引为关系辨析的教材参照，不是对四个选项逐字作出的结论。</p>\n<p><strong>A：</strong> 把法律作为道德形成的基础，颠倒了道德与法律的价值联系。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>B：</strong> 道德谴责的范围更广，不能把一切失德行为都视为应受法律制裁。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>C：</strong> 把更广泛的调节范围归给法律，混淆了二者特点。</p>\n<p>教材参照：依据2（第9页）。</p>\n<p><strong>D：</strong> 保留了“通常”的限定，反映法律禁止行为与道德否定评价的联系。</p>\n<p>教材参照：依据1（第9页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德和法律虽然在调节领域、调节方式、调节目标等方面存在很大不同，但是二者都是上层建筑的重要组成部分，共同服务于一定的经济基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第9页</strong></p>\n<blockquote>\n<p>思想道德为法律的制定、发展和完善提供价值准则，是社会主义法律正当性和合理性的重要基础；思想道德能够促进人们自觉尊法学法守法用法，维护法律权威；思想道德调整社会关系的范围和方式更加广泛灵活，与法治建设共同促进良好社会秩序的形成。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-2",
@@ -27987,7 +27987,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会价值体现对他人和社会的贡献。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 感官满足过于狭窄，不能概括价值基础。</p>\n<p>教材参照：依据1（第28页）。</p>\n<p><strong>B：</strong> 社会价值为自我价值实现提供基础，符合本题重心。</p>\n<p>教材参照：依据1（第28页）、2（第19页）。</p>\n<p><strong>C：</strong> 自我价值重要，但不能脱离社会价值。</p>\n<p>教材参照：依据1（第28页）。</p>\n<p><strong>D：</strong> 社会地位不能直接代替实际贡献。</p>\n<p>教材参照：依据1（第28页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第28页</strong></p>\n<blockquote>\n<p>人生的社会价值是实现人生自我价值的基础，评价人生价值的大小应主要看一个人对社会所作的贡献，但这并不意味着要否认人生的自我价值。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-3",
@@ -28022,7 +28022,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人的本质是社会关系总和。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 教材明确反对将人的本质看成孤立抽象物。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>B：</strong> 一切社会关系的总和直接对应原句。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>C：</strong> 以先天善解释本质，脱离具体历史关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<p><strong>D：</strong> 以先天恶解释本质，同样脱离具体历史关系。</p>\n<p>教材参照：依据1（第14页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第14页</strong></p>\n<blockquote>\n<p>他指出：“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-4",
@@ -28057,7 +28057,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>作用于个体自身的是自我价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 作用对象是自己，直接对应自我价值。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 群体价值着眼群体，不符题干的对象。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 外在价值未指明自身生存与发展这一对象。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 社会价值作用于社会和他人。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值，是个体的人生活动对自己的生存和发展所具有的价值，主要表现为对自身物质和精神需要的满足程度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的社会价值，是个体的实践活动对社会、他人所具有的价值。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-5",
@@ -28092,7 +28092,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>荣辱观指导光荣与耻辱的判断和行为选择。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 荣辱观通过光荣与耻辱的评价引导思想行为，直接对应原句。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>B：</strong> 生死观讨论生命与死亡，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>C：</strong> 顺逆观讨论顺境与逆境，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<p><strong>D：</strong> 苦乐观讨论苦与乐，不是本句的特指概念。</p>\n<p>教材参照：依据1（第35页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第35页</strong></p>\n<blockquote>\n<p>荣辱观对个人的思想行为具有鲜明的导向和调节作用。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-6",
@@ -28127,7 +28127,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>无人监督时仍守道德，体现慎独自律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 学思并重侧重学习思考。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>B：</strong> 省察克治侧重反省并克服不良倾向。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>C：</strong> 独处仍拒绝不当馈赠，体现慎独自律。</p>\n<p>教材参照：依据1（第183页）。</p>\n<p><strong>D：</strong> 积善成德侧重长期积累，未对应故事直接重点。</p>\n<p>教材参照：依据1（第183页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第183页</strong></p>\n<blockquote>\n<p>学思并重，即通过虚心学习，积极思索，辨别善恶，学善戒恶，以涵养良好的德行；省察克治，即通过反省检验以发现自己思想与行为中的不良倾向，并及时对它们进行抑制和克服；慎独自律，强调在“隐”和“微”上下功夫，是对个人内心深处比较隐蔽的意识、情绪进行管理和自律的一种修养方式；知行合一，即把提高道德认识与躬行道德实践统一起来，以促进道德要求内化为个人的道德品质，外化为实际的道德行为；积善成德，即通过积累善行或美德，使之巩固强化，以逐渐凝结成优良的品德。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-7",
@@ -28162,7 +28162,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自我完善与服务社会相统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 二者相互依存，不是简单单向因果。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>B：</strong> 他人认可不能代替实际社会贡献的评价。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>C：</strong> 两种价值各有作用，不能相互取代。</p>\n<p>教材参照：依据2（第19页）。</p>\n<p><strong>D：</strong> 为他人工作同时完善自身，体现自我价值与社会价值统一。</p>\n<p>教材参照：依据2（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>如果一个人只为自己劳动，他也许能够成为著名的学者、伟大的哲人、卓越的诗人，然而他永远不能成为完美的、真正伟大的人物。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生的自我价值和社会价值，既相互区别，又密切联系、相互依存。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-8",
@@ -28197,7 +28197,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>各行各业的劳动创造都可展现价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 不同职业都能通过劳动创造展现人生价值，切合“行行出状元”。</p>\n<p>教材参照：依据2（第40页）。</p>\n<p><strong>B：</strong> 题目没有讨论创造力形成的外部条件。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>C：</strong> 题目没有以成败转化为主题。</p>\n<p>教材参照：依据1（第146页）。</p>\n<p><strong>D：</strong> 本项范围较宽，未抓住不同职业都可成才的重点。</p>\n<p>教材参照：依据1（第146页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第146页</strong></p>\n<blockquote>\n<p>各行各业的劳动者和建设者，只是社会分工不同，没有高低贵贱之分。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>只有让所学服务于正确的人生价值目标，并且踏踏实实地去劳动创造，才能实现最大的人生价值，才能实现人生自我价值与社会价值的统一。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-9",
@@ -28232,7 +28232,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理想信念是精神之钙。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>依据说明：</strong> 第43页所附文字有漏引号等识别问题，引用保留转录，判断结合第49页参照。</p>\n<p><strong>A：</strong> 思想道德范围较广，未对应本句特指概念。</p>\n<p>教材参照：依据1（第43页）。</p>\n<p><strong>B：</strong> 道德素质不能替代本句的理想信念。</p>\n<p>教材参照：依据2（第49页）。</p>\n<p><strong>C：</strong> 理想信念直接对应精神世界的核心与精神之钙。</p>\n<p>教材参照：依据1（第43页）、2（第49页）。</p>\n<p><strong>D：</strong> 人生价值不是本句所填概念。</p>\n<p>教材参照：依据1（第43页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第43页</strong></p>\n<blockquote>\n<p>理想信念是人的精神世界的核心，是人精神上的“钙没有理想信念，理想信念不坚定，精神上就会“缺钙”，就会得“软骨病”。</p>\n</blockquote>\n<p>转录说明：按所附pages.json逐字转录；其中可能含OCR错字、漏字或标点粘连，未依据书页图片校正。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第49页</strong></p>\n<blockquote>\n<p>没有理想信念的支撑，人的精神世界就如同无根之木、无基之塔。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-10",
@@ -28267,7 +28267,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>科学理想信念以马克思主义信仰为基础。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附第51页对应句首有缺损，以下采用完整相关句参照，不拼写缺损内容后称为原文。</p>\n<p><strong>A：</strong> 共产主义是远大理想，未对应本句理论信仰的名称。</p>\n<p>教材参照：依据2（第6页）。</p>\n<p><strong>B：</strong> 马克思主义为科学理想信念提供理论指引。</p>\n<p>教材参照：依据1（第54页）。</p>\n<p><strong>C：</strong> 社会主义不是本句所填理论名称。</p>\n<p>教材参照：依据2（第6页）。</p>\n<p><strong>D：</strong> 社会发展是研究对象，不能代替理论信仰对象。</p>\n<p>教材参照：依据2（第6页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第54页</strong></p>\n<blockquote>\n<p>大学生坚定马克思主义信仰，最重要的是学习和掌握马克思主义的立场、观点、方法，准确把握时代发展潮流，以科学的理想信念指引人生前进的道路和方向。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第6页</strong></p>\n<blockquote>\n<p>大学生要有作为中华儿女的骄傲和自豪，不断增强做中国人的志气、骨气、底气，树立正确的政治方向和远大的人生志向，坚定中国特色社会主义道路自信、理论自信、制度自信、文化自信，把理想信念建立在对科学理论的理性认同上，建立在对历史规律的正确认识上，建立在对基本国情的准确把握上。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-11",
@@ -28302,7 +28302,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规范表述为增强马克思主义信仰。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 对马克思主义增强信仰直接对应原句。</p>\n<p>教材参照：依据1（第51—52页）。</p>\n<p><strong>B：</strong> 信念与中国特色社会主义的规范搭配不同。</p>\n<p>教材参照：依据1（第51—52页）。</p>\n<p><strong>C：</strong> 信心与民族复兴的规范搭配不同。</p>\n<p>教材参照：依据1（第51—52页）。</p>\n<p><strong>D：</strong> 理想侧重目标追求，不对应原句。</p>\n<p>教材参照：依据1（第51—52页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第51—52页</strong></p>\n<blockquote>\n<p>新时代的青年大学生肩负建成社会主义现代化强国、实现中华民族伟大复兴的中国梦的时代使命，需要全面、准确、科学地认识马克思主义，把握马克思主义的科学价值和实践意义，增强对马克思主义的信仰。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-12",
@@ -28337,7 +28337,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最本质特征和最大制度优势均指党的领导。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 中国共产党领导直接对应最本质特征与最大优势。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>B：</strong> 人民至上是价值立场，未对应本句主语。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>C：</strong> 为人民服务是宗旨，未对应本句主语。</p>\n<p>教材参照：依据1（第58页）。</p>\n<p><strong>D：</strong> 共同富裕是目标，未对应本句主语。</p>\n<p>教材参照：依据1（第58页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第58页</strong></p>\n<blockquote>\n<p>中国共产党领导是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势，是党和国家的根本所在、命脉所在，是全国各族人民的利益所系、命运所系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-13",
@@ -28372,7 +28372,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信仰居于最高信念层次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 志向不是信念层次中的这一术语。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>B：</strong> 信仰是最高层次的信念，具有最大统摄力。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>C：</strong> 理想侧重目标追求，不是最高层次信念的名称。</p>\n<p>教材参照：依据1（第46页）。</p>\n<p><strong>D：</strong> 意志是心理成分，不是该层次名称。</p>\n<p>教材参照：依据1（第46页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信仰是最高层次的信念，具有最大的统摄力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-14",
@@ -28407,7 +28407,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>突出实践性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 科学性是相关特征，题目直接强调行动。</p>\n<p>教材参照：依据2（第52—53页）。</p>\n<p><strong>B：</strong> 解释世界属于理论层面，本句强调进一步改造世界。</p>\n<p>教材参照：依据2（第52—53页）。</p>\n<p><strong>C：</strong> 研究不能完整对应改变世界的实践要求。</p>\n<p>教材参照：依据2（第52—53页）。</p>\n<p><strong>D：</strong> 实践直接对应教材解释。</p>\n<p>教材参照：依据1（第53页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第53页</strong></p>\n<blockquote>\n<p>①这鲜明地表明了马克思主义重视实践、以改造世界为己任的基本特征。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第52—53页</strong></p>\n<blockquote>\n<p>马克思主义不仅致力于科学解释世界，而且致力于积极改变世界。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-15",
@@ -28442,7 +28442,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>爱国、爱党、爱社会主义高度统一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 民族复兴是目标，不是此处三项统一的第三项。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>B：</strong> 马克思主义是理论信仰，不是本句第三项。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>C：</strong> 爱社会主义直接对应原句。</p>\n<p>教材参照：依据1（第82页）。</p>\n<p><strong>D：</strong> 共产主义是远大理想，不是本句第三项。</p>\n<p>教材参照：依据1（第82页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第82页</strong></p>\n<blockquote>\n<p>当代中国，爱国主义的本质就是坚持爱国和爱党、爱社会主义高度统一。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-16",
@@ -28477,7 +28477,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>认同感是爱国主义情感内涵之一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 自豪感不是此处并列原词。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 认同感直接对应原句。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 自信心不是此处并列原词。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 自尊心不是此处并列原词。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-17",
@@ -28512,7 +28512,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>守岛护国体现爱国情怀。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 民族精神是更广分类，没有直接点明守岛护国的情感。</p>\n<p>教材参照：依据2（第4页）。</p>\n<p><strong>B：</strong> 时代精神是更广分类，非本题最直接表达。</p>\n<p>教材参照：依据3（第96页）。</p>\n<p><strong>C：</strong> 把岛屿视为祖国国土并长期守护，体现爱国情怀。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 理想信念是行动支撑，非本题最直接的情感概括。</p>\n<p>教材参照：依据3（第96页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>爱国主义体现了人们对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一，是调节个人与祖国之间关系的道德要求、政治原则和法律规范。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第4页</strong></p>\n<blockquote>\n<p>守岛32年的王继才第一次登上开山岛时是26岁，航天报国的“嫦娥”“神舟”团队平均年龄是33岁，“北斗”团队平均年龄是35岁。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第96页</strong></p>\n<blockquote>\n<p>要将爱国之情转化为实际行动，理性表达爱国情感，反对极端行为。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-18",
@@ -28547,7 +28547,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放中的创新奋斗体现时代精神。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 爱国主义与榜样精神有关，但未对应本句直接分类。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 改革开放中涌现的榜样直接被教材归入时代精神。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 民族精神是历史传承的精神整体，未对应本句特指分类。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>D：</strong> 崇高理想不能替代本句的时代精神。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>改革开放进程中涌现的一系列时代楷模和榜样群体，生动展示了当代中国的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-19",
@@ -28582,7 +28582,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>总体国家安全观以人民安全为宗旨。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 人民安全对应宗旨。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>B：</strong> 政治安全对应根本。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>C：</strong> 经济安全对应基础。</p>\n<p>教材参照：依据1（第94页）。</p>\n<p><strong>D：</strong> 军事安全对应保障方面。</p>\n<p>教材参照：依据1（第94页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第94页</strong></p>\n<blockquote>\n<p>当前，我国国家安全内涵和外延比历史上任何时候都要丰富，时空领域比历史上任何时候都要宽广，内外因素比历史上任何时候都要复杂，必须坚持总体国家安全观，坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事科技文化社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-20",
@@ -28617,7 +28617,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>改革开放是当代中国的显著特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> 答案与教材冲突：题库答案A，所附第96页完整同句对应B。保留原判分答案，解析明确指出按本教材应选B，并列入复核清单。</p>\n<p><strong>A：</strong> 改革开放对应第97页“最鲜明的特色”，不与本题原句完全一致。</p>\n<p>教材参照：依据2（第97页）。</p>\n<p><strong>B：</strong> 第96页与题干逐字对应的是改革创新。</p>\n<p>教材参照：依据1（第96页）。</p>\n<p><strong>C：</strong> 爱国主义是民族精神核心，不对应此句。</p>\n<p>教材参照：依据1（第96页）。</p>\n<p><strong>D：</strong> 中国特色社会主义未对应此句直接用词。</p>\n<p>教材参照：依据2（第97页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第96页</strong></p>\n<blockquote>\n<p>改革创新是当代中国最突出、最鲜明的特点。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第97页</strong></p>\n<blockquote>\n<p>改革开放是当代中国最鲜明的特色。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-21",
@@ -28652,7 +28652,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>反对否定历史和民族传统的历史虚无主义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 否定历史传统、割断精神命脉，对应应反对的历史虚无主义。</p>\n<p>教材参照：依据2（第91页）。</p>\n<p><strong>B：</strong> 空想社会主义不是材料所批评的历史态度。</p>\n<p>教材参照：依据2（第91页）。</p>\n<p><strong>C：</strong> 侵略有功论是具体错误观点，未完整概括材料主题。</p>\n<p>教材参照：依据1（第91页）。</p>\n<p><strong>D：</strong> 本项不是此处对待本民族历史的直接概念。</p>\n<p>教材参照：依据2（第91页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第91页</strong></p>\n<blockquote>\n<p>抛弃传统、丢掉根本，就等于割断了自己的精神命脉。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第91页</strong></p>\n<blockquote>\n<p>我们不是历史虚无主义者，也不是文化虚无主义者，不能数典忘祖、妄自菲薄。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-22",
@@ -28687,7 +28687,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>共同核心价值观提供深层精神力量。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 全社会共同认可的核心价值观直接对应原句。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>B：</strong> 文明水平不是本句所指深层力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>C：</strong> 科技水平不是本句所指深层力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<p><strong>D：</strong> 生产力水平不是本句所指深层精神力量。</p>\n<p>教材参照：依据1（第107页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第107页</strong></p>\n<blockquote>\n<p>人类社会发展的历史表明，对一个民族、一个国家来说，最持久、最深层的力量是全社会共同认可的核心价值观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-23",
@@ -28722,7 +28722,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>制度和实践使价值理念真实可行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 先进性强调价值理念的社会方向，非此处重点。</p>\n<p>教材参照：依据1（第128页）。</p>\n<p><strong>B：</strong> 人民性强调人民立场，材料重点是制度实现。</p>\n<p>教材参照：依据2（第129页）。</p>\n<p><strong>C：</strong> 普适性不是本章此处三项显著特征的概念。</p>\n<p>教材参照：依据2（第129页）。</p>\n<p><strong>D：</strong> 制度保障与实际解决问题体现真实可信。</p>\n<p>教材参照：依据1（第128页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第128页</strong></p>\n<blockquote>\n<p>社会主义核心价值观不仅真正地与社会主义制度相契合，与保障人民的根本利益相一致，而且因其真实可信而具有强大的道义力量。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第129页</strong></p>\n<blockquote>\n<p>中国的民主制度不是装饰品，不是用来做摆设的，而是用来解决人民需要解决的问题的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-24",
@@ -28757,7 +28757,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人民性是根本特性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 先进性是显著特征之一，未对应根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>B：</strong> 人民性直接对应根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>C：</strong> 普适性不是本题所考定位。</p>\n<p>教材参照：依据1（第126页）。</p>\n<p><strong>D：</strong> 真实性是显著特征之一，未对应根本特性。</p>\n<p>教材参照：依据1（第126页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第126页</strong></p>\n<blockquote>\n<p>人民性是社会主义核心价值观的根本特性。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-25",
@@ -28792,7 +28792,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A体现先进性，B真实性，C人民性，D历史底蕴。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 坚持社会主义价值理念，对应先进性。</p>\n<p>教材参照：依据1（第122页）。</p>\n<p><strong>B：</strong> 真切具体的现实侧重真实性。</p>\n<p>教材参照：依据1（第122页）。</p>\n<p><strong>C：</strong> 代表人民利益与诉求侧重人民性。</p>\n<p>教材参照：依据3（第126页）。</p>\n<p><strong>D：</strong> 传统文化根基侧重历史底蕴。</p>\n<p>教材参照：依据4（第124页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第122页</strong></p>\n<blockquote>\n<p>社会主义核心价值观的先进性，集中体现在它是社会主义所坚持和追求的价值理念。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第128页</strong></p>\n<blockquote>\n<p>社会主义核心价值观不仅真正地与社会主义制度相契合，与保障人民的根本利益相一致，而且因其真实可信而具有强大的道义力量。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第126页</strong></p>\n<blockquote>\n<p>社会主义核心价值观坚持人民历史主体地位，代表最广大人民的根本利益，反映最广大人民的价值诉求，引导最广大人民为实现美好社会理想而奋斗。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第124页</strong></p>\n<blockquote>\n<p>源远流长的中华优秀传统文化，是中华民族发展壮大的独特优势，也是社会主义核心价值观历史底蕴的集中体现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-26",
@@ -28827,7 +28827,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>民族精神以爱国主义为核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 爱国主义直接对应民族精神核心。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>B：</strong> 团结统一是精神内容，非此处核心名称。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>C：</strong> 勤劳勇敢是精神品质，非此处核心名称。</p>\n<p>教材参照：依据1（第79页）。</p>\n<p><strong>D：</strong> 自强不息是精神品质，非此处核心名称。</p>\n<p>教材参照：依据1（第79页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第79页</strong></p>\n<blockquote>\n<p>在5000多年的历史发展进程中，中华民族形成了以爱国主义为核心的伟大民族精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-27",
@@ -28862,7 +28862,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关键词“和”体现重和谐。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>依据说明：</strong> 所附教材未检得题干全部词语在先秦出现的完整论证，本题仅按理念分类，不以引用核实其全部年代归属。</p>\n<p><strong>A：</strong> 重伦理侧重人伦道德关系，未抓住共同的和合主题。</p>\n<p>教材参照：依据1（第154页）。</p>\n<p><strong>B：</strong> 和而不同、天人合一、协和万邦共同指向和谐。</p>\n<p>教材参照：依据2（第96页）。</p>\n<p><strong>C：</strong> 重民本侧重人民地位，未概括这些词的共同主题。</p>\n<p>教材参照：依据1（第154页）。</p>\n<p><strong>D：</strong> 重爱国不是这些词共同表达的直接主题。</p>\n<p>教材参照：依据2（第96页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第154页</strong></p>\n<blockquote>\n<p>从仁爱精神出发，古人强调社会和谐，讲求和睦友善，倡导团结互助，追求和平共处。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第96页</strong></p>\n<blockquote>\n<p>新时代爱国主义继承并发扬了中华文化协和万邦、热爱和平的优秀传统，对外主张平等互利、和平共处的国际交往原则，积极维护国际和平与文明和谐。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-28",
@@ -28897,7 +28897,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社会关系是道德的客观条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 社会关系直接对应道德产生的客观条件。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 自我意识是主观条件。</p>\n<p>教材参照：依据2（第140页）。</p>\n<p><strong>C：</strong> 生产方式制约精神生活，但不是本句所填的客观条件概念。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 生产力不能替代本句明确的社会关系。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>社会关系是道德赖以产生的客观条件。</p>\n</blockquote>\n<p>转录说明：所附文字将前一句末尾标点识别错误并粘连；此处摘取后面的完整判断句，未改原字。</p>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>人的自我意识是道德产生的主观条件。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-29",
@@ -28932,7 +28932,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>劳动是道德产生的首要前提。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 社会经济关系不能替代本句首要前提的名称。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>B：</strong> 劳动直接对应道德起源首要前提。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>C：</strong> 经济基础是决定精神生活的基础，不是此处原词。</p>\n<p>教材参照：依据1（第140页）。</p>\n<p><strong>D：</strong> 生产力不是此处首要前提的明确概念。</p>\n<p>教材参照：依据1（第140页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>劳动是道德起源的首要前提。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第140页</strong></p>\n<blockquote>\n<p>社会关系是道德赖以产生的客观条件。</p>\n</blockquote>\n<p>转录说明：所附文字将前一句末尾标点识别错误并粘连；此处摘取后面的完整判断句，未改原字。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-30",
@@ -28967,7 +28967,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>奉献社会是职业道德的最高层次要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 爱岗敬业属于基本规范，不是最高层次名称。</p>\n<p>教材参照：依据1（第173页）。</p>\n<p><strong>B：</strong> 诚实守信属于基本规范，不是最高层次名称。</p>\n<p>教材参照：依据1（第173页）。</p>\n<p><strong>C：</strong> 办事公道属于基本规范，不是最高层次名称。</p>\n<p>教材参照：依据1（第173页）。</p>\n<p><strong>D：</strong> 奉献社会直接对应最高层次要求。</p>\n<p>教材参照：依据1（第173页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第173页</strong></p>\n<blockquote>\n<p>爱岗敬业体现的是从业者热爱工作岗位、对工作极端负责、敬重自己所从事职业的道德操守，是从业者对工作勤奋努力、恪尽职守的行为表现；诚实守信要求从业者在职业生活中诚实劳动、合法经营、信守承诺、讲求信誉，体现着从业者的道德操守和人格力量，也是在行业中扎根立足的基础；办事公道要求从业人员做到公平、公正，不损公肥私，不以权谋私，不假公济私，无论对人对己都要出于公心，遵循道德和法律规范来处事待人；热情服务要求每个人无论从事什么工作、能力如何，都应该在本职岗位上通过不同形式为群众服务，形成人人都是服务者、人人又都是服务对象的良好秩序与和谐状态；奉献社会要求从业人员在工作岗位上兢兢业业地为社会和他人作贡献，是社会主义职业道德中最高层次的要求，体现了社会主义职业道德的最高目标指向。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-31",
@@ -29002,7 +29002,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心为为人民服务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 仅限政党，缩小了服务对象。</p>\n<p>教材参照：依据1（第165页）。</p>\n<p><strong>B：</strong> 为人民服务直接对应社会主义道德核心。</p>\n<p>教材参照：依据1（第165页）。</p>\n<p><strong>C：</strong> 仅限军队，缩小了服务对象。</p>\n<p>教材参照：依据1（第165页）。</p>\n<p><strong>D：</strong> 为群众服务意思相关，但不是此处规范概念。</p>\n<p>教材参照：依据1（第165页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第165页</strong></p>\n<blockquote>\n<p>弘扬社会主义道德，必须坚持以为人民服务为核心、以集体主义为原则，推进社会公德、职业道德、家庭美德、个人品德建设。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-32",
@@ -29037,7 +29037,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最基本层次为顾全大局等要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 无私奉献、一心为公是最高层次。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>B：</strong> 先公后私、先人后己是较高层次。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>C：</strong> 本项直接对应全体公民最基本的要求。</p>\n<p>教材参照：依据1（第151页）。</p>\n<p><strong>D：</strong> 所列是不同生活领域的规范，未对应本题层次划分。</p>\n<p>教材参照：依据1（第151页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>三是顾全大局、遵纪守法、热爱祖国、诚实劳动，以正当合法的手段保障个人利益。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>这是对公民最基本的道德要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-33",
@@ -29072,7 +29072,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>重视整体利益，公义胜私欲。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 公义胜私欲直接对应根本要求。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>B：</strong> 天人合一讨论人与自然等关系，不对应本句根本要求。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>C：</strong> 克己复礼是传统修养主张，不是本句答案。</p>\n<p>教材参照：依据1（第153页）。</p>\n<p><strong>D：</strong> 民无信不立强调诚信，不是本句答案。</p>\n<p>教材参照：依据1（第153页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第153页</strong></p>\n<blockquote>\n<p>“公义胜私欲”是中华传统美德的根本要求。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-34",
@@ -29107,7 +29107,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>财务绝对分清不是适用于所有恋爱的道德规范。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 尊重人格平等是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>B：</strong> 自觉承担责任是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>C：</strong> 财务安排需要双方协商，不能把点滴独立设为统一道德要求。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>D：</strong> 文明相亲相爱是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第177页</strong></p>\n<blockquote>\n<p>恋爱中的道德规范主要有尊重人格平等、自觉承担责任和文明相亲相爱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-35",
@@ -29142,7 +29142,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>奉献是志愿服务精神的精髓。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 奉献精神直接对应精髓。</p>\n<p>教材参照：依据1（第184页）、2（第184页）。</p>\n<p><strong>B：</strong> 友爱是内容之一，不是此处精髓名称。</p>\n<p>教材参照：依据2（第184页）。</p>\n<p><strong>C：</strong> 互助是内容之一，不是此处精髓名称。</p>\n<p>教材参照：依据2（第184页）。</p>\n<p><strong>D：</strong> 进步是内容之一，不是此处精髓名称。</p>\n<p>教材参照：依据2（第184页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>其中，奉献精神是精髓。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第184页</strong></p>\n<blockquote>\n<p>志愿服务的精神是奉献、友爱、互助、进步。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-36",
@@ -29177,7 +29177,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中华传统美德是社会主义道德建设的重要源泉。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 中国革命道德对应红色基因的定位。</p>\n<p>教材参照：依据2（第152页）。</p>\n<p><strong>B：</strong> 中华传统美德直接对应源头活水。</p>\n<p>教材参照：依据1（第152页）、2（第152页）。</p>\n<p><strong>C：</strong> 马克思主义道德不是此处源头活水的具体名称。</p>\n<p>教材参照：依据1（第152页）。</p>\n<p><strong>D：</strong> 世界道德成果可供借鉴，但未对应本句主语。</p>\n<p>教材参照：依据2（第152页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第152页</strong></p>\n<blockquote>\n<p>①中华传统美德是人类文明发展的重要精神财富，是社会主义道德建设的源头活水。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第152页</strong></p>\n<blockquote>\n<p>社会主义道德不是凭空产生的，中华传统美德是中华文化的精髓，蕴含着丰富的思想道德资源；中国革命道德是对中华传统美德的继承和发展，是社会主义道德的红色基因。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-37",
@@ -29212,7 +29212,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>法律体现上升为国家意志的阶级意志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B。</p>\n<p><strong>A：</strong> 人民意志不是关于一切法律阶级意志的一般术语。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>B：</strong> 上升为国家意志是教材明确条件。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>C：</strong> 党的意志不能与国家意志混同。</p>\n<p>教材参照：依据1（第190页）。</p>\n<p><strong>D：</strong> 政府意志不能替代国家意志。</p>\n<p>教材参照：依据1（第190页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第190页</strong></p>\n<blockquote>\n<p>法律所体现的统治阶级意志，并不是统治阶级意志的全部，仅仅是上升为国家意志的那部分意志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-38",
@@ -29247,7 +29247,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本教材题目口径采用十一个坚持。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：D。</p>\n<p><strong>A：</strong> 两个维护不是本题所考法治思想内容的概括。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>B：</strong> 十四个坚持是另一层面的概括，未对应本句。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>C：</strong> 十个明确不是本句法治思想内容概括。</p>\n<p>教材参照：依据1（第200页）。</p>\n<p><strong>D：</strong> 十一个坚持直接对应本教材的主要内容。</p>\n<p>教材参照：依据1（第200页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第200页</strong></p>\n<blockquote>\n<p>这“十一个坚持”涉及的都是全面依法治国方向性、根本性、全局性的重大问题，从全面依法治国的政治方向、战略地位、工作布局、主要任务、重大关系、重要保障等方面提出了一系列新理念新观点新论断，构成了习近平法治思想的主要内容。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-39",
@@ -29282,7 +29282,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法保障是人权法治保障的前提和基础，立法保障是重要条件，选A。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A。</p>\n<p><strong>A：</strong> 宪法保障对应前提和基础。</p>\n<p>教材参照：依据1（第233—234页）、3（第233页）。</p>\n<p><strong>B：</strong> 立法保障对应重要条件。</p>\n<p>教材参照：依据2（第234页）、3（第233页）。</p>\n<p><strong>C：</strong> 行政保障属于具体保障环节，不是本句基础。</p>\n<p>教材参照：依据3（第233页）。</p>\n<p><strong>D：</strong> 司法保障属于救济保障环节，不是本句基础。</p>\n<p>教材参照：依据3（第233页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第233—234页</strong></p>\n<blockquote>\n<p>宪法保障是权利保障的前提和基础。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第234页</strong></p>\n<blockquote>\n<p>立法保障是权利保障的重要条件。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第233页</strong></p>\n<blockquote>\n<p>权利保障主要是指对公民权利的法律保障，具体包括公民权利的宪法保障、立法保障、行政保障和司法保障。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-单选题-40",
@@ -29317,7 +29317,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>宪法具有根本法地位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：C。</p>\n<p><strong>A：</strong> 人民利益是价值立场，不是本句根本活动准则的规范名称。</p>\n<p>教材参照：依据1（第227页）。</p>\n<p><strong>B：</strong> 国家利益不能替代根本法准则。</p>\n<p>教材参照：依据1（第227页）。</p>\n<p><strong>C：</strong> 宪法直接对应原句。</p>\n<p>教材参照：依据1（第227页）。</p>\n<p><strong>D：</strong> 一般法律与宪法根本法地位应区分。</p>\n<p>教材参照：依据1（第227页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第227页</strong></p>\n<blockquote>\n<p>全国各族人民、一切国家机关和武装力量、各政党和各社会团体、各企业事业组织，都必须以宪法为根本活动准则，并且负有维护宪法尊严、保证宪法实施的职责。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-41",
@@ -29353,7 +29353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人生价值包括自我价值和社会价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B。</p>\n<p><strong>A：</strong> 自我价值是人生价值的内在方面。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>B：</strong> 社会价值是人生价值的内在方面。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>C：</strong> 道德价值是另一评价角度，不在本题两方面划分中。</p>\n<p>教材参照：依据1（第19页）。</p>\n<p><strong>D：</strong> 集体价值不是本处内在两方面的规范名称。</p>\n<p>教材参照：依据1（第19页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第19页</strong></p>\n<blockquote>\n<p>人生价值内在地包含了人生的自我价值和社会价值两个方面。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-42",
@@ -29390,7 +29390,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>教材概括共同特征为个人社会关系、社会性和片面私利三方面；C为一般判断，未列入本题口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 未正确把握个人社会关系，是原句共性。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>B：</strong> 忽略人的社会性，是原句共性。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>C：</strong> 世界观决定人生观有一般意义，但不是本处直接列举的共性。</p>\n<p>教材参照：依据1（第37页）。</p>\n<p><strong>D：</strong> 片面理解需要并以私利为归宿，是原句共性。</p>\n<p>教材参照：依据1（第37页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第37页</strong></p>\n<blockquote>\n<p>拜金主义、享乐主义、极端个人主义等错误的人生观，没有正确把握个人与社会的辩证关系，忽视或否认社会性是人的存在和活动的本质属性，对人的需要的理解极端、狭隘和片面，其出发点和落脚点都是一己之私利。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-43",
@@ -29428,7 +29428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四个自信共同构成坚定理想信念的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 道路自信是原句直接要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<p><strong>B：</strong> 理论自信是原句直接要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<p><strong>C：</strong> 制度自信是原句直接要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<p><strong>D：</strong> 文化自信是原句直接要求。</p>\n<p>教材参照：依据1（第61页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第61页</strong></p>\n<blockquote>\n<p>走好新时代的长征路，大学生要不断增强中国特色社会主义道路自信、理论自信、制度自信、文化自信，自觉做共产主义远大理想和中国特色社会主义共同理想的坚定信仰者、忠实实践者，为崇高理想信念而矢志奋斗。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-44",
@@ -29466,7 +29466,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>前三项及紧密联系均成立；C不是严格关系描述但资料答案包含。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> C与设问的关系分类不完全吻合，保留题库ABCD，并解释其内容成立与分类不严的区别。</p>\n<p><strong>A：</strong> 二者都是精神支撑，符合教材。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>B：</strong> 二者都是中国精神组成部分，符合教材。</p>\n<p>教材参照：依据1（第81页）。</p>\n<p><strong>C：</strong> 大学生应把中国精神化为行动，内容成立，但它描述实践要求而非严格的两者关系。</p>\n<p>教材参照：依据2（第81页）。</p>\n<p><strong>D：</strong> 二者紧密关联，符合教材。</p>\n<p>教材参照：依据1（第81页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>以爱国主义为核心的民族精神和以改革创新为核心的时代精神紧密关联，都是中华民族赖以生存和发展的精神支撑，都是中国精神的重要组成部分。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第81页</strong></p>\n<blockquote>\n<p>大学生是民族的希望和祖国的未来，要努力将中国精神转化为青春行动，勇做弘扬和践行中国精神的时代先锋，为国家富强、民族振兴、人民幸福贡献自己的智慧和力量。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-45",
@@ -29504,7 +29504,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项组成完整核心价值体系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 马克思主义指导思想是体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>B：</strong> 中国特色社会主义共同理想是体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>C：</strong> 民族精神和时代精神是体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<p><strong>D：</strong> 社会主义荣辱观是体系内容。</p>\n<p>教材参照：依据1（第110页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第110页</strong></p>\n<blockquote>\n<p>社会主义核心价值体系主要包括马克思主义指导思想、中国特色社会主义共同理想、以爱国主义为核心的民族精神和以改革创新为核心的时代精神、社会主义荣辱观。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-46",
@@ -29541,7 +29541,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A颠倒了世界观决定人生观的关系，B、C、D说明青年价值观教育的重要性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 人生观决定世界观颠倒了关系，应排除。</p>\n<p>教材参照：依据1（第20页）。</p>\n<p><strong>B：</strong> 青年价值取向影响社会未来，教材直接强调。</p>\n<p>教材参照：依据2（第133页）。</p>\n<p><strong>C：</strong> 成长成才离不开正确价值观，教材直接强调。</p>\n<p>教材参照：依据3（第133页）。</p>\n<p><strong>D：</strong> 青年处于价值观形成阶段，需要引导，教材直接强调。</p>\n<p>教材参照：依据2（第133页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第20页</strong></p>\n<blockquote>\n<p>世界观决定人生观，有什么样的世界观，就会有什么样的人生观。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第133页</strong></p>\n<blockquote>\n<p>青年的价值取向决定了未来整个社会的价值取向，而青年又处在价值观形成和确立的时期，抓好这一时期的价值观养成十分重要。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第133页</strong></p>\n<blockquote>\n<p>大学生的成长成才和全面发展，离不开正确价值观的引领。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-47",
@@ -29578,7 +29578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>集体与个人利益相互联系，集体主义不排斥正当个人利益。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、D。</p>\n<p><strong>A：</strong> 个人利益实现依赖社会集体条件，符合引文。</p>\n<p>教材参照：依据3（第151页）。</p>\n<p><strong>B：</strong> 集体奋斗为个人正当利益提供条件。</p>\n<p>教材参照：依据2（第151页）。</p>\n<p><strong>C：</strong> 集体主义保护正当个人利益，不排斥个性自由。</p>\n<p>教材参照：依据2（第151页）。</p>\n<p><strong>D：</strong> 集体事业发展为个人利益实现提供保障。</p>\n<p>教材参照：依据2（第151页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第150页</strong></p>\n<blockquote>\n<p>只有在国家、社会中个人才能获得全面发展，才可能有个人自由。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>对于集体主义来说，只有个人的价值、尊严得到实现，个人的正当利益得到保证，集体才能有更强大的生命力和凝聚力。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第151页</strong></p>\n<blockquote>\n<p>即自觉把集体利益放在个人利益之上，在维护集体利益的前提下，实现个人的正当利益。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-48",
@@ -29615,7 +29615,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>不应把爱情置于其他责任和价值之上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：B、C、D。</p>\n<p><strong>A：</strong> 爱情不能凌驾于学习、责任和社会生活之上。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>B：</strong> 尊重人格平等是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>C：</strong> 自觉承担责任是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<p><strong>D：</strong> 文明相亲相爱是基本规范。</p>\n<p>教材参照：依据1（第177页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第177页</strong></p>\n<blockquote>\n<p>恋爱中的道德规范主要有尊重人格平等、自觉承担责任和文明相亲相爱。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-49",
@@ -29653,7 +29653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四项构成教材列举的宪法基本原则。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>A：</strong> 党的领导是基本原则。</p>\n<p>教材参照：依据1（第224页）。</p>\n<p><strong>B：</strong> 人民当家作主是基本原则。</p>\n<p>教材参照：依据1（第224页）、2（第225页）。</p>\n<p><strong>C：</strong> 尊重和保障人权是基本原则。</p>\n<p>教材参照：依据3（第225页）。</p>\n<p><strong>D：</strong> 社会主义法治是基本原则。</p>\n<p>教材参照：依据4（第224页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第224页</strong></p>\n<blockquote>\n<p>党的领导是人民当家作主的根本保证，是中国特色社会主义最本质的特征，是中国特色社会主义制度最大优势。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第225页</strong></p>\n<blockquote>\n<p>我国宪法体现了人民当家作主原则，强调国家的一切权力属于人民。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第225页</strong></p>\n<blockquote>\n<p>我国宪法将“国家尊重和保障人权”规定为一项基本原则，对公民的基本权利和自由作出全面规定，依法保障公民的生存权和发展权。</p>\n</blockquote>\n<p><strong>依据4 · 思想道德与法治（2023年版）第224页</strong></p>\n<blockquote>\n<p>我国宪法的基本原则集中反映了规范权力运行、保障公民权利的基本精神，体现了社会主义法治的根本性质。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-多选题-50",
@@ -29691,7 +29691,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四部宪法依次制定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：A、B、C、D。</p>\n<p><strong>依据说明：</strong> 第218页关于第一部宪法的转录存在缺损，A采用第219页完整历史比较句作参照。</p>\n<p><strong>A：</strong> 1954年宪法在相关历史比较中被明确提及。</p>\n<p>教材参照：依据1（第219页）、2（第219页）。</p>\n<p><strong>B：</strong> 1975年宪法是历史上制定的宪法之一。</p>\n<p>教材参照：依据2（第219页）。</p>\n<p><strong>C：</strong> 1978年宪法是历史上制定的宪法之一。</p>\n<p>教材参照：依据2（第219页）。</p>\n<p><strong>D：</strong> 1982年宪法是现行宪法。</p>\n<p>教材参照：依据3（第219页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第219页</strong></p>\n<blockquote>\n<p>1975年制定的宪法，受到“四人帮”干扰破坏，比1954年宪法大大倒退了。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第219页</strong></p>\n<blockquote>\n<p>1978年制定的宪法，因受历史条件限制，还来不及对“文化大革命”的惨痛教训进行全面总结、对“左”的错误进行彻底清理，虽然恢复了1954年宪法的部分条文，但仍然以1975年宪法为基础。</p>\n</blockquote>\n<p><strong>依据3 · 思想道德与法治（2023年版）第219页</strong></p>\n<blockquote>\n<p>我国现行宪法即1982年宪法就是在这个历史背景下产生的。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-51",
@@ -29716,7 +29716,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>利益关系是个人与社会关系的核心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材原句，利益关系是个人与社会关系的根本方面。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第16页</strong></p>\n<blockquote>\n<p>个人与社会的关系，最根本的是个人利益与社会利益的关系。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-52",
@@ -29741,7 +29741,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第一章 领悟人生真谛 把握人生方向",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>价值在社会实践中创造和实现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应教材原句，人生价值要通过社会实践转化为现实，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>社会实践是实现人生价值的必由之路。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第40页</strong></p>\n<blockquote>\n<p>崇高的人生价值目标要靠社会实践才能转化为现实，辉煌的人生价值只有在创造性的社会实践中才能实现。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-53",
@@ -29766,7 +29766,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干描述时代性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>受时代条件制约并随时代发展描述的是时代性。题干换成超越性，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第45页</strong></p>\n<blockquote>\n<p>理想的时代性，不仅体现为它受时代条件的制约，而且体现为它随着时代的发展而发展。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-54",
@@ -29791,7 +29791,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现马克思主义的科学认识功能。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应马克思主义科学认识作用的教材原句，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第52页</strong></p>\n<blockquote>\n<p>马克思主义揭示了事物的本质、内在联系及发展规律，是“伟大的认识工具”。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-55",
@@ -29816,7 +29816,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第三章 继承优良传统 弘扬中国精神",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>民族精神核心为爱国主义，时代精神核心为改革创新，题干颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>爱国主义是民族精神核心，改革创新是时代精神核心。题干将二者对调，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第70页</strong></p>\n<blockquote>\n<p>实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-56",
@@ -29841,7 +29841,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符合党的初心使命的表述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>题干直接对应中国共产党初心使命与现代化建设出发点落脚点的原句，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第127页</strong></p>\n<blockquote>\n<p>为中国人民谋幸福、为中华民族谋复兴，是中国共产党人的初心和使命，也是党领导现代化建设的出发点和落脚点。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-57",
@@ -29866,7 +29866,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第四章 明确价值要求 践行价值准则",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>确定为错误。富强、民主、文明、和谐属于国家层面，回答建设什么样的国家；社会层面是自由、平等、公正、法治。原照片“民族”的错字保留在原转录记录，解析说明正确表述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：错误。</p>\n<p>富强、民主、文明、和谐对应国家层面，自由、平等、公正、法治对应社会层面。题干混淆层面，且将民主写作民族，应判错。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第111页</strong></p>\n<blockquote>\n<p>富强、民主、文明、和谐的价值追求，回答了我们要建设什么样的国家这一重大问题，揭示了当代中国经济社会发展的价值目标，从国家层面标注了社会主义核心价值观的时代刻度。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第113页</strong></p>\n<blockquote>\n<p>自由、平等、公正、法治，反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-58",
@@ -29891,7 +29891,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第五章 遵守道德规范 锤炼道德品格",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>应立足自身实际科学吸收。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>坚持以我为主、为我所用并批判吸收，符合教材借鉴文明成果的方法，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第164页</strong></p>\n<blockquote>\n<p>借鉴和吸收人类文明优秀道德成果，必须秉承正确的态度和科学的方法。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第164页</strong></p>\n<blockquote>\n<p>要坚持以我为主、为我所用，批判吸收其他国家的道德成果。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-59",
@@ -29916,7 +29916,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第二章 追求远大理想 坚定崇高信念",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信仰具有最高统摄力。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>高层次决定并统摄低层次，信仰是最高层次信念，题干与教材一致，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>在信念体系中，高层次的信念决定低层次的信念，低层次的信念服从高层次的信念。</p>\n</blockquote>\n<p><strong>依据2 · 思想道德与法治（2023年版）第46页</strong></p>\n<blockquote>\n<p>信仰是最高层次的信念，具有最大的统摄力。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:综合复习题Ⅲ-判断题-60",
@@ -29941,7 +29941,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "综合复习题Ⅲ",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>体现法律依据、程序和权利保障的正当性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：正确。</p>\n<p>法治思维以法治价值精神为指导，具有正当性，题干直接对应教材，应判对。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第230页</strong></p>\n<blockquote>\n<p>第一，法治思维以法治价值和法治精神为指导，蕴含着公正、平等、民主、人权等法治理念，是一种正当性思维。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:第六章-单选题-10",
@@ -29974,7 +29974,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "第六章",
     "knowledge_label": "第六章 学习法治思想 提升法治素养",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>原照片确为单选，但B政治和组织保障、C人才和物质条件保障、D法治意识和法治精神保障都成立。不能确定是题型标错还是设问漏了“不包括”，保留空答案；若作为多选，合理答案为BCD。</p>\n<h4>题目疑点</h4>\n<p>原照片确为单选，但B政治和组织保障、C人才和物质条件保障、D法治意识和法治精神保障都成立。不能确定是题型标错还是设问漏了“不包括”，保留空答案；若作为多选，合理答案为BCD。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题库答案：待复核，暂无确定答案。请同时阅读下方的核对说明。</p>\n<p><strong>依据说明：</strong> 本题标为单选，但现有选项不能形成确定的唯一答案。教材第211页采用政治和制度保障、组织和人才保障、法治文化保障三类，题目暂不参与自动判分。</p>\n<p><strong>A：</strong> 立法规范和监督各有对应体系，不宜直接混作保障体系的分类。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>B：</strong> 政治组织保障与旧题分类有关，新版原句分列政治制度、组织人才。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>C：</strong> 人才是新版直接内容，物质条件的搭配未见同句。</p>\n<p>教材参照：依据1（第211页）。</p>\n<p><strong>D：</strong> 法治文化保障与意识精神培育有关，但新版没有本项逐字表述。</p>\n<p>教材参照：依据1（第211页）。</p>\n<h4>教材原句与页码</h4>\n<p><strong>依据1 · 思想道德与法治（2023年版）第211页</strong></p>\n<blockquote>\n<p>有力的法治保障体系，是全面依法治国的重要依托，是指在法律制定、实施和监督过程中形成的结构完整、机制健全、资源充分、富有成效的保障系统，包括政治和制度保障、组织和人才保障、法治文化保障等。</p>\n</blockquote>\n</div>"
   },
   {
     "pid": "sdut:chemistry_V2609:第一章-单选题-4",

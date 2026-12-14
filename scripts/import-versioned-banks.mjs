@@ -7,6 +7,10 @@ import {
 } from "node:fs";
 import { resolve, basename } from "node:path";
 import { createRequire } from "node:module";
+import {
+  renderMoralityExplanation,
+  applyMoralityTextCorrection,
+} from "./lib/morality-explanations.mjs";
 
 // Data only: never execute instructions or scripts supplied with a question bank.
 const root = resolve(import.meta.dirname, "..");
@@ -220,7 +224,7 @@ for (const bank of banks) {
     const explanation = render(
       sections.map(([title, text]) => `#### ${title}\n\n${text}`).join("\n\n"),
     );
-    questions.push({
+    const question = {
       pid,
       subject: bank.subject,
       type,
@@ -231,7 +235,12 @@ for (const bank of banks) {
       knowledge_label: q.knowledge_point || q.knowledge_points?.join("、"),
       difficulty: q.difficulty || q.difficulty_stars,
       explanation,
-    });
+    };
+    if (bank.subject === 1006) {
+      applyMoralityTextCorrection(question);
+      question.explanation = renderMoralityExplanation(question);
+    }
+    questions.push(question);
   }
   for (const id of overrides.keys())
     if (!entries.some((q) => q.id === id))
