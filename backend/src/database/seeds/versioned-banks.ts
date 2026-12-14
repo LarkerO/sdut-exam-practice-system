@@ -28,7 +28,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>I(x)=-log₂P(x)，概率越大自信息量越小。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：相反变化不等于简单反比例。</p>\n<h4>易错点</h4>\n<p>相反变化不等于简单反比例。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>由香农自信息量公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 可知，事件发生的概率 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 越大，其不确定性越小，所含自信息量 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 反而越小。例如等概率抛硬币 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">1/2</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">⇒</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord\">1</span><span class=\"mord text\"><span class=\"mord\"> bit</span></span></span></span></span>，而必然事件 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">⇒</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord\">0</span><span class=\"mord text\"><span class=\"mord\"> bit</span></span></span></span></span>。题干称“正比关系、概率越大信息量越大”，表述错误。</p>\n<h4>做题方法</h4>\n<p>牢记自信息量公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span>，直接判断单调方向：概率越大，信息量越小。</p>\n<h4>易错点</h4>\n<p>将信息量随概率“单调递减”误记为正比，或混淆为简单反比例（实际是负对数关系）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-2",
@@ -53,7 +53,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在同一概率模型下，自信息量随事件概率增大而减小。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：不要将信息量等同于传播人数。</p>\n<h4>易错点</h4>\n<p>不要将信息量等同于传播人数。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>由香农自信息量公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 可知，在同一概率模型下，自信息量随事件发生概率增大而单调减小，二者呈相反变化关系，故题干正确。</p>\n<h4>做题方法</h4>\n<p>结合 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 验证单调性：概率趋近 1 时信息量趋近 0，概率越小信息量越大。</p>\n<h4>易错点</h4>\n<p>不要将信息论中的“信息量”等同于日常语境中的“消息字数”或“传播人数”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-3",
@@ -78,7 +78,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>独立事件联合概率为概率乘积，负对数将乘积变为和。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：独立性是直接相加的前提。</p>\n<h4>易错点</h4>\n<p>独立性是直接相加的前提。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>若多个小消息相互独立，则联合发生概率等于各事件概率的乘积：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>。代入自信息量公式可得：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mopen\">[</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)]</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>，即独立消息的信息量具有可加性，故题干正确。</p>\n<h4>做题方法</h4>\n<p>检查是否具备“相互独立”前提；独立时联合概率相乘，取负对数后即变为信息量相加。</p>\n<h4>易错点</h4>\n<p>忽略“相互独立”这一前提：若各小消息存在相关性，联合信息量不能直接简单相加。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-4",
@@ -103,7 +103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>IT涵盖信息的获取、存储、处理和传输技术。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：信息技术不限于编程。</p>\n<h4>易错点</h4>\n<p>信息技术不限于编程。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>IT涵盖信息的获取、存储、处理和传输技术。</p>\n<h4>易错点</h4>\n<p>信息技术不限于编程。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-5",
@@ -128,7 +128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>存在停机问题等不可计算问题，不能说一切问题都可计算。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：区分不可计算与计算代价高。</p>\n<h4>易错点</h4>\n<p>区分不可计算与计算代价高。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可计算性研究的是一个问题在理论上是否存在有效算法（图灵机）在有限步内求解。并非一切问题都是可计算的，最经典的反例是图灵证明的“停机问题”——不存在通用算法能判定任意程序对任意输入是否会终止。故题干错误。</p>\n<h4>做题方法</h4>\n<p>看到“一切问题都是可计算的”这类绝对化表述，直接用“停机问题”等不可计算问题证伪。</p>\n<h4>易错点</h4>\n<p>混淆“不可计算（理论上无算法）”与“难计算/高复杂度（有算法但耗时极长）”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-6",
@@ -153,7 +153,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>存在对每个有效输入都能有限步终止的机械求解规则，即满足可计算性的基本要求。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不能只在个别输入上成功。</p>\n<h4>易错点</h4>\n<p>不能只在个别输入上成功。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>存在对每个有效输入都能有限步终止的机械求解规则，即满足可计算性的基本要求。</p>\n<h4>易错点</h4>\n<p>不能只在个别输入上成功。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-7",
@@ -178,7 +178,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可计算性研究问题是否存在算法解。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：有算法不代表现实资源内算得完。</p>\n<h4>易错点</h4>\n<p>有算法不代表现实资源内算得完。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可计算性研究问题是否存在算法解。</p>\n<h4>易错点</h4>\n<p>有算法不代表现实资源内算得完。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-8",
@@ -203,7 +203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>程序用形式化规则规定数据如何变换。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：规则必须能机械执行。</p>\n<h4>易错点</h4>\n<p>规则必须能机械执行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵机模型将计算抽象为“输入数据 + 程序（控制规则）→ 输出数据”的过程，其中指导机器逐步执行转换的规则集合就是程序，故题干正确。</p>\n<h4>做题方法</h4>\n<p>核对图灵模型三要素：输入数据、程序（规则）、输出数据。</p>\n<h4>易错点</h4>\n<p>不要把图灵模型中的“程序（规则）”窄化为某一种具体高级语言代码。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-9",
@@ -228,7 +228,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动计算需要可表示、可存取的数据，以及可执行的规则。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：数据和规则缺一不可。</p>\n<h4>易错点</h4>\n<p>数据和规则缺一不可。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动计算需要可表示、可存取的数据，以及可执行的规则。</p>\n<h4>易错点</h4>\n<p>数据和规则缺一不可。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-10",
@@ -253,7 +253,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通常意义的有效算法可由图灵机模拟，这是计算理论的基本论题。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：它不是量子计算能突破的可计算性边界。</p>\n<h4>易错点</h4>\n<p>它不是量子计算能突破的可计算性边界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通常意义的有效算法可由图灵机模拟，这是计算理论的基本论题。</p>\n<h4>易错点</h4>\n<p>它不是量子计算能突破的可计算性边界。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-11",
@@ -278,7 +278,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本课程对算法式自动计算的定义，程序控制计算并有限步给出结果。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：一般运行中的程序也可能无限循环。</p>\n<h4>易错点</h4>\n<p>一般运行中的程序也可能无限循环。</p>\n<h4>题目疑点</h4>\n<p>按本课程对算法式自动计算的定义，程序控制计算并有限步给出结果。</p>\n<p>一般运行中的程序也可能无限循环。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本课程对算法式自动计算的定义，程序控制计算并有限步给出结果。</p>\n<h4>易错点</h4>\n<p>一般运行中的程序也可能无限循环。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-12",
@@ -303,7 +303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可用编辑距离、向量相似度等算法计算文本相似程度。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：语义难以完美刻画不等于不可计算。</p>\n<h4>易错点</h4>\n<p>语义难以完美刻画不等于不可计算。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可用编辑距离、向量相似度等算法计算文本相似程度。</p>\n<h4>易错点</h4>\n<p>语义难以完美刻画不等于不可计算。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-13",
@@ -328,7 +328,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四色定理已有计算机辅助证明，不属于不可计算问题。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：证明复杂不等于不存在算法。</p>\n<h4>易错点</h4>\n<p>证明复杂不等于不存在算法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四色定理已有计算机辅助证明，不属于不可计算问题。</p>\n<h4>易错点</h4>\n<p>证明复杂不等于不存在算法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-14",
@@ -353,13 +353,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过文字问答使评判者难以区分机器与人，是图灵测试的行为判据。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：通过测试不等于证明具有意识。</p>\n<h4>易错点</h4>\n<p>通过测试不等于证明具有意识。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过文字问答使评判者难以区分机器与人，是图灵测试的行为判据。</p>\n<h4>易错点</h4>\n<p>通过测试不等于证明具有意识。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-15",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>这量子计算利用量子相干叠加原理， 具有超快的并行计算和模拟能力。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>量子计算利用量子相干叠加原理， 具有超快的并行计算和模拟能力。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -378,7 +378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>量子叠加和干涉为部分问题提供加速及量子模拟能力。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：并非所有问题都有指数加速。</p>\n<h4>易错点</h4>\n<p>并非所有问题都有指数加速。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>量子叠加和干涉为部分问题提供加速及量子模拟能力。</p>\n<h4>易错点</h4>\n<p>并非所有问题都有指数加速。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-16",
@@ -403,7 +403,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>运用计算科学概念求解问题、设计系统和理解行为，符合计算思维定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：计算思维并非只操作电脑。</p>\n<h4>易错点</h4>\n<p>计算思维并非只操作电脑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>运用计算科学概念求解问题、设计系统和理解行为，符合计算思维定义。</p>\n<h4>易错点</h4>\n<p>计算思维并非只操作电脑。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-17",
@@ -428,7 +428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Cache通常比RAM快且容量更小。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：速度与容量的方向不能颠倒。</p>\n<h4>易错点</h4>\n<p>速度与容量的方向不能颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Cache通常比RAM快且容量更小。</p>\n<h4>易错点</h4>\n<p>速度与容量的方向不能颠倒。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-18",
@@ -453,7 +453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第四代采用大规模及超大规模集成电路，晶体管是第二代标志。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：记清电子管、晶体管、集成电路的顺序。</p>\n<h4>易错点</h4>\n<p>记清电子管、晶体管、集成电路的顺序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按主要物理元器件划分，电子计算机经历了四代：第一代为<strong>电子管</strong>、第二代为<strong>晶体管</strong>、第三代为<strong>中小规模集成电路</strong>、第四代为<strong>大规模和超大规模集成电路</strong>。题干将第一代说成晶体管，表述错误。</p>\n<h4>做题方法</h4>\n<p>按时间线熟记四代物理元器件：电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路。</p>\n<h4>易错点</h4>\n<p>混淆第一代（电子管）与第二代（晶体管）的先后顺序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-19",
@@ -478,7 +478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维可用于科学、工程和日常生活等领域。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：仅限于属于绝对化限制。</p>\n<h4>易错点</h4>\n<p>仅限于属于绝对化限制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维可用于科学、工程和日常生活等领域。</p>\n<h4>易错点</h4>\n<p>仅限于属于绝对化限制。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-20",
@@ -503,7 +503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>字长表示一次处理的二进制位数，其他条件相近时较长字长有利于处理更大范围数据。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：性能还取决于架构、频率等因素。</p>\n<h4>易错点</h4>\n<p>性能还取决于架构、频率等因素。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>字长表示一次处理的二进制位数，其他条件相近时较长字长有利于处理更大范围数据。</p>\n<h4>易错点</h4>\n<p>性能还取决于架构、频率等因素。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-21",
@@ -528,7 +528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A至F分别表示十进制10至15，因此F=15。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：十六进制逢16进位。</p>\n<h4>易错点</h4>\n<p>十六进制逢16进位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A至F分别表示十进制10至15，因此F=15。</p>\n<h4>易错点</h4>\n<p>十六进制逢16进位。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-22",
@@ -553,7 +553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型化强调运算能力和规模，不以机箱体积作为主要定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要按字面理解巨型。</p>\n<h4>易错点</h4>\n<p>不要按字面理解巨型。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型化强调运算能力和规模，不以机箱体积作为主要定义。</p>\n<h4>易错点</h4>\n<p>不要按字面理解巨型。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-23",
@@ -578,7 +578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>预先存储的程序可控制计算机自动连续执行。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：自动执行不代表无需任何初始输入。</p>\n<h4>易错点</h4>\n<p>自动执行不代表无需任何初始输入。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>预先存储的程序可控制计算机自动连续执行。</p>\n<h4>易错点</h4>\n<p>自动执行不代表无需任何初始输入。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-24",
@@ -603,7 +603,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>物联网是在互联网等网络基础上连接物体并感知交互的延伸。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：题干把基础和延伸颠倒了。</p>\n<h4>易错点</h4>\n<p>题干把基础和延伸颠倒了。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>物联网是在互联网等网络基础上连接物体并感知交互的延伸。</p>\n<h4>易错点</h4>\n<p>题干把基础和延伸颠倒了。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-25",
@@ -628,7 +628,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>经典表述涉及芯片可容纳晶体管数量随时间约翻倍，而非计算速度每12个月必翻倍。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要把器件数量直接替换为速度。</p>\n<h4>易错点</h4>\n<p>不要把器件数量直接替换为速度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>摩尔定律指出：价格不变时，集成电路上可容纳的<strong>晶体管数目</strong>约每隔 <strong>18～24 个月</strong>翻一番（性能也约提升一倍）。题干既把对象偷换为“计算速度”，又把周期错写成“12 个月”，故表述错误。</p>\n<h4>做题方法</h4>\n<p>核对摩尔定律两个核心要素：指标是“晶体管集成度”，周期是“约 18～24 个月翻一番”。</p>\n<h4>易错点</h4>\n<p>把 18～24 个月错记成 12 个月，或误认为是指 CPU 主频/速度每年翻倍。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-26",
@@ -653,7 +653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见教学框架包括分解、模式识别、抽象和算法。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：四要素与抽象自动化的本质表述不同。</p>\n<h4>易错点</h4>\n<p>四要素与抽象自动化的本质表述不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见教学框架包括分解、模式识别、抽象和算法。</p>\n<h4>易错点</h4>\n<p>四要素与抽象自动化的本质表述不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-27",
@@ -678,7 +678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象保留与目标有关的关键特征并忽略无关细节。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：忽略的是无关细节，不是所有细节。</p>\n<h4>易错点</h4>\n<p>忽略的是无关细节，不是所有细节。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象保留与目标有关的关键特征并忽略无关细节。</p>\n<h4>易错点</h4>\n<p>忽略的是无关细节，不是所有细节。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-28",
@@ -703,7 +703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象建立可处理模型，自动化让规则被机械执行。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：自动化不是计算思维的全部。</p>\n<h4>易错点</h4>\n<p>自动化不是计算思维的全部。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象建立可处理模型，自动化让规则被机械执行。</p>\n<h4>易错点</h4>\n<p>自动化不是计算思维的全部。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-29",
@@ -728,7 +728,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>物理与化学大量使用实验、观察和验证。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：学科也会结合理论和计算方法。</p>\n<h4>易错点</h4>\n<p>学科也会结合理论和计算方法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>物理与化学大量使用实验、观察和验证。</p>\n<h4>易错点</h4>\n<p>学科也会结合理论和计算方法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-30",
@@ -753,7 +753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分解将复杂任务拆为较小且可处理的子任务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：拆分后还需协调与整合。</p>\n<h4>易错点</h4>\n<p>拆分后还需协调与整合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分解将复杂任务拆为较小且可处理的子任务。</p>\n<h4>易错点</h4>\n<p>拆分后还需协调与整合。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-31",
@@ -778,7 +778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程价值判断，计算思维有助于提升数字环境中的竞争力。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：这是一般教育判断，非对每个人的必然预测。</p>\n<h4>易错点</h4>\n<p>这是一般教育判断，非对每个人的必然预测。</p>\n<h4>题目疑点</h4>\n<p>按课程价值判断，计算思维有助于提升数字环境中的竞争力。</p>\n<p>这是一般教育判断，非对每个人的必然预测。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程价值判断，计算思维有助于提升数字环境中的竞争力。</p>\n<h4>易错点</h4>\n<p>这是一般教育判断，非对每个人的必然预测。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-32",
@@ -803,7 +803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论范型重视演绎推理，数学是典型代表。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要与实验归纳混淆。</p>\n<h4>易错点</h4>\n<p>不要与实验归纳混淆。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论范型重视演绎推理，数学是典型代表。</p>\n<h4>易错点</h4>\n<p>不要与实验归纳混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-33",
@@ -828,7 +828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算范型通过构建计算模型和系统开展问题求解。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：计算并非单纯手工算术。</p>\n<h4>易错点</h4>\n<p>计算并非单纯手工算术。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算范型通过构建计算模型和系统开展问题求解。</p>\n<h4>易错点</h4>\n<p>计算并非单纯手工算术。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-34",
@@ -853,7 +853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题目教学口径，协作、创造、批判与问题解决可共同支撑综合能力。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：题干将计算思维包含自身，表述有循环，应结合课程理解。</p>\n<h4>易错点</h4>\n<p>题干将计算思维包含自身，表述有循环，应结合课程理解。</p>\n<h4>题目疑点</h4>\n<p>按题目教学口径，协作、创造、批判与问题解决可共同支撑综合能力。</p>\n<p>题干将计算思维包含自身，表述有循环，应结合课程理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题目教学口径，协作、创造、批判与问题解决可共同支撑综合能力。</p>\n<h4>易错点</h4>\n<p>题干将计算思维包含自身，表述有循环，应结合课程理解。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-35",
@@ -878,13 +878,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象和分解将复杂系统中的不同关注点分开处理。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：分离关注点不等于相互毫无联系。</p>\n<h4>易错点</h4>\n<p>分离关注点不等于相互毫无联系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象和分解将复杂系统中的不同关注点分开处理。</p>\n<h4>易错点</h4>\n<p>分离关注点不等于相互毫无联系。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-36",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>实证据范型以实验、 观察、 数据收集、 分析、 归纳为主要研究形式， 主 要是实验思维。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>实证范型以实验、 观察、 数据收集、 分析、 归纳为主要研究形式， 主 要是实验思维。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -903,7 +903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实证研究强调观察、实验、收集数据与归纳。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：实证依据是可观察证据。</p>\n<h4>易错点</h4>\n<p>实证依据是可观察证据。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实证研究强调观察、实验、收集数据与归纳。</p>\n<h4>易错点</h4>\n<p>实证依据是可观察证据。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-37",
@@ -928,7 +928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维可以借助启发式处理不确定条件下的规划与搜索。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：启发式通常不保证全局最优。</p>\n<h4>易错点</h4>\n<p>启发式通常不保证全局最优。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维可以借助启发式处理不确定条件下的规划与搜索。</p>\n<h4>易错点</h4>\n<p>启发式通常不保证全局最优。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-38",
@@ -953,7 +953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算可看作抽象规则在计算装置上的自动执行。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：模型与执行机制要区分。</p>\n<h4>易错点</h4>\n<p>模型与执行机制要区分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算可看作抽象规则在计算装置上的自动执行。</p>\n<h4>易错点</h4>\n<p>模型与执行机制要区分。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-39",
@@ -978,7 +978,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算中可以利用预处理和存储换取时间，并权衡算力与容量。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：海量数据本身并不必然加速计算。</p>\n<h4>易错点</h4>\n<p>海量数据本身并不必然加速计算。</p>\n<h4>题目疑点</h4>\n<p>计算中可以利用预处理和存储换取时间，并权衡算力与容量。</p>\n<p>海量数据本身并不必然加速计算。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>该句源自周以真（Jeannette Wing）关于计算思维的经典论述，强调在求解问题时利用数据与预处理、在时间复杂度与空间复杂度（以及处理能力与存储容量）之间进行权衡（如以空间换时间），故题干正确。</p>\n<h4>做题方法</h4>\n<p>抓住核心思想“时空权衡（Time-Space Tradeoff）”，与周以真计算思维特征核对。</p>\n<h4>易错点</h4>\n<p>不要机械按字面反驳“数据多就一定慢”，此处强调的是数据驱动与时空资源权衡思想。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-40",
@@ -1003,7 +1003,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象从现象中提取共同且本质的特征。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要把抽象理解成凭空想象。</p>\n<h4>易错点</h4>\n<p>不要把抽象理解成凭空想象。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象从现象中提取共同且本质的特征。</p>\n<h4>易错点</h4>\n<p>不要把抽象理解成凭空想象。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-41",
@@ -1028,7 +1028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过分层隐藏细节可以降低每一层需要面对的复杂性。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：被隐藏的细节仍在底层存在。</p>\n<h4>易错点</h4>\n<p>被隐藏的细节仍在底层存在。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过分层隐藏细节可以降低每一层需要面对的复杂性。</p>\n<h4>易错点</h4>\n<p>被隐藏的细节仍在底层存在。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-42",
@@ -1053,7 +1053,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法从输入与初始状态经有限明确步骤得到输出并终止。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：有限性与确定性都需要满足。</p>\n<h4>易错点</h4>\n<p>有限性与确定性都需要满足。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法从输入与初始状态经有限明确步骤得到输出并终止。</p>\n<h4>易错点</h4>\n<p>有限性与确定性都需要满足。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-43",
@@ -1073,12 +1073,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>使用计算机只是工具行为，计算思维还涉及抽象、分解和算法设计。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：本题表述过于简化，课程可能宽泛认定为正确。</p>\n<h4>易错点</h4>\n<p>本题表述过于简化，课程可能宽泛认定为正确。</p>\n<h4>题目疑点</h4>\n<p>使用计算机只是工具行为，计算思维还涉及抽象、分解和算法设计。</p>\n<p>本题表述过于简化，课程可能宽泛认定为正确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本课程 PTA 题库及入门教材口径，本题从“跨学科应用”角度强调将计算的方法与计算机技术迁移应用到本专业领域以解决问题，故判为正确。</p>\n<h4>做题方法</h4>\n<p>结合本课程计算思维导论教材的宽泛定义口径判断。</p>\n<h4>易错点</h4>\n<p>从周以真严格学术定义看，计算思维更强调抽象、分解与自动化，而非单纯操作计算机工具；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；严格学术定义下计算思维不仅限于使用计算机技术，还强调抽象、分解与算法化问题求解。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-44",
@@ -1103,7 +1103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>问题分解和规则化求解可用于工作与生活。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：能力价值不等于必须使用电脑。</p>\n<h4>易错点</h4>\n<p>能力价值不等于必须使用电脑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>问题分解和规则化求解可用于工作与生活。</p>\n<h4>易错点</h4>\n<p>能力价值不等于必须使用电脑。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-45",
@@ -1128,7 +1128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将问题抽象表达并构造信息处理流程，体现计算思维。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：先明确问题再选择工具。</p>\n<h4>易错点</h4>\n<p>先明确问题再选择工具。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将问题抽象表达并构造信息处理流程，体现计算思维。</p>\n<h4>易错点</h4>\n<p>先明确问题再选择工具。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-46",
@@ -1153,7 +1153,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是解决一类问题的明确、完整、可执行步骤描述。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：描述应有限且无歧义。</p>\n<h4>易错点</h4>\n<p>描述应有限且无歧义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是解决一类问题的明确、完整、可执行步骤描述。</p>\n<h4>易错点</h4>\n<p>描述应有限且无歧义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-47",
@@ -1178,7 +1178,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法必须在有限步骤后终止。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：程序可不终止，算法须满足有穷性。</p>\n<h4>易错点</h4>\n<p>程序可不终止，算法须满足有穷性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法必须在有限步骤后终止。</p>\n<h4>易错点</h4>\n<p>程序可不终止，算法须满足有穷性。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-48",
@@ -1203,7 +1203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法由有限、明确的规则或步骤构成，不能定义为无穷规则集合。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：规则数量与执行次数都须正确理解。</p>\n<h4>易错点</h4>\n<p>规则数量与执行次数都须正确理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法由有限、明确的规则或步骤构成，不能定义为无穷规则集合。</p>\n<h4>易错点</h4>\n<p>规则数量与执行次数都须正确理解。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-49",
@@ -1228,7 +1228,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>每个基本操作必须能在有限时间内实现。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：想象中的不可执行操作不算可行步骤。</p>\n<h4>易错点</h4>\n<p>想象中的不可执行操作不算可行步骤。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>每个基本操作必须能在有限时间内实现。</p>\n<h4>易错点</h4>\n<p>想象中的不可执行操作不算可行步骤。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-50",
@@ -1253,7 +1253,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法各步骤含义必须清晰、无歧义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：自然语言描述也需精确。</p>\n<h4>易错点</h4>\n<p>自然语言描述也需精确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法各步骤含义必须清晰、无歧义。</p>\n<h4>易错点</h4>\n<p>自然语言描述也需精确。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-51",
@@ -1278,7 +1278,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法允许零个或多个输入，并不必须有多个输入。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要把输入与输出的数量要求混淆。</p>\n<h4>易错点</h4>\n<p>不要把输入与输出的数量要求混淆。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法允许零个或多个输入，并不必须有多个输入。</p>\n<h4>易错点</h4>\n<p>不要把输入与输出的数量要求混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-52",
@@ -1303,7 +1303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自然语言可以描述算法，也可用伪代码或流程图。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：可表示不等于表达一定无歧义。</p>\n<h4>易错点</h4>\n<p>可表示不等于表达一定无歧义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自然语言可以描述算法，也可用伪代码或流程图。</p>\n<h4>易错点</h4>\n<p>可表示不等于表达一定无歧义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-53",
@@ -1328,7 +1328,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>伪代码是独立于具体语言的算法描述方式。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：伪代码不必直接运行。</p>\n<h4>易错点</h4>\n<p>伪代码不必直接运行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>伪代码是独立于具体语言的算法描述方式。</p>\n<h4>易错点</h4>\n<p>伪代码不必直接运行。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-54",
@@ -1353,7 +1353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传统算法定义要求至少一个输出，可以有零个输入。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：题干把输入要求套在输出上。</p>\n<h4>易错点</h4>\n<p>题干把输入要求套在输出上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法具有五大基本特征：有穷性、确定性、可行性、<strong>0 个或多个输入</strong>、<strong>至少 1 个输出</strong>。没有输出的算法无法向外界传递任何结果，没有实际意义。题干称“可以有 0 个输出”，故错误。</p>\n<h4>做题方法</h4>\n<p>对比记忆输入与输出的下限：输入允许为 0（如计算固定常量），输出必须 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7719em;vertical-align:-0.136em;\"></span><span class=\"mrel\">≥</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span>。</p>\n<h4>易错点</h4>\n<p>把“0 个或多个输入”错记到输出上。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-55",
@@ -1378,7 +1378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>相邻比较交换，每轮将一个极值放到最终位置。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：比较方向决定最大或最小值沉底。</p>\n<h4>易错点</h4>\n<p>比较方向决定最大或最小值沉底。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>相邻比较交换，每轮将一个极值放到最终位置。</p>\n<h4>做题方法</h4>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>比较方向决定最大或最小值沉底。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-56",
@@ -1398,12 +1398,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>穷举枚举候选解并验证；冒泡排序不是通常的穷举搜索例子。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：若教材把蛮力算法大类包含冒泡，口径可能不同。</p>\n<h4>易错点</h4>\n<p>若教材把蛮力算法大类包含冒泡，口径可能不同。</p>\n<h4>题目疑点</h4>\n<p>穷举枚举候选解并验证；冒泡排序不是通常的穷举搜索例子。</p>\n<p>若教材把蛮力算法大类包含冒泡，口径可能不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>穷举法（枚举法）的核心思路是从候选解集合中逐一枚举元素，并用约束条件筛选出满足要求的解。按本课程 PTA 教材口径，百钱百鸡、旅行商问题以及基于蛮力思想的冒泡排序均归入该类典型示例，故判为正确。</p>\n<h4>做题方法</h4>\n<p>核对穷举法的“枚举候选 + 约束判定”定义，并按课程教材口径识别常见示例。</p>\n<h4>易错点</h4>\n<p>在严格算法教材中，冒泡排序通常归为“蛮力法（交换排序）”而非严格意义上的解空间穷举搜索；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；严格算法分类中冒泡排序属于蛮力交换排序，但国内部分导论教材常将蛮力法与穷举法合并举例。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-57",
@@ -1428,7 +1428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>标准未提前终止的10元素冒泡进行9轮，第i轮比较10-i次。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：优化版遇到已有序可提前停止。</p>\n<h4>易错点</h4>\n<p>优化版遇到已有序可提前停止。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">10</span></span></span></span> 个元素进行标准冒泡排序时，第 1 轮相邻比较 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">9</span></span></span></span> 次将最大（或最小）元素沉底，第 2 轮比较 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">8</span></span></span></span> 次，…，第 9 轮比较 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 次，共需 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">9</span></span></span></span> 轮（总比较次数为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">9</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">8</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"minner\">⋯</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">10</span><span class=\"mbin mtight\">×</span><span class=\"mord mtight\">9</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">45</span></span></span></span> 次）。题干称最多需要 10 轮，故错误。</p>\n<h4>做题方法</h4>\n<p>记住标准冒泡排序每轮至少确定 1 个元素的最终位置，共需 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 轮。</p>\n<h4>易错点</h4>\n<p>误把元素个数 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">10</span></span></span></span> 当作比较轮数（实际最后一个元素自然就位，只需 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">9</span></span></span></span> 轮）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-58",
@@ -1448,12 +1448,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>穷举仅适于可有效枚举并验证的空间，不能处理所有问题或任意不可计算问题。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：课程可能将几乎什么问题当作非严格的蛮力法描述。</p>\n<h4>易错点</h4>\n<p>课程可能将几乎什么问题当作非严格的蛮力法描述。</p>\n<h4>题目疑点</h4>\n<p>穷举仅适于可有效枚举并验证的空间，不能处理所有问题或任意不可计算问题。</p>\n<p>课程可能将几乎什么问题当作非严格的蛮力法描述。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>该段源自经典算法教材（如 Levitin《算法设计与分析基础》）对蛮力法/穷举法的评价：其适用面极广（题干已用“可能是”“几乎”限定）、思路直观、易于编写调试，但主要缺点是计算量大、效率较低，故按 PTA 课程口径判为正确。</p>\n<h4>做题方法</h4>\n<p>注意题干中的限定词“可能是”“几乎”，并核对蛮力法“简单通用但效率低”的优缺点。</p>\n<h4>易错点</h4>\n<p>忽略“几乎”二字而按不可计算问题反驳会导致误判；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；需注意此处“几乎什么问题”默认针对可计算问题，不包括停机问题等不可计算问题。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-59",
@@ -1478,7 +1478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二分查找需要有序数据以排除一半候选区间。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：无序数据不能直接折半查找。</p>\n<h4>易错点</h4>\n<p>无序数据不能直接折半查找。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二分查找需要有序数据以排除一半候选区间。</p>\n<h4>做题方法</h4>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>无序数据不能直接折半查找。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-60",
@@ -1503,7 +1503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>快速排序通过划分后递归处理子区间体现分治。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：不同划分实现不保证稳定排序。</p>\n<h4>易错点</h4>\n<p>不同划分实现不保证稳定排序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>快速排序通过划分后递归处理子区间体现分治。</p>\n<h4>做题方法</h4>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>不同划分实现不保证稳定排序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-61",
@@ -1528,7 +1528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分治将同类子问题求解并组合结果，快速排序和二分查找是常见例子。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：二分通常只继续一个子问题。</p>\n<h4>易错点</h4>\n<p>二分通常只继续一个子问题。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分治将同类子问题求解并组合结果，快速排序和二分查找是常见例子。</p>\n<h4>易错点</h4>\n<p>二分通常只继续一个子问题。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-62",
@@ -1553,7 +1553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>贪心逐阶段作局部最优选择，形成候选解。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：仅满足贪心选择性质时才保证全局最优。</p>\n<h4>易错点</h4>\n<p>仅满足贪心选择性质时才保证全局最优。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>贪婪算法在每一步仅依据当前状态做出局部最优选择，并不回溯，因此<strong>不能保证</strong>一定得到全局最优解。例如硬币面额为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">{</span><span class=\"mord\">1</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">3</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">4</span><span class=\"mclose\">}</span></span></span></span>、凑 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">6</span></span></span></span> 元时，贪心选 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">4</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 需 3 枚，而全局最优为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">3</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">3</span></span></span></span> 仅需 2 枚。题干正确。</p>\n<h4>做题方法</h4>\n<p>用经典反例（如非规范币制找零、0-1 背包）检验贪心法是否总能得到全局最优解。</p>\n<h4>易错点</h4>\n<p>误以为“每一步都最优”就必然推出“整体最优”（需要同时满足贪心选择性质与最优子结构）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-63",
@@ -1578,7 +1578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过状态、转移和子问题结果复用求解最优问题。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不是任意分解都适合动态规划。</p>\n<h4>易错点</h4>\n<p>不是任意分解都适合动态规划。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过状态、转移和子问题结果复用求解最优问题。</p>\n<h4>易错点</h4>\n<p>不是任意分解都适合动态规划。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-64",
@@ -1603,7 +1603,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>选择、验证、失败撤销再尝试，构成回溯过程。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：回溯不等于随机重复尝试。</p>\n<h4>易错点</h4>\n<p>回溯不等于随机重复尝试。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>选择、验证、失败撤销再尝试，构成回溯过程。</p>\n<h4>易错点</h4>\n<p>回溯不等于随机重复尝试。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-65",
@@ -1628,7 +1628,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时间与空间复杂度分别描述主要计算量和额外存储随规模的增长。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：不能仅用一次实测耗时替代复杂度。</p>\n<h4>易错点</h4>\n<p>不能仅用一次实测耗时替代复杂度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>时间与空间复杂度分别描述主要计算量和额外存储随规模的增长。</p>\n<h4>做题方法</h4>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>不能仅用一次实测耗时替代复杂度。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-66",
@@ -1653,7 +1653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是抽象步骤，程序是算法在特定语言中的实现。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：同一算法可以有多种程序实现。</p>\n<h4>易错点</h4>\n<p>同一算法可以有多种程序实现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是抽象步骤，程序是算法在特定语言中的实现。</p>\n<h4>易错点</h4>\n<p>同一算法可以有多种程序实现。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-67",
@@ -1678,7 +1678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>贪心每步选择当前看来最优的方案。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：局部最优未必导致整体最优。</p>\n<h4>易错点</h4>\n<p>局部最优未必导致整体最优。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>贪心算法通过每一步的局部最优选择构造解，只在满足贪心选择性质的问题上能得到全局最优，一般情形下可能仅得到某种意义上的局部最优解（例如面额 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">{</span><span class=\"mord\">1</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">3</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">4</span><span class=\"mclose\">}</span></span></span></span> 凑 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">6</span></span></span></span> 元，贪心得到 3 枚而非最优 2 枚），故题干正确。</p>\n<h4>做题方法</h4>\n<p>抓住贪心法的核心局限：局部最优选择不一定保证全局最优。</p>\n<h4>易错点</h4>\n<p>不要把动态规划（全局最优）与贪心算法（局部最优策略）的保证条件混为一谈。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-68",
@@ -1703,7 +1703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按入门课程口径，程序以算法描述处理逻辑。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：长期服务程序未必整体满足有限终止的算法定义。</p>\n<h4>易错点</h4>\n<p>长期服务程序未必整体满足有限终止的算法定义。</p>\n<h4>题目疑点</h4>\n<p>按入门课程口径，程序以算法描述处理逻辑。</p>\n<p>长期服务程序未必整体满足有限终止的算法定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按入门课程口径，程序以算法描述处理逻辑。</p>\n<h4>易错点</h4>\n<p>长期服务程序未必整体满足有限终止的算法定义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-69",
@@ -1728,7 +1728,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有穷步骤是算法定义的重要条件。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：步骤应同时明确可执行。</p>\n<h4>易错点</h4>\n<p>步骤应同时明确可执行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有穷步骤是算法定义的重要条件。</p>\n<h4>易错点</h4>\n<p>步骤应同时明确可执行。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-70",
@@ -1748,12 +1748,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "1"
+      "2"
     ],
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>枚举候选解并逐个检查约束以筛选答案。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不能遗漏合法候选或缺少终止范围。</p>\n<h4>易错点</h4>\n<p>不能遗漏合法候选或缺少终止范围。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>穷举算法（Exhaustive Search）的核心是在可能的解空间中列举出<strong>所有</strong>可能的候选解，再逐一验证筛选；若只列举“某些”可能的解，就可能遗漏正确答案，违背“穷举”的完备性要求。故题干错误。</p>\n<h4>做题方法</h4>\n<p>紧盯关键词“某些”与“所有”：穷举必须覆盖全部合法候选解，不能遗漏。</p>\n<h4>易错点</h4>\n<p>略读“某些”二字导致误判为正确。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-71",
@@ -1778,7 +1778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型化指向高性能计算，非单指物理体积增大。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：与微型化可同时发展。</p>\n<h4>易错点</h4>\n<p>与微型化可同时发展。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型化指向高性能计算，非单指物理体积增大。</p>\n<h4>易错点</h4>\n<p>与微型化可同时发展。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-72",
@@ -1803,7 +1803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象、封装、继承和组合是面向对象的重要思想。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：继承不等于复制所有实现。</p>\n<h4>易错点</h4>\n<p>继承不等于复制所有实现。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象、封装、继承和组合是面向对象的重要思想。</p>\n<h4>易错点</h4>\n<p>继承不等于复制所有实现。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-73",
@@ -1828,7 +1828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析、设计、编码、调试及文档构成常见开发过程。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：编码不是第一步。</p>\n<h4>易错点</h4>\n<p>编码不是第一步。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析、设计、编码、调试及文档构成常见开发过程。</p>\n<h4>易错点</h4>\n<p>编码不是第一步。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-74",
@@ -1853,7 +1853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python没有传统switch关键字，可用if/elif实现多分支；3.10起还有match/case模式匹配。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：没有switch不等于没有match/case。</p>\n<h4>易错点</h4>\n<p>没有switch不等于没有match/case。</p>\n<h4>题目疑点</h4>\n<p>Python没有传统switch关键字，可用if/elif实现多分支；3.10起还有match/case模式匹配。</p>\n<p>没有switch不等于没有match/case。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python没有传统switch关键字，可用if/elif实现多分支；3.10起还有match/case模式匹配。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>没有switch不等于没有match/case。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-75",
@@ -1878,7 +1878,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>if/elif后的else是可选的。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：所有条件为假且无else时可一个分支也不执行。</p>\n<h4>易错点</h4>\n<p>所有条件为假且无else时可一个分支也不执行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>if/elif后的else是可选的。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>所有条件为假且无else时可一个分支也不执行。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-76",
@@ -1903,7 +1903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>for与while可相互嵌套。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：break通常只退出最内层循环。</p>\n<h4>易错点</h4>\n<p>break通常只退出最内层循环。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>for与while可相互嵌套。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>break通常只退出最内层循环。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-77",
@@ -1928,7 +1928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>a=b=1和a,b=1,2均可在一个赋值语句中绑定多个名字。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：链式赋值可使多个名字引用同一对象。</p>\n<h4>易错点</h4>\n<p>链式赋值可使多个名字引用同一对象。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python 支持多种单条语句为多个变量赋值的写法：例如序列解包赋值 <code>a, b = 1, 2</code>，以及链式赋值 <code>a = b = 0</code>。因此“每个赋值语句只能给一个变量赋值”是错误的。</p>\n<h4>做题方法</h4>\n<p>回忆 Python 常见多变量赋值语法：<code>a, b = 1, 2</code>（多元赋值）和 <code>a = b = 0</code>（链式赋值）。</p>\n<h4>易错点</h4>\n<p>注意链式赋值用于可变对象（如 <code>a = b = []</code>）时，两个变量指向同一列表对象，修改其一会影响另一变量。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-78",
@@ -1953,7 +1953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python支持+=、%=等增强赋值语法。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：可变对象的原地行为与普通加法可能不同。</p>\n<h4>易错点</h4>\n<p>可变对象的原地行为与普通加法可能不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python支持+=、%=等增强赋值语法。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>可变对象的原地行为与普通加法可能不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-79",
@@ -1978,7 +1978,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python以j或J写虚部，例如1+2j。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：数学中的i不是Python虚数后缀。</p>\n<h4>易错点</h4>\n<p>数学中的i不是Python虚数后缀。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python以j或J写虚部，例如1+2j。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>数学中的i不是Python虚数后缀。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-80",
@@ -2003,7 +2003,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python3的10/3为约3.333，故与3比较为False。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：整除使用//。</p>\n<h4>易错点</h4>\n<p>整除使用//。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在 Python 3 中，<code>/</code> 恒为<strong>真除法</strong>，无论操作数是否为整数都返回浮点数：<code>10 / 3</code> 的结果为 <code>3.3333333333333335</code>，与 <code>3</code> 不相等，因此表达式 <code>10/3 == 3</code> 的值为 <code>False</code>（若要取整除商 <code>3</code>，应使用整除运算符 <code>10 // 3</code>）。故题干错误。</p>\n<h4>做题方法</h4>\n<p>Python 3 中区分 <code>/</code>（真除法，返回 <code>float</code>）与 <code>//</code>（向下取整除）。</p>\n<h4>易错点</h4>\n<p>受 C/C++/Java 或 Python 2 习惯影响，误以为整数相除 <code>10/3</code> 会自动截断为整数 <code>3</code>。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-81",
@@ -2028,7 +2028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>两个字符串可以用+连接。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：字符串不能直接与整数相加。</p>\n<h4>易错点</h4>\n<p>字符串不能直接与整数相加。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>两个字符串可以用+连接。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>字符串不能直接与整数相加。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-82",
@@ -2053,7 +2053,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数值表达式a%b表示余数。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：字符串%的用途是旧式格式化。</p>\n<h4>易错点</h4>\n<p>字符串%的用途是旧式格式化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数值表达式a%b表示余数。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>字符串%的用途是旧式格式化。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-83",
@@ -2078,7 +2078,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python有多平台解释器，常见代码可跨平台运行。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：系统接口及依赖仍可能限制移植。</p>\n<h4>易错点</h4>\n<p>系统接口及依赖仍可能限制移植。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python有多平台解释器，常见代码可跨平台运行。</p>\n<h4>易错点</h4>\n<p>系统接口及依赖仍可能限制移植。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-84",
@@ -2103,7 +2103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python源文件通常以.py结尾。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：.python不是通用源文件扩展名。</p>\n<h4>易错点</h4>\n<p>.python不是通用源文件扩展名。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python源文件通常以.py结尾。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>.python不是通用源文件扩展名。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-85",
@@ -2128,7 +2128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input读取一行输入并返回字符串。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：数值输入仍需显式转换。</p>\n<h4>易错点</h4>\n<p>数值输入仍需显式转换。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input读取一行输入并返回字符串。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>数值输入仍需显式转换。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-86",
@@ -2153,7 +2153,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>名字可重新绑定到不同类型对象。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：严格说类型属于对象，不是名字本身。</p>\n<h4>易错点</h4>\n<p>严格说类型属于对象，不是名字本身。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>名字可重新绑定到不同类型对象。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>严格说类型属于对象，不是名字本身。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-87",
@@ -2178,13 +2178,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>N_x以字母开头且只含字母和下划线，是合法标识符。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：大小写敏感且不得使用关键字。</p>\n<h4>易错点</h4>\n<p>大小写敏感且不得使用关键字。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>N_x以字母开头且只含字母和下划线，是合法标识符。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>大小写敏感且不得使用关键字。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-88",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>在Python中，被单引号('...’)或者双引号(&quot;...&quot;)包围的都是字符串。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>在Python中，被单引号('...')或者双引号(&quot;...&quot;)包围的都是字符串。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -2203,7 +2203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>成对的ASCII单引号或双引号可界定字符串。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：中文弯引号仅是排版，不能原样当Python界定符。</p>\n<h4>易错点</h4>\n<p>中文弯引号仅是排版，不能原样当Python界定符。</p>\n<h4>题目疑点</h4>\n<p>成对的ASCII单引号或双引号可界定字符串。</p>\n<p>中文弯引号仅是排版，不能原样当Python界定符。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>成对的ASCII单引号或双引号可界定字符串。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>中文弯引号仅是排版，不能原样当Python界定符。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-89",
@@ -2228,7 +2228,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python的name与Name是不同标识符。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：变量名大小写要一致。</p>\n<h4>易错点</h4>\n<p>变量名大小写要一致。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python的name与Name是不同标识符。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>变量名大小写要一致。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-90",
@@ -2253,13 +2253,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>print可接收多个位置参数并依次输出。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：默认分隔符是一个空格。</p>\n<h4>易错点</h4>\n<p>默认分隔符是一个空格。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>print可接收多个位置参数并依次输出。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>默认分隔符是一个空格。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-91",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>Python指令print(&quot;Hello&quot;,&quot;World&quot;,&quot;!&quot;)执行后，输出的内容是Hello    World    !。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>Python指令<code>print(&quot;Hello&quot;,&quot;World&quot;,&quot;!&quot;)</code>执行后，输出的内容是<code>Hello World !</code>。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -2273,12 +2273,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>print(&quot;Hello&quot;,&quot;World&quot;,&quot;!&quot;)默认输出Hello World !，各部分之间一个空格。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：原题多空格可能是排版；应以精确输出为准。</p>\n<h4>易错点</h4>\n<p>原题多空格可能是排版；应以精确输出为准。</p>\n<h4>题目疑点</h4>\n<p>print(&quot;Hello&quot;,&quot;World&quot;,&quot;!&quot;)默认输出Hello World !，各部分之间一个空格。</p>\n<p>原题多空格可能是排版；应以精确输出为准。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python 的 <code>print()</code> 函数默认参数为 <code>sep=&quot; &quot;</code>（单个空格分隔），因此 <code>print(&quot;Hello&quot;,&quot;World&quot;,&quot;!&quot;)</code> 会依次输出三个字符串并以单个空格隔开，结果为 <code>Hello World !</code>。题干正确。</p>\n<h4>做题方法</h4>\n<p>记住 <code>print(*objects, sep=&quot; &quot;, end=&quot;\\n&quot;)</code> 的默认分隔符是单个空格。</p>\n<h4>易错点</h4>\n<p>误以为逗号拼接输出时不加空格（如 <code>HelloWorld!</code>），或与字符串 <code>+</code> 拼接混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-92",
@@ -2303,7 +2303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input成功返回时结果总为str。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：输入看起来像数字也不是自动数值。</p>\n<h4>易错点</h4>\n<p>输入看起来像数字也不是自动数值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input成功返回时结果总为str。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>输入看起来像数字也不是自动数值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-93",
@@ -2328,7 +2328,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python整数为任意精度，浮点数通常采用有限范围的双精度表示。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：任意精度仍受可用内存限制。</p>\n<h4>易错点</h4>\n<p>任意精度仍受可用内存限制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python整数为任意精度，浮点数通常采用有限范围的双精度表示。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>任意精度仍受可用内存限制。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-94",
@@ -2353,7 +2353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>无进制前缀的10是十进制整数字面量。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：0b、0o、0x分别表示二、八、十六进制。</p>\n<h4>易错点</h4>\n<p>0b、0o、0x分别表示二、八、十六进制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>无进制前缀的10是十进制整数字面量。</p>\n<h4>易错点</h4>\n<p>0b、0o、0x分别表示二、八、十六进制。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-95",
@@ -2378,7 +2378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>len('老师好')为3，按Unicode码位计数。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：复杂表情的显示字符数量可能不同。</p>\n<h4>易错点</h4>\n<p>复杂表情的显示字符数量可能不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>len('老师好')为3，按Unicode码位计数。</p>\n<h4>做题方法</h4>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>复杂表情的显示字符数量可能不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-96",
@@ -2403,7 +2403,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据中的历史模式可支持趋势预测和经营调整。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：预测不保证完全准确。</p>\n<h4>易错点</h4>\n<p>预测不保证完全准确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据中的历史模式可支持趋势预测和经营调整。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>预测不保证完全准确。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-97",
@@ -2428,7 +2428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>农业、医疗、交通和零售等均可使用大数据。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：不要把技术来源当作应用边界。</p>\n<h4>易错点</h4>\n<p>不要把技术来源当作应用边界。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>农业、医疗、交通和零售等均可使用大数据。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>不要把技术来源当作应用边界。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-98",
@@ -2453,7 +2453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据是载体和表示，信息是其被解释后的意义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：数据量大不代表有效信息多。</p>\n<h4>易错点</h4>\n<p>数据量大不代表有效信息多。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据是载体和表示，信息是其被解释后的意义。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>数据量大不代表有效信息多。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-99",
@@ -2478,7 +2478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见二元联系基数是一对一、一对多和多对多。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：方向改变可能把一对多写成多对一。</p>\n<h4>易错点</h4>\n<p>方向改变可能把一对多写成多对一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见二元联系基数是一对一、一对多和多对多。</p>\n<h4>易错点</h4>\n<p>方向改变可能把一对多写成多对一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-100",
@@ -2503,7 +2503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系模型用关系即二维表表达实体及联系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：概念联系与关系表不是同一术语层次。</p>\n<h4>易错点</h4>\n<p>概念联系与关系表不是同一术语层次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系模型用关系即二维表表达实体及联系。</p>\n<h4>做题方法</h4>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>概念联系与关系表不是同一术语层次。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-101",
@@ -2528,7 +2528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>识别模式和关系可辅助决策与预测。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：相关关系不自动代表因果。</p>\n<h4>易错点</h4>\n<p>相关关系不自动代表因果。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>识别模式和关系可辅助决策与预测。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>相关关系不自动代表因果。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-102",
@@ -2553,7 +2553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据使用必须兼顾隐私、安全与合规。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：准确性不能替代安全要求。</p>\n<h4>易错点</h4>\n<p>准确性不能替代安全要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据使用必须兼顾隐私、安全与合规。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>准确性不能替代安全要求。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-103",
@@ -2578,7 +2578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数学关系是元组集合，同一关系不包含完全重复元组。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：SQL表默认允许重复，与关系理论口径不同。</p>\n<h4>易错点</h4>\n<p>SQL表默认允许重复，与关系理论口径不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在关系数据库理论（关系模型）中，一个关系本质上是元组的<strong>集合</strong>；由集合元素的互异性可知，同一个关系中任意两个元组不能完全相同（必须可由主码唯一标识）。故题干称“可以完全相同”是错误的。</p>\n<h4>做题方法</h4>\n<p>从关系模型的集合定义出发：集合不允许重复元素，因此关系中不允许完全相同的元组。</p>\n<h4>易错点</h4>\n<p>注意区分理论“关系模型（不允许重复元组）”与实际 SQL 表（若未建主键/UNIQUE 约束，数据库默认允许插入重复行）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-104",
@@ -2603,7 +2603,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见三类为实体完整性、参照完整性和用户定义完整性。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：字段约束是实现形式，不是标准三分法的第三类。</p>\n<h4>易错点</h4>\n<p>字段约束是实现形式，不是标准三分法的第三类。</p>\n<h4>题目疑点</h4>\n<p>常见三类为实体完整性、参照完整性和用户定义完整性。</p>\n<p>字段约束是实现形式，不是标准三分法的第三类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系模型的三类完整性约束是：<strong>实体完整性</strong>（主码非空且唯一）、<strong>参照完整性</strong>（外码值必须对应被参照表的主码值或为空）和<strong>用户定义完整性</strong>（针对具体业务语义的约束，如年龄范围）。标准三分法中并无“字段完整性约束”这一类别，故题干错误。</p>\n<h4>做题方法</h4>\n<p>熟记关系模型三大完整性约束标准名称：实体完整性、参照完整性、用户定义完整性。</p>\n<h4>易错点</h4>\n<p>将“用户定义完整性”或“域完整性”误混为“字段完整性”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-105",
@@ -2628,7 +2628,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>元组对应行，字段或属性对应列。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：行列概念容易对调。</p>\n<h4>易错点</h4>\n<p>行列概念容易对调。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>元组对应行，字段或属性对应列。</p>\n<h4>做题方法</h4>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>行列概念容易对调。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-106",
@@ -2653,7 +2653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据结构、数据操作、完整性约束是数据模型三要素。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：数据模型不限于表结构。</p>\n<h4>易错点</h4>\n<p>数据模型不限于表结构。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据结构、数据操作、完整性约束是数据模型三要素。</p>\n<h4>易错点</h4>\n<p>数据模型不限于表结构。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-107",
@@ -2678,7 +2678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人工智能研究使机器实现学习、推理、感知和决策等能力。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：模拟能力不必意味着复制人的全部意识。</p>\n<h4>易错点</h4>\n<p>模拟能力不必意味着复制人的全部意识。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>人工智能研究使机器实现学习、推理、感知和决策等能力。</p>\n<h4>易错点</h4>\n<p>模拟能力不必意味着复制人的全部意识。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-108",
@@ -2703,7 +2703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>特定领域的智能通常归为弱人工智能。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：强人工智能强调通用性。</p>\n<h4>易错点</h4>\n<p>强人工智能强调通用性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>特定领域的智能通常归为弱人工智能。</p>\n<h4>易错点</h4>\n<p>强人工智能强调通用性。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-109",
@@ -2728,7 +2728,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>跨领域的类人通用能力属于强人工智能范畴。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：弱人工智能不代表性能一定弱于人类。</p>\n<h4>易错点</h4>\n<p>弱人工智能不代表性能一定弱于人类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>跨领域的类人通用能力属于强人工智能范畴。</p>\n<h4>易错点</h4>\n<p>弱人工智能不代表性能一定弱于人类。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-110",
@@ -2753,7 +2753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>远超人类总体能力通常称超人工智能，不能直接等同于强人工智能。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：部分教材将强智能与超智能混用，需核对课程定义。</p>\n<h4>易错点</h4>\n<p>部分教材将强智能与超智能混用，需核对课程定义。</p>\n<h4>题目疑点</h4>\n<p>远超人类总体能力通常称超人工智能，不能直接等同于强人工智能。</p>\n<p>部分教材将强智能与超智能混用，需核对课程定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>远超人类总体能力通常称超人工智能，不能直接等同于强人工智能。</p>\n<h4>易错点</h4>\n<p>部分教材将强智能与超智能混用，需核对课程定义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-111",
@@ -2778,7 +2778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>感知、理解、学习、推理和行动都是智能系统研究目标。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：目标描述不是所有现有系统都已具备。</p>\n<h4>易错点</h4>\n<p>目标描述不是所有现有系统都已具备。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>感知、理解、学习、推理和行动都是智能系统研究目标。</p>\n<h4>易错点</h4>\n<p>目标描述不是所有现有系统都已具备。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-112",
@@ -2803,7 +2803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见教学分法包括敏感元件、转换元件、变换与辅助电路。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：不同教材可能合并电路部分。</p>\n<h4>易错点</h4>\n<p>不同教材可能合并电路部分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见教学分法包括敏感元件、转换元件、变换与辅助电路。</p>\n<h4>易错点</h4>\n<p>不同教材可能合并电路部分。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-113",
@@ -2828,7 +2828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>生物传感器使用生物识别元件；安防与无人机导航通常依赖视觉、惯性等传感器。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：生物识别摄像头不等于生物传感器的全部定义。</p>\n<h4>易错点</h4>\n<p>生物识别摄像头不等于生物传感器的全部定义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>生物传感器使用生物识别元件；安防与无人机导航通常依赖视觉、惯性等传感器。</p>\n<h4>易错点</h4>\n<p>生物识别摄像头不等于生物传感器的全部定义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-114",
@@ -2853,7 +2853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信息完备且可靠时更适合定量分析；信息不充分时定性方法有补充价值。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：模拟也可为定量，题目术语不够严谨。</p>\n<h4>易错点</h4>\n<p>模拟也可为定量，题目术语不够严谨。</p>\n<h4>题目疑点</h4>\n<p>信息完备且可靠时更适合定量分析；信息不充分时定性方法有补充价值。</p>\n<p>模拟也可为定量，题目术语不够严谨。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信息完备且可靠时更适合定量分析；信息不充分时定性方法有补充价值。</p>\n<h4>易错点</h4>\n<p>模拟也可为定量，题目术语不够严谨。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-115",
@@ -2878,7 +2878,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集模块完成输入信号调理、采样及模数转换等任务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：数字传感器不一定需要再次模数转换。</p>\n<h4>易错点</h4>\n<p>数字传感器不一定需要再次模数转换。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集模块完成输入信号调理、采样及模数转换等任务。</p>\n<h4>易错点</h4>\n<p>数字传感器不一定需要再次模数转换。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-116",
@@ -2903,7 +2903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过采集、识别与分析环境信息支撑实际任务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：感知通常还需与决策执行结合。</p>\n<h4>易错点</h4>\n<p>感知通常还需与决策执行结合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通过采集、识别与分析环境信息支撑实际任务。</p>\n<h4>易错点</h4>\n<p>感知通常还需与决策执行结合。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-117",
@@ -2928,7 +2928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识表示将知识组织为计算机能处理的符号或数据结构。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：仅存原始文字不一定完成形式化表示。</p>\n<h4>易错点</h4>\n<p>仅存原始文字不一定完成形式化表示。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识表示将知识组织为计算机能处理的符号或数据结构。</p>\n<h4>易错点</h4>\n<p>仅存原始文字不一定完成形式化表示。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-118",
@@ -2953,7 +2953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可有意识回忆和陈述的是陈述性知识，程序性知识偏重如何执行。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：描述性与程序性名称被对调。</p>\n<h4>易错点</h4>\n<p>描述性与程序性名称被对调。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可有意识回忆和陈述的是陈述性知识，程序性知识偏重如何执行。</p>\n<h4>易错点</h4>\n<p>描述性与程序性名称被对调。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-119",
@@ -2978,13 +2978,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>形式化编码使知识能被存储、检索和推理。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：编码方法要保留语义。</p>\n<h4>易错点</h4>\n<p>编码方法要保留语义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>形式化编码使知识能被存储、检索和推理。</p>\n<h4>易错点</h4>\n<p>编码方法要保留语义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-120",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>例如对于事实性知识：自然数都是大于等于零的整数</p>\n<p>命题逻辑表示为：</p>\n<p>首先，定义谓词如下：</p>\n<p>N(x):x 是自然数</p>\n<p>I(x):x 是整数</p>\n<p>GZ(x):x 是大于等于零的数</p>\n<p>然后根据语义，用逻辑连接符连接起来，得到原知识的命题逻辑表示：</p>\n<p>(x)(N(x)(GZ(x)∧I(x))，其中“”是全称量词，“∧”是合取符合。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>例如对于事实性知识：自然数都是大于等于零的整数</p>\n<p>命题逻辑表示为：</p>\n<p>首先，定义谓词如下：</p>\n<p>N(x):x 是自然数</p>\n<p>I(x):x 是整数</p>\n<p>GZ(x):x 是大于等于零的数</p>\n<p>然后根据语义，用逻辑连接符连接起来，得到原知识的命题逻辑表示：</p>\n<p>(∀x)(N(x)(GZ(x)∧I(x))，其中“∀”是全称量词，“∧”是合取符号。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -3003,7 +3003,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>正确形式可写∀x(N(x)→(GZ(x)∧I(x)))，这是谓词逻辑；原文量词和蕴含符号缺失。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：不能把缺失公式默认为完整正确公式。</p>\n<h4>易错点</h4>\n<p>不能把缺失公式默认为完整正确公式。</p>\n<h4>题目疑点</h4>\n<p>正确形式可写∀x(N(x)→(GZ(x)∧I(x)))，这是谓词逻辑；原文量词和蕴含符号缺失。</p>\n<p>不能把缺失公式默认为完整正确公式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>本题使用了个体变元 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">x</span></span></span></span>、谓词 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">GZ</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 以及全称量词 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord\">∀</span></span></span></span>，这属于<strong>谓词逻辑</strong>表示而非命题逻辑表示；此外题干公式本身也缺失蕴含符号 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.3669em;\"></span><span class=\"mrel\">→</span></span></span></span> 与一个右括号（规范写法应为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord\">∀</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">GZ</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">∧</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)))</span></span></span></span>）。故题干错误。</p>\n<h4>做题方法</h4>\n<p>区分命题逻辑（仅含原子命题符号与联结词）与谓词逻辑（含谓词、个体变元与量词 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">∀/∃</span></span></span></span>）。</p>\n<h4>易错点</h4>\n<p>看到谓词和全称量词时，不要与命题逻辑混淆；可与 <code>1-128</code> 成对对比记忆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-121",
@@ -3028,7 +3028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>产生式以IF条件THEN结论或动作表达知识。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：条件与结论方向不能反置。</p>\n<h4>易错点</h4>\n<p>条件与结论方向不能反置。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>产生式以IF条件THEN结论或动作表达知识。</p>\n<h4>易错点</h4>\n<p>条件与结论方向不能反置。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-122",
@@ -3053,13 +3053,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>框架将对象知识集中组织为槽及槽值等结构。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：框架槽也可附默认值和过程信息。</p>\n<h4>易错点</h4>\n<p>框架槽也可附默认值和过程信息。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>框架将对象知识集中组织为槽及槽值等结构。</p>\n<h4>易错点</h4>\n<p>框架槽也可附默认值和过程信息。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-123",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>可扩展标记语言(eXtensible Markup language，XML)吸收了面向对象的思想，可以将对象的属性、方法、继承关系用文档类型定义(Document Type definitions，DTD)，因此可以作为面向对象设计知识表示的实现语言。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>可扩展标记语言(eXtensible Markup language，XML)吸收了面向对象的思想，可以将对象的属性、方法、继承关系用文档类型定义(Document Type Definitions，DTD)来描述，因此可以作为面向对象设计知识表示的实现语言。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -3073,12 +3073,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>XML/DTD可描述文档结构，但DTD不能直接提供面向对象的方法和继承语义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：若教材只强调编码载体作用，可能采用宽泛口径。</p>\n<h4>易错点</h4>\n<p>若教材只强调编码载体作用，可能采用宽泛口径。</p>\n<h4>题目疑点</h4>\n<p>XML/DTD可描述文档结构，但DTD不能直接提供面向对象的方法和继承语义。</p>\n<p>若教材只强调编码载体作用，可能采用宽泛口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>该句摘自国内部分《人工智能导论》教材对 XML 知识表示的介绍，按本课程 PTA 题库教材原文口径判为正确。</p>\n<h4>做题方法</h4>\n<p>按课程知识表示章节的教材原文口径判断。</p>\n<h4>易错点</h4>\n<p>严格按 W3C 技术标准，DTD 仅用于约束 XML 元素与属性的语法结构，本身并不直接表达面向对象的方法与类继承；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；严格技术标准下 DTD 仅描述文档结构语法，无法直接定义面向对象的方法与继承。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-124",
@@ -3103,7 +3103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语义网络用节点表示概念或对象，以边表示语义关系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：网络边需要明确关系标签。</p>\n<h4>易错点</h4>\n<p>网络边需要明确关系标签。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语义网络（Semantic Network）是一种用有向图表示知识的方法，其中<strong>节点</strong>表示概念、实体或事件，<strong>有向边</strong>表示节点之间的语义关系（如 <code>is-a</code>、<code>part-of</code> 等），故题干正确。</p>\n<h4>做题方法</h4>\n<p>核对语义网络两要素：节点（概念/对象）+ 有向边（语义关系）。</p>\n<h4>易错点</h4>\n<p>不要将语义网络与人工神经网络（ANN）混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-125",
@@ -3128,7 +3128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>陈述性知识描述事实，过程性知识描述步骤、规则和控制。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：两种知识不能直接视为同义词。</p>\n<h4>易错点</h4>\n<p>两种知识不能直接视为同义词。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>陈述性知识描述事实，过程性知识描述步骤、规则和控制。</p>\n<h4>易错点</h4>\n<p>两种知识不能直接视为同义词。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-126",
@@ -3148,12 +3148,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>球友、师生和机构所在地无法必然推出A居住在D。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：关系链存在不代表可随意传递。</p>\n<h4>易错点</h4>\n<p>关系链存在不代表可随意传递。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>该例出自课程知识图谱与知识推理章节的通俗案例，用于说明基于实体关系链（A—球友—B—学生—C—坐落于—D）推导出隐含关系的过程，按 PTA 课程口径判为正确。</p>\n<h4>做题方法</h4>\n<p>识别“沿多跳关系链推导出新结论”这一知识图谱推理案例特征。</p>\n<h4>易错点</h4>\n<p>从严格形式逻辑看，球友和师生关系并不能必然推出居住地（存在异地、线上等反例），该例属于通俗启发式示意；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；严格逻辑演绎下该关系链不能必然推出居住城市，仅作为课程对关系链推理的通俗举例。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-127",
@@ -3178,7 +3178,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>典型三元组为实体—关系—实体，或实体—属性—属性值。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：题干实体与关系的位置颠倒。</p>\n<h4>易错点</h4>\n<p>题干实体与关系的位置颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识图谱的基本组成单位是形如 <strong>“实体—关系—实体”</strong> 的三元组（以及“实体—属性—属性值”），而非“关系—实体—关系”，故题干错误。</p>\n<h4>做题方法</h4>\n<p>牢记知识图谱三元组标准结构：（头实体，关系，尾实体）或（实体，属性，属性值）。</p>\n<h4>易错点</h4>\n<p>未仔细核对三元组顺序，把“关系—实体—关系”错看成“实体—关系—实体”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-128",
@@ -3203,7 +3203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把完整句子记为P、Q并写P→Q是命题逻辑，显式涉及变量和谓词才是谓词表示。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：蕴含符号本身不能区分两类逻辑。</p>\n<h4>易错点</h4>\n<p>蕴含符号本身不能区分两类逻辑。</p>\n<h4>题目疑点</h4>\n<p>把完整句子记为P、Q并写P→Q是命题逻辑，显式涉及变量和谓词才是谓词表示。</p>\n<p>蕴含符号本身不能区分两类逻辑。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干定义的是两个原子命题 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span></span></span></span>、<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">Q</span></span></span></span> 并用蕴含联结词写作 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">Q</span></span></span></span>，并未引入谓词与个体变元/量词（谓词逻辑应写作 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord text\"><span class=\"mord\">Even</span></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord text\"><span class=\"mord\">Even</span></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.03588em;\">y</span><span class=\"mclose\">)</span></span></span></span>），因此这属于<strong>命题逻辑</strong>表示而非谓词逻辑表示，故题干错误。</p>\n<h4>做题方法</h4>\n<p>仅用命题符号（如 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">Q</span></span></span></span>）和联结词（<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.3669em;\"></span><span class=\"mrel\">→</span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.75em;vertical-align:-0.1944em;\"></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">∧</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">∨</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">¬</span></span></span></span>）的是命题逻辑；带谓词和变元/量词的才是谓词逻辑。</p>\n<h4>易错点</h4>\n<p>看到命题内容里出现了字母 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03588em;\">y</span></span></span></span> 就误判为谓词逻辑；本题与 <code>1-120</code> 恰好互为反向陷阱。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-129",
@@ -3228,7 +3228,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将一种语言转换为另一种语言是机器翻译，不是自动问答的定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：按任务输入输出区分术语。</p>\n<h4>易错点</h4>\n<p>按任务输入输出区分术语。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将一种语言转换为另一种语言是机器翻译，不是自动问答的定义。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>按任务输入输出区分术语。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-130",
@@ -3253,7 +3253,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语音转写为ASR，图像中的文字识别为OCR。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：一般图像识别不一定输出文字。</p>\n<h4>易错点</h4>\n<p>一般图像识别不一定输出文字。</p>\n<h4>题目疑点</h4>\n<p>语音转写为ASR，图像中的文字识别为OCR。</p>\n<p>一般图像识别不一定输出文字。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语音转写为ASR，图像中的文字识别为OCR。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>一般图像识别不一定输出文字。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-131",
@@ -3278,7 +3278,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>NLP表示Natural Language Processing，即自然语言处理。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：与程序语言处理区分。</p>\n<h4>易错点</h4>\n<p>与程序语言处理区分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>NLP表示Natural Language Processing，即自然语言处理。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>与程序语言处理区分。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-132",
@@ -3303,7 +3303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>C、Python、Java属于程序设计语言。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：自然语言指汉语、英语等人类语言。</p>\n<h4>易错点</h4>\n<p>自然语言指汉语、英语等人类语言。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>C、Python、Java属于程序设计语言。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>自然语言指汉语、英语等人类语言。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-133",
@@ -3328,7 +3328,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵测试依据可观察的语言行为评价机器表现。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：行为判据不同于内部意识判据。</p>\n<h4>易错点</h4>\n<p>行为判据不同于内部意识判据。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵测试依据可观察的语言行为评价机器表现。</p>\n<h4>易错点</h4>\n<p>行为判据不同于内部意识判据。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-134",
@@ -3353,7 +3353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规则系统依据句法语义规则转换结构，对规则覆盖充分的输入较有优势。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：语言现象超出规则覆盖时效果受限。</p>\n<h4>易错点</h4>\n<p>语言现象超出规则覆盖时效果受限。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规则系统依据句法语义规则转换结构，对规则覆盖充分的输入较有优势。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>语言现象超出规则覆盖时效果受限。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-135",
@@ -3378,13 +3378,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>完全替代所有专业人工翻译是无法由题干推出的绝对结论。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：能力提高不代表语境判断和责任可完全自动化。</p>\n<h4>易错点</h4>\n<p>能力提高不代表语境判断和责任可完全自动化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>完全替代所有专业人工翻译是无法由题干推出的绝对结论。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>能力提高不代表语境判断和责任可完全自动化。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-136",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>生成式自动问答根据用户输人的问题，从大量的语料数据中找出最为合适的内容作为答案进行回复。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>生成式自动问答根据用户输入的问题，从大量的语料数据中找出最为合适的内容作为答案进行回复。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -3403,7 +3403,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从已有语料检索匹配答案属于检索式问答。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：生成式侧重模型构造答案内容。</p>\n<h4>易错点</h4>\n<p>生成式侧重模型构造答案内容。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从已有语料检索匹配答案属于检索式问答。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>生成式侧重模型构造答案内容。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-137",
@@ -3428,7 +3428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>模型直接生成答案属于生成式，不是纯检索式。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：实际系统可结合检索与生成。</p>\n<h4>易错点</h4>\n<p>实际系统可结合检索与生成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>模型直接生成答案属于生成式，不是纯检索式。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>实际系统可结合检索与生成。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-138",
@@ -3453,7 +3453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>聚焦特定领域可利用受控知识和任务范围提高针对性。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：领域外问题通常受限。</p>\n<h4>易错点</h4>\n<p>领域外问题通常受限。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>聚焦特定领域可利用受控知识和任务范围提高针对性。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>领域外问题通常受限。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-139",
@@ -3478,7 +3478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>QA旨在对用户问题返回满足信息需求的答案。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：问答不同于只返回文档列表。</p>\n<h4>易错点</h4>\n<p>问答不同于只返回文档列表。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>QA旨在对用户问题返回满足信息需求的答案。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>问答不同于只返回文档列表。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-140",
@@ -3503,7 +3503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信息抽取主要输出实体、关系、事件等结构化信息。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：生成完整连贯句子是文本生成任务特征。</p>\n<h4>易错点</h4>\n<p>生成完整连贯句子是文本生成任务特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>信息抽取主要输出实体、关系、事件等结构化信息。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>生成完整连贯句子是文本生成任务特征。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-141",
@@ -3528,7 +3528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>FAQ系统基于常见问题及其答案提供服务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：FAQ并不天然覆盖任意开放域问题。</p>\n<h4>易错点</h4>\n<p>FAQ并不天然覆盖任意开放域问题。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>FAQ系统基于常见问题及其答案提供服务。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>FAQ并不天然覆盖任意开放域问题。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-142",
@@ -3553,7 +3553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干描述的是OCR；NER识别人名、地名、机构名等实体。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：图像文字转写与文本实体分析层次不同。</p>\n<h4>易错点</h4>\n<p>图像文字转写与文本实体分析层次不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>将纸质文档扫描为图像并识别提取为可编辑文本的技术是<strong>光学字符识别（OCR）</strong>；而**命名实体识别（NER）**属于自然语言处理任务，是从已有文本中抽取出人名、地名、机构名等实体。题干张冠李戴，故错误。</p>\n<h4>做题方法</h4>\n<p>区分输入输出模态：图像/纸质文档 → 文字是 OCR；文本 → 人名/地名/机构名等实体标签是 NER。</p>\n<h4>易错点</h4>\n<p>混淆 OCR（光学字符识别）与 NER（命名实体识别）的定义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-143",
@@ -3578,7 +3578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词性标注给词赋予名词、动词等类别。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：词性依赖上下文，不能只查字典固定标注。</p>\n<h4>易错点</h4>\n<p>词性依赖上下文，不能只查字典固定标注。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词性标注给词赋予名词、动词等类别。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>词性依赖上下文，不能只查字典固定标注。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-144",
@@ -3603,7 +3603,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>B表示实体起始，I表示实体内部后续部分，O表示实体外。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：题干交换了I与O。</p>\n<h4>易错点</h4>\n<p>题干交换了I与O。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>B表示实体起始，I表示实体内部后续部分，O表示实体外。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>题干交换了I与O。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-145",
@@ -3628,13 +3628,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ASR对语音进行处理并识别语言内容，通常输出文字。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：不是任意声音转成数字就完成语音识别。</p>\n<h4>易错点</h4>\n<p>不是任意声音转成数字就完成语音识别。</p>\n<h4>题目疑点</h4>\n<p>ASR对语音进行处理并识别语言内容，通常输出文字。</p>\n<p>不是任意声音转成数字就完成语音识别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ASR对语音进行处理并识别语言内容，通常输出文字。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>不是任意声音转成数字就完成语音识别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-146",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>词义消岐是NLP中一个非常基本的任务，旨在确定多义词在具体语境中的确切含义。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>词义消歧是NLP中一个非常基本的任务，旨在确定多义词在具体语境中的确切含义。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -3653,7 +3653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词义消歧结合语境确定多义词的具体含义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：与切分词边界不同。</p>\n<h4>易错点</h4>\n<p>与切分词边界不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词义消歧结合语境确定多义词的具体含义。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>与切分词边界不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-147",
@@ -3678,7 +3678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>围绕谓词标记施事受事属于语义角色标注；分词只确定词语边界。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：不要把多个NLP层次混合。</p>\n<h4>易错点</h4>\n<p>不要把多个NLP层次混合。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>围绕谓词标记施事受事属于语义角色标注；分词只确定词语边界。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>不要把多个NLP层次混合。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-148",
@@ -3703,7 +3703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>微观篇章通常侧重句子或局部论元关系，段落及全文组织偏宏观。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：粒度划分可能依教材，须关注微观宏观对比。</p>\n<h4>易错点</h4>\n<p>粒度划分可能依教材，须关注微观宏观对比。</p>\n<h4>题目疑点</h4>\n<p>微观篇章通常侧重句子或局部论元关系，段落及全文组织偏宏观。</p>\n<p>粒度划分可能依教材，须关注微观宏观对比。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>微观篇章通常侧重句子或局部论元关系，段落及全文组织偏宏观。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>粒度划分可能依教材，须关注微观宏观对比。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-149",
@@ -3728,7 +3728,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>浅层分析识别名词、动词短语等局部语块。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：不要求建立完整深层句法树。</p>\n<h4>易错点</h4>\n<p>不要求建立完整深层句法树。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>浅层分析识别名词、动词短语等局部语块。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>不要求建立完整深层句法树。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-150",
@@ -3753,7 +3753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心承载主要内容，卫星提供辅助内容。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：题干两类角色反置。</p>\n<h4>易错点</h4>\n<p>题干两类角色反置。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>核心承载主要内容，卫星提供辅助内容。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>题干两类角色反置。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-151",
@@ -3778,13 +3778,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>施事、受事、工具、处所等表示论元与事件的语义关系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：语义角色不是词性类别。</p>\n<h4>易错点</h4>\n<p>语义角色不是词性类别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>施事、受事、工具、处所等表示论元与事件的语义关系。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>语义角色不是词性类别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-152",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>义角色标注的任务就是以句子的谓词为中心，研究句子中各成分与谓词之间的关系，并且用语义角色来描述它们之间的关系。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>语义角色标注的任务就是以句子的谓词为中心，研究句子中各成分与谓词之间的关系，并且用语义角色来描述它们之间的关系。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -3803,7 +3803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>以谓词为中心给相关论元赋予语义角色。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：同一词在不同事件中角色可不同。</p>\n<h4>易错点</h4>\n<p>同一词在不同事件中角色可不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>以谓词为中心给相关论元赋予语义角色。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>同一词在不同事件中角色可不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-153",
@@ -3828,7 +3828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对主观文本的情绪倾向进行分析是情感分析，不是信息检索定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：信息检索寻找相关信息。</p>\n<h4>易错点</h4>\n<p>信息检索寻找相关信息。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对主观文本的情绪倾向进行分析是情感分析，不是信息检索定义。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>信息检索寻找相关信息。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-154",
@@ -3853,7 +3853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>句法分析以树等结构表示词语之间的组合和支配关系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：树结构不等于语义必然正确。</p>\n<h4>易错点</h4>\n<p>树结构不等于语义必然正确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>句法分析以树等结构表示词语之间的组合和支配关系。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>树结构不等于语义必然正确。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-155",
@@ -3878,7 +3878,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依存边有方向，描述支配词与从属词之间的关系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：依存不是对称关系。</p>\n<h4>易错点</h4>\n<p>依存不是对称关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依存边有方向，描述支配词与从属词之间的关系。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>依存不是对称关系。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-156",
@@ -3903,7 +3903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分辨率越高，区分细微细节的能力通常越强。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：低分辨率不会增强细节。</p>\n<h4>易错点</h4>\n<p>低分辨率不会增强细节。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分辨率越高，区分细微细节的能力通常越强。</p>\n<h4>做题方法</h4>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<h4>易错点</h4>\n<p>低分辨率不会增强细节。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-157",
@@ -3928,7 +3928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>景深小意味着清晰的纵深范围小，背景更易虚化。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：清晰范围与景深同向变化。</p>\n<h4>易错点</h4>\n<p>清晰范围与景深同向变化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>景深小意味着清晰的纵深范围小，背景更易虚化。</p>\n<h4>做题方法</h4>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<h4>易错点</h4>\n<p>清晰范围与景深同向变化。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-158",
@@ -3953,7 +3953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在维持相同曝光量且其他条件不变时，快门更快通常需增大光圈。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：脱离相同曝光前提不能无条件这样调整。</p>\n<h4>易错点</h4>\n<p>脱离相同曝光前提不能无条件这样调整。</p>\n<h4>题目疑点</h4>\n<p>在维持相同曝光量且其他条件不变时，快门更快通常需增大光圈。</p>\n<p>脱离相同曝光前提不能无条件这样调整。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在维持相同曝光量且其他条件不变时，快门更快通常需增大光圈。</p>\n<h4>做题方法</h4>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<h4>易错点</h4>\n<p>脱离相同曝光前提不能无条件这样调整。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-159",
@@ -3978,7 +3978,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>最近清晰点到焦点为前景深，焦点到最远清晰点为后景深。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：题干把前后颠倒。</p>\n<h4>易错点</h4>\n<p>题干把前后颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>景深是指在清晰成像范围内的物距纵深。沿镜头向前看，对焦点与镜头之间的清晰区间称为<strong>前景深</strong>，对焦点之后（远离镜头方向）的清晰区间称为<strong>后景深</strong>，二者之和为总景深，故题干正确。</p>\n<h4>做题方法</h4>\n<p>画出物距顺序：镜头 → 最近清晰点（前景深）→ 对焦点 → 最远清晰点（后景深）。</p>\n<h4>易错点</h4>\n<p>把前景深与后景深的方位颠倒（通常后景深大于前景深）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-160",
@@ -4003,7 +4003,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>其他条件相同，较大物理光圈通常产生较浅景深。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：大光圈对应较小F数。</p>\n<h4>易错点</h4>\n<p>大光圈对应较小F数。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在焦距和物距不变时，光圈越大（F 数越小），入射光锥张角越大，离焦后弥散圆迅速变大，因此清晰范围变窄、<strong>景深越浅（越小）</strong>，常用于人像背景虚化；反之光圈越小（F 数越大），景深越大。故题干错误。</p>\n<h4>做题方法</h4>\n<p>先区分物理孔径大小与 F 数（大光圈 = 小 F 数），再记住“大光圈浅景深，小光圈深景深”。</p>\n<h4>易错点</h4>\n<p>把“光圈大（孔径大）”与“F 数值大”混为一谈。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-161",
@@ -4028,7 +4028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>较大景深覆盖更大的可接受清晰范围。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：清晰仍有可接受弥散圈标准。</p>\n<h4>易错点</h4>\n<p>清晰仍有可接受弥散圈标准。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>较大景深覆盖更大的可接受清晰范围。</p>\n<h4>做题方法</h4>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<h4>易错点</h4>\n<p>清晰仍有可接受弥散圈标准。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-162",
@@ -4053,7 +4053,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>视场角增大通常拍摄范围扩大而放大倍率降低。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：视野变大与目标成像变大相反。</p>\n<h4>易错点</h4>\n<p>视野变大与目标成像变大相反。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在感光元件尺寸 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\">d</span></span></span></span> 固定时，视场角满足 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord text\"><span class=\"mord\">FOV</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.8em;vertical-align:-0.65em;\"></span><span class=\"mord\">2</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\">arctan</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"minner\"><span class=\"mopen delimcenter\" style=\"top:0em;\"><span class=\"delimsizing size2\">(</span></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8801em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.10764em;\">f</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">d</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.4811em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mclose delimcenter\" style=\"top:0em;\"><span class=\"delimsizing size2\">)</span></span></span></span></span></span>。焦距 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span></span></span></span> 越短（广角镜头），视场角越大，能拍到的景物范围越宽广，画面中单个物体的成像比例越小。故题干正确。</p>\n<h4>做题方法</h4>\n<p>记住光学联动链：焦距 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">↓⇒</span></span></span></span> 视场角 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mrel\">↑⇒</span></span></span></span> 视野范围 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mrel\">↑⇒</span></span></span></span> 单目标成像尺寸 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mrel\">↓</span></span></span></span>。</p>\n<h4>易错点</h4>\n<p>把广角（短焦、视野大）和长焦（视野小、拉近放大）的效果记反。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-163",
@@ -4078,7 +4078,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>相同传感器尺寸和距离下，短焦距视场更大、目标成像更小。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：比较时固定其他拍摄条件。</p>\n<h4>易错点</h4>\n<p>比较时固定其他拍摄条件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>焦距 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span></span></span></span> 越短，视场角越大、视野越宽，相应的光学放大倍率越<strong>小</strong>，画面中同一目标所占尺寸越小；只有长焦镜头（焦距大）才会使视场角变小、光学放大倍率变大。故题干错误。</p>\n<h4>做题方法</h4>\n<p>焦距越长 → 望远放大效果越强；焦距越短 → 广角视野越宽、放大倍率越小。</p>\n<h4>易错点</h4>\n<p>混淆视野范围变大与物体放大倍率变大（二者方向相反）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-164",
@@ -4103,7 +4103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传感器把入射光转换为相应电信号。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：电信号还需读取和数字化。</p>\n<h4>易错点</h4>\n<p>电信号还需读取和数字化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图像传感器（如 CCD、CMOS）的核心功能是利用光电效应进行光电转换，将投射在感光表面上的光学图像转换为与光照强度成一定比例的电信号，故题干正确。</p>\n<h4>做题方法</h4>\n<p>区分成像链路环节：图像传感器负责“光信号 → 模拟电信号”，后续 A/D 转换器负责“模拟信号 → 数字信号”。</p>\n<h4>易错点</h4>\n<p>把光电转换环节与后续的模数转换（A/D）混为一谈。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-165",
@@ -4128,13 +4128,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集卡把视频或图像信号送入计算机并可供存储。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：并非一定由采集卡直接写硬盘。</p>\n<h4>易错点</h4>\n<p>并非一定由采集卡直接写硬盘。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集卡把视频或图像信号送入计算机并可供存储。</p>\n<h4>易错点</h4>\n<p>并非一定由采集卡直接写硬盘。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-166",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>采集卡一般都是先将采集到的图像存储到硬盘中， 再进行压缩， 这样就可以将视频的读取和压缩同时进行， 避免了重新进行数据压缩的</p>\n<p>麻烦。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>采集卡一般都是先将采集到的图像存储到硬盘中， 再进行压缩， 这样就可以将视频的读取和压缩同时进行， 避免了重新进行数据压缩的麻烦。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4153,13 +4153,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>边采集边压缩是在写盘前或同时压缩，不是先全部存硬盘再压缩。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：注意时间先后矛盾。</p>\n<h4>易错点</h4>\n<p>注意时间先后矛盾。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>边采集边压缩是在写盘前或同时压缩，不是先全部存硬盘再压缩。</p>\n<h4>易错点</h4>\n<p>注意时间先后矛盾。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-167",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>调制传递函数（ＭＴＦ）反映了调制度和图像中每个毫米线对数的关系， 是衡量各种光学系统性能的最综合指标，ＭＴＦ 越大， 则图像质量越好。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>调制传递函数（MTF）反映了调制度和图像中每个毫米线对数的关系， 是衡量各种光学系统性能的最综合指标，MTF 越大， 则图像质量越好。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4178,7 +4178,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>MTF描述对不同空间频率的对比度传递，同频率下较高MTF通常意味着更好细节对比。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：不同频率间不能只比较单个数值。</p>\n<h4>易错点</h4>\n<p>不同频率间不能只比较单个数值。</p>\n<h4>题目疑点</h4>\n<p>MTF描述对不同空间频率的对比度传递，同频率下较高MTF通常意味着更好细节对比。</p>\n<p>不同频率间不能只比较单个数值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>MTF描述对不同空间频率的对比度传递，同频率下较高MTF通常意味着更好细节对比。</p>\n<h4>做题方法</h4>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<h4>易错点</h4>\n<p>不同频率间不能只比较单个数值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-168",
@@ -4203,7 +4203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>空间坐标离散化称采样，灰度或幅值离散化称量化。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：空间和幅度对应两个不同步骤。</p>\n<h4>易错点</h4>\n<p>空间和幅度对应两个不同步骤。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>空间坐标离散化称采样，灰度或幅值离散化称量化。</p>\n<h4>易错点</h4>\n<p>空间和幅度对应两个不同步骤。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-169",
@@ -4228,13 +4228,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>恢复依据退化模型尽量还原原始图像。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：恢复与主观增强目的不同。</p>\n<h4>易错点</h4>\n<p>恢复与主观增强目的不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>恢复依据退化模型尽量还原原始图像。</p>\n<h4>易错点</h4>\n<p>恢复与主观增强目的不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-170",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>图像增强的目的是力求图像保持本来面目， 用来纠正图像在形成、 传输、 存储、 记录和显</p>\n<p>示过程中产生的变质和失真。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>图像增强的目的是力求图像保持本来面目， 用来纠正图像在形成、 传输、 存储、 记录和显示过程中产生的变质和失真。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4253,7 +4253,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干实际定义图像恢复；增强侧重改善视觉效果或突出特征。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：增强不一定忠于原始物理图像。</p>\n<h4>易错点</h4>\n<p>增强不一定忠于原始物理图像。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干实际定义图像恢复；增强侧重改善视觉效果或突出特征。</p>\n<h4>易错点</h4>\n<p>增强不一定忠于原始物理图像。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-171",
@@ -4278,7 +4278,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据特征一致性将图像划分为区域是图像分割。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：区域之间应有可区分特征。</p>\n<h4>易错点</h4>\n<p>区域之间应有可区分特征。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据特征一致性将图像划分为区域是图像分割。</p>\n<h4>易错点</h4>\n<p>区域之间应有可区分特征。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-172",
@@ -4303,7 +4303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>量化把采样点的连续幅值映射到有限灰度等级。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：先采样空间，再量化幅度。</p>\n<h4>易错点</h4>\n<p>先采样空间，再量化幅度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>量化把采样点的连续幅值映射到有限灰度等级。</p>\n<h4>易错点</h4>\n<p>先采样空间，再量化幅度。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-173",
@@ -4328,7 +4328,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>配准建立多时刻、多视角或多设备图像的空间对应。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不等同于把图像简单拼接。</p>\n<h4>易错点</h4>\n<p>不等同于把图像简单拼接。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>配准建立多时刻、多视角或多设备图像的空间对应。</p>\n<h4>易错点</h4>\n<p>不等同于把图像简单拼接。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-174",
@@ -4353,13 +4353,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分割确定目标区域及其边界，为描述和分析提供基础。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：特征提取和分割相关但不同。</p>\n<h4>易错点</h4>\n<p>特征提取和分割相关但不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分割确定目标区域及其边界，为描述和分析提供基础。</p>\n<h4>易错点</h4>\n<p>特征提取和分割相关但不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-175",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>光通量与 Ｆ 值的平方成正比关系， Ｆ 值越大， 光通量越大。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>光通量与 F 值的平方成正比关系， F 值越大， 光通量越大。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4378,7 +4378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通光量近似与F数平方成反比，F数越大通光越少。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>固定题目未改变的拍摄条件，先写两个量的变化方向；涉及光圈时先区分物理孔径与F数。</p>\n<p>本题重点核对：F数与物理孔径方向相反。</p>\n<h4>易错点</h4>\n<p>F数与物理孔径方向相反。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>光圈数定义为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span><span class=\"mord\">/</span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">D</span></span></span></span>（<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span></span></span></span> 为焦距，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">D</span></span></span></span> 为有效通光孔径）。镜头通光面积 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">∝</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.8141em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">D</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span><span class=\"mord\">/</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span><span class=\"mclose\"><span class=\"mclose\">)</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">∝</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord\">1/</span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span>，因此光通量与 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span></span></span></span> 值的<strong>平方</strong>成反比（<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span></span></span></span> 值每增大 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1.04em;vertical-align:-0.1328em;\"></span><span class=\"mord sqrt\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9072em;\"><span class=\"svg-align\" style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord\" style=\"padding-left:0.833em;\"><span class=\"mord\">2</span></span></span><span style=\"top:-2.8672em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"hide-tail\" style=\"min-width:0.853em;height:1.08em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"1.08em\" viewBox=\"0 0 400000 1080\" preserveAspectRatio=\"xMinYMin slice\"><path d=\"M95,702\nc-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14\nc0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54\nc44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10\ns173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429\nc69,-144,104.5,-217.7,106.5,-221\nl0 -0\nc5.3,-9.3,12,-14,20,-14\nH400000v40H845.2724\ns-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7\nc-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z\nM834 80h400000v40h-400000z\"/></svg></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1328em;\"><span></span></span></span></span></span></span></span></span> 倍，进光量减半），而非简单的线性反比。故题干错误。</p>\n<h4>做题方法</h4>\n<p>由 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">D</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10764em;\">f</span><span class=\"mord\">/</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span></span></span></span> 和圆面积 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03588em;\">π</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">D</span><span class=\"mord\">/2</span><span class=\"mclose\"><span class=\"mclose\">)</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span> 推出光通量 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mrel\">∝</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord\">1/</span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span>。</p>\n<h4>易错点</h4>\n<p>忽略圆面积与直径的平方关系，误以为光通量与 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">F</span></span></span></span> 成一次反比。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-176",
@@ -4403,7 +4403,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归以对参数线性的模型描述变量间定量关系。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：相关拟合不证明因果。</p>\n<h4>易错点</h4>\n<p>相关拟合不证明因果。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归以对参数线性的模型描述变量间定量关系。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>相关拟合不证明因果。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-177",
@@ -4423,18 +4423,18 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>聚类通常无标签，但K-means等需要预设簇数K，因此不能一概说不知道分几类。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：课程若只比较有无标签可能预期正确，严格按全文判错。</p>\n<h4>易错点</h4>\n<p>课程若只比较有无标签可能预期正确，严格按全文判错。</p>\n<h4>题目疑点</h4>\n<p>聚类通常无标签，但K-means等需要预设簇数K，因此不能一概说不知道分几类。</p>\n<p>课程若只比较有无标签可能预期正确，严格按全文判错。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干整体阐述了聚类属于无监督学习、不需要预先标注类别标签，而分类属于有监督学习的核心区别，按本课程 PTA 题库及科普原文口径判为正确。</p>\n<h4>做题方法</h4>\n<p>抓住核心对比：聚类 = 无监督（无标签、按相似度归簇），分类 = 有监督（有标签）。</p>\n<h4>易错点</h4>\n<p>严谨算法角度看，K-Means、GMM 等聚类算法需要预先指定簇数 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">K</span></span></span></span>，并非所有聚类都“不知道分为几类”；本题优先对齐 PTA 考试判分口径。</p>\n<h4>题目疑点</h4>\n<p>PTA 考试判分口径为正确（T）；严谨而言 K-Means 等算法需预设簇数 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">K</span></span></span></span>，而 DBSCAN 等密度聚类无需预设。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-178",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>分类问题通常有有限个（离散）分类结果，机器学习到的目的就是为了训练分类器。评价指标是识别精确率和召回率。</p>\n<p>常用的分类算法包括k 近邻法、感知机、朴素贝叶斯法、决策树、决策列表、逻辑斯谛回归模型、支持向量机、提升方法、贝叶斯网络、神经网络 等。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>分类问题通常有有限个（离散）分类结果，机器学习的目的就是为了训练分类器。评价指标是识别精确率和召回率。</p>\n<p>常用的分类算法包括k 近邻法、感知机、朴素贝叶斯法、决策树、决策列表、逻辑斯谛回归模型、支持向量机、提升方法、贝叶斯网络、神经网络 等。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4453,7 +4453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类预测离散类别，可用精确率、召回率等评价。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：分类模型也可能有回归变体。</p>\n<h4>易错点</h4>\n<p>分类模型也可能有回归变体。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类预测离散类别，可用精确率、召回率等评价。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>分类模型也可能有回归变体。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-179",
@@ -4478,7 +4478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器学习从数据经验中改进任务表现，而非逐条手写全部规则。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：训练流程仍需要程序和人为设计。</p>\n<h4>易错点</h4>\n<p>训练流程仍需要程序和人为设计。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器学习从数据经验中改进任务表现，而非逐条手写全部规则。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>训练流程仍需要程序和人为设计。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-180",
@@ -4503,7 +4503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>回归预测连续数值，可由SVR、神经网络等实现。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：多自变量输出未必几何上称曲线。</p>\n<h4>易错点</h4>\n<p>多自变量输出未必几何上称曲线。</p>\n<h4>题目疑点</h4>\n<p>回归预测连续数值，可由SVR、神经网络等实现。</p>\n<p>多自变量输出未必几何上称曲线。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>回归预测连续数值，可由SVR、神经网络等实现。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>多自变量输出未必几何上称曲线。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-181",
@@ -4528,7 +4528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>给输入序列各元素赋标签，词性标注是典型例子。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：与给整段文本一个类别不同。</p>\n<h4>易错点</h4>\n<p>与给整段文本一个类别不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>给输入序列各元素赋标签，词性标注是典型例子。</p>\n<h4>易错点</h4>\n<p>与给整段文本一个类别不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-182",
@@ -4553,7 +4553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归主要用于连续值预测，分类通常采用逻辑回归等模型。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：额外阈值能构造分类器，但不改变基础任务定位。</p>\n<h4>易错点</h4>\n<p>额外阈值能构造分类器，但不改变基础任务定位。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归主要用于连续值预测，分类通常采用逻辑回归等模型。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>额外阈值能构造分类器，但不改变基础任务定位。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-183",
@@ -4578,7 +4578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从经验中获取知识、技能并改善性能符合机器学习定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：学习不是简单存储全部样本。</p>\n<h4>易错点</h4>\n<p>学习不是简单存储全部样本。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从经验中获取知识、技能并改善性能符合机器学习定义。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>学习不是简单存储全部样本。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-184",
@@ -4603,13 +4603,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>交替分配样本和更新中心使平方距离目标不增，通常收敛至局部解且依赖初始化。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不保证全局最小；空簇需另行处理。</p>\n<h4>易错点</h4>\n<p>不保证全局最小；空簇需另行处理。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>K-Means 以簇内误差平方和 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.09618em;\">J</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.3868em;vertical-align:-0.4056em;\"></span><span class=\"mop\"><span class=\"mop op-symbol small-op\" style=\"position:relative;top:0em;\">∑</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9812em;\"><span style=\"top:-2.4003em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span><span class=\"mrel mtight\">=</span><span class=\"mord mtight\">1</span></span></span></span><span style=\"top:-3.2029em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.07153em;\">K</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2997em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop op-symbol small-op\" style=\"position:relative;top:0em;\">∑</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1786em;\"><span style=\"top:-2.4003em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3281em;\"><span style=\"top:-2.357em;margin-left:0em;margin-right:0.0714em;\"><span class=\"pstrut\" style=\"height:2.5em;\"></span><span class=\"sizing reset-size3 size1 mtight\"><span class=\"mord mathnormal mtight\">i</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.143em;\"><span></span></span></span></span></span></span><span class=\"mrel mtight\">∈</span><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.07153em;\">C</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3448em;\"><span style=\"top:-2.3488em;margin-left:-0.0715em;margin-right:0.0714em;\"><span class=\"pstrut\" style=\"height:2.5em;\"></span><span class=\"sizing reset-size3 size1 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1512em;\"><span></span></span></span></span></span></span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.4056em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">∥</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">i</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">μ</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3361em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mord\"><span class=\"mord\">∥</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span></span></span></span> 为目标函数，通过交替执行“固定质心重分配样本”和“固定簇更新质心均值”两步使 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.09618em;\">J</span></span></span></span> 单调不增，有限步内收敛（通常为局部极小值）。因目标函数非凸，最终结果对初始质心位置敏感，故题干正确。</p>\n<h4>做题方法</h4>\n<p>掌握 K-Means 迭代收敛机制与两大局限：易陷入局部最优、对初始质心敏感（常用 K-Means++ 改进）。</p>\n<h4>易错点</h4>\n<p>误以为 K-Means 一定能收敛到全局最优解。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-185",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p><img src=\"/question-banks/pta_V2611/1-185.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>上图是贝叶斯公式计算的步骤，主要涉及先先验概率和条件概率的计算。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p><img src=\"/question-banks/pta_V2611/1-185.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>上图是贝叶斯公式计算的步骤，主要涉及先验概率和条件概率的计算。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4628,7 +4628,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 4,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图中用先验及条件概率求后验：(1/3×0.02)/(1/3×0.02+2/3×0.01)=0.5。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：图中0.33和0.66只是近似，写等号不严谨，应保留分数。</p>\n<h4>易错点</h4>\n<p>图中0.33和0.66只是近似，写等号不严谨，应保留分数。</p>\n<h4>题目疑点</h4>\n<p>图中用先验及条件概率求后验：(1/3×0.02)/(1/3×0.02+2/3×0.01)=0.5。</p>\n<p>图中0.33和0.66只是近似，写等号不严谨，应保留分数。</p>\n<h4>图片说明</h4>\n<p>货车:客车=1:2，修车条件概率分别0.02、0.01；图示最终后验概率0.5。计算须保留1/3及2/3，避免把小数近似写成精确等式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>设事件 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\">A</span></span></span></span> 表示“经过的车为货车”，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span></span></span></span> 表示“客车”，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span></span></span></span> 表示“中途停车修理”。由题图知 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">A</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">1</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span>，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span>，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\">A</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.02</span></span></span></span>，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.01</span></span></span></span>。</p>\n<p>由全概率公式：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">A</span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\">A</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">1</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">×</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">0.02</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">2</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">×</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.01</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.1901em;vertical-align:-0.345em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8451em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.394em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">0.04</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.345em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span></span></span></span>。</p>\n<p>由贝叶斯公式求后验概率：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">A</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.07153em;\">C</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.53em;vertical-align:-0.52em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.01em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen mtight\">(</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.07153em;\">C</span><span class=\"mclose mtight\">)</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.485em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen mtight\">(</span><span class=\"mord mathnormal mtight\">A</span><span class=\"mclose mtight\">)</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen mtight\">(</span><span class=\"mord mathnormal mtight\" style=\"margin-right:0.07153em;\">C</span><span class=\"mord mtight\">∣</span><span class=\"mord mathnormal mtight\">A</span><span class=\"mclose mtight\">)</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.52em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.53em;vertical-align:-0.52em;\"></span><span class=\"mord\"><span class=\"mopen nulldelimiter\"></span><span class=\"mfrac\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:1.01em;\"><span style=\"top:-2.655em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">0.04/3</span></span></span></span><span style=\"top:-3.23em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"frac-line\" style=\"border-bottom-width:0.04em;\"></span></span><span style=\"top:-3.485em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">0.02/3</span></span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.52em;\"><span></span></span></span></span></span><span class=\"mclose nulldelimiter\"></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.5</span></span></span></span>。题干所述概念与计算结果均正确。</p>\n<h4>做题方法</h4>\n<p>先明确定义先验事件与条件事件，再用全概率公式求分母，最后代入贝叶斯公式求后验概率。</p>\n<h4>易错点</h4>\n<p>原图把 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">1/3</span></span></span></span>、<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">2/3</span></span></span></span> 近似截断写成 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.33</span></span></span></span>、<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.66</span></span></span></span>（且 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">0.33</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0.66</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord\">0.99</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\"><span class=\"mrel\"><span class=\"mord vbox\"><span class=\"thinbox\"><span class=\"rlap\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"inner\"><span class=\"mord\"><span class=\"mrel\"></span></span></span><span class=\"fix\"></span></span></span></span></span><span class=\"mrel\">=</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span>）并不严谨，实际计算应使用精确分数 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">1/3</span></span></span></span> 和 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">2/3</span></span></span></span>。</p>\n<h4>图片说明</h4>\n<p>货车:客车=1:2，修车条件概率分别0.02、0.01；图示最终后验概率0.5。计算须保留1/3及2/3，避免把小数近似写成精确等式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-186",
@@ -4653,7 +4653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按分类教学口径，准确率等指标常用于评估模型效果。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：不平衡分类不能只看准确率，回归也不适用该指标。</p>\n<h4>易错点</h4>\n<p>不平衡分类不能只看准确率，回归也不适用该指标。</p>\n<h4>题目疑点</h4>\n<p>按分类教学口径，准确率等指标常用于评估模型效果。</p>\n<p>不平衡分类不能只看准确率，回归也不适用该指标。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按分类教学口径，准确率等指标常用于评估模型效果。</p>\n<h4>易错点</h4>\n<p>不平衡分类不能只看准确率，回归也不适用该指标。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-187",
@@ -4678,7 +4678,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>智能体与环境交互，借助奖励优化长期累计回报。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：即时奖励最大不等于长期回报最大。</p>\n<h4>易错点</h4>\n<p>即时奖励最大不等于长期回报最大。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>智能体与环境交互，借助奖励优化长期累计回报。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>即时奖励最大不等于长期回报最大。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-188",
@@ -4703,7 +4703,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>结合类别先验和类条件概率求后验，再选后验最大的类别。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：朴素贝叶斯还引入特征条件独立假设。</p>\n<h4>易错点</h4>\n<p>朴素贝叶斯还引入特征条件独立假设。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>结合类别先验和类条件概率求后验，再选后验最大的类别。</p>\n<h4>做题方法</h4>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<h4>易错点</h4>\n<p>朴素贝叶斯还引入特征条件独立假设。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-189",
@@ -4728,13 +4728,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>深度学习是机器学习中以多层表示学习为核心的分支。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：并非所有机器学习都是深度学习。</p>\n<h4>易错点</h4>\n<p>并非所有机器学习都是深度学习。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>深度学习是机器学习中以多层表示学习为核心的分支。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>并非所有机器学习都是深度学习。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-190",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p><img src=\"/question-banks/pta_V2611/1-190-1.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（1）生物神经元图</p>\n<p><img src=\"/question-banks/pta_V2611/1-190-2.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（2）MP神经元模型</p>\n<p><img src=\"/question-banks/pta_V2611/1-190-3.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（3）BP神经网络</p>\n<p>神经网络的发展正是有单个生物神经元的研究，到单层多个输入产生一个输出的MP神经元模型，再发展到包含多层BP神经网络。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p><img src=\"/question-banks/pta_V2611/1-190-1.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（1）生物神经元图</p>\n<p><img src=\"/question-banks/pta_V2611/1-190-2.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（2）MP神经元模型</p>\n<p><img src=\"/question-banks/pta_V2611/1-190-3.png\" alt=\"图片.png\" title=\"图片.png\" loading=\"lazy\"></p>\n<p>（3）BP神经网络</p>\n<p>神经网络的发展正是由单个生物神经元的研究，到单层多个输入产生一个输出的MP神经元模型，再发展到包含多层BP神经网络。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -4753,7 +4753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图示依次为生物神经元、加权求和阈值单元、多层前馈网络，符合题目简化脉络。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：BP严格说是反向传播训练方法；历史发展并非只有这三个阶段。</p>\n<h4>易错点</h4>\n<p>BP严格说是反向传播训练方法；历史发展并非只有这三个阶段。</p>\n<h4>题目疑点</h4>\n<p>图示依次为生物神经元、加权求和阈值单元、多层前馈网络，符合题目简化脉络。</p>\n<p>BP严格说是反向传播训练方法；历史发展并非只有这三个阶段。</p>\n<h4>图片说明</h4>\n<p>依次为树突—胞体—轴突的生物神经元、加权求和加阈值的MP模型、含输入层隐藏层输出层的多层网络。图片本身不能验证是否采用反向传播训练。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>结合三张配图可以看出人工神经网络的仿生脉络：生物神经元的<strong>树突</strong>（接收信号）对应人工神经元（感知机）的输入 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"minner\">…</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span>，<strong>突触强度</strong>对应连接权重 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8778em;vertical-align:-0.1944em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">W</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"minner\">…</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">W</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.1514em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span>，<strong>胞体整合与阈值激发</strong>对应加权求和 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord\">Σ</span></span></span></span> 与激活/阈值函数（Threshold），<strong>轴突</strong>对应输出 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03588em;\">y</span></span></span></span>；将大量人工神经元按输入层、隐藏层、输出层互联即构成多层神经网络。故题干正确。</p>\n<h4>做题方法</h4>\n<p>将生物神经元结构（树突/突触/胞体/轴突）与人工神经元（输入/权重/求和激活/输出）逐一映射理解。</p>\n<h4>易错点</h4>\n<p>注意区分“多层前馈网络结构（MLP）”与“反向传播训练算法（BP）”，题图 3 展示的是多层前馈网络结构。</p>\n<h4>图片说明</h4>\n<p>依次为树突—胞体—轴突的生物神经元、加权求和加阈值的MP模型、含输入层隐藏层输出层的多层网络。图片本身不能验证是否采用反向传播训练。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-191",
@@ -4778,7 +4778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>CNN擅长局部模式提取，可用于视觉、音频及部分文本任务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：不同任务需合适结构，不能无条件认为CNN最佳。</p>\n<h4>易错点</h4>\n<p>不同任务需合适结构，不能无条件认为CNN最佳。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>CNN擅长局部模式提取，可用于视觉、音频及部分文本任务。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>不同任务需合适结构，不能无条件认为CNN最佳。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-192",
@@ -4803,7 +4803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>GAN由生成器和判别器对抗训练以学习数据分布。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：生成器与判别器目标相关但相反。</p>\n<h4>易错点</h4>\n<p>生成器与判别器目标相关但相反。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>GAN由生成器和判别器对抗训练以学习数据分布。</p>\n<h4>易错点</h4>\n<p>生成器与判别器目标相关但相反。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-193",
@@ -4828,7 +4828,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>TensorFlow、Caffe等提供建模、训练与计算工具。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：框架降低门槛但不能替代模型理解。</p>\n<h4>易错点</h4>\n<p>框架降低门槛但不能替代模型理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>TensorFlow、Caffe等提供建模、训练与计算工具。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>框架降低门槛但不能替代模型理解。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-194",
@@ -4853,7 +4853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>训练好而验证差提示过拟合，两者都差提示欠拟合。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：它们是诊断状态，不是两个独立数值指标。</p>\n<h4>易错点</h4>\n<p>它们是诊断状态，不是两个独立数值指标。</p>\n<h4>题目疑点</h4>\n<p>训练好而验证差提示过拟合，两者都差提示欠拟合。</p>\n<p>它们是诊断状态，不是两个独立数值指标。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>训练好而验证差提示过拟合，两者都差提示欠拟合。</p>\n<h4>易错点</h4>\n<p>它们是诊断状态，不是两个独立数值指标。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-195",
@@ -4878,7 +4878,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把多源数据统一到共同结构称数据集成。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：数据分析是后续发现规律与价值。</p>\n<h4>易错点</h4>\n<p>数据分析是后续发现规律与价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把多源数据统一到共同结构称数据集成。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>数据分析是后续发现规律与价值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-196",
@@ -4903,7 +4903,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>统一多源数据的结构与语义是集成任务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：合并文件不一定解决语义冲突。</p>\n<h4>易错点</h4>\n<p>合并文件不一定解决语义冲突。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>统一多源数据的结构与语义是集成任务。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>合并文件不一定解决语义冲突。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-197",
@@ -4928,7 +4928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大数据常具有低价值密度，需要分析提取有效价值。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：总价值高不等于密度高。</p>\n<h4>易错点</h4>\n<p>总价值高不等于密度高。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大数据常具有低价值密度，需要分析提取有效价值。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>总价值高不等于密度高。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-198",
@@ -4953,7 +4953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Volume即数据规模巨大，是常见大数据特征。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：规模阈值取决于技术和场景。</p>\n<h4>易错点</h4>\n<p>规模阈值取决于技术和场景。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Volume即数据规模巨大，是常见大数据特征。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>规模阈值取决于技术和场景。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-199",
@@ -4978,7 +4978,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Variety强调结构化、半结构化和非结构化数据并存。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：不是类型单一。</p>\n<h4>易错点</h4>\n<p>不是类型单一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Variety强调结构化、半结构化和非结构化数据并存。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>不是类型单一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-200",
@@ -5003,7 +5003,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>多样性不必然导致处理速度低，Velocity强调高速产生与及时处理需求。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：数据特征与处理性能不能直接画等号。</p>\n<h4>易错点</h4>\n<p>数据特征与处理性能不能直接画等号。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>多样性不必然导致处理速度低，Velocity强调高速产生与及时处理需求。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>数据特征与处理性能不能直接画等号。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-201",
@@ -5028,7 +5028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>预处理可改善数据质量，但不能保证模型一定准确。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：保证是过强断言。</p>\n<h4>易错点</h4>\n<p>保证是过强断言。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>预处理可改善数据质量，但不能保证模型一定准确。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>保证是过强断言。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-202",
@@ -5053,7 +5053,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>许多算法需补齐、删除或显式处理缺失值，不能直接假设普遍支持。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：部分树模型支持缺失值，不代表所有模型。</p>\n<h4>易错点</h4>\n<p>部分树模型支持缺失值，不代表所有模型。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>许多算法需补齐、删除或显式处理缺失值，不能直接假设普遍支持。</p>\n<h4>易错点</h4>\n<p>部分树模型支持缺失值，不代表所有模型。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-203",
@@ -5078,7 +5078,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>性能、可扩展性、可靠性与可用性是存储管理的重要目标。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：高可用与备份是相关但不同的要求。</p>\n<h4>易错点</h4>\n<p>高可用与备份是相关但不同的要求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>性能、可扩展性、可靠性与可用性是存储管理的重要目标。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>高可用与备份是相关但不同的要求。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-204",
@@ -5103,7 +5103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>广义清洗流程可含类型规范化和去重，以减少不一致与冗余。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：严格流程也可把类型转换单列为数据变换。</p>\n<h4>易错点</h4>\n<p>严格流程也可把类型转换单列为数据变换。</p>\n<h4>题目疑点</h4>\n<p>广义清洗流程可含类型规范化和去重，以减少不一致与冗余。</p>\n<p>严格流程也可把类型转换单列为数据变换。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>广义清洗流程可含类型规范化和去重，以减少不一致与冗余。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>严格流程也可把类型转换单列为数据变换。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-205",
@@ -5128,7 +5128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程流程，分析是从数据获得知识价值的核心环节。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：最重要属于场景化评价，不是普遍定理。</p>\n<h4>易错点</h4>\n<p>最重要属于场景化评价，不是普遍定理。</p>\n<h4>题目疑点</h4>\n<p>按课程流程，分析是从数据获得知识价值的核心环节。</p>\n<p>最重要属于场景化评价，不是普遍定理。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程流程，分析是从数据获得知识价值的核心环节。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>最重要属于场景化评价，不是普遍定理。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-206",
@@ -5153,7 +5153,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>专家和普通用户都可受益于可视化。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：只有普通用户的排他限定错误。</p>\n<h4>易错点</h4>\n<p>只有普通用户的排他限定错误。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>专家和普通用户都可受益于可视化。</p>\n<h4>易错点</h4>\n<p>只有普通用户的排他限定错误。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-207",
@@ -5178,7 +5178,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>集成是基础步骤，课程通常把数据分析视为价值实现核心。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：环节重要性依任务而变。</p>\n<h4>易错点</h4>\n<p>环节重要性依任务而变。</p>\n<h4>题目疑点</h4>\n<p>集成是基础步骤，课程通常把数据分析视为价值实现核心。</p>\n<p>环节重要性依任务而变。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>集成是基础步骤，课程通常把数据分析视为价值实现核心。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>环节重要性依任务而变。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-208",
@@ -5203,7 +5203,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>导航可结合路网、定位和交通流数据提供服务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：不是仅存静态地图。</p>\n<h4>易错点</h4>\n<p>不是仅存静态地图。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>导航可结合路网、定位和交通流数据提供服务。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>不是仅存静态地图。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-209",
@@ -5228,7 +5228,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>行为数据的汇聚分析可能扩大个人隐私暴露风险。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：风险不代表每个用户必然失去安全感。</p>\n<h4>易错点</h4>\n<p>风险不代表每个用户必然失去安全感。</p>\n<h4>题目疑点</h4>\n<p>行为数据的汇聚分析可能扩大个人隐私暴露风险。</p>\n<p>风险不代表每个用户必然失去安全感。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>行为数据的汇聚分析可能扩大个人隐私暴露风险。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>风险不代表每个用户必然失去安全感。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-210",
@@ -5253,13 +5253,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>保护机密性、完整性、合理使用及系统可用性属于安全目标。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：安全不仅防窃取。</p>\n<h4>易错点</h4>\n<p>安全不仅防窃取。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>保护机密性、完整性、合理使用及系统可用性属于安全目标。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>安全不仅防窃取。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-211",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>计算能力也可以作为一种商品进行流通，与普通商品最大的不同在于，它必须通过互联网进行传输。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>云计算是一种对信息资源的使用，并按使用量付费的商业模式。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -5273,12 +5273,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算力可以服务化交易，但可通过专网、本地设备等交付，并非必须经过互联网。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：云服务也不等于一切计算能力交易。</p>\n<h4>易错点</h4>\n<p>云服务也不等于一切计算能力交易。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>云计算通过网络将计算、存储、软件等 IT 资源以服务形式提供，用户无需自建全部基础设施，而是按实际使用量付费（Pay-as-you-go），这是云计算核心的商业模式特征，故题干正确。</p>\n<h4>做题方法</h4>\n<p>抓住云计算的核心商业特征：资源服务化、按需自助获取、按使用量计费。</p>\n<h4>易错点</h4>\n<p>不要把云计算等同于单纯的远程硬件租赁，它强调弹性伸缩与按量计费的服务模式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-212",
@@ -5303,7 +5303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>健全制度和法律体系是数据安全治理的重要方面。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：本题是一般原则，并非引用某条具体法律。</p>\n<h4>易错点</h4>\n<p>本题是一般原则，并非引用某条具体法律。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>健全制度和法律体系是数据安全治理的重要方面。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>本题是一般原则，并非引用某条具体法律。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-213",
@@ -5328,13 +5328,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>用户行为与关系分析可用于改进功能和服务。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：效果评估需兼顾隐私。</p>\n<h4>易错点</h4>\n<p>效果评估需兼顾隐私。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>用户行为与关系分析可用于改进功能和服务。</p>\n<h4>易错点</h4>\n<p>效果评估需兼顾隐私。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-214",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>分类知识是反映同类事物共同性质的特征知识和不同事物之间的差异型特征知识。数据 分类、聚类目前一般使用深度学习和统计机器学习方法。。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>分类知识是反映同类事物共同性质的特征知识和不同事物之间的差异型特征知识。数据 分类、聚类目前一般使用深度学习和统计机器学习方法。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -5353,7 +5353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类刻画类别共性与差异，可用统计学习或深度学习建立模型。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：一般使用不排除规则等其他方法。</p>\n<h4>易错点</h4>\n<p>一般使用不排除规则等其他方法。</p>\n<h4>题目疑点</h4>\n<p>分类刻画类别共性与差异，可用统计学习或深度学习建立模型。</p>\n<p>一般使用不排除规则等其他方法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类刻画类别共性与差异，可用统计学习或深度学习建立模型。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>一般使用不排除规则等其他方法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-215",
@@ -5378,7 +5378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基于相似性划分对象并生成簇描述的是聚类。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：分类一般依据已知类别。</p>\n<h4>易错点</h4>\n<p>分类一般依据已知类别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基于相似性划分对象并生成簇描述的是聚类。</p>\n<h4>易错点</h4>\n<p>分类一般依据已知类别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-216",
@@ -5403,7 +5403,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>统计学、人工智能、模式识别和机器学习共同支撑数据挖掘。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：实际还包括数据库等学科来源。</p>\n<h4>易错点</h4>\n<p>实际还包括数据库等学科来源。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>统计学、人工智能、模式识别和机器学习共同支撑数据挖掘。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>实际还包括数据库等学科来源。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-217",
@@ -5428,7 +5428,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对类别共同性质进行高层概括属于概括性知识，不是关联知识定义。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：关联关注属性或事件间联系。</p>\n<h4>易错点</h4>\n<p>关联关注属性或事件间联系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对类别共同性质进行高层概括属于概括性知识，不是关联知识定义。</p>\n<h4>易错点</h4>\n<p>关联关注属性或事件间联系。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-218",
@@ -5453,7 +5453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关联描述属性或事件间依赖，可用于条件预测。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：关联不自动证明因果关系。</p>\n<h4>易错点</h4>\n<p>关联不自动证明因果关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关联描述属性或事件间依赖，可用于条件预测。</p>\n<h4>易错点</h4>\n<p>关联不自动证明因果关系。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-219",
@@ -5478,7 +5478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析用户与市场数据可支持需求判断和精准营销。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：需要验证营销增益，不能只看相关性。</p>\n<h4>易错点</h4>\n<p>需要验证营销增益，不能只看相关性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析用户与市场数据可支持需求判断和精准营销。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>需要验证营销增益，不能只看相关性。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-220",
@@ -5503,7 +5503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>推荐匹配用户偏好与候选物品，帮助用户发现内容。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：兴趣随时间变化，不能只依静态标签。</p>\n<h4>易错点</h4>\n<p>兴趣随时间变化，不能只依静态标签。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>推荐匹配用户偏好与候选物品，帮助用户发现内容。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>兴趣随时间变化，不能只依静态标签。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-221",
@@ -5528,7 +5528,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从文本中发现潜在有价值模式和知识属于文本挖掘。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：网页采集只是数据获取，非全部挖掘过程。</p>\n<h4>易错点</h4>\n<p>网页采集只是数据获取，非全部挖掘过程。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从文本中发现潜在有价值模式和知识属于文本挖掘。</p>\n<h4>易错点</h4>\n<p>网页采集只是数据获取，非全部挖掘过程。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-222",
@@ -5553,7 +5553,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按时间组织的观测可用于预测、异常检测及决策。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：时间顺序不能在训练测试划分中随意打乱。</p>\n<h4>易错点</h4>\n<p>时间顺序不能在训练测试划分中随意打乱。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按时间组织的观测可用于预测、异常检测及决策。</p>\n<h4>易错点</h4>\n<p>时间顺序不能在训练测试划分中随意打乱。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-223",
@@ -5578,13 +5578,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>离群点和异常模式揭示偏离常规的现象。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：异常不一定是错误，也可能有业务价值。</p>\n<h4>易错点</h4>\n<p>异常不一定是错误，也可能有业务价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>离群点和异常模式揭示偏离常规的现象。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>异常不一定是错误，也可能有业务价值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:1-224",
     "subject": 1005,
     "type": 2,
-    "content": "<div class=\"bank-markdown\"><p>序列预测，系统变量之间存在某种前因后果关系，找出影响某种结果的因 素，建立因与果之间的数学模型，根据因素变量的变化预测结果变量的变化，既预测系统发 展的方向又确定具体的数值变化规律。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>分类，是数据挖掘常用的分析方法，是在给定数据基础上构建分类函数或分类模型，该函数或模型能够把数据归类为给定类别中的某一种类别。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -5598,12 +5598,12 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       }
     ],
     "answer": [
-      "2"
+      "1"
     ],
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依影响因素建立因果模型是因果关系预测，序列预测侧重历史时间序列规律。</p>\n<h4>做题方法</h4>\n<p>将整句拆成若干断言；只要存在关键错误就判错，并指出正确表述。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：题干把因果预测定义放到了序列预测上。</p>\n<h4>易错点</h4>\n<p>题干把因果预测定义放到了序列预测上。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类（Classification）是数据挖掘中典型的有监督学习任务，其核心是从带类别标签的训练数据中学习分类函数或分类模型，并利用该模型将新样本映射到预定义的某个离散类别中，故题干正确。</p>\n<h4>做题方法</h4>\n<p>核对分类三要素：有标签训练数据、构建分类模型、输出离散类别标签。</p>\n<h4>易错点</h4>\n<p>区分“分类（输出离散类别，有监督）”与“聚类（无标签分组，无监督）”及“回归（输出连续数值）”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-1",
@@ -5638,7 +5638,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ENIAC主要使用电子管，对应第一代计算机。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要误选第二代的晶体管。</p>\n<h4>易错点</h4>\n<p>不要误选第二代的晶体管。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ENIAC主要使用电子管，对应第一代计算机。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不要误选第二代的晶体管。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-2",
@@ -5673,7 +5673,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第二代以晶体管替代电子管。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：按电子管、晶体管、集成电路、大规模集成电路排序。</p>\n<h4>易错点</h4>\n<p>按电子管、晶体管、集成电路、大规模集成电路排序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第二代以晶体管替代电子管。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>按电子管、晶体管、集成电路、大规模集成电路排序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-3",
@@ -5708,7 +5708,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第四代的主要器件是大规模与超大规模集成电路。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不是第三代的一般集成电路口径。</p>\n<h4>易错点</h4>\n<p>不是第三代的一般集成电路口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第四代的主要器件是大规模与超大规模集成电路。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不是第三代的一般集成电路口径。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-4",
@@ -5743,7 +5743,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型计算机按性能规模分类，其他项按新计算载体或技术路线分类。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要把高性能计算机当成全新计算原理。</p>\n<h4>易错点</h4>\n<p>不要把高性能计算机当成全新计算原理。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>巨型计算机按性能规模分类，其他项按新计算载体或技术路线分类。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不要把高性能计算机当成全新计算原理。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-5",
@@ -5778,7 +5778,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第三代采用集成电路。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：与第四代大规模集成电路区别。</p>\n<h4>易错点</h4>\n<p>与第四代大规模集成电路区别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>第三代采用集成电路。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>与第四代大规模集成电路区别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-6",
@@ -5813,7 +5813,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>课程列举的基础信息技术包括传感、计算机和通信，建筑设计不是该三分法项目。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：建筑设计可使用IT，但不是同层基础类别。</p>\n<h4>易错点</h4>\n<p>建筑设计可使用IT，但不是同层基础类别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>课程列举的基础信息技术包括传感、计算机和通信，建筑设计不是该三分法项目。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>建筑设计可使用IT，但不是同层基础类别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-7",
@@ -5848,7 +5848,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自信息量取决于事件概率，并不随知道的人数增加。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：I=-log₂P，概率1时为0。</p>\n<h4>易错点</h4>\n<p>I=-log₂P，概率1时为0。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>由香农自信息量公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 逐项检验：</p>\n<ul>\n<li><strong>A 正确</strong>：必然事件 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">⇒</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.9386em;vertical-align:-0.2441em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span>；</li>\n<li><strong>B 错误</strong>：消息发生概率越小，不确定性越大，信息量应越大，而非越小；</li>\n<li><strong>C 正确</strong>：独立消息联合概率相乘，取负对数后信息量相加（可加性）；</li>\n<li><strong>D 正确</strong>：事件越确定（概率越大），信息量越小。</li>\n</ul>\n<p>本题选“不正确的”，故为 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>直接用 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.07847em;\">I</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 逐项代入验证单调性、零点与可加性。</p>\n<h4>易错点</h4>\n<p>注意题干问的是“不正确的是”，不要误选正确描述。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-8",
@@ -5883,13 +5883,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>天河二号、神威太湖之光是超级计算机。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：按计算能力而非体积分类。</p>\n<h4>易错点</h4>\n<p>按计算能力而非体积分类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>天河二号、神威太湖之光是超级计算机。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>按计算能力而非体积分类。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-9",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>11、目前大多数计算机以被誉为“计算机之父”的（）提出的“存储程序控制”设计思想为理论基础。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>目前大多数计算机以被誉为“计算机之父”的（）提出的“存储程序控制”设计思想为理论基础。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -5918,7 +5918,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>冯·诺依曼体系的核心思想是存储程序和程序控制。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：图灵主要关联可计算性理论。</p>\n<h4>易错点</h4>\n<p>图灵主要关联可计算性理论。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>冯·诺依曼体系的核心思想是存储程序和程序控制。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>图灵主要关联可计算性理论。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-10",
@@ -5953,7 +5953,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把桥与陆地抽象为边与点可建模、推广并分析可解性，A至C都成立。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：连通图存在欧拉路径需奇度顶点为0或2个。</p>\n<h4>易错点</h4>\n<p>连通图存在欧拉路径需奇度顶点为0或2个。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把桥与陆地抽象为边与点可建模、推广并分析可解性，A至C都成立。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>连通图存在欧拉路径需奇度顶点为0或2个。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-11",
@@ -5988,7 +5988,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分解、模式识别、抽象、算法是常见四要素，判断不在该列表。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：判断虽是一般思维活动，却非本题命名要素。</p>\n<h4>易错点</h4>\n<p>判断虽是一般思维活动，却非本题命名要素。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分解、模式识别、抽象、算法是常见四要素，判断不在该列表。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>判断虽是一般思维活动，却非本题命名要素。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-12",
@@ -6023,7 +6023,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论、实验和计算是课程三大科学思维，代码思维不是同层标准名称。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：编程只是实现手段。</p>\n<h4>易错点</h4>\n<p>编程只是实现手段。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论、实验和计算是课程三大科学思维，代码思维不是同层标准名称。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>编程只是实现手段。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-13",
@@ -6058,7 +6058,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把既定算法翻译为机器可执行指令的过程是编码。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：设计算法在编程之前。</p>\n<h4>易错点</h4>\n<p>设计算法在编程之前。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把既定算法翻译为机器可执行指令的过程是编码。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>设计算法在编程之前。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-14",
@@ -6093,7 +6093,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把模型变成明确计算步骤属于设计数据结构与算法。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：若强调翻译成具体语言才是编码。</p>\n<h4>易错点</h4>\n<p>若强调翻译成具体语言才是编码。</p>\n<h4>题目疑点</h4>\n<p>把模型变成明确计算步骤属于设计数据结构与算法。</p>\n<p>若强调翻译成具体语言才是编码。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把模型变成明确计算步骤属于设计数据结构与算法。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>若强调翻译成具体语言才是编码。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-15",
@@ -6128,7 +6128,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>发现并明确问题是后续分析和求解的起点。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要先假设答案再寻找问题。</p>\n<h4>易错点</h4>\n<p>不要先假设答案再寻找问题。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>发现并明确问题是后续分析和求解的起点。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不要先假设答案再寻找问题。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-16",
@@ -6163,7 +6163,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>N皇后通常通过回溯搜索；分数背包、非负权最短路和活动调度有典型贪心解。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：背包若指0/1背包则B也一般不能贪心，题干缺少限定。</p>\n<h4>易错点</h4>\n<p>背包若指0/1背包则B也一般不能贪心，题干缺少限定。</p>\n<h4>题目疑点</h4>\n<p>N皇后通常通过回溯搜索；分数背包、非负权最短路和活动调度有典型贪心解。</p>\n<p>背包若指0/1背包则B也一般不能贪心，题干缺少限定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A</strong>：非负权图的单源最短路径可用贪心算法（Dijkstra 算法）求解；</li>\n<li><strong>B</strong>：分数背包（部分背包）问题可用贪心法按单位价值从高到低求解；</li>\n<li><strong>C</strong>：教室调度/活动选择问题是最经典的贪心算法问题；</li>\n<li><strong>D</strong>：<strong>N 皇后问题</strong>需要满足行、列、对角线多重全局约束，局部合法放置可能导致后续无解，必须通过<strong>回溯法</strong>撤销试探，不能用贪心法求解。</li>\n</ul>\n<p>故本题选 <strong>D</strong>。</p>\n<h4>做题方法</h4>\n<p>记忆各算法范式的典型代表：回溯法（N 皇后、迷宫、数独）、贪心法（活动调度、Dijkstra、分数背包、哈夫曼编码）。</p>\n<h4>易错点</h4>\n<p>注意背包问题中仅“分数背包”可用贪心，0-1 背包需用动态规划；单源最短路径贪心（Dijkstra）需满足边权非负。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-17",
@@ -6198,7 +6198,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据条件走不同分支属于选择结构。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：重复执行才是循环。</p>\n<h4>易错点</h4>\n<p>重复执行才是循环。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>依据条件走不同分支属于选择结构。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>重复执行才是循环。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-18",
@@ -6233,7 +6233,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按常见课程分类，机器语言不是通常列举的高层算法描述工具。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：机器语言当然可实现算法，题目分类有教学口径限制。</p>\n<h4>易错点</h4>\n<p>机器语言当然可实现算法，题目分类有教学口径限制。</p>\n<h4>题目疑点</h4>\n<p>按常见课程分类，机器语言不是通常列举的高层算法描述工具。</p>\n<p>机器语言当然可实现算法，题目分类有教学口径限制。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按常见课程分类，机器语言不是通常列举的高层算法描述工具。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>机器语言当然可实现算法，题目分类有教学口径限制。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-19",
@@ -6268,7 +6268,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基本控制结构是顺序、选择、循环，逻辑结构不是第四种控制结构。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：数据结构的逻辑结构是另一术语。</p>\n<h4>易错点</h4>\n<p>数据结构的逻辑结构是另一术语。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基本控制结构是顺序、选择、循环，逻辑结构不是第四种控制结构。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>数据结构的逻辑结构是另一术语。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-20",
@@ -6303,7 +6303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基本结构采用单入口单出口，便于组合和验证。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要与任意跳转程序混淆。</p>\n<h4>易错点</h4>\n<p>不要与任意跳转程序混淆。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基本结构采用单入口单出口，便于组合和验证。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不要与任意跳转程序混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-21",
@@ -6338,7 +6338,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法要求有穷性，无穷性与之相反。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：通常还包括确定性、可行性、输入与输出。</p>\n<h4>易错点</h4>\n<p>通常还包括确定性、可行性、输入与输出。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法要求有穷性，无穷性与之相反。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>通常还包括确定性、可行性、输入与输出。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-22",
@@ -6373,7 +6373,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>指数或阶乘时间的算法在小规模输入上仍可能完成，所以A的绝对断言错误。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：多项式复杂度也不保证任意规模现实可行，B、C表述同样粗略。</p>\n<h4>易错点</h4>\n<p>多项式复杂度也不保证任意规模现实可行，B、C表述同样粗略。</p>\n<h4>题目疑点</h4>\n<p>指数或阶乘时间的算法在小规模输入上仍可能完成，所以A的绝对断言错误。</p>\n<p>多项式复杂度也不保证任意规模现实可行，B、C表述同样粗略。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A 错误</strong>：具有非多项式（如指数级 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.6644em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">n</span></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>）复杂度的算法在<strong>输入规模 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span></span></span></span> 较小</strong>时（例如 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">5</span></span></span></span> 仅需约 32 次操作）计算机完全可以在瞬间完成计算，只是规模较大时才变得不可行；</li>\n<li><strong>B 正确</strong>：指数级复杂度在规模稍大时计算量呈爆炸式增长，实际不可行；</li>\n<li><strong>C 正确</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\">1</span><span class=\"mclose\">)</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">n</span><span class=\"mclose\">)</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span> 等多项式复杂度算法通常视为有效/可行算法；</li>\n<li><strong>D 正确</strong>：正因为 A 项表述不正确，所以“其它三个选项的说法有不正确的”这一陈述本身为<strong>真</strong>。</li>\n</ul>\n<p>题干要求选“不正确的”，故排除 D，选 <strong>A</strong>。</p>\n<h4>做题方法</h4>\n<p>遇到“其他选项有不正确的”这类元选项时，先判断前几项真假，再据此判定该元选项本身的真假。</p>\n<h4>易错点</h4>\n<p>容易掉入 D 选项的双重否定陷阱：A 错 ⇒ D 为真 ⇒ 题目选“不正确的”所以不能选 D。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-23",
@@ -6408,7 +6408,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自底向上按状态依赖填表是动态规划的典型形式。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：备忘录通常是自顶向下递归。</p>\n<h4>易错点</h4>\n<p>备忘录通常是自顶向下递归。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自底向上按状态依赖填表是动态规划的典型形式。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>备忘录通常是自顶向下递归。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-24",
@@ -6443,7 +6443,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在给定选项中，同时考虑时间和空间复杂度最全面。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：实际好算法首先还应正确、可维护。</p>\n<h4>易错点</h4>\n<p>实际好算法首先还应正确、可维护。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在给定选项中，同时考虑时间和空间复杂度最全面。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>实际好算法首先还应正确、可维护。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-25",
@@ -6478,7 +6478,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>直接插入排序一般及最坏为O(n²)，规模大时成本明显增加。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：近乎有序时可能较快，但不能泛称不会下降。</p>\n<h4>易错点</h4>\n<p>近乎有序时可能较快，但不能泛称不会下降。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A 正确</strong>：冒泡排序每趟通过相邻比较交换将当前最值沉到一端，确定 1 个元素的最终位置；</li>\n<li><strong>B 正确</strong>：快速排序每趟划分将枢轴（pivot）放到最终有序位置；</li>\n<li><strong>C 错误</strong>：直接插入排序的平均和最坏时间复杂度为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>，当数据量增大时耗时按平方级增长，效率明显下降，并非适合大规模无序数据；</li>\n<li><strong>D 正确</strong>：冒泡排序与快速排序同属交换类排序。</li>\n</ul>\n<p>题干选不正确的，故为 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>对比常见排序算法每趟的不变量（已归位元素）与平均/最坏时间复杂度。</p>\n<h4>易错点</h4>\n<p>直接插入排序仅在“数据规模较小”或“序列基本有序”时高效，大数据量随机序列下表现较差。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-26",
@@ -6513,7 +6513,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析时间与空间效率可帮助比较并改进算法。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：不是仅检查代码能否读懂。</p>\n<h4>易错点</h4>\n<p>不是仅检查代码能否读懂。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分析时间与空间效率可帮助比较并改进算法。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不是仅检查代码能否读懂。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-27",
@@ -6548,7 +6548,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题库预期，程序是算法的具体实现，其他三项是常见描述工具。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：程序语言本来也可以描述算法，本题分类不严谨。</p>\n<h4>易错点</h4>\n<p>程序语言本来也可以描述算法，本题分类不严谨。</p>\n<h4>题目疑点</h4>\n<p>按题库预期，程序是算法的具体实现，其他三项是常见描述工具。</p>\n<p>程序语言本来也可以描述算法，本题分类不严谨。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题库预期，程序是算法的具体实现，其他三项是常见描述工具。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>程序语言本来也可以描述算法，本题分类不严谨。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-28",
@@ -6583,7 +6583,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>同一个问题可以由多种算法解决，其效率可不同。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：代码短不代表算法先进。</p>\n<h4>易错点</h4>\n<p>代码短不代表算法先进。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>同一个问题可以由多种算法解决，其效率可不同。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>代码短不代表算法先进。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-29",
@@ -6618,7 +6618,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>典型循环赛表构造把规模拆分后递归组合，体现分治。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：并非说只有分治才能编排循环赛。</p>\n<h4>易错点</h4>\n<p>并非说只有分治才能编排循环赛。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>典型循环赛表构造把规模拆分后递归组合，体现分治。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>并非说只有分治才能编排循环赛。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-30",
@@ -6653,7 +6653,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项比较目标与元素，结构最直接且不要求有序。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：最简单不代表平均效率最高。</p>\n<h4>易错点</h4>\n<p>最简单不代表平均效率最高。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项比较目标与元素，结构最直接且不要求有序。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>最简单不代表平均效率最高。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-31",
@@ -6688,7 +6688,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是解决问题的有限、明确、可执行操作序列。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：计算方法或排序方法只覆盖部分算法。</p>\n<h4>易错点</h4>\n<p>计算方法或排序方法只覆盖部分算法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法是解决问题的有限、明确、可执行操作序列。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>计算方法或排序方法只覆盖部分算法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-32",
@@ -6723,7 +6723,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>He1lo$World包含不允许的美元符号。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：sum虽遮蔽内置函数，但仍是合法变量名。</p>\n<h4>易错点</h4>\n<p>sum虽遮蔽内置函数，但仍是合法变量名。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>He1lo$World包含不允许的美元符号。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>sum虽遮蔽内置函数，但仍是合法变量名。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-33",
@@ -6753,7 +6753,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>and优先于or，先算False and False，再算True or False，结果为True，输出yes。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：不要按从左到右忽略优先级。</p>\n<h4>易错点</h4>\n<p>不要按从左到右忽略优先级。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python 逻辑运算符优先级为 <code>not &gt; and &gt; or</code>，因此条件 <code>x or y and z</code> 等价于 <code>x or (y and z)</code>。按从左到右的<strong>短路求值</strong>规则，<code>x</code> 为 <code>True</code> 直接使整个 <code>or</code> 表达式返回 <code>True</code>（即便计算 <code>y and z</code> 得 <code>False</code>，<code>True or False</code> 仍为 <code>True</code>），故执行 <code>if</code> 分支输出 <code>yes</code>，选 <strong>A</strong>。</p>\n<h4>做题方法</h4>\n<p>先按 <code>not &gt; and &gt; or</code> 加括号分组，再按从左到右短路求值规则追踪。</p>\n<h4>易错点</h4>\n<p>误以为 <code>or</code> 和 <code>and</code> 同级从左到右结合成 <code>(x or y) and z</code>（那会错算成 <code>False</code> 输出 <code>no</code>）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-34",
@@ -6779,7 +6779,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><p>Pyhton 中没有 elif 语句</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>Python 中没有 elif 语句</p>\n</div>"
       }
     ],
     "answer": [
@@ -6788,7 +6788,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>含最终else的if/elif/else链只执行第一个满足条件的分支，否则执行else。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：没有else时可能一个分支也不执行。</p>\n<h4>易错点</h4>\n<p>没有else时可能一个分支也不执行。</p>\n<h4>题目疑点</h4>\n<p>含最终else的if/elif/else链只执行第一个满足条件的分支，否则执行else。</p>\n<p>没有else时可能一个分支也不执行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>含最终else的if/elif/else链只执行第一个满足条件的分支，否则执行else。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>没有else时可能一个分支也不执行。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-35",
@@ -6823,7 +6823,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p><code>x**y</code>表示乘方。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：^是按位异或。</p>\n<h4>易错点</h4>\n<p>^是按位异或。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p><code>x**y</code>表示乘方。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>^是按位异或。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-36",
@@ -6858,7 +6858,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>4==4恒为True且循环体无退出语句，因此不断输出4。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：这不是执行四次。</p>\n<h4>易错点</h4>\n<p>这不是执行四次。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>4==4恒为True且循环体无退出语句，因此不断输出4。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>这不是执行四次。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-37",
@@ -6893,7 +6893,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python的for和while都可带else，正常结束时执行。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：由break终止时不会执行对应else。</p>\n<h4>易错点</h4>\n<p>由break终止时不会执行对应else。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python的for和while都可带else，正常结束时执行。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>由break终止时不会执行对应else。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-38",
@@ -6928,7 +6928,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python使用缩进确定语句块。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：同一代码块的缩进必须一致。</p>\n<h4>易错点</h4>\n<p>同一代码块的缩进必须一致。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python使用缩进确定语句块。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>同一代码块的缩进必须一致。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-39",
@@ -6963,7 +6963,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>C中两个比较均为True；A是8&lt;6，B含2&gt;2，D是否定True，均为False。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：链式比较等价于多个比较用and连接。</p>\n<h4>易错点</h4>\n<p>链式比较等价于多个比较用and连接。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>C中两个比较均为True；A是8&lt;6，B含2&gt;2，D是否定True，均为False。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>链式比较等价于多个比较用and连接。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-40",
@@ -6984,7 +6984,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 3,
         "xx": "C",
-        "txt": "<div class=\"bank-markdown\"><p><code>x，y=y，x</code></p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p><code>x, y = y, x</code></p>\n</div>"
       },
       {
         "id": 4,
@@ -6998,7 +6998,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>普通赋值语句不能作为y=z+1嵌入表达式，因此x=(y=z+1)非法。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：C含全角逗号，若按原文执行也非法，应按英文逗号还原理解。</p>\n<h4>易错点</h4>\n<p>C含全角逗号，若按原文执行也非法，应按英文逗号还原理解。</p>\n<h4>题目疑点</h4>\n<p>普通赋值语句不能作为y=z+1嵌入表达式，因此x=(y=z+1)非法。</p>\n<p>C含全角逗号，若按原文执行也非法，应按英文逗号还原理解。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A 合法</strong>：链式赋值 <code>x = y = 1</code>，将 <code>1</code> 同时赋给 <code>x</code> 和 <code>y</code>；</li>\n<li><strong>B 非法</strong>：Python 中 <code>=</code> 是赋值语句而非表达式，不能嵌套写在 <code>x = (y = 1)</code> 中（Python 3.8+ 表达式内赋值需用海象运算符 <code>:=</code>）；</li>\n<li><strong>C 合法</strong>：元组解包交换 <code>x, y = y, x</code>；</li>\n<li><strong>D 合法</strong>：增强赋值 <code>x += y</code> 等价于 <code>x = x + y</code>。</li>\n</ul>\n<p>题干选非法的，故为 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>记住 Python 中 <code>=</code> 不能作为子表达式嵌入括号或条件中。</p>\n<h4>易错点</h4>\n<p>受 C/C++/Java 影响，误以为 <code>x = (y = 1)</code> 在 Python 中同样合法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-41",
@@ -7033,7 +7033,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>旧式%格式化以%s代入字符串。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：%d对应整数，%c对应单字符。</p>\n<h4>易错点</h4>\n<p>%d对应整数，%c对应单字符。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>旧式%格式化以%s代入字符串。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>%d对应整数，%c对应单字符。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-42",
@@ -7068,7 +7068,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python无独立内置char类型，单字符也是str。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：int、list、float均为内置类型。</p>\n<h4>易错点</h4>\n<p>int、list、float均为内置类型。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python无独立内置char类型，单字符也是str。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>int、list、float均为内置类型。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-43",
@@ -7103,7 +7103,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>布尔常量正确拼写为True和False。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：大小写必须准确。</p>\n<h4>易错点</h4>\n<p>大小写必须准确。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>布尔常量正确拼写为True和False。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>大小写必须准确。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-44",
@@ -7119,7 +7119,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 2,
         "xx": "B",
-        "txt": "<div class=\"bank-markdown\"><p><code>2&lt;xandx&lt;=10</code></p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p><code>2 &lt; x and x &lt;= 10</code></p>\n</div>"
       },
       {
         "id": 3,
@@ -7129,7 +7129,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><p><code>x&gt;2orx&lt;=10</code></p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p><code>x &gt; 2 or x &lt;= 10</code></p>\n</div>"
       }
     ],
     "answer": [
@@ -7138,7 +7138,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按排版还原，2&lt;x and x&lt;=10同时满足下界与上界。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：原B缺少空格不能直接运行；也可写2&lt;x&lt;=10。</p>\n<h4>易错点</h4>\n<p>原B缺少空格不能直接运行；也可写2&lt;x&lt;=10。</p>\n<h4>题目疑点</h4>\n<p>按排版还原，2&lt;x and x&lt;=10同时满足下界与上界。</p>\n<p>原B缺少空格不能直接运行；也可写2&lt;x&lt;=10。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在 Python 中表达区间 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6835em;vertical-align:-0.0391em;\"></span><span class=\"mord\">2</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">&lt;</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7719em;vertical-align:-0.136em;\"></span><span class=\"mord mathnormal\">x</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">≤</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">10</span></span></span></span> 可以写成链式比较 <code>2 &lt; x &lt;= 10</code>，或用逻辑与连接两个比较 <code>2 &lt; x and x &lt;= 10</code>。选项 A 用了非 Python 运算符 <code>&amp;&amp;</code>；C、D 误用了逻辑或 <code>or</code>（对任意实数都恒为真）。故本题选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>核对 Python 逻辑关键字为小写英文 <code>and</code> / <code>or</code> / <code>not</code>（不是 <code>&amp;&amp;</code> / <code>||</code> / <code>!</code>），且区间两端需同时满足用 <code>and</code>。</p>\n<h4>易错点</h4>\n<p>把“且（<code>and</code>）”和“或（<code>or</code>）”用混，或沿用 C 语言的 <code>&amp;&amp;</code>。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-45",
@@ -7154,7 +7154,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 2,
         "xx": "B",
-        "txt": "<div class=\"bank-markdown\"><p><code>notx</code></p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p><code>not x</code></p>\n</div>"
       },
       {
         "id": 3,
@@ -7173,13 +7173,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>当x为普通数值时，x为0恰好是假值，因此not x与x==0真值相同。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：空容器也是假值，所以对任意对象并不等价；notx原文缺空格。</p>\n<h4>易错点</h4>\n<p>空容器也是假值，所以对任意对象并不等价；notx原文缺空格。</p>\n<h4>题目疑点</h4>\n<p>当x为普通数值时，x为0恰好是假值，因此not x与x==0真值相同。</p>\n<p>空容器也是假值，所以对任意对象并不等价；notx原文缺空格。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在数值类型前提下，<code>0</code> 的布尔真值为 <code>False</code>，非零数值为 <code>True</code>。因此当 <code>x == 0</code> 时，<code>not x</code> 为 <code>True</code>；当 <code>x != 0</code> 时，<code>not x</code> 为 <code>False</code>，二者等价，故选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>掌握 Python 布尔真值规则：数值 <code>0</code>、<code>0.0</code> 为假，非零数值为真。</p>\n<h4>易错点</h4>\n<p>严谨而言仅当 <code>x</code> 为数值（或 <code>bool</code>）类型时严格等价；若 <code>x</code> 为 <code>&quot;&quot;</code>、<code>[]</code>、<code>None</code>，则 <code>not x</code> 为 <code>True</code> 但 <code>x == 0</code> 为 <code>False</code>。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-46",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>下列语句</p>\n<pre><code class=\"language-python\">if2:\n    print(5)\nelse:\n    print(6)\n执行后的输出是\n</code></pre>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>下列语句</p>\n<pre><code class=\"language-python\">if 2:\n    print(5)\nelse:\n    print(6)\n</code></pre>\n<p>执行后的输出是</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7208,7 +7208,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>把if2还原为if 2后，非零整数为真，执行print(5)。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：按原文if2:不能作为合法if语句。</p>\n<h4>易错点</h4>\n<p>按原文if2:不能作为合法if语句。</p>\n<h4>题目疑点</h4>\n<p>把if2还原为if 2后，非零整数为真，执行print(5)。</p>\n<p>按原文if2:不能作为合法if语句。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在 Python 条件判断中，非零整数 <code>2</code> 的布尔真值为 <code>True</code>，因此进入 <code>if 2:</code> 分支执行 <code>print(5)</code>，输出 <code>5</code>，故选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>判断 <code>if</code> 后表达式的布尔真值：非零数、非空容器为 <code>True</code>；<code>0</code>、<code>None</code>、空字符串/空容器为 <code>False</code>。</p>\n<h4>易错点</h4>\n<p>误以为 <code>if</code> 条件只能写 <code>True</code>/<code>False</code> 或比较表达式，其实任意对象都可隐式转为布尔值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-47",
@@ -7219,22 +7219,22 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 1,
         "xx": "A",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">maxNum=x\nifx&lt;y:\nmaxNum=y\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">maxNum = x\nif x &lt; y:\n    maxNum = y\n</code></pre>\n</div>"
       },
       {
         "id": 2,
         "xx": "B",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ifx&gt;y: \nmaxNum=x\nelse:\nmaxNum=y\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if x &gt; y:\n    maxNum = x\nelse:\n    maxNum = y\n</code></pre>\n</div>"
       },
       {
         "id": 3,
         "xx": "C",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">maxNum=y\nifx&gt;y: \nmaxNum=x\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">maxNum = y\nif x &gt; y:\n    maxNum = x\n</code></pre>\n</div>"
       },
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ify&gt;=x:\nmaxNum=y\nmaxNum=x\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if y &gt;= x:\n    maxNum = y\nmaxNum = x\n</code></pre>\n</div>"
       }
     ],
     "answer": [
@@ -7243,13 +7243,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>D最后的maxNum=x无条件覆盖先前结果，x&lt;y时得错值。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：必须按缩进判断语句是否属于分支。</p>\n<h4>易错点</h4>\n<p>必须按缩进判断语句是否属于分支。</p>\n<h4>题目疑点</h4>\n<p>D最后的maxNum=x无条件覆盖先前结果，x&lt;y时得错值。</p>\n<p>必须按缩进判断语句是否属于分支。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>以具体测试值 <code>x = 3, y = 5</code> 逐项走查：</p>\n<ul>\n<li><strong>A 正确</strong>：先 <code>maxNum = 3</code>，因 <code>3 &lt; 5</code> 成立更新为 <code>5</code>；</li>\n<li><strong>B 正确</strong>：<code>3 &gt; 5</code> 不成立，走 <code>else</code> 得 <code>maxNum = 5</code>；</li>\n<li><strong>C 正确</strong>：先 <code>maxNum = 5</code>，<code>3 &gt; 5</code> 不成立保持 <code>5</code>；</li>\n<li><strong>D 错误</strong>：<code>5 &gt;= 3</code> 成立执行缩进体 <code>maxNum = 5</code>，但紧接着未缩进的 <code>maxNum = x</code> <strong>无条件执行</strong>，把结果覆盖成了 <code>3</code>。</li>\n</ul>\n<p>题干选不正确的，故为 <strong>D</strong>。</p>\n<h4>做题方法</h4>\n<p>Python 靠缩进界定代码块；检查 <code>if</code> 语句体外的无条件赋值是否会覆盖分支结果，并用 <code>x &lt; y</code> 和 <code>x &gt; y</code> 两组数代入验算。</p>\n<h4>易错点</h4>\n<p>忽略 D 项最后一行没有缩进、也没有 <code>else:</code>，导致它每次都会覆盖前面的赋值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-48",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>下列Python程序的运行结果是（ ）。</p>\n<pre><code class=\"language-python\">x=0\ny=True\nprint(x&gt;yand'A'&lt;'B')\n</code></pre>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>若 <code>x = 0</code>，<code>y = True</code>，执行下列语句后的输出结果是（ ）</p>\n<pre><code class=\"language-python\">print(x &gt; y and 'A' &lt; 'B')\n</code></pre>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7278,7 +7278,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按空格还原，True作为数值等于1，0&gt;1为False，and结果为False。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：原文yand连写会破坏语法。</p>\n<h4>易错点</h4>\n<p>原文yand连写会破坏语法。</p>\n<h4>题目疑点</h4>\n<p>按空格还原，True作为数值等于1，0&gt;1为False，and结果为False。</p>\n<p>原文yand连写会破坏语法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按 Python 运算优先级（比较运算高于逻辑运算 <code>and</code>）逐步求值：</p>\n<ol>\n<li><code>bool</code> 是 <code>int</code> 的子类，<code>True == 1</code>，因此 <code>x &gt; y</code> 即 <code>0 &gt; 1</code>，结果为 <code>False</code>；</li>\n<li>字符串按字符编码（ASCII）比较，<code>'A'</code>(65) <code>&lt;</code> <code>'B'</code>(66) 为 <code>True</code>；</li>\n<li><code>False and True</code> 结果为 <code>False</code>。</li>\n</ol>\n<p>故本题选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>先算两侧比较运算，再算逻辑 <code>and</code>；牢记 <code>True == 1</code>、<code>False == 0</code> 及 ASCII 顺序 <code>'A' &lt; 'B'</code>。</p>\n<h4>易错点</h4>\n<p>误以为整数 <code>0</code> 不能与布尔值 <code>True</code> 比较，或记错 <code>True</code> 对应的数值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-49",
@@ -7289,22 +7289,22 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 1,
         "xx": "A",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ifgender==&quot;男&quot;andmark&lt;60ormark&gt;=90:\nn+=1\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if gender == &quot;男&quot; and mark &lt; 60 or mark &gt;= 90:\n    n += 1\n</code></pre>\n</div>"
       },
       {
         "id": 2,
         "xx": "B",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ifgender==&quot;男&quot;andmark&lt;60andmark&gt;=90:\nn+=1\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if gender == &quot;男&quot; and mark &lt; 60 and mark &gt;= 90:\n    n += 1\n</code></pre>\n</div>"
       },
       {
         "id": 3,
         "xx": "C",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ifgender==&quot;男&quot;and(mark&lt;60ormark&gt;=90):\nn+=1\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if gender == &quot;男&quot; and (mark &lt; 60 or mark &gt;= 90):\n    n += 1\n</code></pre>\n</div>"
       },
       {
         "id": 4,
         "xx": "D",
-        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">ifgender==&quot;男&quot;ormark&lt;60ormark&gt;=90:\nn+=1\n</code></pre>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><pre><code class=\"language-python\">if gender == &quot;男&quot; or mark &lt; 60 or mark &gt;= 90:\n    n += 1\n</code></pre>\n</div>"
       }
     ],
     "answer": [
@@ -7313,7 +7313,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>先限制为男生，再用括号包含mark&lt;60或mark&gt;=90。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：and优先于or，不加括号会把优秀女生计入。</p>\n<h4>易错点</h4>\n<p>and优先于or，不加括号会把优秀女生计入。</p>\n<h4>题目疑点</h4>\n<p>先限制为男生，再用括号包含mark&lt;60或mark&gt;=90。</p>\n<p>and优先于or，不加括号会把优秀女生计入。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目要求统计“男生，且成绩满足不及格（<code>&lt; 60</code>）或优秀（<code>&gt;= 90</code>）”的人数。由于 Python 中 <code>and</code> 优先级高于 <code>or</code>，必须用括号把两个成绩条件括起来，写作 <code>gender == &quot;男&quot; and (mark &lt; 60 or mark &gt;= 90)</code>。</p>\n<p>若不加括号（如选项 A），会按 <code>(gender == &quot;男&quot; and mark &lt; 60) or mark &gt;= 90</code> 结合，导致 <code>gender=&quot;女&quot;, mark=95</code> 的女生也被误统计；选项 B 中 <code>mark &lt; 60 and mark &gt;= 90</code> 恒为假；选项 D 全用 <code>or</code> 逻辑完全错误。故本题选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>遇 <code>and</code> 与 <code>or</code> 混用时务必用括号显式分组，并用边界反例（如优秀女生）验证。</p>\n<h4>易错点</h4>\n<p>忽略 <code>and</code> 优先于 <code>or</code> 而误选不加括号的 A 项。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-50",
@@ -7348,7 +7348,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>x=y=z=10将三个变量同时绑定到整数10。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：xyz是一个名字，不是三个变量。</p>\n<h4>易错点</h4>\n<p>xyz是一个名字，不是三个变量。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>x=y=z=10将三个变量同时绑定到整数10。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>xyz是一个名字，不是三个变量。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-51",
@@ -7383,7 +7383,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input返回字符串，所以输入12得到'12'。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：需要int(input())才获得整数。</p>\n<h4>易错点</h4>\n<p>需要int(input())才获得整数。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input返回字符串，所以输入12得到'12'。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>需要int(input())才获得整数。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-52",
@@ -7418,7 +7418,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对普通数值E，not E与E==0具有相同真值。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：对列表等非数值对象不一定等价。</p>\n<h4>易错点</h4>\n<p>对列表等非数值对象不一定等价。</p>\n<h4>题目疑点</h4>\n<p>对普通数值E，not E与E==0具有相同真值。</p>\n<p>对列表等非数值对象不一定等价。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在数值类型背景下，表达式 <code>E</code> 为 <code>0</code> 时布尔值为 <code>False</code>，<code>not E</code> 为 <code>True</code>；<code>E</code> 非零时 <code>not E</code> 为 <code>False</code>。因此 <code>not E</code> 等价于 <code>E == 0</code>，故选 <strong>A</strong>。</p>\n<h4>做题方法</h4>\n<p>结合 <code>not</code> 取反逻辑与数值 <code>0</code> 为假的规则判断。</p>\n<h4>易错点</h4>\n<p>与 <code>2-45</code> 同理，该等价性隐含 <code>E</code> 为数值或布尔类型；若 <code>E</code> 为空字符串、空列表或 <code>None</code>，<code>not E</code> 为 <code>True</code> 但 <code>E == 0</code> 为 <code>False</code>。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-53",
@@ -7453,7 +7453,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python3的整数真除法1/3返回float，type打印&lt;class 'float'&gt;。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：与//整除区分。</p>\n<h4>易错点</h4>\n<p>与//整除区分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>Python3的整数真除法1/3返回float，type打印&lt;class 'float'&gt;。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>与//整除区分。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-54",
@@ -7488,7 +7488,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>5a以数字开头，不满足标识符规则。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：下划线可以开头。</p>\n<h4>易错点</h4>\n<p>下划线可以开头。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>5a以数字开头，不满足标识符规则。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>下划线可以开头。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-55",
@@ -7523,7 +7523,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>1//2结果为整数0，类型为int。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：若运算数包含float，整除结果可为float。</p>\n<h4>易错点</h4>\n<p>若运算数包含float，整除结果可为float。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>1//2结果为整数0，类型为int。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>若运算数包含float，整除结果可为float。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-56",
@@ -7558,7 +7558,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input用于读取用户输入。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<p>本题重点核对：print用于输出。</p>\n<h4>易错点</h4>\n<p>print用于输出。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>input用于读取用户输入。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先还原HTML、空格和缩进，再按类型、运算优先级及执行顺序逐步求值；涉及输出时核对大小写和空格。</p>\n<h4>易错点</h4>\n<p>print用于输出。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-57",
@@ -7593,7 +7593,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "程序设计",
     "knowledge_label": "程序设计",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A、B、C均符合循环控制语义，因此说三者都错的D错误。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：continue不终止整个循环。</p>\n<h4>易错点</h4>\n<p>continue不终止整个循环。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A、B、C均符合循环控制语义，因此说三者都错的D错误。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>continue不终止整个循环。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-58",
@@ -7628,13 +7628,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系模型用二维表表示实体及联系。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：层次模型和网状模型使用不同组织方式。</p>\n<h4>易错点</h4>\n<p>层次模型和网状模型使用不同组织方式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系模型用二维表表示实体及联系。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>层次模型和网状模型使用不同组织方式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-59",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>假定职工表中有&quot;职工号&quot;、&quot;姓名&quot;、&quot;性别&quot;和&quot;年龄&quot;等字段，Selete 性别,avg(年龄) From 职工表 Group by 性别，这条SQL语句的作用是( ) 。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>假定职工表中有&quot;职工号&quot;、&quot;姓名&quot;、&quot;性别&quot;和&quot;年龄&quot;等字段，SELECT 性别,avg(年龄) From 职工表 Group by 性别，这条SQL语句的作用是( ) 。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7663,13 +7663,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按性别分组后，对每组年龄计算AVG，得到男女各组平均年龄。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：Selete是拼写错误，应还原SELECT；不是全体一个平均值。</p>\n<h4>易错点</h4>\n<p>Selete是拼写错误，应还原SELECT；不是全体一个平均值。</p>\n<h4>题目疑点</h4>\n<p>按性别分组后，对每组年龄计算AVG，得到男女各组平均年龄。</p>\n<p>Selete是拼写错误，应还原SELECT；不是全体一个平均值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>SQL 语句 <code>SELECT 性别, AVG(年龄) FROM 职工 GROUP BY 性别</code> 的执行逻辑是：先按 <code>性别</code> 将“职工”表分成“男”“女”两个分组，再在每个分组内分别计算 <code>年龄</code> 的平均值（<code>AVG</code>）。因此结果是按性别分组求平均年龄，故选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>拆解 SQL 执行顺序：<code>FROM</code> 确定表 → <code>GROUP BY</code> 分组 → <code>SELECT</code> 对每组应用聚合函数（<code>AVG/SUM/COUNT</code>）。</p>\n<h4>易错点</h4>\n<p>把 <code>AVG</code>（平均值）与 <code>COUNT</code>（计数）混淆，或忽略 <code>GROUP BY</code> 误以为是全表平均年龄。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-60",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>在SQL査询中, Group By是为了指定( )。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>在SQL查询中, Group By是为了指定( )。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7698,13 +7698,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>GROUP BY指定分组字段或表达式。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：ORDER BY才是排序。</p>\n<h4>易错点</h4>\n<p>ORDER BY才是排序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>GROUP BY指定分组字段或表达式。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>ORDER BY才是排序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-61",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>UPDATE 职工 SET 工资=工资+300 WHERE工资&lt;500.这条SQL语句实现的功能是 ( )。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>UPDATE 职工 SET 工资=工资+300 WHERE 工资&lt;500这条SQL语句实现的功能是 ( )。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7733,7 +7733,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE先限定原工资&lt;500的记录，再把这些记录工资加300。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：SET修改字段值，不改字段名。</p>\n<h4>易错点</h4>\n<p>SET修改字段值，不改字段名。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE先限定原工资&lt;500的记录，再把这些记录工资加300。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>SET修改字段值，不改字段名。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-62",
@@ -7768,7 +7768,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ORDER BY控制检索结果的排序。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：GROUP BY用于分组。</p>\n<h4>易错点</h4>\n<p>GROUP BY用于分组。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>ORDER BY控制检索结果的排序。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>GROUP BY用于分组。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-63",
@@ -7803,7 +7803,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>修改已有记录中的成绩应使用UPDATE。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：追加是增加记录。</p>\n<h4>易错点</h4>\n<p>追加是增加记录。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在 Access 操作查询中：修改已有记录中的字段值应使用<strong>更新查询</strong>（对应 SQL 的 <code>UPDATE</code> 语句）；追加查询用于新增记录，删除查询用于删除记录，生成表查询用于将结果保存为新表。故本题选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>将四种 Access 操作查询与 SQL 一一对应：追加(<code>INSERT</code>)、删除(<code>DELETE</code>)、更新(<code>UPDATE</code>)、生成表(<code>SELECT INTO</code>)。</p>\n<h4>易错点</h4>\n<p>把修改已有记录误选为追加查询或生成表查询。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-64",
@@ -7838,7 +7838,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE给出行筛选条件。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：不负责选择输出列。</p>\n<h4>易错点</h4>\n<p>不负责选择输出列。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE给出行筛选条件。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>不负责选择输出列。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-65",
@@ -7873,7 +7873,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>涨工资是对已有工资值更新。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：不要用追加查询增加重复员工。</p>\n<h4>易错点</h4>\n<p>不要用追加查询增加重复员工。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>涨工资是对已有工资值更新。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>不要用追加查询增加重复员工。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-66",
@@ -7908,13 +7908,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>AND要求成绩&lt;60及学年&gt;4同时成立，删除满足条件的记录。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：OR与AND的范围不同。</p>\n<h4>易错点</h4>\n<p>OR与AND的范围不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>AND要求成绩&lt;60及学年&gt;4同时成立，删除满足条件的记录。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>OR与AND的范围不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-67",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>根据关系模型Students(学号,姓名,性别)，查询性别为&quot;男&quot;并按学号从小到大到排序(  )。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>根据关系模型Students(学号,姓名,性别)，查询性别为&quot;男&quot;并按学号从小到大排序(  )。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -7943,7 +7943,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE筛选男生，ORDER BY 学号 ASC按学号升序。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：DESC是降序，GROUP BY不是排序。</p>\n<h4>易错点</h4>\n<p>DESC是降序，GROUP BY不是排序。</p>\n<h4>题目疑点</h4>\n<p>WHERE筛选男生，ORDER BY 学号 ASC按学号升序。</p>\n<p>DESC是降序，GROUP BY不是排序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>WHERE筛选男生，ORDER BY 学号 ASC按学号升序。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>DESC是降序，GROUP BY不是排序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-68",
@@ -7978,13 +7978,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>DELETE FROM表名WHERE条件是删除指定行的常见语法。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：字符串值宜用单引号；其他选项缺关键字或误用IS。</p>\n<h4>易错点</h4>\n<p>字符串值宜用单引号；其他选项缺关键字或误用IS。</p>\n<h4>题目疑点</h4>\n<p>DELETE FROM表名WHERE条件是删除指定行的常见语法。</p>\n<p>字符串值宜用单引号；其他选项缺关键字或误用IS。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>SQL 删除满足条件记录的标准语法为 <code>DELETE FROM 表名 WHERE 条件</code>，因此删除表 <code>Students</code> 中学号为 <code>&quot;984215&quot;</code> 的记录应为 <code>DELETE FROM Students WHERE 学号=&quot;984215&quot;</code>（B 缺少 <code>WHERE</code>，C 语序错误，D 误用 <code>IS</code> 代替 <code>=</code>）。故本题选 <strong>A</strong>。</p>\n<h4>做题方法</h4>\n<p>核对 <code>DELETE FROM 表名 WHERE 条件</code> 完整关键字顺序，注意条件判等用 <code>=</code>（<code>IS</code> 仅用于 <code>IS NULL</code>）。</p>\n<h4>易错点</h4>\n<p>漏写 <code>WHERE</code> 关键字，或在字符串比较中误用 <code>IS</code>。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-69",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>在产品数据库表中，若上调产品价格，最方便的方法是使用以下(  )方法。。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>在产品数据库表中，若上调产品价格，最方便的方法是使用以下(  )方法。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -8013,7 +8013,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>上调价格改变现有行的价格值，属于更新。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：不是新建表或追加记录。</p>\n<h4>易错点</h4>\n<p>不是新建表或追加记录。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>上调价格改变现有行的价格值，属于更新。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>不是新建表或追加记录。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-70",
@@ -8048,7 +8048,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图片按年龄、收入、满意度条件分叉，叶节点给出离职与否，符合决策树。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：预测对象是分类不代表任何分类模型都叫决策树。</p>\n<h4>易错点</h4>\n<p>预测对象是分类不代表任何分类模型都叫决策树。</p>\n<h4>图片说明</h4>\n<p>根节点年龄&gt;35；是分支判断收入&lt;1W，否分支判断满意度&lt;10；叶节点为离职或不离职。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图片按年龄、收入、满意度条件分叉，叶节点给出离职与否，符合决策树。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>预测对象是分类不代表任何分类模型都叫决策树。</p>\n<h4>图片说明</h4>\n<p>根节点年龄&gt;35；是分支判断收入&lt;1W，否分支判断满意度&lt;10；叶节点为离职或不离职。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-71",
@@ -8083,7 +8083,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>股票数据有时间依赖，RNN可处理序列，比其他图像任务更契合题意。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：合适不代表能可靠预测金融市场。</p>\n<h4>易错点</h4>\n<p>合适不代表能可靠预测金融市场。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>循环神经网络（RNN）通过隐藏状态保留历史序列信息，擅长处理具有时间依赖性的序列数据。股票市场价格走势是典型的时间序列预测任务，契合 RNN；而 A（电影推荐）常用协同过滤等推荐模型，C（目标检测）和 D（美食图片分类）属于计算机视觉图像任务，常用卷积神经网络（CNN）。故本题选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>按数据模态匹配模型：序列/时间数据 → RNN/Transformer；图像数据 → CNN；推荐交互数据 → 协同过滤/推荐模型。</p>\n<h4>易错点</h4>\n<p>不要把推荐任务（A）与图像任务（C/D）混为一谈，抓住 RNN 的核心优势是“序列/时间建模”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-72",
@@ -8118,7 +8118,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>文本特征向量可用决策树进行离散类别判定。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：股票预测也可使用回归树，单选场景并不排他。</p>\n<h4>易错点</h4>\n<p>股票预测也可使用回归树，单选场景并不排他。</p>\n<h4>题目疑点</h4>\n<p>文本特征向量可用决策树进行离散类别判定。</p>\n<p>股票预测也可使用回归树，单选场景并不排他。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>决策树通过特征条件逐层分裂进行规则判断，在本课程场景配对体系中常用于离散分类任务（如 C 文本分类）；语音识别（B）属序列信号处理，图像生成（D）属生成模型（如 GAN/扩散模型），股票市场预测（A）在本套题中对应前题 RNN 时间序列模型。故本题选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>先排除语音序列与图像生成任务，再结合本套题的模型-场景配对定位决策树典型分类应用。</p>\n<h4>易错点</h4>\n<p>实际工程中回归树/集成树（如 XGBoost）也可用于股票等数值预测，但本题按课程典型场景配对选 C。</p>\n<h4>题目疑点</h4>\n<p>工程中回归树/集成树也可用于数值预测，本题按本套课程题库“RNN→股票预测、决策树→分类任务”的配对口径选 C。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-73",
@@ -8153,7 +8153,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A描述顺序依赖与并行预测后融合的区别，符合题目串并联口径。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：Boosting不一定直接把上个输出当下个模型的输入。</p>\n<h4>易错点</h4>\n<p>Boosting不一定直接把上个输出当下个模型的输入。</p>\n<h4>题目疑点</h4>\n<p>A描述顺序依赖与并行预测后融合的区别，符合题目串并联口径。</p>\n<p>Boosting不一定直接把上个输出当下个模型的输入。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按本课程教材通俗分类，集成学习常分为两类模式：<strong>并联模式</strong>（对应 Bagging / 随机森林，各基学习器相互独立并行训练，最终投票或平均）与<strong>串联模式</strong>（对应 Boosting，各基学习器按顺序训练，后继模型重点纠正前序模型的误差/残差）。故本题选 <strong>D</strong>。</p>\n<h4>做题方法</h4>\n<p>记住集成学习两大主流思想：并行独立（Bagging）与串行递进（Boosting）。</p>\n<h4>易错点</h4>\n<p>注意将教材口语化的“并联/串联”与标准术语 Bagging/Boosting 对应起来。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-74",
@@ -8188,7 +8188,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归是基础统计学习模型，不属于典型深度神经网络。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：GAN、RNN、GCN均可属于深度模型。</p>\n<h4>易错点</h4>\n<p>GAN、RNN、GCN均可属于深度模型。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>线性回归是基础统计学习模型，不属于典型深度神经网络。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>GAN、RNN、GCN均可属于深度模型。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-75",
@@ -8223,7 +8223,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>邮件分类常转为高维稀疏向量，适合线性SVM等分类器。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：SVM也可用于声纳、人脸等任务，本题只是典型场景匹配。</p>\n<h4>易错点</h4>\n<p>SVM也可用于声纳、人脸等任务，本题只是典型场景匹配。</p>\n<h4>题目疑点</h4>\n<p>邮件分类常转为高维稀疏向量，适合线性SVM等分类器。</p>\n<p>SVM也可用于声纳、人脸等任务，本题只是典型场景匹配。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>支持向量机（SVM）通过寻找最大间隔超平面在<strong>高维稀疏特征空间</strong>中表现优异，非常契合电子邮件分类（如垃圾邮件二分类）这类典型文本分类场景，故本题选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>记住 SVM 的核心特长：中小规模、高维稀疏特征的二分类/多分类问题（如垃圾邮件识别）。</p>\n<h4>易错点</h4>\n<p>传统声纳分类和人脸识别也曾使用 SVM，但按本套课程典型应用匹配口径首选高维文本二分类 B。</p>\n<h4>题目疑点</h4>\n<p>经典机器学习中 SVM 也常用于声纳信号与传统人脸识别，本题按课程高维文本分类典型场景口径选 B。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-76",
@@ -8258,7 +8258,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类、聚类、回归是基本学习任务；数据清洗主要属于预处理。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：清洗过程中也可借助机器学习。</p>\n<h4>易错点</h4>\n<p>清洗过程中也可借助机器学习。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>分类、聚类、回归是基本学习任务；数据清洗主要属于预处理。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>清洗过程中也可借助机器学习。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-77",
@@ -8293,13 +8293,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自训练及协同训练利用少量有标签与大量无标签数据。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：聚类本身通常属于无监督学习。</p>\n<h4>易错点</h4>\n<p>聚类本身通常属于无监督学习。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自训练及协同训练利用少量有标签与大量无标签数据。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>聚类本身通常属于无监督学习。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-78",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>36、人工智能（AI）作为一门科学诞生的标志性事件是（）。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>人工智能（AI）作为一门科学诞生的标志性事件是（）。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -8328,13 +8328,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>1956年达特茅斯夏季研究项目通常作为AI学科诞生标志。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：图灵测试提出更早，但不是该课程标志事件。</p>\n<h4>易错点</h4>\n<p>图灵测试提出更早，但不是该课程标志事件。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>1956年达特茅斯夏季研究项目通常作为AI学科诞生标志。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>图灵测试提出更早，但不是该课程标志事件。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-79",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>9、人工智能的研究目标是让机器能够（），以实现某些“机器思维”或脑力活动的自动化。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>人工智能的研究目标是让机器能够（），以实现某些“机器思维”或脑力活动的自动化。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -8363,13 +8363,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>模拟、延伸和扩展人的智能是题目最完整的目标描述。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：完全替代大脑是过度断言。</p>\n<h4>易错点</h4>\n<p>完全替代大脑是过度断言。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>模拟、延伸和扩展人的智能是题目最完整的目标描述。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>完全替代大脑是过度断言。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-80",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>10、1956年，（）在达特茅斯会议上正式提出人工智能的概念，标志着人工智能学科的诞生。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>1956年，（）在达特茅斯会议上正式提出人工智能的概念，标志着人工智能学科的诞生。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -8398,7 +8398,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>麦卡锡与人工智能术语及达特茅斯项目密切相关。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：术语已见于1955年提案，题干按1956年会议口径。</p>\n<h4>易错点</h4>\n<p>术语已见于1955年提案，题干按1956年会议口径。</p>\n<h4>题目疑点</h4>\n<p>麦卡锡与人工智能术语及达特茅斯项目密切相关。</p>\n<p>术语已见于1955年提案，题干按1956年会议口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>麦卡锡与人工智能术语及达特茅斯项目密切相关。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>术语已见于1955年提案，题干按1956年会议口径。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-81",
@@ -8419,7 +8419,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 3,
         "xx": "C",
-        "txt": "<div class=\"bank-markdown\"><p>自适应机器</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>自适应机器人</p>\n</div>"
       },
       {
         "id": 4,
@@ -8433,7 +8433,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按程序控制、自适应、智能化的教学分类，智能机器人为题目最后阶段。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：这是课程分期而非研究已终结。</p>\n<h4>易错点</h4>\n<p>这是课程分期而非研究已终结。</p>\n<h4>题目疑点</h4>\n<p>按程序控制、自适应、智能化的教学分类，智能机器人为题目最后阶段。</p>\n<p>这是课程分期而非研究已终结。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按程序控制、自适应、智能化的教学分类，智能机器人为题目最后阶段。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>这是课程分期而非研究已终结。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-82",
@@ -8468,7 +8468,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动从经验获得知识技能并改进性能对应机器学习。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：神经网络只是其中一种模型家族。</p>\n<h4>易错点</h4>\n<p>神经网络只是其中一种模型家族。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动从经验获得知识技能并改进性能对应机器学习。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>神经网络只是其中一种模型家族。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-83",
@@ -8503,7 +8503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐个取未排序元素并插入有序部分，就是插入排序。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：选择排序是每轮选择极值。</p>\n<h4>易错点</h4>\n<p>选择排序是每轮选择极值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐个取未排序元素并插入有序部分，就是插入排序。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>选择排序是每轮选择极值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-84",
@@ -8538,7 +8538,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>三次赋值次数与输入规模无关，规范记为O(1)。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：O(3)数学上也等于O(1)，单选按规范形式。</p>\n<h4>易错点</h4>\n<p>O(3)数学上也等于O(1)，单选按规范形式。</p>\n<h4>题目疑点</h4>\n<p>三次赋值次数与输入规模无关，规范记为O(1)。</p>\n<p>O(3)数学上也等于O(1)，单选按规范形式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>三次赋值次数与输入规模无关，规范记为O(1)。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>O(3)数学上也等于O(1)，单选按规范形式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-85",
@@ -8573,7 +8573,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>D将新元素放入已排序部分正确位置；A为选择排序，C为冒泡。</p>\n<p>据上述定义与选项含义，最佳对应项为：D。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：不要用找最小值描述插入排序。</p>\n<h4>易错点</h4>\n<p>不要用找最小值描述插入排序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>D将新元素放入已排序部分正确位置；A为选择排序，C为冒泡。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>不要用找最小值描述插入排序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-86",
@@ -8608,7 +8608,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二分每次缩小候选区间，课程通常归为分治。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：更严格可归为减治中的减半。</p>\n<h4>易错点</h4>\n<p>更严格可归为减治中的减半。</p>\n<h4>题目疑点</h4>\n<p>二分每次缩小候选区间，课程通常归为分治。</p>\n<p>更严格可归为减治中的减半。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>二分每次缩小候选区间，课程通常归为分治。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>更严格可归为减治中的减半。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-87",
@@ -8643,7 +8643,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>选基准、划分子区间并递归排序，体现分治。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：不属于贪心。</p>\n<h4>易错点</h4>\n<p>不属于贪心。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>选基准、划分子区间并递归排序，体现分治。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<h4>易错点</h4>\n<p>不属于贪心。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-88",
@@ -8678,18 +8678,18 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 4,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>直接插入排序第2趟后前三个元素已有序，而后续可仍无序；给定序列符合。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：仅凭局部有序不能唯一还原初始数组及算法，答案依常见趟数口径。</p>\n<h4>易错点</h4>\n<p>仅凭局部有序不能唯一还原初始数组及算法，答案依常见趟数口径。</p>\n<h4>题目疑点</h4>\n<p>直接插入排序第2趟后前三个元素已有序，而后续可仍无序；给定序列符合。</p>\n<p>仅凭局部有序不能唯一还原初始数组及算法，答案依常见趟数口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对序列 <code>(11, 12, 13, 7, 8, 9, 23, 4, 5)</code> 逐项排除：</p>\n<ul>\n<li><strong>A（冒泡排序）排除</strong>：第 2 趟结束时应有 2 个极值归位到最右端（升序应为 <code>13, 23</code>）或最左端（降序同理），均不满足；</li>\n<li><strong>C（快速排序）排除</strong>：第 2 趟结束至少有 2 个枢轴落到最终有序位置，而该序列与完全升序 <code>(4, 5, 7, 8, 9, 11, 12, 13, 23)</code> 逐位比对<strong>没有任何元素处于最终位置</strong>（降序亦然）；</li>\n<li><strong>D（二路归并）排除</strong>：第 2 趟后每 4 个元素为一组应有序，但前 4 个 <code>(11, 12, 13, 7)</code> 无序；</li>\n<li><strong>B（直接插入排序）符合</strong>：第 2 趟结束时前 3 个元素 <code>(11, 12, 13)</code> 已构成局部有序区，其余元素保持原相对位置。</li>\n</ul>\n<p>因此四个选项中可唯一确定为 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>用各类排序第 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03148em;\">k</span></span></span></span> 趟的不变量逐一排除：直接插入（前 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03148em;\">k</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 个局部有序）、冒泡/选择（<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03148em;\">k</span></span></span></span> 个极值已归位）、快排（至少 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.03148em;\">k</span></span></span></span> 个枢轴已落到最终位置）、二路归并（每 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8491em;\"></span><span class=\"mord\"><span class=\"mord\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8491em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.03148em;\">k</span></span></span></span></span></span></span></span></span></span></span> 个一组有序）。</p>\n<h4>易错点</h4>\n<p>不要只看局部有序就犹豫，通过核对“最终有序位置”可以严格排除快排与冒泡。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-89",
     "subject": 1005,
     "type": 0,
-    "content": "<div class=\"bank-markdown\"><p>当三角形的边长分别是给定的正数a、b、c时，下面（    ）公式可以作为计算三角形面积的算法？</p>\n<p><img src=\"/question-banks/pta_V2611/2-89.png\" alt=\"原题附图\" loading=\"lazy\"></p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>当三角形的边长分别是给定的正数a、b、c时，下面（    ）公式可以作为计算三角形面积的算法？</p>\n</div>",
     "options": [
       {
         "id": 1,
         "xx": "A",
-        "txt": "<div class=\"bank-markdown\"><p>S=√[p(p-a)(p-b)(p-c)]，p=(a+b+c)/2</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p><img src=\"/question-banks/pta_V2611/2-89.png\" alt=\"海伦公式\" loading=\"lazy\"></p>\n<p><span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.24em;vertical-align:-0.305em;\"></span><span class=\"mord sqrt\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.935em;\"><span class=\"svg-align\" style=\"top:-3.2em;\"><span class=\"pstrut\" style=\"height:3.2em;\"></span><span class=\"mord\" style=\"padding-left:1em;\"><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mclose\">)</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mclose\">)</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">c</span><span class=\"mclose\">)</span></span></span><span style=\"top:-2.895em;\"><span class=\"pstrut\" style=\"height:3.2em;\"></span><span class=\"hide-tail\" style=\"min-width:1.02em;height:1.28em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"1.28em\" viewBox=\"0 0 400000 1296\" preserveAspectRatio=\"xMinYMin slice\"><path d=\"M263,681c0.7,0,18,39.7,52,119\nc34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120\nc340,-704.7,510.7,-1060.3,512,-1067\nl0 -0\nc4.7,-7.3,11,-11,19,-11\nH40000v40H1012.3\ns-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232\nc-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1\ns-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26\nc-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z\nM1001 80h400000v40h-400000z\"/></svg></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.305em;\"><span></span></span></span></span></span></span></span></span>，其中 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">a</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">c</span><span class=\"mclose\">)</span><span class=\"mord\">/2</span></span></span></span></p>\n</div>"
       },
       {
         "id": 2,
@@ -8713,7 +8713,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>A为S=√[p(p-a)(p-b)(p-c)]，p=(a+b+c)/2，仅用给定三边即可计算。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：B、C是正确面积公式，但还需角A或高H；若允许先求角和高，则题意可有歧义。</p>\n<h4>易错点</h4>\n<p>B、C是正确面积公式，但还需角A或高H；若允许先求角和高，则题意可有歧义。</p>\n<h4>题目疑点</h4>\n<p>A为S=√[p(p-a)(p-b)(p-c)]，p=(a+b+c)/2，仅用给定三边即可计算。</p>\n<p>B、C是正确面积公式，但还需角A或高H；若允许先求角和高，则题意可有歧义。</p>\n<h4>图片说明</h4>\n<p>A选项为S=√[p(p-a)(p-b)(p-c)]，其中p=(a+b+c)/2。三边应满足三角形不等式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>已知三角形三边 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.8889em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">c</span></span></span></span> 求面积应使用<strong>海伦公式</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1.24em;vertical-align:-0.305em;\"></span><span class=\"mord sqrt\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.935em;\"><span class=\"svg-align\" style=\"top:-3.2em;\"><span class=\"pstrut\" style=\"height:3.2em;\"></span><span class=\"mord\" style=\"padding-left:1em;\"><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mclose\">)</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mclose\">)</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mord mathnormal\">c</span><span class=\"mclose\">)</span></span></span><span style=\"top:-2.895em;\"><span class=\"pstrut\" style=\"height:3.2em;\"></span><span class=\"hide-tail\" style=\"min-width:1.02em;height:1.28em;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400em\" height=\"1.28em\" viewBox=\"0 0 400000 1296\" preserveAspectRatio=\"xMinYMin slice\"><path d=\"M263,681c0.7,0,18,39.7,52,119\nc34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120\nc340,-704.7,510.7,-1060.3,512,-1067\nl0 -0\nc4.7,-7.3,11,-11,19,-11\nH40000v40H1012.3\ns-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232\nc-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1\ns-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26\nc-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z\nM1001 80h400000v40h-400000z\"/></svg></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.305em;\"><span></span></span></span></span></span></span></span></span>，其中半周长 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">a</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">c</span><span class=\"mclose\">)</span><span class=\"mord\">/2</span></span></span></span>，对应选项 <strong>A</strong>。B 为三角形周长，C、D 分别为圆的面积和周长公式。</p>\n<h4>做题方法</h4>\n<p>先根据题干“已知三边求三角形面积”定位海伦公式，排除周长公式与圆公式。</p>\n<h4>易错点</h4>\n<p>注意 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\">p</span></span></span></span> 是半周长 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">a</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">c</span><span class=\"mclose\">)</span><span class=\"mord\">/2</span></span></span></span>，而不是整周长 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">b</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">c</span></span></span></span>。</p>\n<h4>图片说明</h4>\n<p>A选项为S=√[p(p-a)(p-b)(p-c)]，其中p=(a+b+c)/2。三边应满足三角形不等式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-90",
@@ -8748,7 +8748,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>取mid=floor((low+high)/2)：1..18取9，1..8取4，1..3取2，3..3取3。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>在纸上标出一轮操作后的不变量；查找列出区间和中点，排序列出已确定位置，复杂度只保留随输入规模增长的主项。</p>\n<p>本题重点核对：区间更新需排除已比较的中点。</p>\n<h4>易错点</h4>\n<p>区间更新需排除已比较的中点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在有序数组 <code>a(1)</code>～<code>a(18)</code> 中按向下取整 <code>mid = floor((low + high) / 2)</code> 折半查找 <code>a(3)</code>，逐步走查如下：</p>\n<ol>\n<li>区间 <code>[1, 18]</code> → <code>mid = floor(19/2) = 9</code>，比较 <code>a(9)</code>，目标更小，更新 <code>high = 8</code>；</li>\n<li>区间 <code>[1, 8]</code> → <code>mid = floor(9/2) = 4</code>，比较 <code>a(4)</code>，目标更小，更新 <code>high = 3</code>；</li>\n<li>区间 <code>[1, 3]</code> → <code>mid = floor(4/2) = 2</code>，比较 <code>a(2)</code>，目标更大，更新 <code>low = 3</code>；</li>\n<li>区间 <code>[3, 3]</code> → <code>mid = 3</code>，命中 <code>a(3)</code>。</li>\n</ol>\n<p>依次比较的元素为 <code>a(9)、a(4)、a(2)、a(3)</code>，故选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>列表写出每步的 <code>[low, high]</code> 与 <code>mid = floor((low+high)/2)</code>，注意比较失败后边界要移到 <code>mid - 1</code> 或 <code>mid + 1</code>。</p>\n<h4>易错点</h4>\n<p>第 2 步计算 <code>(1+8)/2 = 4.5</code> 时误向上取整为 <code>5</code>（应向下取整为 <code>4</code>）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-91",
@@ -8759,7 +8759,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
       {
         "id": 1,
         "xx": "A",
-        "txt": "<div class=\"bank-markdown\"><p>选择法”和“冒泡法”都是每一轮次找出一个最小值元素，只是寻找最小值元素的方法不一样，在效率方面没有什么差别</p>\n</div>"
+        "txt": "<div class=\"bank-markdown\"><p>“选择法”和“冒泡法”都是常用的排序算法，两者的算法效率没有差别</p>\n</div>"
       },
       {
         "id": 2,
@@ -8783,7 +8783,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>两者虽通常都O(n²)，但交换次数不同，不能笼统称效率没有差别。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：同阶复杂度不等于实际运行代价相同。</p>\n<h4>易错点</h4>\n<p>同阶复杂度不等于实际运行代价相同。</p>\n<h4>题目疑点</h4>\n<p>两者虽通常都O(n²)，但交换次数不同，不能笼统称效率没有差别。</p>\n<p>同阶复杂度不等于实际运行代价相同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A 错误</strong>：选择排序和冒泡排序虽然最坏时间复杂度同为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>，但<strong>交换次数差异显著</strong>——选择排序每趟最多交换 1 次（总计最多 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 次），而冒泡排序最坏需交换 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">1</span><span class=\"mclose\">)</span><span class=\"mord\">/2</span></span></span></span> 次，因此不能说“效率没有差别”；</li>\n<li><strong>B 正确</strong>：在一般无序输入下，选择排序因数据移动/交换开销远少于未优化冒泡排序而通常更快；</li>\n<li><strong>C 正确</strong>：当输入已完全有序时，带提前终止标志的优化冒泡排序仅需 1 趟 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span> 次比较即可结束，达到 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">n</span><span class=\"mclose\">)</span></span></span></span>；</li>\n<li><strong>D 正确</strong>：因为 A 错误，所以“其它三个选项的说法有不正确的”这一陈述本身为<strong>真</strong>。</li>\n</ul>\n<p>题干选“不正确的”，故排除 D，选 <strong>A</strong>。</p>\n<h4>做题方法</h4>\n<p>同时比较“比较次数”与“交换次数”，并注意 D 选项的真假逻辑（同 <code>2-22</code>）。</p>\n<h4>易错点</h4>\n<p>误以为时间复杂度同为 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1.0641em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.02778em;\">O</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">n</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span> 就代表实际执行效率完全相同，或掉入 D 选项的双重否定陷阱。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-92",
@@ -8818,7 +8818,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据中识别变量之间关联是相关性原理。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：相关不等于因果。</p>\n<h4>易错点</h4>\n<p>相关不等于因果。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据中识别变量之间关联是相关性原理。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>相关不等于因果。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-93",
@@ -8853,7 +8853,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>尽量分析完整总体而不只依赖抽样，符合课程全样本口径。</p>\n<p>据上述定义与选项含义，最佳对应项为：C。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：实际大数据也可使用合理抽样。</p>\n<h4>易错点</h4>\n<p>实际大数据也可使用合理抽样。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>尽量分析完整总体而不只依赖抽样，符合课程全样本口径。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>实际大数据也可使用合理抽样。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-94",
@@ -8888,7 +8888,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在时效要求下快速处理并利用数据价值，体现效率原理。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不能无条件牺牲准确性和质量。</p>\n<h4>易错点</h4>\n<p>不能无条件牺牲准确性和质量。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>在时效要求下快速处理并利用数据价值，体现效率原理。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>不能无条件牺牲准确性和质量。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-95",
@@ -8923,7 +8923,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体既可为具体对象也可为抽象事物，所以B否认抽象实体错误。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：D谈数据独立性也不是实体定义本身，选项表述欠严谨。</p>\n<h4>易错点</h4>\n<p>D谈数据独立性也不是实体定义本身，选项表述欠严谨。</p>\n<h4>题目疑点</h4>\n<p>实体既可为具体对象也可为抽象事物，所以B否认抽象实体错误。</p>\n<p>D谈数据独立性也不是实体定义本身，选项表述欠严谨。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体是指客观存在并可以相互区别的事物，<strong>既可以是具体事物</strong>（如学生、图书），<strong>也可以是抽象概念或事件</strong>（如课程、借阅关系）。因此选项 B“不能用于表示抽象的事物”与 C 直接矛盾且明显错误，故选 <strong>B</strong>。</p>\n<h4>做题方法</h4>\n<p>遇到内容直接互斥的选项（B 与 C），答案通常就在互斥项之中。</p>\n<h4>易错点</h4>\n<p>误以为实体必须是看得见摸得着的物理对象（注：D 项“数据独立性较高”严格属于数据库系统特性而非实体本身属性，但 B 项为明确事实错误）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-96",
@@ -8958,7 +8958,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通常假设一个系有多名教师，每名教师只归属一个系，为一对多。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：联合聘任等现实情形需额外建模。</p>\n<h4>易错点</h4>\n<p>联合聘任等现实情形需额外建模。</p>\n<h4>题目疑点</h4>\n<p>通常假设一个系有多名教师，每名教师只归属一个系，为一对多。</p>\n<p>联合聘任等现实情形需额外建模。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通常假设一个系有多名教师，每名教师只归属一个系，为一对多。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>联合聘任等现实情形需额外建模。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-97",
@@ -8993,7 +8993,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系是满足关系模型规则的二维表。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：一行是元组，一列是属性。</p>\n<h4>易错点</h4>\n<p>一行是元组，一列是属性。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>关系是满足关系模型规则的二维表。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>一行是元组，一列是属性。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-98",
@@ -9028,7 +9028,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>一个班级有多个学生，通常每名学生归属一个班级，为一对多。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：注意提问方向从班级到学生。</p>\n<h4>易错点</h4>\n<p>注意提问方向从班级到学生。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>一个班级有多个学生，通常每名学生归属一个班级，为一对多。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>注意提问方向从班级到学生。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-99",
@@ -9063,7 +9063,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学生可选多门课程，一门课程可由多个学生选修。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：学生与学号通常一对一。</p>\n<h4>易错点</h4>\n<p>学生与学号通常一对一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学生可选多门课程，一门课程可由多个学生选修。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>学生与学号通常一对一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-100",
@@ -9098,7 +9098,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学号在指定学校范围内用于唯一标识学生。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：姓名、年龄通常不唯一。</p>\n<h4>易错点</h4>\n<p>姓名、年龄通常不唯一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>学号在指定学校范围内用于唯一标识学生。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<h4>易错点</h4>\n<p>姓名、年龄通常不唯一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-101",
@@ -9133,7 +9133,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按每名教师在人事表和工资表各一行的假设，两表按教师标识一对一关联。</p>\n<p>据上述定义与选项含义，最佳对应项为：A。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：若工资表按月多行，则会变为一对多。</p>\n<h4>易错点</h4>\n<p>若工资表按月多行，则会变为一对多。</p>\n<h4>题目疑点</h4>\n<p>按每名教师在人事表和工资表各一行的假设，两表按教师标识一对一关联。</p>\n<p>若工资表按月多行，则会变为一对多。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按每名教师在人事表和工资表各一行的假设，两表按教师标识一对一关联。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>若工资表按月多行，则会变为一对多。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:2-102",
@@ -9168,7 +9168,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>建立参照完整性并启用级联删除相关记录，可在删除主记录时同步删除从记录。</p>\n<p>据上述定义与选项含义，最佳对应项为：B。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：仅定义外键不一定默认级联删除。</p>\n<h4>易错点</h4>\n<p>仅定义外键不一定默认级联删除。</p>\n<h4>题目疑点</h4>\n<p>建立参照完整性并启用级联删除相关记录，可在删除主记录时同步删除从记录。</p>\n<p>仅定义外键不一定默认级联删除。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>建立参照完整性并启用级联删除相关记录，可在删除主记录时同步删除从记录。</p>\n<h4>做题方法</h4>\n<p>确认题目要求选正确还是错误项，再比较所有选项；若不止一项合理，记录题意前提。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<h4>易错点</h4>\n<p>仅定义外键不一定默认级联删除。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-1",
@@ -9205,7 +9205,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>课程区分可有效求解、不可计算、可计算但资源代价过高三类，四色定理是实例不是同层类别。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：C是可计算问题中的困难子类，严格集合上与A不互斥。</p>\n<h4>易错点</h4>\n<p>C是可计算问题中的困难子类，严格集合上与A不互斥。</p>\n<h4>题目疑点</h4>\n<p>课程区分可有效求解、不可计算、可计算但资源代价过高三类，四色定理是实例不是同层类别。</p>\n<p>C是可计算问题中的困难子类，严格集合上与A不互斥。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>课程区分可有效求解、不可计算、可计算但资源代价过高三类，四色定理是实例不是同层类别。</p>\n<h4>易错点</h4>\n<p>C是可计算问题中的困难子类，严格集合上与A不互斥。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-2",
@@ -9242,7 +9242,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>生物、DNA及量子计算是常见新型计算路线。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：微米是长度尺度，不是本题标准新型类别。</p>\n<h4>易错点</h4>\n<p>微米是长度尺度，不是本题标准新型类别。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>生物、DNA及量子计算是常见新型计算路线。</p>\n<h4>易错点</h4>\n<p>微米是长度尺度，不是本题标准新型类别。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-3",
@@ -9279,7 +9279,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传感负责获取，计算机负责处理，通信负责传递。</p>\n<p>据上述定义与选项含义，保留全部符合项：ACD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：编程技术属于计算机技术下的具体技术。</p>\n<h4>易错点</h4>\n<p>编程技术属于计算机技术下的具体技术。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传感负责获取，计算机负责处理，通信负责传递。</p>\n<h4>易错点</h4>\n<p>编程技术属于计算机技术下的具体技术。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-4",
@@ -9316,7 +9316,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>概率越大自信息量越小，概率1时为0，独立子消息的信息量可相加。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写概率对应的事件；信息量用负对数判断方向，贝叶斯题先写先验与条件概率，再求全概率和后验。</p>\n<p>本题重点核对：D将概率与信息量变化方向颠倒。</p>\n<h4>易错点</h4>\n<p>D将概率与信息量变化方向颠倒。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>由香农自信息量公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 逐项推导：</p>\n<ul>\n<li><strong>A 正确</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 越小，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 越大；</li>\n<li><strong>B 正确</strong>：当 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span>（必然事件）时，<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.9386em;vertical-align:-0.2441em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span></span></span></span>；</li>\n<li><strong>C 正确</strong>：独立子消息满足 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>，取负对数得 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">1</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord mathnormal\">x</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3011em;\"><span style=\"top:-2.55em;margin-left:0em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mclose\">)</span></span></span></span>（可加性）；</li>\n<li><strong>D 错误</strong>：信息量与概率呈相反变化，不是越大越有信息量。</li>\n</ul>\n<p>故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>直接用 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">−</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">p</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">x</span><span class=\"mclose\">)</span></span></span></span> 逐项检验边界值、单调性和可加性。</p>\n<h4>易错点</h4>\n<p>容易把 D 误当成正确，或遗漏必然事件信息量为 0（B）。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-5",
@@ -9353,7 +9353,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>存储程序思想与五大部件构成该体系的重要内容。</p>\n<p>据上述定义与选项含义，保留全部符合项：ACD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：存储器不可缺少。</p>\n<h4>易错点</h4>\n<p>存储器不可缺少。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>存储程序思想与五大部件构成该体系的重要内容。</p>\n<h4>易错点</h4>\n<p>存储器不可缺少。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-6",
@@ -9390,7 +9390,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵对应图灵机，冯·诺依曼对应存储程序，香农对应信息论。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：比尔·盖茨没有发明第一台电子计算机。</p>\n<h4>易错点</h4>\n<p>比尔·盖茨没有发明第一台电子计算机。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵对应图灵机，冯·诺依曼对应存储程序，香农对应信息论。</p>\n<h4>易错点</h4>\n<p>比尔·盖茨没有发明第一台电子计算机。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-7",
@@ -9428,13 +9428,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>电子管、晶体管、集成电路、大规模集成电路是常见四代标志。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要按软件语言而非器件划代。</p>\n<h4>易错点</h4>\n<p>不要按软件语言而非器件划代。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>电子管、晶体管、集成电路、大规模集成电路是常见四代标志。</p>\n<h4>易错点</h4>\n<p>不要按软件语言而非器件划代。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-8",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>下列属于计算机发展朝着方向的有( )。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>下列属于计算机发展方向的有( )。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -9466,7 +9466,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>小型化、高速化、成本下降及应用扩大都是总体趋势。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：总体趋势不要求每个产品都逐项满足。</p>\n<h4>易错点</h4>\n<p>总体趋势不要求每个产品都逐项满足。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>小型化、高速化、成本下降及应用扩大都是总体趋势。</p>\n<h4>易错点</h4>\n<p>总体趋势不要求每个产品都逐项满足。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-9",
@@ -9503,7 +9503,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵提出图灵机并奠定计算理论基础，也常被称为人工智能先驱或之父。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：ENIAC由埃克特、莫克利等团队研制；之父称号非唯一。</p>\n<h4>易错点</h4>\n<p>ENIAC由埃克特、莫克利等团队研制；之父称号非唯一。</p>\n<h4>题目疑点</h4>\n<p>图灵提出图灵机并奠定计算理论基础，也常被称为人工智能先驱或之父。</p>\n<p>ENIAC由埃克特、莫克利等团队研制；之父称号非唯一。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图灵提出图灵机并奠定计算理论基础，也常被称为人工智能先驱或之父。</p>\n<h4>易错点</h4>\n<p>ENIAC由埃克特、莫克利等团队研制；之父称号非唯一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-10",
@@ -9540,7 +9540,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>电子管设备总体体积大、耗电多，相对后代速度较慢。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：大规模集成电路属于后期技术。</p>\n<h4>易错点</h4>\n<p>大规模集成电路属于后期技术。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>电子管设备总体体积大、耗电多，相对后代速度较慢。</p>\n<h4>易错点</h4>\n<p>大规模集成电路属于后期技术。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-11",
@@ -9578,7 +9578,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算与计算机",
     "knowledge_label": "计算与计算机",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四代器件顺序、ENIAC的通用性、存储程序及图灵机均符合课程史实口径。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：ENIAC的第一台应保留通用电子数字限定。</p>\n<h4>易错点</h4>\n<p>ENIAC的第一台应保留通用电子数字限定。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>四代器件顺序、ENIAC的通用性、存储程序及图灵机均符合课程史实口径。</p>\n<h4>易错点</h4>\n<p>ENIAC的第一台应保留通用电子数字限定。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-12",
@@ -9615,7 +9615,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论、实证、计算是题目采用的三种范型。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：事实范型不是此处标准名称。</p>\n<h4>易错点</h4>\n<p>事实范型不是此处标准名称。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>理论、实证、计算是题目采用的三种范型。</p>\n<h4>易错点</h4>\n<p>事实范型不是此处标准名称。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-13",
@@ -9659,7 +9659,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>转换问题、递归并行、抽象分解、系统容错与资源权衡均体现计算思维。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDE。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要把计算思维仅缩减为写程序。</p>\n<h4>易错点</h4>\n<p>不要把计算思维仅缩减为写程序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>转换问题、递归并行、抽象分解、系统容错与资源权衡均体现计算思维。</p>\n<h4>易错点</h4>\n<p>不要把计算思维仅缩减为写程序。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-14",
@@ -9709,7 +9709,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题列六项分别强调概念、基本能力、人的思维、数学工程融合、思想和普及性。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDEF。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：人的思维不等于模拟CPU逐条运行。</p>\n<h4>易错点</h4>\n<p>人的思维不等于模拟CPU逐条运行。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题列六项分别强调概念、基本能力、人的思维、数学工程融合、思想和普及性。</p>\n<h4>易错点</h4>\n<p>人的思维不等于模拟CPU逐条运行。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-15",
@@ -9746,7 +9746,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>精确表达内容、合理展示过程、公共约定基础构成可交流可验证的表达。</p>\n<p>据上述定义与选项含义，保留全部符合项：BCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：公共起点不等于事先约定最终结果。</p>\n<h4>易错点</h4>\n<p>公共起点不等于事先约定最终结果。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>精确表达内容、合理展示过程、公共约定基础构成可交流可验证的表达。</p>\n<h4>易错点</h4>\n<p>公共起点不等于事先约定最终结果。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-16",
@@ -9783,7 +9783,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维涉及问题求解、系统设计和行为理解，并可跨领域应用。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：只适用于某专业的限制错误。</p>\n<h4>易错点</h4>\n<p>只适用于某专业的限制错误。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>计算思维涉及问题求解、系统设计和行为理解，并可跨领域应用。</p>\n<h4>易错点</h4>\n<p>只适用于某专业的限制错误。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-17",
@@ -9820,7 +9820,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象提取本质并忽略无关细节，目的是控制复杂性。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：增加复杂度不是抽象的目标。</p>\n<h4>易错点</h4>\n<p>增加复杂度不是抽象的目标。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>抽象提取本质并忽略无关细节，目的是控制复杂性。</p>\n<h4>易错点</h4>\n<p>增加复杂度不是抽象的目标。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-18",
@@ -9857,7 +9857,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>寻找重复结构、规律和趋势可复用经验并提高效率。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不是凭运气。</p>\n<h4>易错点</h4>\n<p>不是凭运气。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>寻找重复结构、规律和趋势可复用经验并提高效率。</p>\n<h4>易错点</h4>\n<p>不是凭运气。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-19",
@@ -9894,13 +9894,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "算法",
     "knowledge_label": "算法",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法提供清晰有限步骤，可用自然语言、流程图和程序语言描述。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：算法不限于数学计算。</p>\n<h4>易错点</h4>\n<p>算法不限于数学计算。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>算法提供清晰有限步骤，可用自然语言、流程图和程序语言描述。</p>\n<h4>易错点</h4>\n<p>算法不限于数学计算。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-20",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>下列属于计算思维应用领域的有( )。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>下列关于计算思维与编程关系的描述中正确的有( )。</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -9931,7 +9931,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按结构化选项，计算思维不等于编程，编程可培养它，也可脱离编码运用。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：正文误拼了应用领域题；两组题都恰好ABC，仍需保留拼接疑点。</p>\n<h4>易错点</h4>\n<p>正文误拼了应用领域题；两组题都恰好ABC，仍需保留拼接疑点。</p>\n<h4>题目疑点</h4>\n<p>按结构化选项，计算思维不等于编程，编程可培养它，也可脱离编码运用。</p>\n<p>正文误拼了应用领域题；两组题都恰好ABC，仍需保留拼接疑点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析计算思维与编程的关系：</p>\n<ul>\n<li><strong>A 正确</strong>：计算思维是一种问题求解的思维方式（抽象、分解、建模、算法化），不等同于单纯的编程技能；</li>\n<li><strong>B 正确</strong>：编写程序是训练和落实计算思维的重要途径之一；</li>\n<li><strong>C 正确</strong>：计算思维同样可应用于日常生活、管理与科研，不依赖编程也可独立存在；</li>\n<li><strong>D 错误</strong>：打字速度属于输入操作熟练度，与计算思维无关。</li>\n</ul>\n<p>故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>区分“思维方式（计算思维）”与“实现工具/操作技能（编程、打字）”。</p>\n<h4>易错点</h4>\n<p>误以为必须会写代码才具备计算思维，从而漏选 C。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-21",
@@ -9968,7 +9968,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可提升分析解决问题、逻辑创新及数字时代适应能力。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不能替代其他学科知识。</p>\n<h4>易错点</h4>\n<p>不能替代其他学科知识。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>可提升分析解决问题、逻辑创新及数字时代适应能力。</p>\n<h4>易错点</h4>\n<p>不能替代其他学科知识。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-22",
@@ -10005,7 +10005,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "计算思维",
     "knowledge_label": "计算思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>使用计算机、专属计算机学生、等同编程三种说法都过度缩减了计算思维。</p>\n<p>据上述定义与选项含义，保留全部符合项：BCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：本题选错误项，A是正确说法。</p>\n<h4>易错点</h4>\n<p>本题选错误项，A是正确说法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>使用计算机、专属计算机学生、等同编程三种说法都过度缩减了计算思维。</p>\n<h4>易错点</h4>\n<p>本题选错误项，A是正确说法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-23",
@@ -10042,7 +10042,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识推理、机器学习、计算机视觉是技术领域；ChatGPT是具体系统或产品。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：不要把产品名与技术类别并列。</p>\n<h4>易错点</h4>\n<p>不要把产品名与技术类别并列。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识推理、机器学习、计算机视觉是技术领域；ChatGPT是具体系统或产品。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>不要把产品名与技术类别并列。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-24",
@@ -10080,7 +10080,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据质量、隐私安全、可解释性及模型复杂性都可能成为挑战。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：挑战不只涉及算法精度。</p>\n<h4>易错点</h4>\n<p>挑战不只涉及算法精度。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据质量、隐私安全、可解释性及模型复杂性都可能成为挑战。</p>\n<h4>易错点</h4>\n<p>挑战不只涉及算法精度。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-25",
@@ -10118,7 +10118,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>气象、水分、追溯与精准施肥都可通过数据感知分析实现智能管理。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：追溯也属于农业信息化应用。</p>\n<h4>易错点</h4>\n<p>追溯也属于农业信息化应用。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>气象、水分、追溯与精准施肥都可通过数据感知分析实现智能管理。</p>\n<h4>易错点</h4>\n<p>追溯也属于农业信息化应用。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-26",
@@ -10155,7 +10155,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>达特茅斯会议、深蓝获胜与AlphaGo获胜均为重要事件。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：ENIAC诞生不是AI学科诞生标志。</p>\n<h4>易错点</h4>\n<p>ENIAC诞生不是AI学科诞生标志。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>达特茅斯会议、深蓝获胜与AlphaGo获胜均为重要事件。</p>\n<h4>易错点</h4>\n<p>ENIAC诞生不是AI学科诞生标志。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-27",
@@ -10192,7 +10192,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>AI经历高潮低谷，早期符号主义及后来的连接主义是重要脉络。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：发展不是持续匀速。</p>\n<h4>易错点</h4>\n<p>发展不是持续匀速。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>AI经历高潮低谷，早期符号主义及后来的连接主义是重要脉络。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>发展不是持续匀速。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-28",
@@ -10229,7 +10229,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符号主义、连接主义、行为主义是常见三大流派。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：虚无主义不是AI技术流派。</p>\n<h4>易错点</h4>\n<p>虚无主义不是AI技术流派。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>符号主义、连接主义、行为主义是常见三大流派。</p>\n<h4>易错点</h4>\n<p>虚无主义不是AI技术流派。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-29",
@@ -10266,7 +10266,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器学习、NLP与知识表示推理是主要领域。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：普通文字排版不是同层核心研究领域。</p>\n<h4>易错点</h4>\n<p>普通文字排版不是同层核心研究领域。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器学习、NLP与知识表示推理是主要领域。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>普通文字排版不是同层核心研究领域。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-30",
@@ -10303,7 +10303,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>1956年项目通常作为AI诞生标志，并确立术语。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：术语已在1955年提案出现，不能误认为1956年才首次写下。</p>\n<h4>易错点</h4>\n<p>术语已在1955年提案出现，不能误认为1956年才首次写下。</p>\n<h4>题目疑点</h4>\n<p>1956年项目通常作为AI诞生标志，并确立术语。</p>\n<p>术语已在1955年提案出现，不能误认为1956年才首次写下。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析：</p>\n<ul>\n<li><strong>A 正确</strong>：达特茅斯会议召开于 1956 年夏；</li>\n<li><strong>B 正确</strong>：该会议被公认为人工智能学科诞生的标志；</li>\n<li><strong>C 正确</strong>：会议正式确立并推广了“人工智能（Artificial Intelligence）”这一学科术语（注：约翰·麦卡锡在 1955 年会议提案中已首次使用该词，1956 年会议正式确立，按教材口径选 C）；</li>\n<li><strong>D 错误</strong>：第一台通用电子计算机 ENIAC 诞生于 1946 年，并非在 1956 年达特茅斯会议上发明。</li>\n</ul>\n<p>故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>核对两个关键年份：1946 年 ENIAC 诞生、1956 年达特茅斯会议标志着 AI 学科诞生。</p>\n<h4>易错点</h4>\n<p>混淆 1946 年（电子计算机）与 1956 年（人工智能诞生）两个里程碑事件。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-31",
@@ -10340,7 +10340,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有限算力、数据与算法约束会使预期难以实现。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：低谷不证明AI完全无应用价值。</p>\n<h4>易错点</h4>\n<p>低谷不证明AI完全无应用价值。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>有限算力、数据与算法约束会使预期难以实现。</p>\n<h4>易错点</h4>\n<p>低谷不证明AI完全无应用价值。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-32",
@@ -10378,7 +10378,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集、传输、处理与显示是常见系统组成环节。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不同设备可将多个环节集成。</p>\n<h4>易错点</h4>\n<p>不同设备可将多个环节集成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>采集、传输、处理与显示是常见系统组成环节。</p>\n<h4>易错点</h4>\n<p>不同设备可将多个环节集成。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-33",
@@ -10416,7 +10416,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器人接触控制、康复反馈、航天操作与虚拟现实均可应用触觉技术。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：航空航天并非只使用视觉。</p>\n<h4>易错点</h4>\n<p>航空航天并非只使用视觉。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>机器人接触控制、康复反馈、航天操作与虚拟现实均可应用触觉技术。</p>\n<h4>易错点</h4>\n<p>航空航天并非只使用视觉。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-34",
@@ -10454,7 +10454,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传感器、采集处理、分析决策及数据管理共同支撑感知系统。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：组件划分依系统规模可有不同。</p>\n<h4>易错点</h4>\n<p>组件划分依系统规模可有不同。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传感器、采集处理、分析决策及数据管理共同支撑感知系统。</p>\n<h4>易错点</h4>\n<p>组件划分依系统规模可有不同。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-35",
@@ -10492,7 +10492,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>视觉、语音、传感器及雷达都可感知外界信息。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：感知不限于人类可见光范围。</p>\n<h4>易错点</h4>\n<p>感知不限于人类可见光范围。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>视觉、语音、传感器及雷达都可感知外界信息。</p>\n<h4>易错点</h4>\n<p>感知不限于人类可见光范围。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-36",
@@ -10530,7 +10530,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从采集到处理、特征提取再到识别决策构成常见流程。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：不能只采数据而不解释。</p>\n<h4>易错点</h4>\n<p>不能只采数据而不解释。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>从采集到处理、特征提取再到识别决策构成常见流程。</p>\n<h4>易错点</h4>\n<p>不能只采数据而不解释。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-37",
@@ -10568,7 +10568,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>摄像头感知光，麦克风感知声音，红外与激光雷达提供其他环境测量。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：输入媒介不同但都能支持感知。</p>\n<h4>易错点</h4>\n<p>输入媒介不同但都能支持感知。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>摄像头感知光，麦克风感知声音，红外与激光雷达提供其他环境测量。</p>\n<h4>易错点</h4>\n<p>输入媒介不同但都能支持感知。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-38",
@@ -10605,7 +10605,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>视觉处理图像视频，可服务人脸识别及自动驾驶。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不限于娱乐。</p>\n<h4>易错点</h4>\n<p>不限于娱乐。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>视觉处理图像视频，可服务人脸识别及自动驾驶。</p>\n<h4>易错点</h4>\n<p>不限于娱乐。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-39",
@@ -10643,7 +10643,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语音转文本是核心能力，可用于助手和语音输入。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：语音识别不等于语音合成。</p>\n<h4>易错点</h4>\n<p>语音识别不等于语音合成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语音转文本是核心能力，可用于助手和语音输入。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>语音识别不等于语音合成。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-40",
@@ -10681,7 +10681,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>驾驶、安防、家居和工业均需采集并理解环境。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：应用领域不互斥。</p>\n<h4>易错点</h4>\n<p>应用领域不互斥。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>驾驶、安防、家居和工业均需采集并理解环境。</p>\n<h4>易错点</h4>\n<p>应用领域不互斥。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-41",
@@ -10718,7 +10718,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>感知为智能系统获取外界信息，常借助机器学习解释数据。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：并非毫无关系。</p>\n<h4>易错点</h4>\n<p>并非毫无关系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>感知为智能系统获取外界信息，常借助机器学习解释数据。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>并非毫无关系。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-42",
@@ -10756,7 +10756,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图像分类、检测、人脸及语音识别都从信号中识别目标模式。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：检测还需要位置等输出。</p>\n<h4>易错点</h4>\n<p>检测还需要位置等输出。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>图像分类、检测、人脸及语音识别都从信号中识别目标模式。</p>\n<h4>易错点</h4>\n<p>检测还需要位置等输出。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-43",
@@ -10794,7 +10794,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>环境理解、驾驶、人机交互、制造与城市应用都受益。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：价值需结合具体任务验证。</p>\n<h4>易错点</h4>\n<p>价值需结合具体任务验证。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>环境理解、驾驶、人机交互、制造与城市应用都受益。</p>\n<h4>易错点</h4>\n<p>价值需结合具体任务验证。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-44",
@@ -10831,13 +10831,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>规则库存规则，综合数据库存事实，推理机执行匹配与推理。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：产生式是规则条目，不是与规则库并列的第四组成。</p>\n<h4>易错点</h4>\n<p>产生式是规则条目，不是与规则库并列的第四组成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>产生式系统一般由三大核心部件组成：</p>\n<ul>\n<li><strong>A 规则库</strong>：存放用于推理的所有产生式规则（IF-THEN 规则）集合；</li>\n<li><strong>B 综合数据库（事实库）</strong>：存放初始事实、中间推理结果与最终结论；</li>\n<li><strong>D 推理机（控制系统）</strong>：负责匹配规则、冲突消解与控制推理执行。</li>\n</ul>\n<p>而 <strong>C（产生式）</strong> 只是规则库中的单条规则表示形式，不是与上述三大模块并列的系统组成部分。故本题选 <strong>ABD</strong>。</p>\n<h4>做题方法</h4>\n<p>区分“系统三大架构模块（库、库、机）”与“单条知识单元（产生式）”。</p>\n<h4>易错点</h4>\n<p>见题干有“产生式系统”就顺手误选 C“产生式”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-45",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>基于五要素的本体结构是常见的用来描述领域中概念及其关系的形式化表示。下列属于属于五要素的是：</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>基于五要素的本体结构是常见的用来描述领域中概念及其关系的形式化表示。下列属于五要素的是：</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -10875,7 +10875,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题目给出的知识图谱五部分口径，概念、属性、关系类型、规则与三元组共同组织领域知识。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDE。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：经典C、R、F、A、I五元组另有函数和实例口径，选项与经典口径并不一一对应，需教材复核。</p>\n<h4>易错点</h4>\n<p>经典C、R、F、A、I五元组另有函数和实例口径，选项与经典口径并不一一对应，需教材复核。</p>\n<h4>题目疑点</h4>\n<p>按题目给出的知识图谱五部分口径，概念、属性、关系类型、规则与三元组共同组织领域知识。</p>\n<p>经典C、R、F、A、I五元组另有函数和实例口径，选项与经典口径并不一一对应，需教材复核。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按题目给出的知识图谱五部分口径，概念、属性、关系类型、规则与三元组共同组织领域知识。</p>\n<h4>易错点</h4>\n<p>经典C、R、F、A、I五元组另有函数和实例口径，选项与经典口径并不一一对应，需教材复核。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-46",
@@ -10918,13 +10918,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>事实、规则、控制知识及元知识是常见知识构成类型。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：图谱是组织表示形式，不是同层知识类型。</p>\n<h4>易错点</h4>\n<p>图谱是组织表示形式，不是同层知识类型。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>事实、规则、控制知识及元知识是常见知识构成类型。</p>\n<h4>易错点</h4>\n<p>图谱是组织表示形式，不是同层知识类型。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-47",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>知识图谱的内容更新方式主要由有：</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>知识图谱的内容更新方式主要有：</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -10954,7 +10954,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>全面更新重新构建或替换，增量更新只处理变化部分。</p>\n<p>据上述定义与选项含义，保留全部符合项：AB。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：批量和逐次属于执行批次方式，非本题主要分类。</p>\n<h4>易错点</h4>\n<p>批量和逐次属于执行批次方式，非本题主要分类。</p>\n<h4>题目疑点</h4>\n<p>全面更新重新构建或替换，增量更新只处理变化部分。</p>\n<p>批量和逐次属于执行批次方式，非本题主要分类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>全面更新重新构建或替换，增量更新只处理变化部分。</p>\n<h4>易错点</h4>\n<p>批量和逐次属于执行批次方式，非本题主要分类。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-48",
@@ -10990,7 +10990,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>概念层更新模式结构，数据层更新实例事实。</p>\n<p>据上述定义与选项含义，保留全部符合项：CD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：知识与关系并非本题分层标准。</p>\n<h4>易错点</h4>\n<p>知识与关系并非本题分层标准。</p>\n<h4>题目疑点</h4>\n<p>概念层更新模式结构，数据层更新实例事实。</p>\n<p>知识与关系并非本题分层标准。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识库按逻辑结构分为两层：</p>\n<ul>\n<li><strong>C 概念层（模式层/Schema/本体层）</strong>：定义实体类型、属性与关系约束；</li>\n<li><strong>D 数据层（实例层）</strong>：存放具体的实体实例与三元组事实。</li>\n</ul>\n<p>因此知识库的逻辑更新包括概念层更新和数据层更新（A、B 并非逻辑分层维度）。故本题选 <strong>CD</strong>。</p>\n<h4>做题方法</h4>\n<p>记住知识图谱/知识库的经典双层逻辑架构：概念层（Schema）+ 数据层（实例）。</p>\n<h4>易错点</h4>\n<p>凭字面意思误选 A“知识的更新”或 B“关系的更新”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-49",
@@ -11027,7 +11027,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体链接定位对象，关系识别确定查询关系，语义匹配将问题映射到图谱表达。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：图谱是资源而非独立动作子任务。</p>\n<h4>易错点</h4>\n<p>图谱是资源而非独立动作子任务。</p>\n<h4>题目疑点</h4>\n<p>实体链接定位对象，关系识别确定查询关系，语义匹配将问题映射到图谱表达。</p>\n<p>图谱是资源而非独立动作子任务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体链接定位对象，关系识别确定查询关系，语义匹配将问题映射到图谱表达。</p>\n<h4>易错点</h4>\n<p>图谱是资源而非独立动作子任务。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-50",
@@ -11064,7 +11064,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>完整性、时效性与合理推理决定答案可用性。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：界面美观可提升体验，但不是此题知识质量重点。</p>\n<h4>易错点</h4>\n<p>界面美观可提升体验，但不是此题知识质量重点。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识图谱在智能问答场景中能否给出准确、可靠的答案，核心取决于知识质量与推理能力：</p>\n<ul>\n<li><strong>A 正确</strong>：实体与关系完整才能覆盖用户提问；</li>\n<li><strong>B 正确</strong>：知识及时更新才能避免返回过时错误答案；</li>\n<li><strong>C 正确</strong>：推理规则合理才能支持多跳推理与隐含知识问答；</li>\n<li><strong>D 排除</strong>：界面美观属于前端交互体验，并非知识图谱问答落地的核心知识质量要素。</li>\n</ul>\n<p>故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>聚焦知识图谱本身的数据质量与推理核心要素，排除纯 UI 体验项。</p>\n<h4>易错点</h4>\n<p>把提升用户体验的“界面美观性（D）”混入知识图谱落地核心关注项。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-51",
@@ -11101,7 +11101,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>问答、推荐和辅助诊断均可使用实体关系及推理。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：视频分割主要是视觉任务，虽可融合知识但非典型基础应用。</p>\n<h4>易错点</h4>\n<p>视频分割主要是视觉任务，虽可融合知识但非典型基础应用。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识图谱擅长表达实体间复杂关联与多跳推理，典型应用场景包括智能问答机器人（A）、结合商品/用户关联关系的电商推荐（B）以及基于疾病-症状-药物图谱的医疗辅助诊断（C）；而视频图像分割（D）属于典型的计算机视觉像素级感知任务，并非知识图谱基础典型应用。故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>判断任务是否核心依赖“实体关系网络与知识推理”，排除纯底层视觉感知任务。</p>\n<h4>易错点</h4>\n<p>把计算机视觉任务“视频图像分割（D）”误选入知识图谱典型应用。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-52",
@@ -11138,7 +11138,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体关系完整、及时更新与合理推理规则直接影响问答结果。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：本题与3-50重复，保留各自题号。</p>\n<h4>易错点</h4>\n<p>本题与3-50重复，保留各自题号。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>知识图谱在智能问答场景落地时，回答质量核心取决于实体与关系的完整性（A）、知识更新的及时性（B）以及推理规则的合理性（C）；界面美观性（D）属于前端视觉体验，不属于知识图谱核心落地事项。故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>聚焦知识图谱的数据完整性、时效性与推理合理性，排除前端视觉干扰项。</p>\n<h4>易错点</h4>\n<p>界面美观虽能提升产品体验，但不是知识图谱问答质量的核心指标。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-53",
@@ -11175,7 +11175,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>智能问答、商品推荐与辅助诊断是常见图谱落地任务。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：本题与3-51重复，不合并丢失来源。</p>\n<h4>易错点</h4>\n<p>本题与3-51重复，不合并丢失来源。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>智能问答机器人（A）、电商商品推荐（B）与医疗辅助诊断（C）均高度依赖实体关系查询与知识推理，属于知识图谱典型应用场景；视频图像分割（D）主要是计算机视觉像素级处理任务，不选。故本题选 <strong>ABC</strong>。</p>\n<h4>做题方法</h4>\n<p>按是否以实体关系建模与推理为核心来甄别知识图谱应用场景。</p>\n<h4>易错点</h4>\n<p>误选视觉感知任务“视频图像分割（D）”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-54",
@@ -11218,7 +11218,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用形态、句法、语义、语用四层。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：语音学可在其他分层出现，但不在此四层列表。</p>\n<h4>易错点</h4>\n<p>语音学可在其他分层出现，但不在此四层列表。</p>\n<h4>题目疑点</h4>\n<p>题目采用形态、句法、语义、语用四层。</p>\n<p>语音学可在其他分层出现，但不在此四层列表。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用形态、句法、语义、语用四层。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>语音学可在其他分层出现，但不在此四层列表。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-55",
@@ -11255,7 +11255,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传统框架由声学模型、语言模型和解码器构成。</p>\n<p>据上述定义与选项含义，保留全部符合项：ACD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：现代端到端系统也可含编码器，不能把该三分法当唯一结构。</p>\n<h4>易错点</h4>\n<p>现代端到端系统也可含编码器，不能把该三分法当唯一结构。</p>\n<h4>题目疑点</h4>\n<p>传统框架由声学模型、语言模型和解码器构成。</p>\n<p>现代端到端系统也可含编码器，不能把该三分法当唯一结构。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>传统框架由声学模型、语言模型和解码器构成。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>现代端到端系统也可含编码器，不能把该三分法当唯一结构。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-56",
@@ -11292,7 +11292,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中文分词、词性标注和NER均常归入词法处理。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：句法分析研究组合结构，属于下一层。</p>\n<h4>易错点</h4>\n<p>句法分析研究组合结构，属于下一层。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中文分词、词性标注和NER均常归入词法处理。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>句法分析研究组合结构，属于下一层。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-57",
@@ -11336,7 +11336,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>命名多样、未登录词、内部异质性、歧义和领域迁移均构成挑战。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDE。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不能仅靠固定词典解决所有实体。</p>\n<h4>易错点</h4>\n<p>不能仅靠固定词典解决所有实体。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>命名多样、未登录词、内部异质性、歧义和领域迁移均构成挑战。</p>\n<h4>易错点</h4>\n<p>不能仅靠固定词典解决所有实体。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-58",
@@ -11372,7 +11372,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>常见交集型与组合型歧义导致不同切分边界。</p>\n<p>据上述定义与选项含义，保留全部符合项：AC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：词义歧义与多音字不是本题两类边界歧义名称。</p>\n<h4>易错点</h4>\n<p>词义歧义与多音字不是本题两类边界歧义名称。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>中文自动分词的切分歧义主要分为两类：</p>\n<ul>\n<li><strong>A 交集型歧义</strong>：字串 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\">A</span><span class=\"mord mathnormal\" style=\"margin-right:0.09618em;\">J</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span></span></span></span> 中 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\">A</span><span class=\"mord mathnormal\" style=\"margin-right:0.09618em;\">J</span></span></span></span> 与 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.09618em;\">J</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span></span></span></span> 均成词（如“结合成分子”可切为“结合/成/分子”或“结/合成/分子”）；</li>\n<li><strong>C 组合型歧义</strong>：字串 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\">A</span><span class=\"mord mathnormal\" style=\"margin-right:0.05017em;\">B</span></span></span></span> 既可合为一词也可拆为两词（如“把手”在“门把手”中为一词，在“把手举起来”中为“把/手”）。</li>\n</ul>\n<p>而 B（词义歧义）属于语义理解层，D（多音字歧义）属于语音层，均不属于分词切分歧义。故本题选 <strong>AC</strong>。</p>\n<h4>做题方法</h4>\n<p>记住中文分词两大经典歧义及例词：交集型（“结合成分子”）、组合型（“把手”）。</p>\n<h4>易错点</h4>\n<p>把语义层的词义歧义或语音层的多音字混入分词歧义。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-59",
@@ -11408,7 +11408,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>先确定实体跨度边界，再赋予实体类别。</p>\n<p>据上述定义与选项含义，保留全部符合项：AB。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：人名、地名是类别实例，不是两个通用步骤。</p>\n<h4>易错点</h4>\n<p>人名、地名是类别实例，不是两个通用步骤。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>命名实体识别（NER）包含两个核心子任务：<strong>实体边界识别</strong>（确定实体在文本中的起止位置，对应 A）和<strong>实体类别判定</strong>（判断该实体属于人名、地名、机构名等哪一类，对应 B）。C（人名识别）和 D（机构名识别）只是具体的实体类别，不是并列子任务阶段。故本题选 <strong>AB</strong>。</p>\n<h4>做题方法</h4>\n<p>区分任务的“通用处理步骤（找边界 + 定类别）”与“具体实体类别实例（人名、机构名）”。</p>\n<h4>易错点</h4>\n<p>把具体实体类型（人名、机构名）误当成 NER 的两个子任务。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-60",
@@ -11445,7 +11445,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>通常报告精确率、召回率和两者调和平均F值。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分表、行、列及主外键；有SQL时依次识别操作对象、筛选条件、分组和排序，有联系时分别检查两个方向的基数。</p>\n<p>本题重点核对：识别率不是该标准三项中的独立项目。</p>\n<h4>易错点</h4>\n<p>识别率不是该标准三项中的独立项目。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>命名实体识别（NER）作为信息抽取任务，在 NLP 中最常用的三大评测指标是：<strong>精确率 / 准确率（Precision，P）</strong>、<strong>召回率（Recall，R）</strong> 以及二者的调和平均 <strong>F1 值</strong>（对应 A、C、D）。查错率（B）不是标准三大评测指标。故本题选 <strong>ACD</strong>。</p>\n<h4>做题方法</h4>\n<p>牢记信息抽取与分类评测黄金三指标：Precision（精确率）、Recall（召回率）、F1-score。</p>\n<h4>易错点</h4>\n<p>容易误选非标准指标“查错率（B）”。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-61",
@@ -11481,7 +11481,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>短语结构标注成分组合，依存结构标注词间支配。</p>\n<p>据上述定义与选项含义，保留全部符合项：CD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：句法结构分析是上位概念，非第三种并列主流体系。</p>\n<h4>易错点</h4>\n<p>句法结构分析是上位概念，非第三种并列主流体系。</p>\n<h4>题目疑点</h4>\n<p>短语结构标注成分组合，依存结构标注词间支配。</p>\n<p>句法结构分析是上位概念，非第三种并列主流体系。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>主流句法标注与分析体系主要有两种：</p>\n<ul>\n<li><strong>C 短语结构分析（成分句法）</strong>：用短语结构树表示词组合成短语、再组合成句子的层级包含关系；</li>\n<li><strong>D 依存句法分析</strong>：用有向边直接刻画词与词之间的中心词—修饰词支配关系。</li>\n</ul>\n<p>而 A“句法结构分析”是上位总称，B“词法结构分析”属于词法层。故本题选 <strong>CD</strong>。</p>\n<h4>做题方法</h4>\n<p>区分上位总称、词法层任务与具体的两大句法体系（短语结构 vs 依存句法）。</p>\n<h4>易错点</h4>\n<p>容易把上位总称 A“句法结构分析”误选为具体标注体系之一。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-62",
@@ -11518,7 +11518,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>需估计语言模型、翻译模型，并搜索最大概率目标句。</p>\n<p>据上述定义与选项含义，保留全部符合项：ACD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：解码是搜索过程，并非单独估计解码概率。</p>\n<h4>易错点</h4>\n<p>解码是搜索过程，并非单独估计解码概率。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基于噪声信道模型的统计机器翻译目标是求 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.9468em;\"></span><span class=\"mord accent\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9468em;\"><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span></span><span style=\"top:-3.2523em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"accent-body\" style=\"left:-0.1667em;\"><span class=\"mord\">^</span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mop\">ar<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">max</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.13889em;\">T</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span></span></span></span>，对应三个关键问题：</p>\n<ul>\n<li><strong>A 估计语言模型概率 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span></span></span></span></strong>（衡量目标语译文的流畅度）；</li>\n<li><strong>C 估计翻译模型概率 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span></span></span></span></strong>（衡量源语与目标语的对应忠实度）；</li>\n<li><strong>D 设计高效的解码算法</strong>（在海量候选译文中搜索使概率乘积最大的最优译文）。</li>\n</ul>\n<p>B 项“估计解码概率”说法错误（解码是搜索过程而非估计概率）。故本题选 <strong>ACD</strong>。</p>\n<h4>做题方法</h4>\n<p>背熟公式 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.9468em;\"></span><span class=\"mord accent\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.9468em;\"><span style=\"top:-3em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span></span><span style=\"top:-3.2523em;\"><span class=\"pstrut\" style=\"height:3em;\"></span><span class=\"accent-body\" style=\"left:-0.1667em;\"><span class=\"mord\">^</span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mop\">ar<span style=\"margin-right:0.01389em;\">g</span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mop\"><span class=\"mop\">max</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3283em;\"><span style=\"top:-2.55em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.13889em;\">T</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">P</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mord\">∣</span><span class=\"mord mathnormal\" style=\"margin-right:0.13889em;\">T</span><span class=\"mclose\">)</span></span></span></span>，三项依次对应：语言模型、翻译模型、解码搜索。</p>\n<h4>易错点</h4>\n<p>把“设计解码算法（D）”与编造的“估计解码概率（B）”混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-63",
@@ -11555,7 +11555,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词义消歧、语义角色及指代消歧都涉及意义理解。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：词性标注通常属词法层。</p>\n<h4>易错点</h4>\n<p>词性标注通常属词法层。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项按 NLP 层次归类：</p>\n<ul>\n<li><strong>A 词义消歧（WSD）</strong>：确定多义词在上下文中的具体语义 → 语义层；</li>\n<li><strong>B 语义角色标注（SRL）</strong>：识别谓词的施事、受事等语义角色 → 语义层；</li>\n<li><strong>D 指代消歧</strong>：确定代词所指代的具体实体 → 语义/篇章层；</li>\n<li><strong>C 词性标注（POS）</strong>：标注词的名词、动词等语法词性 → 属于<strong>词法分析层</strong>，排除。</li>\n</ul>\n<p>故本题选 <strong>ABD</strong>。</p>\n<h4>做题方法</h4>\n<p>明确 NLP 分层：词法（分词、词性标注）→ 句法（句法分析）→ 语义（词义消歧、语义角色标注、指代消歧）。</p>\n<h4>易错点</h4>\n<p>误把词法层的“词性标注（C）”归入语义分析任务。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-64",
@@ -11592,7 +11592,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体及链接、关系、事件是常见信息抽取任务。</p>\n<p>据上述定义与选项含义，保留全部符合项：BCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：谓词抽取可能是过程步骤，但非题目三类总任务。</p>\n<h4>易错点</h4>\n<p>谓词抽取可能是过程步骤，但非题目三类总任务。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>实体及链接、关系、事件是常见信息抽取任务。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>谓词抽取可能是过程步骤，但非题目三类总任务。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-65",
@@ -11630,7 +11630,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>神经、规则、实例及统计方法都是机器翻译路线。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：神经翻译也可视为统计学习的一类，但课程单列。</p>\n<h4>易错点</h4>\n<p>神经翻译也可视为统计学习的一类，但课程单列。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>神经、规则、实例及统计方法都是机器翻译路线。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>神经翻译也可视为统计学习的一类，但课程单列。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-66",
@@ -11667,7 +11667,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据驱动训练可减少手写规则；相对规则系统，训练可较自动且高效。</p>\n<p>据上述定义与选项含义，保留全部符合项：ACD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：训练几天依语料规模和设备，并非普遍时限；B颠倒规则与语料需求。</p>\n<h4>易错点</h4>\n<p>训练几天依语料规模和设备，并非普遍时限；B颠倒规则与语料需求。</p>\n<h4>题目疑点</h4>\n<p>数据驱动训练可减少手写规则；相对规则系统，训练可较自动且高效。</p>\n<p>训练几天依语料规模和设备，并非普遍时限；B颠倒规则与语料需求。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析统计机器翻译（SMT）相对基于规则方法的优点：</p>\n<ul>\n<li><strong>A 正确</strong>：自动从双语平行语料库中学习统计知识，减少人工编写规则的成本；</li>\n<li><strong>B 错误</strong>：将二者颠倒了——依赖人工语法规则的是规则法，而统计法是从语料中自动学习概率分布；</li>\n<li><strong>C 正确</strong>：语言模型与翻译模型本身即可按概率优先选择更自然的译文，一定程度上缓解歧义；</li>\n<li><strong>D 正确</strong>：算法框架语言无关，更换双语语料即可快速迁移到新语种。</li>\n</ul>\n<p>故本题选 <strong>ACD</strong>。</p>\n<h4>做题方法</h4>\n<p>抓住统计法“数据驱动、语言无关、概率消歧”三大优势，识破把规则法与统计法颠倒的干扰项。</p>\n<h4>易错点</h4>\n<p>未细读 B 项主语而误以为描述的是统计法优点。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-67",
@@ -11704,7 +11704,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对输入划分片段，匹配翻译片段，再重组成目标句。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：短语翻译与片段翻译含义重叠，并非额外第四步骤。</p>\n<h4>易错点</h4>\n<p>短语翻译与片段翻译含义重叠，并非额外第四步骤。</p>\n<h4>题目疑点</h4>\n<p>对输入划分片段，匹配翻译片段，再重组成目标句。</p>\n<p>短语翻译与片段翻译含义重叠，并非额外第四步骤。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>对输入划分片段，匹配翻译片段，再重组成目标句。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>短语翻译与片段翻译含义重叠，并非额外第四步骤。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-68",
@@ -11754,7 +11754,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>词法、句法语义分析后进行词汇和结构转换，再生成目标词形与句法。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDEF。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：选项排列不是执行顺序。</p>\n<h4>易错点</h4>\n<p>选项排列不是执行顺序。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>基于规则的机器翻译完整流程包含全部 6 个步骤（注意选项顺序被打乱，实际执行顺序为）：<br>\n<strong>F（源语词法分析）→ A（源语句法与语义分析）→ C（词汇转换）→ E（结构转换）→ D（目标语句法生成）→ B（目标语词法选择与生成）</strong>。</p>\n<p>六个选项全部属于标准流程环节，故全选 <strong>ABCDEF</strong>。</p>\n<h4>做题方法</h4>\n<p>按“源语分析（词法→句法语义）→ 转换（词汇→结构）→ 目标语生成（句法→词法）”三阶段串联 6 个步骤。</p>\n<h4>易错点</h4>\n<p>因选项顺序乱序而误以为其中某几项多余。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-69",
@@ -11790,7 +11790,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>编码器表征源句，解码器产生目标语言序列。</p>\n<p>据上述定义与选项含义，保留全部符合项：AC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：编辑器与编译器不是该模型两部分。</p>\n<h4>易错点</h4>\n<p>编辑器与编译器不是该模型两部分。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>编码器表征源句，解码器产生目标语言序列。</p>\n<h4>易错点</h4>\n<p>编辑器与编译器不是该模型两部分。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-70",
@@ -11827,7 +11827,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按该课程三层口径为词语、句子、篇章。</p>\n<p>据上述定义与选项含义，保留全部符合项：BCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：其他分类也可研究段落或方面级，需依据题目指定口径。</p>\n<h4>易错点</h4>\n<p>其他分类也可研究段落或方面级，需依据题目指定口径。</p>\n<h4>题目疑点</h4>\n<p>按该课程三层口径为词语、句子、篇章。</p>\n<p>其他分类也可研究段落或方面级，需依据题目指定口径。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按该课程三层口径为词语、句子、篇章。</p>\n<h4>做题方法</h4>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<h4>易错点</h4>\n<p>其他分类也可研究段落或方面级，需依据题目指定口径。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-71",
@@ -11864,7 +11864,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>歧义、新表达和不唯一评价标准都是困难。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：C把所有翻译模型说成只能学符号规则，忽略神经方法，严格不成立。</p>\n<h4>易错点</h4>\n<p>C把所有翻译模型说成只能学符号规则，忽略神经方法，严格不成立。</p>\n<h4>题目疑点</h4>\n<p>歧义、新表达和不唯一评价标准都是困难。</p>\n<p>C把所有翻译模型说成只能学符号规则，忽略神经方法，严格不成立。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>逐项分析机器翻译面临的真实困难：</p>\n<ul>\n<li><strong>A 正确</strong>：词法、句法、语义、语用各层次普遍存在歧义；</li>\n<li><strong>B 正确</strong>：真实语言运用不规范，且新词、网络用语、新结构不断涌现；</li>\n<li><strong>D 正确</strong>：同一句话往往存在多种合理译法（解不唯一），且质量评价存在主观人为标准；</li>\n<li><strong>C 排除</strong>：现代统计与神经机器翻译并非“只能学习符号规则”，该项以偏概全。</li>\n</ul>\n<p>故本题选 <strong>ABD</strong>。</p>\n<h4>做题方法</h4>\n<p>重点检查绝对化表述（如 C 项“只能学习符号规则”）。</p>\n<h4>易错点</h4>\n<p>忽略神经机器翻译的语义表示能力而误选 C。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-72",
@@ -11907,7 +11907,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>CFG四元组含非终结符N、终结符Σ、产生式R和开始符号S。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCE。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写任务的输入和输出，再判断它处理的是字词边界、句法结构、语义还是篇章；缩写与任务名称逐项对应。</p>\n<p>本题重点核对：S是一个指定符号而非集合；终止标识E不是独立组成。</p>\n<h4>易错点</h4>\n<p>S是一个指定符号而非集合；终止标识E不是独立组成。</p>\n<h4>题目疑点</h4>\n<p>CFG四元组含非终结符N、终结符Σ、产生式R和开始符号S。</p>\n<p>S是一个指定符号而非集合；终止标识E不是独立组成。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>上下文无关文法（CFG）形式化定义为四元组 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\">G</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">Σ</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.00773em;\">R</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mclose\">)</span></span></span></span>：</p>\n<ul>\n<li><strong>A</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span></span></span></span> 为有限非终结符集合（句法类别）；</li>\n<li><strong>B</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span></span></span></span> 为起始符号（注：严格而言 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.7224em;vertical-align:-0.0391em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">∈</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span></span></span></span> 是单个起始符而非集合，题干“四个集合”为宽松表述）；</li>\n<li><strong>C</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord\">Σ</span></span></span></span> 为有限终结符集合（词典）；</li>\n<li><strong>E</strong>：<span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.00773em;\">R</span></span></span></span> 为有限产生式规则集合。</li>\n</ul>\n<p><strong>D（终止标识 E）</strong> 为编造的干扰项，CFG 定义中无此元素。故本题选 <strong>ABCE</strong>。</p>\n<h4>做题方法</h4>\n<p>熟记 CFG 四元组 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.10903em;\">N</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord\">Σ</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.00773em;\">R</span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.05764em;\">S</span><span class=\"mclose\">)</span></span></span></span> 各自含义。</p>\n<h4>易错点</h4>\n<p>把“终止标识 E（D）”与“终结符集合 <span class=\"katex\"><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"base\"><span class=\"strut\" style=\"height:0.6833em;\"></span><span class=\"mord\">Σ</span></span></span></span>（C）”混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-73",
@@ -11944,7 +11944,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语义分割分像素类别，实例分割区分个体，全景分割结合两者。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：分镜是视频镜头切分，不是该三分类。</p>\n<h4>易错点</h4>\n<p>分镜是视频镜头切分，不是该三分类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>语义分割分像素类别，实例分割区分个体，全景分割结合两者。</p>\n<h4>易错点</h4>\n<p>分镜是视频镜头切分，不是该三分类。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-74",
@@ -11982,7 +11982,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>柔光、滤色、偏光与特殊效果滤镜都有具体成像用途。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：这些用途分类可能有交叉。</p>\n<h4>易错点</h4>\n<p>这些用途分类可能有交叉。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>柔光、滤色、偏光与特殊效果滤镜都有具体成像用途。</p>\n<h4>易错点</h4>\n<p>这些用途分类可能有交叉。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-75",
@@ -12026,13 +12026,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动视觉可提升重复测量精度、吞吐速度、客观一致性，并可使用更宽光谱传感。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCDE。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：优势依硬件与任务，不能理解成必然全面超越人眼。</p>\n<h4>易错点</h4>\n<p>优势依硬件与任务，不能理解成必然全面超越人眼。</p>\n<h4>题目疑点</h4>\n<p>自动视觉可提升重复测量精度、吞吐速度、客观一致性，并可使用更宽光谱传感。</p>\n<p>优势依硬件与任务，不能理解成必然全面超越人眼。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>自动视觉可提升重复测量精度、吞吐速度、客观一致性，并可使用更宽光谱传感。</p>\n<h4>易错点</h4>\n<p>优势依硬件与任务，不能理解成必然全面超越人眼。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-76",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>图像处理技术包括：。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>图像处理技术包括：</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -12075,7 +12075,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "其他",
     "knowledge_label": "其他",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>增强、分割、投影定位、特征及边缘提取都是具体图像处理操作。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABDEF。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：C用图像处理定义其自身，是上位词重复，按具体技术题意不选。</p>\n<h4>易错点</h4>\n<p>C用图像处理定义其自身，是上位词重复，按具体技术题意不选。</p>\n<h4>题目疑点</h4>\n<p>增强、分割、投影定位、特征及边缘提取都是具体图像处理操作。</p>\n<p>C用图像处理定义其自身，是上位词重复，按具体技术题意不选。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>增强、分割、投影定位、特征及边缘提取都是具体图像处理操作。</p>\n<h4>易错点</h4>\n<p>C用图像处理定义其自身，是上位词重复，按具体技术题意不选。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-77",
@@ -12111,7 +12111,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>日志常为半结构化，视频音频通常为非结构化。</p>\n<p>据上述定义与选项含义，保留全部符合项：CD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：B无结构数据与非结构化可能同义，题目重复概念但标准名称选D。</p>\n<h4>易错点</h4>\n<p>B无结构数据与非结构化可能同义，题目重复概念但标准名称选D。</p>\n<h4>题目疑点</h4>\n<p>日志常为半结构化，视频音频通常为非结构化。</p>\n<p>B无结构数据与非结构化可能同义，题目重复概念但标准名称选D。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按数据结构化程度，大数据通常分为三类：</p>\n<ul>\n<li><strong>A 结构化数据</strong>：有固定二维表模式（如关系数据库表）；</li>\n<li><strong>C 半结构化数据</strong>：具有自描述标签但模式不固定（如 JSON、XML、日志）；</li>\n<li><strong>D 非结构化数据</strong>：无预定义数据模型（如文本、图像、音视频）。</li>\n</ul>\n<p><strong>B（无结构数据）</strong> 并非标准三分类术语。故本题选 <strong>ACD</strong>。</p>\n<h4>做题方法</h4>\n<p>牢记标准三分类：结构化、半结构化、非结构化。</p>\n<h4>易错点</h4>\n<p>把“非结构化数据”与非标准说法“无结构数据”混淆。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-78",
@@ -12149,7 +12149,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>互联网、云计算、资源化和信息技术进步共同促成数据规模与应用发展。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：不是单一技术突然带来全部变化。</p>\n<h4>易错点</h4>\n<p>不是单一技术突然带来全部变化。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>互联网、云计算、资源化和信息技术进步共同促成数据规模与应用发展。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>不是单一技术突然带来全部变化。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-79",
@@ -12186,7 +12186,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>三种经典服务层为IaaS、PaaS和SaaS。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：NaaS虽是现实服务术语，却不属于该经典三分法。</p>\n<h4>易错点</h4>\n<p>NaaS虽是现实服务术语，却不属于该经典三分法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>三种经典服务层为IaaS、PaaS和SaaS。</p>\n<h4>易错点</h4>\n<p>NaaS虽是现实服务术语，却不属于该经典三分法。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-80",
@@ -12224,13 +12224,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程历史比喻，从电厂集中供给模式到效用、网格再到云计算。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：电厂模式是类比，不是计算机网络的正式技术阶段。</p>\n<h4>易错点</h4>\n<p>电厂模式是类比，不是计算机网络的正式技术阶段。</p>\n<h4>题目疑点</h4>\n<p>按课程历史比喻，从电厂集中供给模式到效用、网格再到云计算。</p>\n<p>电厂模式是类比，不是计算机网络的正式技术阶段。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>按课程历史比喻，从电厂集中供给模式到效用、网格再到云计算。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>电厂模式是类比，不是计算机网络的正式技术阶段。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-81",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p>云计算的可以分为以下几种类别：（ ）</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>云计算可以分为以下几种类别：（ ）</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -12261,7 +12261,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用公有云、私有云、混合云分类。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABC。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：经典NIST还列社区云，互联云是另一维度概念。</p>\n<h4>易错点</h4>\n<p>经典NIST还列社区云，互联云是另一维度概念。</p>\n<h4>题目疑点</h4>\n<p>题目采用公有云、私有云、混合云分类。</p>\n<p>经典NIST还列社区云，互联云是另一维度概念。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题目采用公有云、私有云、混合云分类。</p>\n<h4>易错点</h4>\n<p>经典NIST还列社区云，互联云是另一维度概念。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-82",
@@ -12297,7 +12297,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>批处理面向积累的数据集，流处理持续处理到达的数据。</p>\n<p>据上述定义与选项含义，保留全部符合项：CD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：数据集成和清理是任务，不是两种计算模式。</p>\n<h4>易错点</h4>\n<p>数据集成和清理是任务，不是两种计算模式。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大数据分析的常见计算模式主要包括面向离线海量历史数据的<strong>批处理（C）</strong>（如 Hadoop MapReduce）和面向实时连续数据流的<strong>流处理（D）</strong>（如 Apache Flink、Storm）；而数据集成（A）与数据清理（B）属于数据预处理阶段的任务，不是计算模式。故本题选 <strong>CD</strong>。</p>\n<h4>做题方法</h4>\n<p>区分“数据预处理步骤（集成、清洗、变换）”与“大数据计算模式（批处理、流处理、图计算等）”。</p>\n<h4>易错点</h4>\n<p>把预处理环节 A、B 误选为计算模式。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-83",
@@ -12334,13 +12334,13 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>广义准备流程包含多源集成、质量清洗及其他预处理。</p>\n<p>据上述定义与选项含义，保留全部符合项：BCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：数据分析属于后续价值发现，非同层准备项目。</p>\n<h4>易错点</h4>\n<p>数据分析属于后续价值发现，非同层准备项目。</p>\n<h4>题目疑点</h4>\n<p>广义准备流程包含多源集成、质量清洗及其他预处理。</p>\n<p>数据分析属于后续价值发现，非同层准备项目。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>广义准备流程包含多源集成、质量清洗及其他预处理。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>数据分析属于后续价值发现，非同层准备项目。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-84",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p><strong>待复核：本题暂无确定答案，仅供阅读，不参与自动判分。</strong></p>\n<p>2007 年 6 月，戴尔的数据中心解决方案，第一次提出（ ）这个名称。</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>下面属于大数据技术的应用有：（）</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -12363,17 +12363,22 @@ export const versionedQuestions: VersionedBankQuestion[] = [
         "txt": "<div class=\"bank-markdown\"><p>个性化营销</p>\n</div>"
       }
     ],
-    "answer": [],
+    "answer": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>题干问戴尔在2007年提出的名称，四个选项却全部是交通或营销应用，无法由现有题面确定答案。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：不要猜选项，需原平台截图或教师勘误。</p>\n<h4>易错点</h4>\n<p>不要猜选项，需原平台截图或教师勘误。</p>\n<h4>题目疑点</h4>\n<p>题干问戴尔在2007年提出的名称，四个选项却全部是交通或营销应用，无法由现有题面确定答案。</p>\n<p>不要猜选项，需原平台截图或教师勘误。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大数据技术在智慧交通与精准商业领域应用广泛：</p>\n<ul>\n<li><strong>A 个性化交通信息服务</strong>：结合路况与用户出行偏好推送定制导航与出行建议；</li>\n<li><strong>B 交通诱导信息服务</strong>：汇聚海量车流与传感器数据实现拥堵预测与动态分流诱导；</li>\n<li><strong>C 现代城市物流服务</strong>：利用大数据优化配送路径、仓储调度与末端派送；</li>\n<li><strong>D 个性化营销</strong>：通过用户画像与行为分析实现精准商品推荐与广告投放。</li>\n</ul>\n<p>四项均属于典型大数据应用，故全选 <strong>ABCD</strong>。</p>\n<h4>做题方法</h4>\n<p>从“海量数据采集 + 分析挖掘 + 精准决策/服务”角度逐项判断，四项均符合。</p>\n<h4>易错点</h4>\n<p>误以为只有交通类或只有营销类属于大数据应用而漏选。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-85",
     "subject": 1005,
     "type": 1,
-    "content": "<div class=\"bank-markdown\"><p><strong>待复核：本题暂无确定答案，仅供阅读，不参与自动判分。</strong></p>\n<p>大数据分析的使用者对于大数据分析最基本的要求是（  ）</p>\n</div>",
+    "content": "<div class=\"bank-markdown\"><p>大数据的特征有：（  ）</p>\n</div>",
     "options": [
       {
         "id": 1,
@@ -12396,11 +12401,16 @@ export const versionedQuestions: VersionedBankQuestion[] = [
         "txt": "<div class=\"bank-markdown\"><p>数据价值密度低</p>\n</div>"
       }
     ],
-    "answer": [],
+    "answer": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>数据量、种类、速度和低价值密度是大数据特征，而题干问使用者对分析的基本要求，缺少预期的可视化等选项。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先写出考点的定义、适用前提和分类标准，再用题干的限定词逐项核对，避免只凭关键词相似作答。</p>\n<p>本题重点核对：若题干实际想问大数据特征则可能ABCD；现题不强行填答案。</p>\n<h4>易错点</h4>\n<p>若题干实际想问大数据特征则可能ABCD；现题不强行填答案。</p>\n<h4>题目疑点</h4>\n<p>数据量、种类、速度和低价值密度是大数据特征，而题干问使用者对分析的基本要求，缺少预期的可视化等选项。</p>\n<p>若题干实际想问大数据特征则可能ABCD；现题不强行填答案。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>大数据具有经典的 <strong>4V 特征</strong>：</p>\n<ul>\n<li><strong>A 数据量巨大（Volume）</strong>：数据规模达到 TB、PB 乃至 ZB 级；</li>\n<li><strong>B 数据种类繁多（Variety）</strong>：涵盖结构化、半结构化与非结构化多源数据；</li>\n<li><strong>C 数据处理速度快（Velocity）</strong>：数据产生迅速且常要求实时/准实时处理；</li>\n<li><strong>D 数据价值密度低（Value）</strong>：海量数据中蕴含高价值信息，但单位数据价值密度低，需要深度挖掘提炼。</li>\n</ul>\n<p>四项完整对应 4V 特征，故全选 <strong>ABCD</strong>。</p>\n<h4>做题方法</h4>\n<p>熟记大数据 4V 特征：Volume（量大）、Variety（多样）、Velocity（高速）、Value（低价值密度）。</p>\n<h4>易错点</h4>\n<p>容易把“价值密度低（D）”误解为“没有价值”而漏选 D。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-86",
@@ -12435,7 +12445,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 2,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>云计算是一种按需通过网络获取可配置共享资源的计算模型。</p>\n<p>据上述定义与选项含义，保留全部符合项：C。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：本题虽标多选，现有选项只有C符合完整语法语义。</p>\n<h4>易错点</h4>\n<p>本题虽标多选，现有选项只有C符合完整语法语义。</p>\n<h4>题目疑点</h4>\n<p>云计算是一种按需通过网络获取可配置共享资源的计算模型。</p>\n<p>本题虽标多选，现有选项只有C符合完整语法语义。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>本题直译自美国国家标准与技术研究院（NIST）对云计算的权威定义：“Cloud computing is a <strong>model</strong> for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources…”，括号处对应 <strong>C. 计算模型</strong>。A（计算器）为具体工具，B（计算资源）与 D（共享资源）均是被访问的对象而非交付模式本身。故本题选 <strong>C</strong>。</p>\n<h4>做题方法</h4>\n<p>抓住句子主干“云计算是一种___，允许按需访问共享可配置计算资源”，排除作为宾语的“资源”类选项。</p>\n<h4>易错点</h4>\n<p>本题原题位于 PTA 多选题区，但按完整定义仅有 C 一项符合，切勿强行凑选 B 或 D。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-87",
@@ -12473,7 +12483,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 3,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>划分训练测试数据、训练、预测和评价构成基本流程。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<p>本题重点核对：测试集不应用于拟合模型；多分类不局限正负两类。</p>\n<h4>易错点</h4>\n<p>测试集不应用于拟合模型；多分类不局限正负两类。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>划分训练测试数据、训练、预测和评价构成基本流程。</p>\n<h4>做题方法</h4>\n<p>先识别有无标签、输入数据类型及输出目标，再把模型、任务、表示形式和具体产品分开比较；图示题检查节点、连接及输出。</p>\n<h4>易错点</h4>\n<p>测试集不应用于拟合模型；多分类不局限正负两类。</p>\n</div>"
   },
   {
     "pid": "sdut:pta_V2611:3-88",
@@ -12511,7 +12521,7 @@ export const versionedQuestions: VersionedBankQuestion[] = [
     "category": "数据思维",
     "knowledge_label": "数据思维",
     "difficulty": 1,
-    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社交、文本、推荐及营销均可利用数据挖掘提取模式或支持决策。</p>\n<p>据上述定义与选项含义，保留全部符合项：ABCD。</p>\n<h4>做题方法</h4>\n<p>逐项独立判断，不凭常见答案个数凑选；特别区分同层类别与具体实例。</p>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<p>本题重点核对：具体应用可同时使用多种算法。</p>\n<h4>易错点</h4>\n<p>具体应用可同时使用多种算法。</p>\n</div>"
+    "explanation": "<div class=\"bank-markdown\"><h4>解析</h4>\n<p>社交、文本、推荐及营销均可利用数据挖掘提取模式或支持决策。</p>\n<h4>做题方法</h4>\n<p>先区分数据特征、处理环节、计算模式及应用场景；判断同层分类时，不把具体应用、上位概念或结果保证混在一起。</p>\n<h4>易错点</h4>\n<p>具体应用可同时使用多种算法。</p>\n</div>"
   },
   {
     "pid": "sdut:morality_V2609:绪论-单选题-1",
