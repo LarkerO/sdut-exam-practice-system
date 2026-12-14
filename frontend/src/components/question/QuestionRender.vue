@@ -246,7 +246,11 @@ function saveRecord() {
   if (!document.hidden) practiceRecord.elapsed += now - recordTick
   recordTick = now
   const question = currentQuestion.value
-  if (question) {
+  if (question && !restoringSession) {
+    practiceRecord.draft =
+      !graded.value && userChoice.value.length && !practiceRecord.answers[question.pid]
+        ? { pid: question.pid, choice: userChoice.value }
+        : undefined
     practiceRecord.config = {
       ...practiceRecord.config,
       pid: question.pid,
@@ -544,6 +548,17 @@ const currentQuestion = computed(() => {
 })
 
 const resetQuestionComplete = () => {
+  const pid = currentQuestion.value?.pid
+  if (pid && props.resumeSession && practiceRecord) {
+    const answer = practiceRecord.answers[pid]
+    const draft = practiceRecord.draft
+    graded.value = showAnswer.value = Boolean(answer)
+    isAnswerCorrect.value = practiceRecord.results[pid] === true
+    userChoice.value = JSON.parse(
+      JSON.stringify(answer ?? (draft?.pid === pid ? draft.choice : [])),
+    )
+    return
+  }
   graded.value = examMode && examSubmitted.value
   showAnswer.value = examMode && examSubmitted.value
   userChoice.value =
@@ -1115,12 +1130,12 @@ onBeforeUnmount(() => {
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
           :key="currentQuestion.pid"
           :question="currentQuestion"
-          :deferred="examMode"
+          :deferred="examMode || (!!resumeSession && graded)"
           :disabled="examMode && (examBusy || exam.invalid.value)"
-          :model-value="examMode ? (userChoice as string[]) : undefined"
-          :review="examMode && examSubmitted"
+          :model-value="examMode || resumeSession ? (userChoice as string[]) : undefined"
+          :review="examMode ? examSubmitted : !!resumeSession && graded"
           :review-correct="
-            examMode ? examRecord.results[currentQuestion.pid] : undefined
+            examMode ? examRecord.results[currentQuestion.pid] : resumeSession?.results[currentQuestion.pid]
           "
           @update:model-value="updateWrittenDraft"
           @graded="checkAnswer"

@@ -30,6 +30,7 @@ export interface PracticeSession {
   index: number
   questions: SessionQuestion[]
   answers: Record<string, string[] | string[][]>
+  draft?: { pid: string; choice: string[] | string[][] }
   results: Record<string, boolean | null>
 }
 export function newPracticeSession(
