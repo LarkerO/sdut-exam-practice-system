@@ -20,12 +20,8 @@
       "name": "无机化学_V2609",
       "subject": 1007,
       "count": 348,
-      "pending": [
-        "第四章-单选题-4",
-        "综合复习题Ⅲ-单选题-2",
-        "综合复习题Ⅳ-单选题-9"
-      ],
-      "reviewOverrides": 5
+      "pending": [],
+      "reviewOverrides": 0
     }
   ],
   "images": [
