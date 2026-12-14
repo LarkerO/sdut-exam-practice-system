@@ -31,6 +31,11 @@ const router = createRouter({
       component: studyPages['/practice'],
     },
     {
+      path: '/practice/history',
+      name: 'practiceHistory',
+      component: () => import('../views/PracticeHistoryView.vue'),
+    },
+    {
       path: '/view',
       name: 'view',
       component: studyPages['/view'],

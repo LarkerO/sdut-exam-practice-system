@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { latestAttemptResults } from '@/services/answer-sheet'
 import QuestionShareButton from './QuestionShareButton.vue'
 import {
   ref,
@@ -158,6 +159,7 @@ const lastUserSetting = ref<UserSetting>({
 
 const isDone = ref<boolean>(false)
 const doneStatus = ref<string[]>([])
+const answerResults = computed(() => latestAttemptResults(history.value))
 
 const isMark = ref<boolean>(false)
 
@@ -913,7 +915,8 @@ onBeforeUnmount(() => {
               :ref="(el) => (questionRefs[n - 1] = el as HTMLElement)"
               :class="{
                 current: currentId === n,
-                done: doneStatus.includes(sequence[n - 1]),
+                done: answerResults[sequence[n - 1]] === true,
+                wrong: answerResults[sequence[n - 1]] === false,
               }"
               @click="toQuestionByIndex(n)"
               :pid="sequence[n - 1]"
@@ -1542,6 +1545,12 @@ onBeforeUnmount(() => {
             &:hover {
               background: var(--color-base--subtle);
             }
+          }
+
+          &.wrong {
+            color: var(--color-surface-0);
+            font-weight: 600;
+            background: var(--failed-color);
           }
 
           &.current {

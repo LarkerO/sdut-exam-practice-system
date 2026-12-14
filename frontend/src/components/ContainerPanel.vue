@@ -236,7 +236,7 @@ export default defineComponent({
               icon="i-lucide-scan-line"
               class="container-panel-profile__button"
               aria-label="扫码登录另一台设备"
-              title="扫码登录"
+              v-tippy="{ content: '扫码登录' }"
               @click="openQrScanner"
             />
             <div

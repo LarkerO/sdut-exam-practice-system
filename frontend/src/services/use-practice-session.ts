@@ -19,6 +19,7 @@ import {
 export function usePracticeSession(
   session: PracticeSession | undefined,
   onBack: () => void,
+  reviewOnly = false,
 ) {
   const record = ref<PracticeSession>(
     session ? JSON.parse(JSON.stringify(session)) : undefined,
@@ -29,7 +30,9 @@ export function usePracticeSession(
   const current = computed(() => record.value?.questions[record.value.index])
   const submitted = computed(
     () =>
-      Boolean(record.value?.submittedAt) || record.value?.mode === 'instant',
+      reviewOnly ||
+      Boolean(record.value?.submittedAt) ||
+      record.value?.mode === 'instant',
   )
   const invalid = computed(() => {
     void studyRecordVersion.value
@@ -49,6 +52,7 @@ export function usePracticeSession(
   let disposed = false
   let writes = Promise.resolve()
   function persist() {
+    if (reviewOnly) return Promise.resolve()
     const snapshot: PracticeSession = JSON.parse(JSON.stringify(record.value))
     writes = writes.catch(() => {}).then(() => savePracticeSession(snapshot))
     return writes
@@ -126,6 +130,12 @@ export function usePracticeSession(
         )
         if (!items.size) throw new Error('没有匹配的题目，请返回调整筛选条件')
       }
+      if (
+        reviewOnly &&
+        !record.value.submittedAt &&
+        record.value.mode === 'mock'
+      )
+        gradeAnswers()
       await persist()
     } catch (cause) {
       report(cause)
@@ -140,6 +150,26 @@ export function usePracticeSession(
         ? value.map((item) => (Array.isArray(item) ? [...item].sort() : item))
         : [...value].sort(),
     )
+  function gradeAnswers() {
+    for (const q of record.value.questions) {
+      if (!complete(q)) continue
+      const answer = record.value.answers[q.pid]
+      // Written questions require review against the reference; no guessed score.
+      record.value.results[q.pid] =
+        q.type === 4 || !q.answer?.length
+          ? null
+          : q.type === 3
+            ? (q.answer as string[]).some(
+                (a) =>
+                  a.trim().toLocaleLowerCase().replace(/\s+/g, '') ===
+                  String(answer[0])
+                    .trim()
+                    .toLocaleLowerCase()
+                    .replace(/\s+/g, ''),
+              )
+            : canonical(answer) === canonical(q.answer)
+    }
+  }
   async function submit() {
     if (
       busy.value ||
@@ -153,23 +183,7 @@ export function usePracticeSession(
     tick()
     busy.value = true
     try {
-      for (const q of record.value.questions) {
-        const answer = record.value.answers[q.pid]
-        // Written questions require review against the reference; no guessed score.
-        record.value.results[q.pid] =
-          q.type === 4 || !q.answer?.length
-            ? null
-            : q.type === 3
-              ? (q.answer as string[]).some(
-                  (a) =>
-                    a.trim().toLocaleLowerCase().replace(/\s+/g, '') ===
-                    String(answer[0])
-                      .trim()
-                      .toLocaleLowerCase()
-                      .replace(/\s+/g, ''),
-                )
-              : canonical(answer) === canonical(q.answer)
-      }
+      gradeAnswers()
       record.value.submittedAt = Date.now()
       record.value.index = 0
       await writes.catch(() => {})

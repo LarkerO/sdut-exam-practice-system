@@ -24,8 +24,8 @@ async function copy() {
     color="neutral"
     variant="ghost"
     icon="i-lucide-link"
-    title="复制本题链接"
+    aria-label="复制本题链接"
+    v-tippy="{ appendTo: 'parent', content: '复制本题链接' }"
     @click="copy"
-    >复制链接</UButton
-  >
+  />
 </template>

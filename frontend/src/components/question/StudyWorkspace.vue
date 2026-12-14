@@ -4,7 +4,6 @@ import { useRoute } from 'vue-router'
 import { useQuestionStore } from '@/stores/question'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
-import PracticeHistory from './PracticeHistory.vue'
 import {
   newPracticeSession,
   type PracticeSession,
@@ -36,15 +35,11 @@ const QuestionView = defineAsyncComponent({
 
 const practiceMode = ref<'instant' | 'mock'>('instant')
 const mock = ref<PracticeSession | null>(null)
-const historyVisible = ref(false)
-const historyVersion = ref(0)
 function closeActive() {
   active.value = null
-  historyVersion.value++
 }
 function closeMock() {
   mock.value = null
-  historyVersion.value++
 }
 const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
 const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
@@ -279,33 +274,29 @@ watch(studyRecordVersion, () => {
       class="shrink-0 border-b border-(--border-color-base) p-3"
     >
       <div class="flex flex-wrap items-center gap-3">
-        <USelect
-          v-model="practiceMode"
-          :items="[
-            { label: '即时反馈', value: 'instant' },
-            { label: '模拟测试', value: 'mock' },
-          ]"
-          aria-label="刷题模式"
-        />
-        <span class="text-sm text-(--color-base--subtle)">{{
-          practiceMode === 'mock'
-            ? '全部答完后交卷批改，中途退出可从记录恢复。'
-            : '每题作答后立即查看反馈。'
-        }}</span>
+        <UFieldGroup role="group" aria-label="刷题模式">
+          <UButton
+            v-for="item in [
+              { label: '即时反馈', value: 'instant' as const },
+              { label: '模拟测试', value: 'mock' as const },
+            ]"
+            :key="item.value"
+            :color="practiceMode === item.value ? 'primary' : 'neutral'"
+            :variant="practiceMode === item.value ? 'solid' : 'outline'"
+            :aria-pressed="practiceMode === item.value"
+            @click="practiceMode = item.value"
+            >{{ item.label }}</UButton
+          >
+        </UFieldGroup>
         <UButton
           class="ml-auto"
           color="neutral"
           variant="ghost"
           icon="i-lucide-history"
-          @click="historyVisible = !historyVisible"
+          to="/practice/history"
           >刷题记录</UButton
         >
       </div>
-      <PracticeHistory
-        v-if="historyVisible"
-        :key="historyVersion"
-        @open="mock = $event"
-      />
     </div>
     <StudySubjectPicker
       :groups="groups"

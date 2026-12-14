@@ -12,6 +12,8 @@ import {
   savePracticeSession,
   type PracticeSession,
 } from '@/services/practice-sessions'
+import { getAttempts, type PracticeAttempt } from '@/services/learning'
+import { latestAttemptResults } from '@/services/answer-sheet'
 import { usePracticeSession } from '@/services/use-practice-session'
 import { createEventId } from '@/utils/uuid'
 import {
@@ -45,12 +47,18 @@ import { useNotifyStore } from '@/stores/notify'
 const props = defineProps<{
   session?: ReadingSession
   practiceSession?: PracticeSession
+  resumeSession?: PracticeSession
+  reviewOnly?: boolean
 }>()
 const emit = defineEmits<{
   back: []
   position: [value: { pid: string; index: number }]
 }>()
-const exam = usePracticeSession(props.practiceSession, () => emit('back'))
+const exam = usePracticeSession(
+  props.practiceSession,
+  () => emit('back'),
+  props.reviewOnly,
+)
 const {
   record: examRecord,
   busy: examBusy,
@@ -138,7 +146,21 @@ const userSetting = ref<UserSetting>({
 
 const wrongOnly = Boolean(props.session?.wrong_only)
 const favoriteOnly = Boolean(props.session?.favorite_only)
-const sessionAnswers = ref<boolean[]>([])
+const sessionAnswers = ref<boolean[]>(
+  Object.values(props.resumeSession?.results || {}).filter(
+    (value): value is boolean => typeof value === 'boolean',
+  ),
+)
+const attempts = ref<PracticeAttempt[]>([])
+const answerResults = computed(() => latestAttemptResults(attempts.value))
+const localResults = ref<Record<string, boolean | null>>({
+  ...props.resumeSession?.results,
+})
+function sheetResult(pid: string) {
+  return examMode
+    ? examRecord.value?.results[pid]
+    : (localResults.value[pid] ?? answerResults.value[pid])
+}
 const graded = ref(false)
 const sessionCorrect = computed(() =>
   examMode
@@ -207,11 +229,13 @@ useSessionStatistics(
 )
 const practiceRecord =
   props.session && !examMode
-    ? newPracticeSession('instant', props.session)
+    ? props.resumeSession
+      ? (JSON.parse(JSON.stringify(props.resumeSession)) as PracticeSession)
+      : newPracticeSession('instant', props.session)
     : null
 let recordTick = Date.now()
 let recordWrites = Promise.resolve()
-function saveRecord(finish = false) {
+function saveRecord() {
   if (
     !practiceRecord ||
     sessionOwner !== studyScope() ||
@@ -221,7 +245,23 @@ function saveRecord(finish = false) {
   const now = Date.now()
   if (!document.hidden) practiceRecord.elapsed += now - recordTick
   recordTick = now
-  if (finish) practiceRecord.submittedAt = now
+  const question = currentQuestion.value
+  if (question) {
+    practiceRecord.config = {
+      ...practiceRecord.config,
+      pid: question.pid,
+      index: currentId.value,
+    }
+    practiceRecord.index = Math.max(
+      0,
+      practiceRecord.questions.findIndex((q) => q.pid === question.pid),
+    )
+  }
+  if (
+    sequence.value.length &&
+    sequence.value.every((pid) => pid in practiceRecord.answers)
+  )
+    practiceRecord.submittedAt = now
   const snapshot = JSON.parse(JSON.stringify(practiceRecord))
   recordWrites = recordWrites
     .catch(() => {})
@@ -237,7 +277,7 @@ async function leaveSession() {
     return
   }
   try {
-    await saveRecord(true)
+    await saveRecord()
     emit('back')
   } catch {
     /* Save failure is shown above. */
@@ -519,7 +559,15 @@ const resetQuestionComplete = () => {
       examRecord.value.results[currentQuestion.value.pid] === true
 }
 
-watch([() => currentQuestion.value?.pid, examSubmitted], resetQuestionComplete)
+watch(
+  [
+    () => currentQuestion.value?.pid,
+    examSubmitted,
+    () =>
+      examMode && examRecord.value?.results[currentQuestion.value?.pid || ''],
+  ],
+  resetQuestionComplete,
+)
 watch(
   () => examRecord.value?.questions.length,
   () => {
@@ -755,6 +803,7 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
 
   if (currentQuestion.value) {
     sessionAnswers.value.push(isAnswerCorrect.value)
+    localResults.value[currentQuestion.value.pid] = isAnswerCorrect.value
     if (practiceRecord) {
       const q = currentQuestion.value
       if (!practiceRecord.questions.some((item) => item.pid === q.pid))
@@ -835,9 +884,10 @@ watch(
   async ([newQuestion]) => {
     const owner = studyScope()
     const revision = studyRecordVersion.value
-    const [progress, stars] = await Promise.all([
+    const [progress, stars, history] = await Promise.all([
       userStore.getAllProgress(),
       userStore.getFolderContent(),
+      getAttempts(),
     ])
     if (
       owner !== studyScope() ||
@@ -845,6 +895,7 @@ watch(
       newQuestion?.pid !== currentQuestion.value?.pid
     )
       return
+    attempts.value = history
     doneStatus.value = progress.map((item) => item.pid)
     isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
     isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
@@ -886,7 +937,7 @@ watch(
 
 let recordTimer: ReturnType<typeof setInterval>
 function finishRecord() {
-  saveRecord(true)
+  saveRecord()
 }
 function recordVisibility() {
   saveRecord()
@@ -906,7 +957,7 @@ onBeforeUnmount(() => {
   clearInterval(recordTimer)
   window.removeEventListener('pagehide', finishRecord)
   document.removeEventListener('visibilitychange', recordVisibility)
-  saveRecord(true)
+  saveRecord()
   disposed = true
 })
 </script>
@@ -1009,9 +1060,12 @@ onBeforeUnmount(() => {
             :ref="(el) => (questionRefs[n - 1] = el as HTMLElement)"
             :class="{
               current: currentId === n,
-              done: examMode
-                ? exam.complete(examRecord.questions[n - 1])
-                : doneStatus.includes(sequence[n - 1]),
+              done: sheetResult(sequence[n - 1]) === true,
+              wrong: sheetResult(sequence[n - 1]) === false,
+              answered:
+                examMode &&
+                !examSubmitted &&
+                exam.complete(examRecord.questions[n - 1]),
             }"
             @click="toQuestionByIndex(n)"
             :pid="sequence[n - 1]"

@@ -9,7 +9,7 @@ import { studyFontSize as size } from '@/services/appearance'
       size="sm"
       icon="i-lucide-type"
       aria-label="调整页面字体大小"
-      title="字体大小"
+      v-tippy="{ appendTo: 'parent', content: '字体大小' }"
     />
     <template #content>
       <div class="flex items-center gap-3 p-3 text-sm text-(--color-base)">
