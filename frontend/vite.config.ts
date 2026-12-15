@@ -29,10 +29,19 @@ ensureNodeProcess()
 
 function readCommitId() {
   const supplied = [
-    'APP_COMMIT_ID', 'VITE_APP_COMMIT_ID', 'GITHUB_SHA', 'CI_COMMIT_SHA',
-    'CF_PAGES_COMMIT_SHA', 'VERCEL_GIT_COMMIT_SHA', 'COMMIT_REF',
-    'GIT_COMMIT', 'SOURCE_COMMIT', 'CODEBUILD_RESOLVED_SOURCE_VERSION',
-  ].map((key) => process.env[key]?.trim()).find((id) => id && /^[0-9a-f]{7,40}$/i.test(id))
+    'APP_COMMIT_ID',
+    'VITE_APP_COMMIT_ID',
+    'GITHUB_SHA',
+    'CI_COMMIT_SHA',
+    'CF_PAGES_COMMIT_SHA',
+    'VERCEL_GIT_COMMIT_SHA',
+    'COMMIT_REF',
+    'GIT_COMMIT',
+    'SOURCE_COMMIT',
+    'CODEBUILD_RESOLVED_SOURCE_VERSION',
+  ]
+    .map((key) => process.env[key]?.trim())
+    .find((id) => id && /^[0-9a-f]{7,40}$/i.test(id))
   if (supplied) return supplied
   try {
     return execFileSync('git', ['rev-parse', 'HEAD'], {
@@ -47,6 +56,12 @@ function readCommitId() {
 export default defineConfig({
   define: {
     __APP_COMMIT_ID__: JSON.stringify(readCommitId()),
+    __APP_BUILT_AT__: JSON.stringify(
+      new Date(Date.now() + 8 * 3600_000)
+        .toISOString()
+        .slice(0, 16)
+        .replace('T', ' '),
+    ),
     __APP_BUILD_ID__: JSON.stringify(
       process.env.APP_BUILD_ID || new Date().toISOString(),
     ),

@@ -22,6 +22,20 @@ export class RedisCacheService {
     return await this.redisClient.del(key);
   }
 
+  async dailyViews(increment: boolean): Promise<number> {
+    const day = new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
+    const key = `study:views:${day}`;
+    if (!increment) return Number(await this.get(key));
+    const result = await this.redisClient
+      .multi()
+      .incr(key)
+      .expire(key, 172800)
+      .exec();
+    if (!result || result.some(([error]) => error))
+      throw new Error('Daily view counter unavailable');
+    return Number(result[0][1]);
+  }
+
   async ping(): Promise<string> {
     return await this.redisClient.ping();
   }

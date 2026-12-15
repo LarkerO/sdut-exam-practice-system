@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { clientBuildId } from '@/services/app-compatibility'
 import {
   installed,
   canInstall,
@@ -12,6 +11,7 @@ import {
   offline,
   updateCheckMessage,
 } from '@/services/pwa'
+const builtAt = __APP_BUILT_AT__
 const commitId = __APP_COMMIT_ID__
 </script>
 
@@ -66,7 +66,7 @@ const commitId = __APP_COMMIT_ID__
       分享菜单选择“添加到主屏幕”。其他浏览器可在菜单查找“安装应用”或“添加到主屏幕”；不支持安装时仍可正常使用网页。
     </p>
     <p class="break-all text-xs text-(--color-base--subtle)">
-      当前构建：{{ clientBuildId }}
+      当前构建：{{ builtAt }} (UTC+8)
       <a
         v-if="commitId !== 'unknown'"
         :href="`https://github.com/LarkerO/sdut-exam-practice-system/commit/${commitId}`"
@@ -74,7 +74,8 @@ const commitId = __APP_COMMIT_ID__
         class="ml-2 text-primary"
         target="_blank"
         rel="noopener noreferrer"
-      >{{ commitId.slice(0, 7) }}</a>
+        >{{ commitId.slice(0, 7) }}</a
+      >
     </p>
   </section>
 </template>

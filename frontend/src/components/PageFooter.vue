@@ -1,5 +1,56 @@
 <script lang="ts" setup>
 import dayjs from 'dayjs'
+import { onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const builtAt = __APP_BUILT_AT__
+const route = useRoute()
+const showingViews = ref(false)
+const views = ref<number>()
+let timer: number | undefined
+let requestId = 0
+
+async function loadViews(method: 'GET' | 'POST') {
+  const id = ++requestId
+  try {
+    const response = await fetch('/api/app-meta/views', {
+      method,
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: AbortSignal.timeout(6000),
+    })
+    if (!response.ok) return
+    const result: { code: number; data: number } = await response.json()
+    if (
+      id === requestId &&
+      result.code === 200 &&
+      Number.isSafeInteger(result.data)
+    )
+      views.value = result.data
+  } catch {
+    // The footer also renders offline.
+  }
+}
+
+const opened = loadViews('POST')
+let firstPage = true
+watch(
+  () => route.path,
+  (path) => {
+    window.clearTimeout(timer)
+    showingViews.value = ['/', '/advanced', '/faq'].includes(path)
+    if (showingViews.value) {
+      if (!firstPage) {
+        views.value = undefined
+        void opened.then(() => loadViews('GET'))
+      }
+      timer = window.setTimeout(() => (showingViews.value = false), 7500)
+    }
+    firstPage = false
+  },
+  { immediate: true },
+)
+onUnmounted(() => window.clearTimeout(timer))
 </script>
 
 <template>
@@ -19,13 +70,33 @@ import dayjs from 'dayjs'
     <div class="page-footer-copyright">
       ©
       {{ dayjs().year() > 2024 ? `2024 - ${dayjs().year()}` : 2024 }}
-      BG7QVU. Built with Vue.js and NestJS. Licensed under the MIT License.
+      BG7QVU.
+      <Transition name="footer-note" mode="out-in" appear>
+        <span v-if="showingViews" :key="route.path"
+          >构建于 {{ builtAt }} &nbsp;|&nbsp; 今日浏览量
+          {{ views ?? '—' }}.</span
+        >
+        <span v-else
+          >Built with Vue.js and NestJS. Licensed under the MIT License.</span
+        >
+      </Transition>
     </div>
   </footer>
 </template>
 
 <style lang="scss" scoped>
 @use '@/assets/styles/media_screen.scss' as screen;
+@media (prefers-reduced-motion: no-preference) {
+  .footer-note-enter-active,
+  .footer-note-leave-active {
+    transition: opacity 180ms ease;
+  }
+  .footer-note-enter-from,
+  .footer-note-leave-to {
+    opacity: 0;
+  }
+}
+
 .page-footer {
   display: flex;
   flex-wrap: wrap;

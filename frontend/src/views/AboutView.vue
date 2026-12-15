@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const buildId = __APP_BUILD_ID__
+const buildId = __APP_BUILT_AT__
 const commitId = __APP_COMMIT_ID__
 </script>
 
