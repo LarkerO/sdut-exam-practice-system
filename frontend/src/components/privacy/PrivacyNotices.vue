@@ -104,6 +104,11 @@ async function withdraw() {
     class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[180] mx-auto flex max-w-4xl flex-col gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-sm text-(--color-base) shadow-(--box-shadow-diverge) sm:flex-row sm:items-center"
   >
     <p class="leading-relaxed">
+      <UIcon
+        name="i-lucide-cookie"
+        class="mr-1 size-5 align-middle text-primary"
+        aria-hidden="true"
+      />
       为了让您的浏览体验更加高效、方便和个性化，遵照<a
         href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
         target="_blank"

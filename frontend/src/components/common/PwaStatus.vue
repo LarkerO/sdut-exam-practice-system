@@ -39,27 +39,58 @@ const showUpdate = computed(
     aria-live="polite"
     class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[210] mx-auto max-w-xl space-y-2 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-sm text-(--color-base) shadow-(--box-shadow-diverge)"
   >
-    <p v-if="preparingReload">正在等待本机记录保存并更新，请稍候…</p>
+    <p v-if="preparingReload">
+      <UIcon
+        name="i-lucide-loader-circle"
+        class="size-5 animate-spin align-middle"
+        aria-hidden="true"
+      />
+      正在等待本机记录保存并更新，请稍候…
+    </p>
     <template v-else>
       <p v-if="offline">
+        <UIcon
+          name="i-lucide-wifi-off"
+          class="size-5 align-middle"
+          aria-hidden="true"
+        />
         当前离线，本机记录已保留。取题、登录和云同步需要联网。
       </p>
       <p v-if="databaseReloadRequired">
+        <UIcon
+          name="i-lucide-refresh-cw"
+          class="size-5 align-middle text-primary"
+          aria-hidden="true"
+        />
         其他窗口已升级本机数据库，请重新打开本页后继续。
       </p>
       <p v-else-if="incompatibleClient">
+        <UIcon
+          name="i-lucide-refresh-cw"
+          class="size-5 align-middle text-primary"
+          aria-hidden="true"
+        />
         当前版本需要更新。云端请求已暂停，本机学习记录会保留。
       </p>
       <p v-else-if="showUpdate">
+        <UIcon
+          name="i-lucide-refresh-cw"
+          class="size-5 align-middle text-primary"
+          aria-hidden="true"
+        />
         新版本已准备好。{{
           studying ? '建议完成本轮学习后再更新。' : '可更新并重新打开本页。'
         }}
       </p>
-      <p v-if="pwaError" class="text-(--color-base--subtle)">{{ pwaError }}</p>
-      <UButton
-        v-if="pwaError && !showUpdate"
-        size="sm"
-        @click="pwaError = ''"
+      <p v-if="pwaError" class="text-(--color-base--subtle)">
+        <UIcon
+          name="i-lucide-circle-alert"
+          class="size-5 align-middle"
+          aria-hidden="true"
+        />
+        {{ pwaError }}
+      </p>
+      <UButton v-if="pwaError && !showUpdate" size="sm" @click="pwaError = ''"
         >关闭提示</UButton
       >
       <div v-if="showUpdate" class="flex flex-wrap gap-2">

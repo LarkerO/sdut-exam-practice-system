@@ -22,7 +22,15 @@ export default defineComponent({
       :key="notify.id"
       :class="notify.type"
     >
-      <div class="notify-message">{{ notify.message }}</div>
+      <div class="notify-message">
+        <UIcon
+          v-if="notify.type === 'failed'"
+          name="i-lucide-circle-alert"
+          class="mr-1 size-4 align-middle"
+          aria-hidden="true"
+        />
+        {{ notify.message }}
+      </div>
     </div>
   </transition-group>
 </template>
