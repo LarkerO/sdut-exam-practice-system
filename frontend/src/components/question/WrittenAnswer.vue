@@ -65,7 +65,7 @@ const reveal = () => {
 const grade = (correct: boolean) => {
   graded.value = true
   result.value = correct
-  emit('graded', correct)
+  emit('graded', correct, [draft.value])
 }
 </script>
 

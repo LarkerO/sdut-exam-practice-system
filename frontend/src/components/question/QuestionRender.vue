@@ -146,16 +146,16 @@ const userSetting = ref<UserSetting>({
 
 const wrongOnly = Boolean(props.session?.wrong_only)
 const favoriteOnly = Boolean(props.session?.favorite_only)
-const sessionAnswers = ref<boolean[]>(
-  Object.values(props.resumeSession?.results || {}).filter(
-    (value): value is boolean => typeof value === 'boolean',
-  ),
-)
 const attempts = ref<PracticeAttempt[]>([])
 const answerResults = computed(() => latestAttemptResults(attempts.value))
 const localResults = ref<Record<string, boolean | null>>({
   ...props.resumeSession?.results,
 })
+const sessionAnswers = computed(() =>
+  Object.values(localResults.value).filter(
+    (value): value is boolean => typeof value === 'boolean',
+  ),
+)
 function sheetResult(pid: string) {
   return examMode
     ? examRecord.value?.results[pid]
@@ -549,7 +549,7 @@ const currentQuestion = computed(() => {
 
 const resetQuestionComplete = () => {
   const pid = currentQuestion.value?.pid
-  if (pid && props.resumeSession && practiceRecord) {
+  if (pid && practiceRecord) {
     const answer = practiceRecord.answers[pid]
     const draft = practiceRecord.draft
     graded.value = showAnswer.value = Boolean(answer)
@@ -804,6 +804,7 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     showAnswer.value ||
     graded.value ||
     !currentQuestion.value ||
+    typeof localResults.value[currentQuestion.value.pid] === 'boolean' ||
     isLoadQuestion.value ||
     disposed ||
     sessionOwner !== studyScope()
@@ -817,7 +818,7 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     typeof correct === 'boolean' ? correct : checkAnswerCorrect()
 
   if (currentQuestion.value) {
-    sessionAnswers.value.push(isAnswerCorrect.value)
+    if (writtenAnswer) userChoice.value = writtenAnswer
     localResults.value[currentQuestion.value.pid] = isAnswerCorrect.value
     if (practiceRecord) {
       const q = currentQuestion.value
@@ -857,7 +858,7 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
 }
 
 const showQuestionAnswer = () => {
-  if (examMode && !examSubmitted.value) return
+  if (graded.value || (examMode && !examSubmitted.value)) return
   showAnswer.value = !showAnswer.value
 }
 
@@ -1130,12 +1131,12 @@ onBeforeUnmount(() => {
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
           :key="currentQuestion.pid"
           :question="currentQuestion"
-          :deferred="examMode || (!!resumeSession && graded)"
+          :deferred="examMode || graded"
           :disabled="examMode && (examBusy || exam.invalid.value)"
-          :model-value="examMode || resumeSession ? (userChoice as string[]) : undefined"
-          :review="examMode ? examSubmitted : !!resumeSession && graded"
+          :model-value="userChoice as string[]"
+          :review="examMode ? examSubmitted : graded"
           :review-correct="
-            examMode ? examRecord.results[currentQuestion.pid] : resumeSession?.results[currentQuestion.pid]
+            examMode ? examRecord.results[currentQuestion.pid] : localResults[currentQuestion.pid]
           "
           @update:model-value="updateWrittenDraft"
           @graded="checkAnswer"
@@ -1231,14 +1232,18 @@ onBeforeUnmount(() => {
     <div class="question-render-tools">
       <div
         class="question-answer"
-        v-if="!isArrayEmpty(userChoice) && currentQuestion"
+        v-if="
+          currentQuestion &&
+          (examMode || ![3, 4].includes(currentQuestion.type)) &&
+          !isArrayEmpty(userChoice)
+        "
       >
         <QuestionAnswerComparison
           v-if="
             showAnswer &&
             currentQuestion &&
             currentQuestion.answer?.length &&
-            (!examMode || ![3, 4].includes(currentQuestion.type))
+            ![3, 4].includes(currentQuestion.type)
           "
           :choice="
             renderAnswerNumber(
@@ -1308,7 +1313,7 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
-          v-if="!examMode"
+          v-if="!examMode && !graded"
           @click="showQuestionAnswer"
           content="显示答案"
           v-tippy="{ appendTo: 'parent' }"
