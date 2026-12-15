@@ -22,11 +22,11 @@ export default defineComponent({
       :key="notify.id"
       :class="notify.type"
     >
-      <div class="notify-message">
+      <div class="flex items-center gap-2 leading-relaxed">
         <UIcon
           v-if="notify.type === 'failed'"
           name="i-lucide-circle-alert"
-          class="mr-1 size-4 align-middle"
+          class="size-7 shrink-0"
           aria-hidden="true"
         />
         {{ notify.message }}
@@ -60,8 +60,8 @@ export default defineComponent({
     align-items: center;
     color: var(--color-base--emphasized);
     width: fit-content;
-    padding: 4px 12px;
-    font-size: 14px;
+    padding: 8px 12px;
+    font-size: 1rem;
     border-radius: 12px;
     background: var(--color-surface-3);
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);

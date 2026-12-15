@@ -101,32 +101,35 @@ async function withdraw() {
   <aside
     v-if="!cookieAccepted"
     aria-label="Cookies 使用提示"
-    class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[180] mx-auto flex max-w-4xl flex-col gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-sm text-(--color-base) shadow-(--box-shadow-diverge) sm:flex-row sm:items-center"
+    class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[180] mx-auto max-h-[80dvh] overflow-y-auto flex max-w-4xl flex-col gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-base leading-relaxed text-(--color-base) shadow-(--box-shadow-diverge) sm:flex-row sm:items-center"
   >
-    <p class="leading-relaxed">
+    <p class="flex items-start gap-3">
       <UIcon
         name="i-lucide-cookie"
-        class="mr-1 size-5 align-middle text-primary"
+        class="size-8 shrink-0 text-primary"
         aria-hidden="true"
       />
-      为了让您的浏览体验更加高效、方便和个性化，遵照<a
-        href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary underline"
-        >《中华人民共和国网络安全法》</a
-      >和<a
-        href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4568F276E0F8346EB0FBA097AA0CE05E"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary underline"
-        >《信息安全技术个人信息安全规范》</a
-      >，我们需要您允许本站使用Cookies。在某些情况下，Cookies是使网站正常运行的必要条件。
+      <span class="min-w-0"
+        >为了让您的浏览体验更加高效、方便和个性化，遵照<a
+          href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary underline"
+          >《中华人民共和国网络安全法》</a
+        >和<a
+          href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4568F276E0F8346EB0FBA097AA0CE05E"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-primary underline"
+          >《信息安全技术个人信息安全规范》</a
+        >，我们需要您允许本站使用Cookies。在某些情况下，Cookies是使网站正常运行的必要条件。</span
+      >
     </p>
     <UButton
       color="primary"
       variant="solid"
-      class="shrink-0 self-end"
+      icon="i-lucide-check"
+      class="shrink-0 self-end sm:self-center"
       @click="acceptCookies"
       >了解并同意</UButton
     >

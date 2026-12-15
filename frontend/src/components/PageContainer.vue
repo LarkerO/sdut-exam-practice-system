@@ -451,7 +451,7 @@ onBeforeUnmount(() => {
   position: fixed;
   right: 0.75rem;
   bottom: 2rem;
-  z-index: 99999;
+  z-index: 150;
   padding: 8px 2px;
   border: 1px solid var(--border-color-base--darker);
   border-radius: 32px;
