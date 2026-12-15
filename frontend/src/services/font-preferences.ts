@@ -1,11 +1,11 @@
 import { ref } from 'vue'
 
 export const chineseFonts = [
-  { label: 'MiSans（默认）', value: 'misans' },
+  { label: '阿里巴巴普惠体（默认）', value: 'alibaba' },
+  { label: 'MiSans', value: 'misans' },
   { label: 'HarmonyOS Sans', value: 'harmony' },
   { label: '思源宋体', value: 'source-serif' },
   { label: '霞鹜文楷', value: 'wenkai' },
-  { label: '阿里巴巴普惠体', value: 'alibaba' },
 ]
 export const latinFonts = [
   ...chineseFonts,
@@ -24,19 +24,27 @@ interface FontPreferences {
   latin: string
   chinese: string
 }
+const defaults = { latin: 'alibaba', chinese: 'alibaba' }
 function read(): FontPreferences {
   try {
     const saved = JSON.parse(localStorage.getItem('study_fonts_v1') || '{}')
+    // Older clients automatically persisted the default pair on every launch.
+    if (
+      saved.latin === 'misans' &&
+      saved.chinese === 'misans' &&
+      !saved.explicit
+    )
+      return { ...defaults }
     return {
       latin: latinFonts.some((font) => font.value === saved.latin)
         ? saved.latin
-        : 'misans',
+        : defaults.latin,
       chinese: chineseFonts.some((font) => font.value === saved.chinese)
         ? saved.chinese
-        : 'misans',
+        : defaults.chinese,
     }
   } catch {
-    return { latin: 'misans', chinese: 'misans' }
+    return { ...defaults }
   }
 }
 export const fontPreferences = ref(read())
@@ -73,5 +81,8 @@ export async function applyFonts(preferences = fontPreferences.value) {
     `"Study-${preferences.latin}-Latin", "Study-${preferences.chinese}-CJK", "PingFang SC", "Microsoft YaHei", sans-serif`,
   )
   fontPreferences.value = { ...preferences }
-  localStorage.setItem('study_fonts_v1', JSON.stringify(preferences))
+  localStorage.setItem(
+    'study_fonts_v1',
+    JSON.stringify({ ...preferences, explicit: true }),
+  )
 }
