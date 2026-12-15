@@ -45,6 +45,8 @@ Nginx 的 root 指向 `/opt/sdut-web/public`。该路径是发布脚本管理的
 
 ## 接口协议兼容
 
+独立发布前端时，在有 Git 的检出目录运行 `pnpm --filter ./frontend build`。若构建环境没有 `.git` 且平台未注入提交号，请在构建前设置 `APP_COMMIT_ID` 为前端源代码的 Git SHA（Docker 使用 `--build-arg APP_COMMIT_ID=...`）。静态文件发布后修改后端环境变量不会更改前端提交号。
+
 `GET /api/app-meta` 使用 `ApiResponseUtil` 返回 `buildId`、`apiProtocol`、`minClientProtocol`。客户端给 Axios API 请求添加 `X-App-Protocol`。后端在进入控制器前拒绝范围外协议（HTTP 426），前端暂停 API 请求并提示更新；不会清除登录态和待同步记录。健康与版本查询不受版本拦截。
 
 当前协议为 1，最低兼容协议默认 1。可用后端环境变量 `APP_MIN_CLIENT_PROTOCOL` 提高下限，但不能高于代码支持的当前协议。普通界面更新不改变协议；有不兼容接口变更时同步调整前端 `app-compatibility.ts` 与后端 `common/app-meta.ts`，保留过渡合同并先发布后端。没有版本头的旧客户端在首轮迁移中仍然放行，不能声称该机制已经拦截安装本功能之前的所有旧页面。

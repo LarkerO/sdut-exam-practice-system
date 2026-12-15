@@ -12,6 +12,7 @@ import {
   offline,
   updateCheckMessage,
 } from '@/services/pwa'
+const commitId = __APP_COMMIT_ID__
 </script>
 
 <template>
@@ -66,6 +67,14 @@ import {
     </p>
     <p class="break-all text-xs text-(--color-base--subtle)">
       当前构建：{{ clientBuildId }}
+      <a
+        v-if="commitId !== 'unknown'"
+        :href="`https://github.com/LarkerO/sdut-exam-practice-system/commit/${commitId}`"
+        :title="commitId"
+        class="ml-2 text-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >{{ commitId.slice(0, 7) }}</a>
     </p>
   </section>
 </template>

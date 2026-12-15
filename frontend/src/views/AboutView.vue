@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const buildId = __APP_BUILD_ID__
 const commitId = __APP_COMMIT_ID__
 </script>
 
@@ -25,7 +26,7 @@ const commitId = __APP_COMMIT_ID__
           :title="commitId"
           >{{ commitId.slice(0, 7) }}</a
         >
-        <span v-else class="page-about-github__commit">版本未知</span>
+        <span v-else class="page-about-github__commit">构建 {{ buildId }}</span>
       </div>
     </div>
     <div class="page-about-content">

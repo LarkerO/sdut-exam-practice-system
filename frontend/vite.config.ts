@@ -28,8 +28,12 @@ const ensureNodeProcess = () => {
 ensureNodeProcess()
 
 function readCommitId() {
-  const supplied = process.env.APP_COMMIT_ID
-  if (supplied && /^[0-9a-f]{7,40}$/i.test(supplied)) return supplied
+  const supplied = [
+    'APP_COMMIT_ID', 'VITE_APP_COMMIT_ID', 'GITHUB_SHA', 'CI_COMMIT_SHA',
+    'CF_PAGES_COMMIT_SHA', 'VERCEL_GIT_COMMIT_SHA', 'COMMIT_REF',
+    'GIT_COMMIT', 'SOURCE_COMMIT', 'CODEBUILD_RESOLVED_SOURCE_VERSION',
+  ].map((key) => process.env[key]?.trim()).find((id) => id && /^[0-9a-f]{7,40}$/i.test(id))
+  if (supplied) return supplied
   try {
     return execFileSync('git', ['rev-parse', 'HEAD'], {
       cwd: fileURLToPath(new URL('..', import.meta.url)),
