@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { get, type ApiEnvelope } from '@/api/api'
 import { useNotifyStore } from '@/stores/notify'
+import { printQuestions, type PrintQuestion } from '@/services/question-print'
 import { useQuestionStore } from '@/stores/question'
 
 interface ExportConfig {
@@ -18,9 +19,9 @@ interface ExportConfig {
 const notifyStore = useNotifyStore()
 const questionStore = useQuestionStore()
 const defaults = () => ({
-  count: 50,
+  count: 0,
   course: 1,
-  subject: 0,
+  subject: undefined as number | undefined,
   includeImage: false,
   questionType: -1,
   includeAnswers: true,
@@ -41,18 +42,16 @@ const courseItems = computed(() =>
     value: course.id,
   })),
 )
-const subjectItems = computed(() => [
-  { label: '全部科目', value: 0 },
-  ...config.value.subjects
+const subjectItems = computed(() =>
+  config.value.subjects
     .filter((subject) => subject.courseId === exportSettings.value.course)
     .map((subject) => ({ label: subject.name, value: subject.id })),
-])
+)
 const matchingRows = computed(() =>
   config.value.availability.filter(
     (row) =>
       row.courseId === exportSettings.value.course &&
-      (!exportSettings.value.subject ||
-        row.subjectId === exportSettings.value.subject) &&
+      row.subjectId === exportSettings.value.subject &&
       (exportSettings.value.includeImage || !row.hasImage),
   ),
 )
@@ -76,6 +75,7 @@ const maxCount = computed(() =>
 )
 const validCount = computed(
   () =>
+    !!exportSettings.value.subject &&
     Number.isInteger(Number(exportSettings.value.count)) &&
     Number(exportSettings.value.count) > 0 &&
     Number(exportSettings.value.count) <= maxCount.value,
@@ -111,27 +111,35 @@ async function getExportConfig() {
 async function exportQuestions() {
   if (isLoading.value || !validCount.value) return
   exporting.value = true
+  download?.abort()
   download = new AbortController()
   try {
     const settings = {
       ...exportSettings.value,
+      format: 'print',
       count: Number(exportSettings.value.count),
     }
-    const response = await get<Blob>('/export/questions', settings, {
-      responseType: 'blob',
-      timeout: 300000,
-      signal: download.signal,
-    })
+    const title =
+      subjectItems.value.find((item) => item.value === settings.subject)
+        ?.label || '科目'
+    const response = await get<ApiEnvelope<PrintQuestion[]>>(
+      '/export/questions',
+      settings,
+      {
+        timeout: 300000,
+        signal: download.signal,
+      },
+    )
     if (disposed) return
-    const url = URL.createObjectURL(response.data)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'questions_' + Date.now() + '.docx'
-    document.body.append(link)
-    link.click()
-    link.remove()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-    notifyStore.addMessage('success', '文档已生成，下载后可在 Word 中打印')
+    await printQuestions(
+      response.data.data,
+      {
+        ...settings,
+        title: title + ' · 练习题',
+        typeLabel: questionStore.renderQuestionType,
+      },
+      download.signal,
+    )
   } catch {
     if (!disposed)
       notifyStore.addMessage(
@@ -140,7 +148,6 @@ async function exportQuestions() {
       )
   } finally {
     if (!disposed) exporting.value = false
-    download = undefined
   }
 }
 function resetForm() {
@@ -152,18 +159,25 @@ function resetForm() {
 watch(
   () => exportSettings.value.course,
   () => {
-    exportSettings.value.subject = 0
+    exportSettings.value.subject = undefined
   },
 )
 watch(questionTypeItems, (items) => {
   if (!items.some((item) => item.value === exportSettings.value.questionType))
     exportSettings.value.questionType = -1
 })
-watch(maxCount, (max) => {
-  exportSettings.value.count = max
-    ? Math.max(1, Math.min(Number(exportSettings.value.count) || 50, max))
-    : 0
-})
+// Two different filters may have the same maximum.
+watch(
+  [
+    () => exportSettings.value.subject,
+    () => exportSettings.value.questionType,
+    () => exportSettings.value.includeImage,
+    maxCount,
+  ],
+  () => {
+    exportSettings.value.count = maxCount.value
+  },
+)
 onMounted(getExportConfig)
 onBeforeUnmount(() => {
   disposed = true
@@ -192,24 +206,6 @@ onBeforeUnmount(() => {
     <div class="export-view-form">
       <div class="export-view-section">
         <div class="export-view-field">
-          <label for="count">题目数量</label>
-          <div class="export-view-input-wrapper">
-            <UInput
-              type="number"
-              id="count"
-              v-model="exportSettings.count"
-              min="1"
-              :max="maxCount"
-              :disabled="!maxCount || isLoading"
-              class="export-view-input w-full"
-            />
-            <div class="export-view-input-hint" aria-live="polite">
-              当前筛选可导出 {{ maxCount }} 题，最多 {{ maxCount }} 题
-            </div>
-          </div>
-        </div>
-
-        <div class="export-view-field">
           <label for="course">课程类型</label>
           <div class="export-view-input-wrapper">
             <USelect
@@ -226,6 +222,7 @@ onBeforeUnmount(() => {
           <div class="export-view-input-wrapper">
             <USelect
               id="subject"
+              placeholder="请选择科目"
               v-model="exportSettings.subject"
               :items="subjectItems"
               class="export-view-select w-full"
@@ -260,6 +257,28 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="export-view-field">
+          <label for="count">题目数量</label>
+          <div class="export-view-input-wrapper">
+            <UInput
+              type="number"
+              id="count"
+              v-model="exportSettings.count"
+              min="1"
+              :max="maxCount"
+              :disabled="!maxCount || isLoading"
+              class="export-view-input w-full"
+            />
+            <div class="export-view-input-hint" aria-live="polite">
+              {{
+                exportSettings.subject
+                  ? `当前筛选最多可导出 ${maxCount} 题`
+                  : '请先选择科目'
+              }}
+            </div>
+          </div>
+        </div>
+
+        <div class="export-view-field">
           <label>打印内容</label>
           <div class="export-view-input-wrapper space-y-3">
             <UCheckbox
@@ -271,8 +290,9 @@ onBeforeUnmount(() => {
               label="包含对应解析、方法与参考解答"
             />
             <div class="export-view-input-hint">
-              答案及解析紧随对应题目；未收录的解析不额外生成。导出格式为
-              Word，可下载后打印。
+              答案和解析在题目结束后另起一页，未收录的解析会跳过。
+              使用当前字体和 A4 双栏排版。请在打印窗口选择“另存为
+              PDF”，关闭浏览器自带的页眉和页脚。
             </div>
           </div>
         </div>
@@ -291,12 +311,12 @@ onBeforeUnmount(() => {
         </UButton>
 
         <UButton
-          icon="i-lucide-download"
+          icon="i-lucide-printer"
           @click="exportQuestions"
           class="export-view-button export-view-button-primary"
           :disabled="isLoading || !validCount"
         >
-          导出题目
+          导出 PDF
         </UButton>
       </div>
     </div>
@@ -309,7 +329,7 @@ onBeforeUnmount(() => {
     >
       <span class="material-icons">autorenew</span>
       <div class="export-view-loading-text">
-        {{ exporting ? '正在后台生成文档，请稍候…' : '正在加载题库配置…' }}
+        {{ exporting ? '正在排版，请稍候…' : '正在加载题库配置…' }}
       </div>
     </div>
   </div>

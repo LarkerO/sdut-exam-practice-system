@@ -1,0 +1,138 @@
+@page {
+  size: A4 portrait;
+  margin: 12mm 11mm 14mm;
+  @bottom-center {
+    content: '第 ' counter(page) ' 页 / 共 ' counter(pages) ' 页';
+    font-size: 9pt;
+  }
+}
+body {
+  margin: 0;
+  color: #192630;
+  font-size: 10pt;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+.frame {
+  position: fixed;
+  inset: 0.3mm;
+  border: 0.5pt solid #19263066;
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 4mm 50% 4mm auto;
+  border-left: 0.5pt solid #19263040;
+}
+section {
+  box-decoration-break: clone;
+  padding: 4mm;
+  columns: 2;
+  column-gap: 10mm;
+}
+section + section {
+  break-before: page;
+}
+h1 {
+  font-size: 15pt;
+  margin: 0 0 3mm;
+  break-after: avoid;
+}
+small {
+  display: block;
+  margin: -2mm 0 3mm;
+  break-after: avoid;
+}
+article,
+.group,
+.option,
+tr {
+  break-inside: avoid;
+}
+article {
+  margin: 0 0 3mm;
+}
+article > strong,
+.type,
+.group > b {
+  float: left;
+  margin-right: 0.55em;
+}
+article > strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+.type {
+  font-size: 8pt;
+  line-height: 1.72;
+}
+.option {
+  display: grid;
+  grid-template-columns: 1.55em 1fr;
+  margin-top: 0.3mm;
+}
+.option > div {
+  min-width: 0;
+}
+.option > b,
+.judge > b,
+.group > b {
+  color: color-mix(in srgb, var(--accent) 50%, transparent);
+  font-weight: 700;
+}
+p,
+h4,
+ul,
+ol,
+pre,
+blockquote {
+  margin: 0;
+}
+h4 {
+  font-size: 1em;
+  break-after: avoid;
+}
+p + p,
+h4,
+.group,
+pre,
+table {
+  margin-top: 1mm;
+}
+ul,
+ol {
+  padding-left: 1.5em;
+}
+.plain,
+pre,
+code {
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+img {
+  max-width: 100% !important;
+  max-height: 100mm;
+  height: auto !important;
+  object-fit: contain;
+}
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+  font-size: 9pt;
+}
+td,
+th {
+  padding: 0.2em;
+  border: 0.5pt solid #19263066;
+}
+a {
+  color: inherit;
+}
+.katex {
+  display: inline-block;
+  font-size: 1.06em;
+}
+.katex-display {
+  margin: 0.4em 0;
+}

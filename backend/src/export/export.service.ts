@@ -17,16 +17,16 @@ export class ExportService {
   /**
    * 从数据库获取随机题目
    * @param count 要获取的题目数量
-   * @param courseType 课程类型(1:通识课, 2:专业课, 0:全部)
-   * @param subjectType 科目类型(根据课程类型不同而不同, 0:全部)
+   * @param courseType 课程类型(1:通识课, 2:专业课)
+   * @param subjectType 指定课程下的科目编号
    * @param includeImage 是否包含带图片的题目
    * @param questionType 题目类型(0:单选, 1:多选, 2:判断题, 8:阅读题, -1:全部)
    * @returns 问题实体数组
    */
   async getRandomQuestions(
     count: number,
-    courseType: number = 1,
-    subjectType: number = 0,
+    courseType: number,
+    subjectType: number,
     includeImage: boolean = true,
     questionType: number = -1,
   ): Promise<Question[]> {
@@ -35,23 +35,15 @@ export class ExportService {
       count < 1 ||
       ![1, 2].includes(courseType) ||
       !Number.isInteger(subjectType) ||
-      subjectType < 0 ||
+      subjectType <= 0 ||
       ![-1, 0, 1, 2, 3, 4, 8].includes(questionType)
     )
       throw new BadRequestException('导出筛选条件不合法');
     const query = this.questionRepository
       .createQueryBuilder('question')
-      .where('question.status = :status', { status: true });
-
-    // 根据课程类型筛选
-    if (courseType > 0) {
-      query.andWhere('question.course = :course', { course: courseType });
-
-      // 根据科目类型筛选
-      if (subjectType > 0) {
-        query.andWhere('question.subject = :subject', { subject: subjectType });
-      }
-    }
+      .where('question.status = :status', { status: true })
+      .andWhere('question.course = :course', { course: courseType })
+      .andWhere('question.subject = :subject', { subject: subjectType });
 
     // 根据题目类型筛选
     if (questionType >= 0) {
@@ -88,6 +80,7 @@ export class ExportService {
         .addSelect('COUNT(*)', 'count')
         .where('question.status = true')
         .andWhere('question.course IN (1, 2)')
+        .andWhere('question.subject > 0')
         .groupBy('question.course')
         .addGroupBy('question.subject')
         .addGroupBy('question.type')

@@ -31,6 +31,7 @@ export class ExportController {
     includeAnswers: boolean,
     @Query('includeExplanations', new DefaultValuePipe(false), ParseBoolPipe)
     includeExplanations: boolean,
+    @Query('format') format: string,
     @Res() res: Response,
   ) {
     const abort = new AbortController();
@@ -46,6 +47,31 @@ export class ExportController {
         includeImage,
         questionType,
       );
+
+      // Browser printing needs the original typeset HTML. Keep DOCX for older clients.
+      if (format === 'print') {
+        res.set('Cache-Control', 'no-store');
+        return res.json(
+          ApiResponseUtil.success(
+            HttpStatus.OK,
+            questions.map((q) => ({
+              type: q.type,
+              content: q.content,
+              options: q.options,
+              sub_options: q.sub_options?.map(({ tg, list }) => ({ tg, list })),
+              answer: includeAnswers ? q.answer : undefined,
+              explanation: includeExplanations ? q.explanation : undefined,
+              method: includeExplanations ? q.method : undefined,
+              pitfall: includeExplanations ? q.pitfall : undefined,
+              solution_code:
+                includeExplanations ||
+                (includeAnswers && [3, 4].includes(q.type) && !q.answer?.length)
+                  ? q.solution_code
+                  : undefined,
+            })),
+          ),
+        );
+      }
 
       const buffer = await generateExportDocument(
         { questions, includeAnswers, includeExplanations },
