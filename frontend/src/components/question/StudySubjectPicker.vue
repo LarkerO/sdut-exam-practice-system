@@ -25,14 +25,6 @@ withDefaults(
   { activity: '练习', countLabel: '道题' },
 )
 const emit = defineEmits<{ select: [course: number, subject: number] }>()
-const icons = [
-  'i-lucide-book-open',
-  'i-lucide-calculator',
-  'i-lucide-languages',
-  'i-lucide-landmark',
-  'i-lucide-flask-conical',
-  'i-lucide-cpu',
-]
 </script>
 <template>
   <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8">
@@ -65,7 +57,6 @@ const icons = [
           <StudyBookCover
             :title="lesson.name"
             :index="index"
-            :icon="icons[(index + (group.course - 1) * 3) % icons.length]"
             :selected="
               selected?.course === group.course &&
               selected?.subject === lesson.subject
