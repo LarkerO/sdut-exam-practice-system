@@ -1,16 +1,33 @@
 <script setup lang="ts">
 import { createEventId } from '@/utils/uuid'
-import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import type { VNode } from 'vue'
+import {
+  computed,
+  defineComponent,
+  h,
+  ref,
+  watch,
+  onMounted,
+  onBeforeUnmount,
+  nextTick,
+} from 'vue'
+import type { VNode, VNodeChild } from 'vue'
 import {
   annotationVersion,
   readAnnotations,
   saveAnnotation,
   type RecitationAnnotation,
 } from '@/services/annotations'
+import {
+  parseRecitationDocument,
+  type BlockNode,
+  type InlineNode,
+} from '@/utils/recitation-markdown'
 import { useUserStore } from '@/stores/user'
 import { useNotifyStore } from '@/stores/notify'
-const props = defineProps<{ entry: string; text: string }>()
+const props = withDefaults(
+  defineProps<{ entry: string; text: string; markdown?: boolean }>(),
+  { markdown: false },
+)
 const user = useUserStore()
 const notify = useNotifyStore()
 const root = ref<HTMLElement>()
@@ -24,29 +41,34 @@ const toolbar = ref<{
   annotationId?: string
 } | null>(null)
 const revealed = ref(new Set<string>())
-const segmentBoundaries = ref([0, props.text.length])
+const parsed = computed(() =>
+  parseRecitationDocument(props.text, props.markdown),
+)
+const plainText = computed(() => parsed.value.plainText)
+const segmentBoundaries = ref([0, plainText.value.length])
 const creatingIds = new Set<string>()
 let boundaryEntry = props.entry
-let boundaryText = props.text
+let boundaryText = plainText.value
 const annotations = computed(() => {
   void user.profile.uuid
   void annotationVersion.value
+  const currentText = plainText.value
   return readAnnotations().filter(
     (item) =>
       item.entry === props.entry &&
       !item.deleted &&
-      props.text.slice(item.start, item.end) === item.text,
+      currentText.slice(item.start, item.end) === item.text,
   )
 })
 // Retain split points until the entry changes, so clearing a mark updates the
 // same spans and lets their existing background/color transition out.
 watch(
-  annotations,
-  (items) => {
-    if (boundaryEntry !== props.entry || boundaryText !== props.text) {
-      segmentBoundaries.value = [0, props.text.length]
+  [annotations, plainText],
+  ([items, currentText]) => {
+    if (boundaryEntry !== props.entry || boundaryText !== currentText) {
+      segmentBoundaries.value = [0, currentText.length]
       boundaryEntry = props.entry
-      boundaryText = props.text
+      boundaryText = currentText
     }
     segmentBoundaries.value = [
       ...new Set([
@@ -57,24 +79,164 @@ watch(
   },
   { immediate: true },
 )
-const segments = computed(() => {
-  const points = [
+const allSplitPoints = computed(() =>
+  [
     ...new Set([
       0,
-      props.text.length,
+      plainText.value.length,
       ...segmentBoundaries.value,
       ...annotations.value.flatMap((item) => [item.start, item.end]),
     ]),
-  ].sort((a, b) => a - b)
+  ].sort((a, b) => a - b),
+)
+function renderTextRun(runStart: number, runEnd: number): VNodeChild[] {
+  if (runEnd <= runStart) return []
+  const points = [
+    runStart,
+    ...allSplitPoints.value.filter((p) => p > runStart && p < runEnd),
+    runEnd,
+  ]
+  const currentText = plainText.value
+  const currentAnnotations = annotations.value
   return points.slice(0, -1).map((start, index) => {
     const end = points[index + 1]
-    const covering = annotations.value
+    const covering = currentAnnotations
       .filter((item) => item.start <= start && item.end >= end)
       .sort((a, b) => b.updated_at - a.updated_at)
     const annotation =
       covering.find((item) => item.kind === 'cloze') || covering[0]
-    return { start, text: props.text.slice(start, end), annotation }
+    const isCloze = annotation?.kind === 'cloze'
+    const isRevealed = annotation ? revealed.value.has(annotation.id) : false
+    return h(
+      'span',
+      {
+        key: start,
+        class: annotation
+          ? [
+              'annotation-segment',
+              'mark-' + annotation.kind,
+              { revealed: isRevealed },
+            ]
+          : 'annotation-segment',
+        'data-annotation-id': annotation?.id,
+        'data-start': start,
+        'data-end': end,
+        role: isCloze ? 'button' : undefined,
+        tabindex: isCloze ? 0 : undefined,
+        'aria-label': isCloze
+          ? isRevealed
+            ? '点击重新遮住文字'
+            : '点击显示挖空文字'
+          : undefined,
+        'aria-pressed': isCloze ? isRevealed : undefined,
+        onVnodeMounted: animateSegment,
+        onClick: isCloze ? () => toggle(annotation.id) : undefined,
+        onKeydown: isCloze
+          ? (event: KeyboardEvent) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                toggle(annotation.id)
+              }
+            }
+          : undefined,
+      },
+      currentText.slice(start, end),
+    )
   })
+}
+function renderInlineNodes(nodes: InlineNode[]): VNodeChild[] {
+  return nodes.flatMap((node, idx): VNodeChild[] => {
+    if (node.type === 'text') return renderTextRun(node.start, node.end)
+    if (node.type === 'strong')
+      return [h('strong', { key: `s-${idx}` }, renderInlineNodes(node.children))]
+    if (node.type === 'em')
+      return [h('em', { key: `e-${idx}` }, renderInlineNodes(node.children))]
+    if (node.type === 'code')
+      return [
+        h(
+          'code',
+          { key: `c-${idx}`, class: 'md-inline-code' },
+          renderTextRun(node.start, node.end),
+        ),
+      ]
+    return [h('br', { key: `br-${idx}` })]
+  })
+}
+function renderBlock(block: BlockNode, idx: number): VNode {
+  if (block.type === 'plain') {
+    return h(
+      'p',
+      { key: `plain-${idx}`, class: 'whitespace-pre-wrap break-words leading-8' },
+      renderTextRun(block.start, block.end),
+    )
+  }
+  if (block.type === 'heading') {
+    const tag = `h${Math.min(block.level + 2, 6)}`
+    return h(
+      tag,
+      { key: `h-${idx}`, class: `md-heading md-h${block.level}` },
+      renderInlineNodes(block.children),
+    )
+  }
+  if (block.type === 'paragraph') {
+    return h(
+      'p',
+      { key: `p-${idx}`, class: 'md-paragraph' },
+      renderInlineNodes(block.children),
+    )
+  }
+  if (block.type === 'blockquote') {
+    return h(
+      'blockquote',
+      { key: `bq-${idx}`, class: 'md-blockquote' },
+      renderInlineNodes(block.children),
+    )
+  }
+  if (block.type === 'list') {
+    return h(
+      block.ordered ? 'ol' : 'ul',
+      {
+        key: `l-${idx}`,
+        class: block.ordered ? 'md-list md-ol' : 'md-list md-ul',
+      },
+      block.items.map((item, itemIdx) =>
+        h('li', { key: `li-${itemIdx}`, class: 'md-li' }, renderInlineNodes(item)),
+      ),
+    )
+  }
+  if (block.type === 'table') {
+    return h('div', { key: `tw-${idx}`, class: 'md-table-wrap' }, [
+      h('table', { class: 'md-table' }, [
+        h('thead', [
+          h(
+            'tr',
+            block.headers.map((cell, cellIdx) =>
+              h('th', { key: `th-${cellIdx}` }, renderInlineNodes(cell)),
+            ),
+          ),
+        ]),
+        h(
+          'tbody',
+          block.rows.map((row, rowIdx) =>
+            h(
+              'tr',
+              { key: `tr-${rowIdx}` },
+              row.map((cell, cellIdx) =>
+                h('td', { key: `td-${cellIdx}` }, renderInlineNodes(cell)),
+              ),
+            ),
+          ),
+        ),
+      ]),
+    ])
+  }
+  return h('hr', { key: `hr-${idx}`, class: 'md-hr' })
+}
+const DocumentBody = defineComponent({
+  name: 'AnnotatedDocumentBody',
+  setup() {
+    return () => parsed.value.blocks.map((block, idx) => renderBlock(block, idx))
+  },
 })
 async function select() {
   if (toolbar.value?.source === 'annotation') return
@@ -200,7 +362,7 @@ function mark(kind: RecitationAnnotation['kind']) {
     entry: props.entry,
     start,
     end,
-    text: props.text.slice(start, end),
+    text: plainText.value.slice(start, end),
     kind,
     deleted: false,
     updated_at: Math.max(Date.now(), (existing?.updated_at || 0) + 1),
@@ -229,7 +391,7 @@ async function copy() {
   if (!toolbar.value) return
   try {
     await navigator.clipboard.writeText(
-      props.text.slice(toolbar.value.start, toolbar.value.end),
+      plainText.value.slice(toolbar.value.start, toolbar.value.end),
     )
     toolbar.value = null
   } catch {
@@ -286,55 +448,16 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <p
+  <div
     ref="root"
     :key="entry"
-    class="annotated-text whitespace-pre-wrap break-words leading-8"
+    class="annotated-text break-words leading-8"
+    :class="{ 'annotated-markdown': markdown }"
     @contextmenu="contextMenu"
     @pointerdown="$event.button === 0 && closeToolbar()"
   >
-    <span
-      v-for="segment in segments"
-      :key="segment.start"
-      class="annotation-segment"
-      :data-annotation-id="segment.annotation?.id"
-      :data-start="segment.start"
-      :data-end="segment.start + segment.text.length"
-      @vue:mounted="animateSegment"
-      :class="
-        segment.annotation
-          ? [
-              'mark-' + segment.annotation.kind,
-              { revealed: revealed.has(segment.annotation.id) },
-            ]
-          : ''
-      "
-      :role="segment.annotation?.kind === 'cloze' ? 'button' : undefined"
-      :tabindex="segment.annotation?.kind === 'cloze' ? 0 : undefined"
-      :aria-label="
-        segment.annotation?.kind === 'cloze'
-          ? revealed.has(segment.annotation.id)
-            ? '点击重新遮住文字'
-            : '点击显示挖空文字'
-          : undefined
-      "
-      :aria-pressed="
-        segment.annotation?.kind === 'cloze'
-          ? revealed.has(segment.annotation.id)
-          : undefined
-      "
-      @click="
-        segment.annotation?.kind === 'cloze' && toggle(segment.annotation.id)
-      "
-      @keydown.enter.prevent="
-        segment.annotation?.kind === 'cloze' && toggle(segment.annotation.id)
-      "
-      @keydown.space.prevent="
-        segment.annotation?.kind === 'cloze' && toggle(segment.annotation.id)
-      "
-      >{{ segment.text }}</span
-    >
-  </p>
+    <DocumentBody />
+  </div>
   <Teleport to="body">
     <Transition name="annotation-toolbar">
       <div
@@ -402,12 +525,104 @@ onBeforeUnmount(() => {
 .annotated-text {
   font-size: var(--study-font-size, 16px);
 }
-.annotation-segment {
+.annotated-text :deep(.annotation-segment) {
   background-color: transparent;
   color: inherit;
   transition:
     background-color 140ms ease-out,
     color 140ms ease-out;
+}
+.annotated-markdown :deep(.md-heading) {
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-base);
+}
+.annotated-markdown :deep(.md-heading:first-child) {
+  margin-top: 0;
+}
+.annotated-markdown :deep(.md-h1),
+.annotated-markdown :deep(.md-h2) {
+  font-size: 1.12em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-color-base);
+}
+.annotated-markdown :deep(.md-h3),
+.annotated-markdown :deep(.md-h4) {
+  font-size: 1.03em;
+}
+.annotated-markdown :deep(.md-paragraph) {
+  margin: 0.55em 0;
+}
+.annotated-markdown :deep(.md-paragraph:first-child) {
+  margin-top: 0;
+}
+.annotated-markdown :deep(.md-paragraph:last-child) {
+  margin-bottom: 0;
+}
+.annotated-markdown :deep(.md-blockquote) {
+  margin: 0.7em 0;
+  padding: 0.45em 0.9em;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface-1);
+  border-radius: 0 6px 6px 0;
+  color: var(--color-base--subtle);
+}
+.annotated-markdown :deep(.md-list) {
+  margin: 0.55em 0;
+  padding-left: 1.5em;
+}
+.annotated-markdown :deep(.md-ul) {
+  list-style-type: disc;
+}
+.annotated-markdown :deep(.md-ol) {
+  list-style-type: decimal;
+}
+.annotated-markdown :deep(.md-li) {
+  margin: 0.25em 0;
+}
+.annotated-markdown :deep(strong) {
+  font-weight: 600;
+  color: var(--color-base);
+}
+.annotated-markdown :deep(.md-inline-code) {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--color-surface-2);
+  font-size: 0.9em;
+}
+.annotated-markdown :deep(.md-hr) {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--border-color-base);
+}
+.annotated-markdown :deep(.md-table-wrap) {
+  margin: 0.75em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border-color-base);
+  border-radius: 8px;
+}
+.annotated-markdown :deep(.md-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.65;
+}
+.annotated-markdown :deep(.md-table th),
+.annotated-markdown :deep(.md-table td) {
+  padding: 0.55em 0.75em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-color-base);
+}
+.annotated-markdown :deep(.md-table th) {
+  font-weight: 600;
+  background: var(--color-surface-1);
+  white-space: nowrap;
+}
+.annotated-markdown :deep(.md-table tbody tr:last-child td) {
+  border-bottom: 0;
 }
 .annotation-toolbar-enter-active,
 .annotation-toolbar-leave-active {
@@ -426,31 +641,31 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .annotation-toolbar-enter-active,
   .annotation-toolbar-leave-active,
-  .annotation-segment {
+  .annotated-text :deep(.annotation-segment) {
     transition: none;
   }
 }
-.mark-red {
+.annotated-text :deep(.mark-red) {
   background: color-mix(in srgb, var(--ui-error) 25%, transparent);
 }
-.mark-blue {
+.annotated-text :deep(.mark-blue) {
   background: color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
-.mark-yellow {
+.annotated-text :deep(.mark-yellow) {
   background: color-mix(in srgb, var(--ui-warning) 30%, transparent);
 }
-.mark-cloze {
+.annotated-text :deep(.mark-cloze) {
   border-radius: 6px;
   background: var(--color-surface-3);
   color: transparent;
   cursor: pointer;
   box-decoration-break: clone;
 }
-.mark-cloze.revealed {
+.annotated-text :deep(.mark-cloze.revealed) {
   background-color: transparent;
   color: var(--color-base);
 }
-.mark-cloze:focus-visible {
+.annotated-text :deep(.mark-cloze:focus-visible) {
   outline: 2px solid var(--color-primary);
 }
 </style>

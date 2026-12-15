@@ -5,7 +5,11 @@ import AnnotatedText from '@/components/question/AnnotatedText.vue'
 import FontSizeControl from '@/components/question/FontSizeControl.vue'
 import RecitationSubjectRow from '@/components/question/RecitationSubjectRow.vue'
 import RecitationDirectory from '@/components/question/RecitationDirectory.vue'
-import units from '@/content/recitation.json'
+import unitsData from '@/content/recitation.json'
+import type { RecitationUnit } from '@/types/recitation'
+import { getRecitationPlainText } from '@/utils/recitation-markdown'
+
+const units = unitsData as RecitationUnit[]
 
 const route = useRoute()
 const router = useRouter()
@@ -17,7 +21,7 @@ const filteredUnits = computed(() =>
   units.filter(
     (unit) =>
       (subject.value === '全部科目' || unit.subject === subject.value) &&
-      `${unit.title} ${unit.subject} ${unit.entries.map((entry) => `${entry.title} ${entry.content}`).join(' ')}`.includes(
+      `${unit.title} ${unit.subject} ${unit.entries.map((entry) => `${entry.title} ${getRecitationPlainText(entry.content, entry.markdown)}`).join(' ')}`.includes(
         keyword.value.trim(),
       ),
   ),
@@ -82,7 +86,7 @@ const back = () => router.push({ name: 'recitation' })
           v-model="subject"
           :items="subjects"
           aria-label="筛选科目"
-          class="w-40"
+          class="w-56"
         />
         <UInput
           v-model="keyword"
@@ -167,6 +171,7 @@ const back = () => router.push({ name: 'recitation' })
             <AnnotatedText
               :entry="selectedUnit.id + ':' + selectedEntry"
               :text="selectedUnit.entries[selectedEntry].content"
+              :markdown="selectedUnit.entries[selectedEntry].markdown"
             />
           </article>
           <div class="mt-4 flex items-center justify-between gap-2">
