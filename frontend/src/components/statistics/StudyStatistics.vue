@@ -17,8 +17,12 @@ const catalog = ref<CatalogQuestion[]>([])
 const attempts = ref<PracticeAttempt[]>([])
 const completed = ref(new Set<string>())
 const starred = ref(new Set<string>())
-const subject = ref('all')
-const type = ref(-1)
+const subjects = ref<string[]>([])
+const types = ref<number[]>([])
+function resetFilters() {
+  subjects.value = []
+  types.value = []
+}
 const loading = ref(false)
 const error = ref('')
 const cached = ref(false)
@@ -27,7 +31,6 @@ const hasAccountRecords = computed(() => {
   return studyScope() !== 'guest'
 })
 const typeItems = [
-  { label: '所有题型', value: -1 },
   ...[0, 1, 2, 3, 4, 8].map((value) => ({
     value,
     label: questions.renderQuestionType(value)!,
@@ -37,25 +40,22 @@ const subjectName = (question: CatalogQuestion) =>
   questions.renderQuestionSubject(question.course, question.subject) ||
   '其他科目'
 const subjectItems = computed(() => [
-  { label: '所有科目', value: 'all' },
-  ...[
-    ...new Map(
-      catalog.value.map((question) => [
-        `${question.course}:${question.subject}`,
-        {
-          label: subjectName(question),
-          value: `${question.course}:${question.subject}`,
-        },
-      ]),
-    ).values(),
-  ],
+  ...new Map(
+    catalog.value.map((question) => [
+      `${question.course}:${question.subject}`,
+      {
+        label: subjectName(question),
+        value: `${question.course}:${question.subject}`,
+      },
+    ]),
+  ).values(),
 ])
 const selected = computed(() =>
   catalog.value.filter(
     (question) =>
-      (subject.value === 'all' ||
-        `${question.course}:${question.subject}` === subject.value) &&
-      (type.value === -1 || question.type === type.value),
+      (!subjects.value.length ||
+        subjects.value.includes(`${question.course}:${question.subject}`)) &&
+      (!types.value.length || types.value.includes(question.type)),
   ),
 )
 const selectedPids = computed(
@@ -108,6 +108,7 @@ const categories = computed(() => {
   const groups = new Map<
     string,
     {
+      key: string
       name: string
       subject: string
       pids: Set<string>
@@ -122,6 +123,7 @@ const categories = computed(() => {
     const key = `${question.course}:${question.subject}:${name}`
     if (!groups.has(key))
       groups.set(key, {
+        key,
         name,
         subject: subjectName(question),
         pids: new Set(),
@@ -222,17 +224,28 @@ onMounted(refresh)
     <UAlert v-if="error" color="error" variant="soft" :description="error" />
     <div class="flex flex-wrap gap-3">
       <USelect
-        v-model="subject"
+        v-model="subjects"
+        multiple
+        placeholder="所有科目"
         :items="subjectItems"
         aria-label="统计科目"
         class="w-44"
       />
       <USelect
-        v-model="type"
+        v-model="types"
+        multiple
+        placeholder="所有题型"
         :items="typeItems"
         aria-label="统计题型"
         class="w-36"
       />
+      <UButton
+        v-if="subjects.length || types.length"
+        variant="ghost"
+        color="neutral"
+        @click="resetFilters"
+        >重置筛选</UButton
+      >
     </div>
     <div class="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-live="polite">
       <div
@@ -339,7 +352,7 @@ onMounted(refresh)
             </tr>
           </thead>
           <tbody class="divide-y divide-(--border-color-base)">
-            <tr v-for="row in categories" :key="`${row.subject}:${row.name}`">
+            <tr v-for="row in categories" :key="row.key">
               <td class="p-3">
                 <p>{{ row.name }}</p>
                 <p class="mt-1 text-xs text-(--color-base--subtle)">
