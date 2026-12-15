@@ -1,4 +1,4 @@
-import { toRaw } from 'vue'
+import { isProxy, toRaw } from 'vue'
 import { dbPromise, studyScope } from '@/idb/idb'
 import { createEventId } from '@/utils/uuid'
 import type { ReadingSession } from './reading-session'
@@ -64,12 +64,21 @@ function validateWrite(snapshot: PracticeSession) {
     throw new Error('刷题记录已清理，请返回重新开始')
 }
 // Question objects are immutable after loading. Only the list grows in instant
-// mode. Let IndexedDB clone their HTML instead of serializing it on every tap.
+// mode. Let IndexedDB clone their HTML instead of serializing it on every tap,
+// while falling back to cloning any item that accidentally holds a Vue proxy.
+function rawQuestions(questions: PracticeSession['questions']) {
+  return toRaw(questions).map((question) => {
+    const raw = toRaw(question)
+    if (!isProxy(question) && !Object.values(raw).some(isProxy)) return raw
+    return JSON.parse(JSON.stringify(raw)) as SessionQuestion
+  })
+}
+
 function snapshotSession(session: PracticeSession): PracticeSession {
   const { questions, ...state } = toRaw(session)
   return {
     ...JSON.parse(JSON.stringify(state)),
-    questions: toRaw(questions).slice(),
+    questions: rawQuestions(questions),
   }
 }
 

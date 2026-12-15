@@ -54,7 +54,9 @@ export function usePracticeSession(
   let writes = Promise.resolve()
   function persist() {
     if (reviewOnly) return Promise.resolve()
-    writes = save(record.value)
+    writes = save(record.value).then(() => {
+      if (!disposed && record.value?.questions.length) error.value = ''
+    })
     return writes
   }
   function report(cause: unknown) {
@@ -232,7 +234,12 @@ export function usePracticeSession(
     document.addEventListener('visibilitychange', visibilityChanged)
     timer = setInterval(() => {
       tick()
-      if (record.value && !submitted.value && !busy.value && !invalid.value)
+      if (
+        record.value?.questions.length &&
+        !submitted.value &&
+        !busy.value &&
+        !invalid.value
+      )
         void persist().catch(report)
     }, 5000)
   })
