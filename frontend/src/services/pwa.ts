@@ -34,7 +34,10 @@ let registering: Promise<void> | undefined
 let lastCheck = 0
 let active = false
 
-async function withUpdateTimeout<T>(task: Promise<T>): Promise<T> {
+async function withUpdateTimeout<T>(
+  task: Promise<T>,
+  timeout = 12000,
+): Promise<T> {
   let timer: number | undefined
   try {
     return await Promise.race([
@@ -42,7 +45,7 @@ async function withUpdateTimeout<T>(task: Promise<T>): Promise<T> {
       new Promise<never>((_, reject) => {
         timer = window.setTimeout(
           () => reject(new Error('更新检查超时')),
-          12000,
+          timeout,
         )
       }),
     ])
@@ -76,20 +79,47 @@ async function ensureRegistration() {
 function observeRegistration(value: ServiceWorkerRegistration) {
   registration = value
   const inspect = () => {
-    if (value.waiting && navigator.serviceWorker.controller)
+    if (value.waiting && value.active) {
       updateAvailable.value = true
+      updateCheckMessage.value = ''
+      pwaError.value = ''
+    }
   }
   const watchInstalling = () => {
     const worker = value.installing
     worker?.addEventListener('statechange', () => {
       inspect()
-      if (worker.state === 'redundant')
+      if (worker.state === 'redundant' && !value.waiting && !value.installing)
         pwaError.value = '新版本下载未完成，请联网后重新检查更新。'
     })
   }
   inspect()
   watchInstalling()
   value.addEventListener('updatefound', watchInstalling)
+}
+
+async function checkWorker() {
+  await ensureRegistration()
+  const current = registration
+  if (!current) return
+  if (!current.installing) await withUpdateTimeout(current.update())
+  // update() resolves before the install event finishes precaching.
+  const worker = current.installing
+  if (!worker) return
+  let inspect: () => void
+  const installed = new Promise<void>((resolve, reject) => {
+    inspect = () => {
+      if (worker.state === 'redundant') reject(new Error('安装失败'))
+      else if (worker.state !== 'installing') resolve()
+    }
+    worker.addEventListener('statechange', inspect)
+    inspect()
+  })
+  try {
+    await withUpdateTimeout(installed, 90000)
+  } finally {
+    worker.removeEventListener('statechange', inspect!)
+  }
 }
 
 export async function checkAppUpdate(manual = false) {
@@ -107,18 +137,20 @@ export async function checkAppUpdate(manual = false) {
     // A failed initial registration can be retried without clearing any storage.
     const results = await Promise.allSettled([
       checkCompatibility(),
-      ensureRegistration().then(() =>
-        registration && !registration.installing
-          ? withUpdateTimeout(registration.update())
-          : undefined,
-      ),
+      checkWorker(),
     ])
-    if (results.some((result) => result.status === 'rejected'))
-      pwaError.value = '暂时无法完成更新检查，现有本机记录已保留。'
-    else if (manual)
-      updateCheckMessage.value =
-        '版本检查完成；如有新版本，下载完成后会提示更新。'
     if (registration?.waiting) updateAvailable.value = true
+    if (updateAvailable.value) {
+      pwaError.value = ''
+      if (manual) updateCheckMessage.value = '新版本已准备好。'
+    } else if (results.some((result) => result.status === 'rejected')) {
+      lastCheck = 0
+      pwaError.value = '暂时无法完成更新检查，现有本机记录已保留。'
+    } else if (manual && !pwaError.value && !needsAppUpdate.value) {
+      updateCheckMessage.value = registration
+        ? '当前已是最新版本。'
+        : '当前环境不支持应用更新，请刷新网页。'
+    }
   } catch {
     pwaError.value = '离线资源准备失败，请联网后重新检查更新。'
   } finally {
