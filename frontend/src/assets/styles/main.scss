@@ -133,6 +133,32 @@ $focus-mode-transition-duration: 250ms;
   box-sizing: border-box;
 }
 
+html {
+  text-autospace: normal;
+}
+
+:where(
+  pre,
+  code,
+  kbd,
+  samp,
+  math,
+  .katex,
+  .md-inline-code,
+  .material-icons,
+  .question-render-info__id,
+  .question-tools-info__pid,
+  .question-pid,
+  .result-pid,
+  [data-typography='off']
+) {
+  text-autospace: no-autospace;
+}
+
+:where(.bank-markdown, .annotated-markdown, .markdown-body) a + a {
+  margin-inline-start: 0.25em;
+}
+
 html,
 body {
   min-height: 100dvh;

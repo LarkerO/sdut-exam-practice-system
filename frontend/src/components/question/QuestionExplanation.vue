@@ -17,6 +17,7 @@ const importedHtml = () =>
 
 <template>
   <div
+    data-typography="question"
     class="mt-5 space-y-4 rounded-[10px] bg-(--color-surface-2) p-4 text-(--color-base)"
   >
     <div v-if="!importedHtml() && (question.type === 3 || question.type === 4)">

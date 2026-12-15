@@ -300,7 +300,10 @@ onBeforeUnmount(() => {
         <h3 class="text-lg font-semibold">
           {{ expired ? '二维码已过期' : '确认登录另一台设备？' }}
         </h3>
-        <p class="max-w-md text-center text-sm leading-7">
+        <p
+          data-typography="preserve"
+          class="max-w-md text-center text-sm leading-7"
+        >
           {{
             expired
               ? '请刷新待登录设备上的二维码，然后重新扫描。'

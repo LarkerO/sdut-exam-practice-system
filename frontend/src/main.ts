@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import { applyFonts } from '@/services/font-preferences'
+import { installTypography } from '@/utils/typography'
 import router from './router'
 import VueTippy from 'vue-tippy'
 import ui from '@nuxt/ui/vue-plugin'
@@ -33,5 +34,8 @@ app.use(VueTippy, {
 })
 app.use(ui)
 
+const stopTypography = installTypography()
+app.onUnmount(stopTypography)
+if (import.meta.hot) import.meta.hot.dispose(stopTypography)
 app.mount('#app')
 void applyFonts().catch(() => {})

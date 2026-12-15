@@ -144,7 +144,7 @@ const sharingFields = [
                 <dt class="text-[var(--color-base--subtle)]">收集次数</dt>
                 <dd>{{ item.count }}</dd>
                 <dt class="text-[var(--color-base--subtle)]">收集内容</dt>
-                <dd class="break-words">
+                <dd class="break-words" data-typography="preserve">
                   {{ item.content
                   }}<RouterLink
                     v-if="item.href"
