@@ -248,7 +248,9 @@ function saveRecord() {
   const question = currentQuestion.value
   if (question && !restoringSession) {
     practiceRecord.draft =
-      !graded.value && userChoice.value.length && !practiceRecord.answers[question.pid]
+      !graded.value &&
+      userChoice.value.length &&
+      !practiceRecord.answers[question.pid]
         ? { pid: question.pid, choice: userChoice.value }
         : undefined
     practiceRecord.config = {
@@ -415,14 +417,26 @@ const addQuestion = (newQuestions: Question[]) => {
 }
 
 let pageRequest = 0
+let nextPrefetchRequest = 0
+let prevPrefetchRequest = 0
 const getQuestions = async (params?: QuestionPageRequest) => {
   if (disposed || sessionOwner !== studyScope()) return
   // Cursor requests warm the cache while the current question stays usable.
-  const prefetch = Boolean(params?.next_pid || params?.prev_pid)
+  const prefetch = params?.next_pid ? 'next' : params?.prev_pid ? 'prev' : null
   if (prefetch && isLoadQuestion.value) return
-  const request = ++pageRequest
+  const epoch = prefetch ? pageRequest : ++pageRequest
+  const token =
+    prefetch === 'next'
+      ? ++nextPrefetchRequest
+      : prefetch === 'prev'
+        ? ++prevPrefetchRequest
+        : 0
   const stale = () =>
-    disposed || sessionOwner !== studyScope() || request !== pageRequest
+    disposed ||
+    sessionOwner !== studyScope() ||
+    epoch !== pageRequest ||
+    (prefetch === 'next' && token !== nextPrefetchRequest) ||
+    (prefetch === 'prev' && token !== prevPrefetchRequest)
   if (!prefetch) {
     loadFailed.value = false
     isLoadQuestion.value = true
@@ -448,21 +462,21 @@ const getQuestions = async (params?: QuestionPageRequest) => {
         ...userSetting.value,
         total_questions: page.sequence.length,
       }
-      nextPid.value = page.next_pid
-      prevPid.value = page.prev_pid
+      if (prefetch !== 'prev') nextPid.value = page.next_pid
+      if (prefetch !== 'next') prevPid.value = page.prev_pid
     } catch {
       if (prefetch || stale()) return
       loadFailed.value = true
       if (!disposed)
         notifyStore.addMessage('failed', '无法加载当前科目的题目，请稍后重试。')
     } finally {
-      if (!prefetch && request === pageRequest) isLoadQuestion.value = false
+      if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
     }
     return
   }
 
   if (userSetting.value.subject < 1) {
-    isLoadQuestion.value = false
+    if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
     return
   }
   const sendParams = {
@@ -505,8 +519,8 @@ const getQuestions = async (params?: QuestionPageRequest) => {
 
     sequence.value = response.data.data.sequence
     questionsInfo.value = response.data.data.stat
-    nextPid.value = response.data.data.next_pid
-    prevPid.value = response.data.data.prev_pid
+    if (prefetch !== 'prev') nextPid.value = response.data.data.next_pid
+    if (prefetch !== 'next') prevPid.value = response.data.data.prev_pid
 
     if (questions.value.length === 0) {
       await getQuestions({ index: 1 })
@@ -520,7 +534,7 @@ const getQuestions = async (params?: QuestionPageRequest) => {
         '无法请求题库信息，请检查网络连接后重试。',
       )
   } finally {
-    if (!prefetch && request === pageRequest) isLoadQuestion.value = false
+    if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
   }
 }
 
@@ -654,23 +668,30 @@ const toQuestionByIndex = async (indexNumber: number) => {
 }
 
 const debouncedWatchHandler = debounce((newVal: number) => {
-  if (disposed || restoringSession || examMode) return
-  const indices = questions.value.map((q) => q.index)
-  minIndex.value = Math.min(...indices)
-  maxIndex.value = Math.max(...indices)
+  if (disposed || restoringSession || examMode || !questions.value.length)
+    return
+  let min = questions.value[0].index
+  let max = questions.value[questions.value.length - 1].index
 
-  if (maxIndex.value - newVal <= 5 && nextPid.value) {
-    if (maxIndex.value < questionsInfo.value.total_questions) {
+  if (newVal - min > 20) {
+    questions.value = questions.value.filter((q) => q.index >= newVal - 20)
+    if (!questions.value.length) return
+    min = questions.value[0].index
+    max = questions.value[questions.value.length - 1].index
+    prevPid.value = min > 1 ? questions.value[0].pid : null
+  }
+
+  minIndex.value = min
+  maxIndex.value = max
+
+  if (max - newVal <= 5 && nextPid.value) {
+    if (max < questionsInfo.value.total_questions) {
       void getQuestions({ next_pid: nextPid.value })
     }
   }
 
-  if (newVal - minIndex.value > 20) {
-    questions.value = questions.value.filter((q) => q.index >= newVal - 20)
-  }
-
-  if (newVal - minIndex.value < 5 && prevPid.value) {
-    if (minIndex.value > 1) {
+  if (newVal - min < 5 && prevPid.value) {
+    if (min > 1) {
       void getQuestions({ prev_pid: prevPid.value })
     }
   }
@@ -1117,7 +1138,9 @@ onBeforeUnmount(() => {
           :model-value="userChoice as string[]"
           :review="examMode ? examSubmitted : graded"
           :review-correct="
-            examMode ? examRecord.results[currentQuestion.pid] : localResults[currentQuestion.pid]
+            examMode
+              ? examRecord.results[currentQuestion.pid]
+              : localResults[currentQuestion.pid]
           "
           @update:model-value="updateWrittenDraft"
           @graded="checkAnswer"
