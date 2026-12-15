@@ -76,7 +76,7 @@ export function indexQuestion(question: Question): SearchDocument {
   return { pid, course, subject, type, fields };
 }
 
-function highlight(field: SearchField, term: string) {
+function highlight(field: SearchField, terms: string[]) {
   // Map folded UTF-16 positions back only for the current page, never store
   // character offsets for the entire bank.
   const offsets: number[] = [];
@@ -90,21 +90,46 @@ function highlight(field: SearchField, term: string) {
     }
     position += char.length;
   }
-  const hit = field.key.indexOf(term);
-  const start = offsets[hit];
-  const end = ends[hit + term.length - 1];
-  const left = Math.max(0, start - 50);
-  const right = end + 50;
+  const hits = terms
+    .map((term) => {
+      const hit = field.key.indexOf(term);
+      return { start: offsets[hit], end: ends[hit + term.length - 1] };
+    })
+    .sort((a, b) => a.start - b.start);
+  const first = hits[0].start;
+  const left = Math.max(0, first - 40);
+  let cursor = left;
+  let summary =
+    (field.label ? escape(field.label) + '：' : '') + (left ? '…' : '');
+  for (const { start, end } of hits) {
+    if (start > first + 140) break;
+    if (end <= cursor) continue;
+    if (start > cursor) summary += escape(field.text.slice(cursor, start));
+    summary +=
+      '<mark>' +
+      escape(field.text.slice(Math.max(cursor, start), end)) +
+      '</mark>';
+    cursor = end;
+  }
   return (
-    (field.label ? escape(field.label) + '：' : '') +
-    (left ? '…' : '') +
-    escape(field.text.slice(left, start)) +
-    '<mark>' +
-    escape(field.text.slice(start, end)) +
-    '</mark>' +
-    escape(field.text.slice(end, right)) +
-    (right < field.text.length ? '…' : '')
+    summary +
+    escape(field.text.slice(cursor, cursor + 50)) +
+    (cursor + 50 < field.text.length ? '…' : '')
   );
+}
+
+function summarize(fields: SearchField[], terms: string[]) {
+  // Show the stem and matching options even when no single field contains all terms.
+  const snippets: string[] = [];
+  let remaining = terms;
+  for (const field of fields) {
+    const found = remaining.filter((term) => field.key.includes(term));
+    if (!found.length) continue;
+    snippets.push(highlight(field, found));
+    remaining = remaining.filter((term) => !field.key.includes(term));
+    if (!remaining.length || snippets.length === 3) break;
+  }
+  return snippets.join('<br>');
 }
 
 export function searchBank(
@@ -116,24 +141,25 @@ export function searchBank(
   page: number,
   pageSize: number,
 ) {
-  const term = searchKey(keyword);
+  const terms = [
+    ...new Set(keyword.split(/\s+/u).map(searchKey).filter(Boolean)),
+  ].sort((a, b) => b.length - a.length);
   const matches = documents.filter(
     (doc) =>
       (course === -1 || doc.course === course) &&
       (subject === -1 || doc.subject === subject) &&
       (type === -1 || doc.type === type) &&
-      term &&
-      doc.fields.some((field) => field.key.includes(term)),
+      terms.length > 0 &&
+      terms.every((term) =>
+        doc.fields.some((field) => field.key.includes(term)),
+      ),
   );
   const offset = (page - 1) * pageSize;
   const questions = matches
     .slice(offset, offset + pageSize)
     .map(({ fields, ...meta }) => ({
       ...meta,
-      content_summary: highlight(
-        fields.find((field) => field.key.includes(term))!,
-        term,
-      ),
+      content_summary: summarize(fields, terms),
     }));
   return { questions, total: matches.length, page, page_size: pageSize };
 }

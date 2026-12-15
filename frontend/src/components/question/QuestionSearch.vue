@@ -139,7 +139,7 @@ onMounted(() => {
           v-model="keyword"
           variant="none"
           class="search-field"
-          placeholder="搜索题目内容..."
+          placeholder="搜索题目，空格分隔多个关键词"
           @keyup.enter="searchQuestions"
         />
         <UButton
@@ -182,7 +182,7 @@ onMounted(() => {
       </div>
 
       <div class="no-results" v-else-if="!hasResults">
-        <span>{{ keyword.trim() ? '没有找到相关题目' : '请输入关键词…' }}</span>
+        <span>{{ keyword.trim() ? '没有找到相关题目' : '输入多个关键词时，题目须同时包含所有关键词' }}</span>
       </div>
 
       <template v-else>
@@ -376,7 +376,8 @@ onMounted(() => {
         line-height: 1.6;
 
         :deep(mark) {
-          background-color: #fffec1;
+          color: var(--color-base--emphasized);
+          background-color: color-mix(in srgb, var(--color-primary) 22%, transparent);
           border-radius: 2px;
           padding: 0 2px;
           font-weight: 500;
