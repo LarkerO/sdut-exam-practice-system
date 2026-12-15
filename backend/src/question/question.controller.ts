@@ -123,7 +123,7 @@ export class QuestionController {
     @Query('page') page: string = '1',
     @Query('page_size') pageSize: string = '10',
   ) {
-    if (!keyword || keyword.trim() === '') {
+    if (typeof keyword !== 'string' || !keyword.trim()) {
       return ApiResponseUtil.error(
         400,
         'invalid_params',
@@ -142,12 +142,16 @@ export class QuestionController {
       isNaN(subjectNumber) ||
       isNaN(typeNumber) ||
       isNaN(pageNumber) ||
-      isNaN(pageSizeNumber)
+      !Number.isSafeInteger(pageNumber) ||
+      pageNumber < 1 ||
+      !Number.isSafeInteger(pageSizeNumber) ||
+      pageSizeNumber < 1 ||
+      pageSizeNumber > 100
     ) {
       return ApiResponseUtil.error(
         400,
         'invalid_params',
-        'Numeric parameters must be valid numbers.',
+        '搜索筛选或分页参数无效',
       );
     }
 

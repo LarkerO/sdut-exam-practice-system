@@ -3,7 +3,8 @@
 import { culturalSubjects } from '../common/question-subjects';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, In, Brackets } from 'typeorm';
+import { Repository, In } from 'typeorm';
+import { indexQuestion, searchBank, SearchDocument } from './question-search';
 import { isEqual } from 'lodash';
 
 import { Question } from '../database/entities/question.entity';
@@ -138,10 +139,12 @@ export class QuestionService {
               { pid: question.pid },
               questionData,
             );
+            this.searchIndex = undefined;
           }
           await this.incrementCrawlCount(question.pid);
         } else {
           await this.questionsRepository.save(questionData);
+          this.searchIndex = undefined;
         }
       }
     }
@@ -477,6 +480,40 @@ export class QuestionService {
     };
   }
 
+  // Share cold loads across concurrent requests. Local writes invalidate immediately;
+  // periodically refresh for imports and updates from other instances.
+  private searchIndex?: {
+    expires: number;
+    documents: Promise<SearchDocument[]>;
+  };
+
+  private async getSearchIndex() {
+    if (!this.searchIndex || Date.now() >= this.searchIndex.expires) {
+      const documents = this.questionsRepository
+        .createQueryBuilder('question')
+        .select([
+          'question.pid',
+          'question.content',
+          'question.options',
+          'question.sub_options',
+          'question.course',
+          'question.subject',
+          'question.type',
+        ])
+        .where('question.status = true')
+        .orderBy('question.pid', 'ASC')
+        .addOrderBy('question.unique_code', 'ASC')
+        .getMany()
+        .then((rows) => rows.map(indexQuestion));
+      this.searchIndex = { expires: Date.now() + 60_000, documents };
+      documents.catch(() => {
+        if (this.searchIndex?.documents === documents)
+          this.searchIndex = undefined;
+      });
+    }
+    return this.searchIndex.documents;
+  }
+
   async searchQuestions(
     keyword: string,
     course: number = -1,
@@ -484,182 +521,15 @@ export class QuestionService {
     type: number = -1,
     page: number = 1,
     pageSize: number = 10,
-  ): Promise<{
-    questions: any[];
-    total: number;
-    page: number;
-    page_size: number;
-  }> {
-    const escapedKeyword = keyword.replace(/[%_]/g, '\\$&');
-
-    const queryBuilder = this.questionsRepository
-      .createQueryBuilder('question')
-      .where(
-        new Brackets((qb) => {
-          qb.where('question.content ILIKE :keyword', {
-            keyword: `%${escapedKeyword}%`,
-          })
-            .orWhere('CAST(question.options AS text) ILIKE :optionKeyword', {
-              optionKeyword: `%${escapedKeyword}%`,
-            })
-            .orWhere(
-              'CAST(question.sub_options AS text) ILIKE :subOptionKeyword',
-              {
-                subOptionKeyword: `%${escapedKeyword}%`,
-              },
-            )
-            .orWhere(
-              'CAST(question.sub_options AS text) ILIKE :subOptionListKeyword',
-              {
-                subOptionListKeyword: `%${escapedKeyword}%`,
-              },
-            );
-        }),
-      );
-
-    if (course !== -1) {
-      queryBuilder.andWhere('question.course = :course', { course });
-    }
-
-    if (subject !== -1) {
-      queryBuilder.andWhere('question.subject = :subject', { subject });
-    }
-
-    if (type !== -1) {
-      queryBuilder.andWhere('question.type = :type', { type });
-    }
-
-    const total = await queryBuilder.getCount();
-
-    const questions = await queryBuilder
-      .select([
-        'question.pid',
-        'question.content',
-        'question.options',
-        'question.sub_options',
-        'question.course',
-        'question.subject',
-        'question.type',
-      ])
-      .skip((page - 1) * pageSize)
-      .take(pageSize)
-      .getMany();
-
-    const processedQuestions = questions.map((question) => {
-      const summary = this.findAndExtractSummary(question, keyword);
-
-      return {
-        pid: question.pid,
-        course: question.course,
-        subject: question.subject,
-        type: question.type,
-        content_summary: summary,
-      };
-    });
-
-    return {
-      questions: processedQuestions,
-      total,
-      page,
-      page_size: pageSize,
-    };
-  }
-
-  // 在题目的所有部分中查找关键词并提取摘要
-  private findAndExtractSummary(question: any, keyword: string): string {
-    const contentSummary = this.extractContentSummary(
-      question.content,
+  ) {
+    return searchBank(
+      await this.getSearchIndex(),
       keyword,
-    );
-    if (contentSummary.includes('<mark>')) {
-      return contentSummary;
-    }
-
-    if (question.options && Array.isArray(question.options)) {
-      for (const option of question.options) {
-        if (
-          option.txt &&
-          option.txt.toLowerCase().includes(keyword.toLowerCase())
-        ) {
-          const optionText = this.extractContentSummary(option.txt, keyword);
-          return `<span class="option-label">${option.xx || '选项'}:</span> ${optionText}`;
-        }
-      }
-    }
-
-    if (question.sub_options && Array.isArray(question.sub_options)) {
-      for (let i = 0; i < question.sub_options.length; i++) {
-        const subOption = question.sub_options[i];
-
-        if (
-          subOption.tg &&
-          subOption.tg.toLowerCase().includes(keyword.toLowerCase())
-        ) {
-          const subContentSummary = this.extractContentSummary(
-            subOption.tg,
-            keyword,
-          );
-          return `<span class="sub-question-label">小题${i + 1}:</span> ${subContentSummary}`;
-        }
-
-        if (subOption.list && Array.isArray(subOption.list)) {
-          for (const listItem of subOption.list) {
-            if (
-              listItem.txt &&
-              listItem.txt.toLowerCase().includes(keyword.toLowerCase())
-            ) {
-              const optionSummary = this.extractContentSummary(
-                listItem.txt,
-                keyword,
-              );
-              return `<span class="sub-option-label">小题${i + 1}选项${listItem.xx || ''}:</span> ${optionSummary}`;
-            }
-          }
-        }
-      }
-    }
-
-    return contentSummary;
-  }
-
-  // 提取内容摘要并高亮关键词
-  private extractContentSummary(content: string, keyword: string): string {
-    const plainContent = content.replace(/<[^>]*>/g, '');
-
-    const keywordIndex = plainContent
-      .toLowerCase()
-      .indexOf(keyword.toLowerCase());
-
-    if (keywordIndex >= 0) {
-      const summaryLength = 100;
-      const startIndex = Math.max(0, keywordIndex - summaryLength / 2);
-      const endIndex = Math.min(
-        plainContent.length,
-        keywordIndex + keyword.length + summaryLength / 2,
-      );
-
-      let summary = plainContent.substring(startIndex, endIndex);
-
-      if (startIndex > 0) {
-        summary = '...' + summary;
-      }
-
-      if (endIndex < plainContent.length) {
-        summary = summary + '...';
-      }
-
-      const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-      const highlightedSummary = summary.replace(
-        new RegExp(escapedKeyword, 'gi'),
-        (match) => `<mark>${match}</mark>`,
-      );
-
-      return highlightedSummary;
-    }
-
-    return (
-      plainContent.substring(0, 100) + (plainContent.length > 100 ? '...' : '')
+      course,
+      subject,
+      type,
+      page,
+      pageSize,
     );
   }
 }
