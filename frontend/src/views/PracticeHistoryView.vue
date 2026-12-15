@@ -32,7 +32,10 @@ function back() {
 </script>
 
 <template>
-  <div class="page-container-slide flex min-h-0 flex-col">
+  <div
+    class="page-container-slide flex min-h-0 flex-col"
+    :class="{ '!p-0': active }"
+  >
     <QuestionRender
       v-if="active"
       :key="`${active.id}:${reviewing}`"
