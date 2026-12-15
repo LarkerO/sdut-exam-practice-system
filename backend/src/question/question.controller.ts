@@ -4,6 +4,14 @@ import { Controller, Get, Param, Query } from '@nestjs/common';
 import { QuestionService } from './question.service';
 import { ApiResponseUtil } from '../common/api.response';
 
+// Keep the original single-value and -1 forms for cached clients.
+function searchFilter(value: string): number[] | null {
+  if (value === '-1' || value === '') return [];
+  if (typeof value !== 'string' || !/^\d+(,\d+)*$/.test(value)) return null;
+  const ids = [...new Set(value.split(',').map(Number))];
+  return ids.every(Number.isSafeInteger) ? ids : null;
+}
+
 @Controller('question')
 export class QuestionController {
   constructor(private readonly questionService: QuestionService) {}
@@ -131,17 +139,16 @@ export class QuestionController {
       );
     }
 
-    const courseNumber = parseInt(course, 10);
-    const subjectNumber = parseInt(subject, 10);
-    const typeNumber = parseInt(type, 10);
-    const pageNumber = parseInt(page, 10);
-    const pageSizeNumber = parseInt(pageSize, 10);
+    const courses = searchFilter(course);
+    const types = searchFilter(type);
+    const subjectNumber = Number(subject);
+    const pageNumber = Number(page);
+    const pageSizeNumber = Number(pageSize);
 
     if (
-      isNaN(courseNumber) ||
-      isNaN(subjectNumber) ||
-      isNaN(typeNumber) ||
-      isNaN(pageNumber) ||
+      !courses ||
+      !types ||
+      !Number.isSafeInteger(subjectNumber) ||
       !Number.isSafeInteger(pageNumber) ||
       pageNumber < 1 ||
       !Number.isSafeInteger(pageSizeNumber) ||
@@ -157,9 +164,9 @@ export class QuestionController {
 
     const result = await this.questionService.searchQuestions(
       keyword,
-      courseNumber,
+      courses,
       subjectNumber,
-      typeNumber,
+      types,
       pageNumber,
       pageSizeNumber,
     );

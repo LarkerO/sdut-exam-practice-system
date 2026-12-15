@@ -8,7 +8,6 @@ defineOptions({
 
 <template>
   <div class="page-container-slide page-search">
-    <div class="page-container-title">搜题</div>
     <QuestionSearch />
   </div>
 </template>

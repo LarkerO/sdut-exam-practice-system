@@ -135,9 +135,9 @@ function summarize(fields: SearchField[], terms: string[]) {
 export function searchBank(
   documents: SearchDocument[],
   keyword: string,
-  course: number,
+  courses: number[],
   subject: number,
-  type: number,
+  types: number[],
   page: number,
   pageSize: number,
 ) {
@@ -146,9 +146,9 @@ export function searchBank(
   ].sort((a, b) => b.length - a.length);
   const matches = documents.filter(
     (doc) =>
-      (course === -1 || doc.course === course) &&
+      (!courses.length || courses.includes(doc.course)) &&
       (subject === -1 || doc.subject === subject) &&
-      (type === -1 || doc.type === type) &&
+      (!types.length || types.includes(doc.type)) &&
       terms.length > 0 &&
       terms.every((term) =>
         doc.fields.some((field) => field.key.includes(term)),

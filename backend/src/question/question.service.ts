@@ -516,18 +516,18 @@ export class QuestionService {
 
   async searchQuestions(
     keyword: string,
-    course: number = -1,
+    courses: number[] = [],
     subject: number = -1,
-    type: number = -1,
+    types: number[] = [],
     page: number = 1,
     pageSize: number = 10,
   ) {
     return searchBank(
       await this.getSearchIndex(),
       keyword,
-      course,
+      courses,
       subject,
-      type,
+      types,
       page,
       pageSize,
     );
