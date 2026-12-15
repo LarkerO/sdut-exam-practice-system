@@ -9,7 +9,7 @@ import {
 import {
   practiceWriteVersion,
   newPracticeSession,
-  savePracticeSession,
+  createPracticeWriter,
   type PracticeSession,
 } from '@/services/practice-sessions'
 import { getAttempts, type PracticeAttempt } from '@/services/learning'
@@ -234,7 +234,7 @@ const practiceRecord =
       : newPracticeSession('instant', props.session)
     : null
 let recordTick = Date.now()
-let recordWrites = Promise.resolve()
+const saveSession = createPracticeWriter()
 function saveRecord() {
   if (
     !practiceRecord ||
@@ -266,10 +266,7 @@ function saveRecord() {
     sequence.value.every((pid) => pid in practiceRecord.answers)
   )
     practiceRecord.submittedAt = now
-  const snapshot = JSON.parse(JSON.stringify(practiceRecord))
-  recordWrites = recordWrites
-    .catch(() => {})
-    .then(() => savePracticeSession(snapshot))
+  const recordWrites = saveSession(practiceRecord)
   void recordWrites.catch(() =>
     notifyStore.addMessage('failed', '刷题记录未能保存，请检查本机存储'),
   )
@@ -417,13 +414,19 @@ const addQuestion = (newQuestions: Question[]) => {
   questions.value.sort((a, b) => a.index - b.index)
 }
 
-const getQuestions = async (
-  params?: QuestionPageRequest,
-  callback?: () => void,
-) => {
+let pageRequest = 0
+const getQuestions = async (params?: QuestionPageRequest) => {
   if (disposed || sessionOwner !== studyScope()) return
-  loadFailed.value = false
-  isLoadQuestion.value = true
+  // Cursor requests warm the cache while the current question stays usable.
+  const prefetch = Boolean(params?.next_pid || params?.prev_pid)
+  if (prefetch && isLoadQuestion.value) return
+  const request = ++pageRequest
+  const stale = () =>
+    disposed || sessionOwner !== studyScope() || request !== pageRequest
+  if (!prefetch) {
+    loadFailed.value = false
+    isLoadQuestion.value = true
+  }
 
   if (wrongOnly || favoriteOnly) {
     try {
@@ -438,7 +441,7 @@ const getQuestions = async (
         },
         params,
       )
-      if (disposed || sessionOwner !== studyScope()) return
+      if (stale()) return
       addQuestion(page.questions)
       sequence.value = page.sequence
       questionsInfo.value = {
@@ -447,13 +450,13 @@ const getQuestions = async (
       }
       nextPid.value = page.next_pid
       prevPid.value = page.prev_pid
-      callback?.()
     } catch {
+      if (prefetch || stale()) return
       loadFailed.value = true
       if (!disposed)
         notifyStore.addMessage('failed', '无法加载当前科目的题目，请稍后重试。')
     } finally {
-      isLoadQuestion.value = false
+      if (!prefetch && request === pageRequest) isLoadQuestion.value = false
     }
     return
   }
@@ -476,7 +479,7 @@ const getQuestions = async (
 
   try {
     const response: any = await get('/question/practice', sendParams)
-    if (disposed || sessionOwner !== studyScope()) return
+    if (stale()) return
     if (
       sendParams.course !== userSetting.value.course ||
       sendParams.subject !== userSetting.value.subject ||
@@ -489,10 +492,7 @@ const getQuestions = async (
       return
 
     if (response.data.data.questions.length === 0) {
-      if (questions.value.length) {
-        if (callback) callback()
-        return
-      }
+      if (questions.value.length || prefetch) return
       questions.value = []
       sequence.value = []
       questionsInfo.value = response.data.data.stat
@@ -511,11 +511,8 @@ const getQuestions = async (
     if (questions.value.length === 0) {
       await getQuestions({ index: 1 })
     }
-
-    if (callback) {
-      callback()
-    }
-  } catch (error) {
+  } catch {
+    if (prefetch || stale()) return
     loadFailed.value = true
     if (!disposed)
       notifyStore.addMessage(
@@ -523,16 +520,9 @@ const getQuestions = async (
         '无法请求题库信息，请检查网络连接后重试。',
       )
   } finally {
-    isLoadQuestion.value = false
+    if (!prefetch && request === pageRequest) isLoadQuestion.value = false
   }
 }
-
-const debouncedGetQuestions = debounce(
-  (params?: QuestionPageRequest, callback?: () => void) => {
-    getQuestions(params, callback)
-  },
-  500,
-)
 
 const currentQuestion = computed(() => {
   if (examMode) {
@@ -663,7 +653,7 @@ const toQuestionByIndex = async (indexNumber: number) => {
   isSheetsActive.value = false
 }
 
-const debouncedWatchHandler = debounce((newVal, oldVal) => {
+const debouncedWatchHandler = debounce((newVal: number) => {
   if (disposed || restoringSession || examMode) return
   const indices = questions.value.map((q) => q.index)
   minIndex.value = Math.min(...indices)
@@ -671,7 +661,7 @@ const debouncedWatchHandler = debounce((newVal, oldVal) => {
 
   if (maxIndex.value - newVal <= 5 && nextPid.value) {
     if (maxIndex.value < questionsInfo.value.total_questions) {
-      debouncedGetQuestions({ next_pid: nextPid.value })
+      void getQuestions({ next_pid: nextPid.value })
     }
   }
 
@@ -681,22 +671,13 @@ const debouncedWatchHandler = debounce((newVal, oldVal) => {
 
   if (newVal - minIndex.value < 5 && prevPid.value) {
     if (minIndex.value > 1) {
-      debouncedGetQuestions({ prev_pid: prevPid.value })
+      void getQuestions({ prev_pid: prevPid.value })
     }
   }
 }, 750)
 
-watch(currentId, async (newVal, oldVal) => {
-  if (!sequence.value || !sequence.value[newVal - 1]) {
-    return
-  }
-
-  const progressData = (await userStore.getAllProgress()) || []
-
-  doneStatus.value =
-    progressData.length > 0 ? progressData.map((progress) => progress.pid) : []
-
-  debouncedWatchHandler(newVal, oldVal)
+watch(currentId, (index) => {
+  if (!examMode && sequence.value[index - 1]) debouncedWatchHandler(index)
 })
 
 const addChoice = (id: number, type?: string, subOptionId?: number) => {

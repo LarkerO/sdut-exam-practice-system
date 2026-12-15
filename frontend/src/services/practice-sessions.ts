@@ -1,3 +1,4 @@
+import { toRaw } from 'vue'
 import { dbPromise, studyScope } from '@/idb/idb'
 import { createEventId } from '@/utils/uuid'
 import type { ReadingSession } from './reading-session'
@@ -62,20 +63,55 @@ function validateWrite(snapshot: PracticeSession) {
   if (snapshot.revision !== practiceWriteVersion(snapshot.owner))
     throw new Error('刷题记录已清理，请返回重新开始')
 }
-export async function savePracticeSession(session: PracticeSession) {
-  const snapshot: PracticeSession = JSON.parse(JSON.stringify(session))
-  await trackLocalWrite(async () => {
-    validateWrite(snapshot)
-    const tx = (await dbPromise).transaction('practice_sessions', 'readwrite')
-    const existing = (await tx.store.get([snapshot.owner, snapshot.id])) as
-      | PracticeSession
-      | undefined
-    validateWrite(snapshot)
-    if (existing?.submittedAt && !snapshot.submittedAt)
-      throw new Error('这次测试已交卷，请返回记录查看分析')
-    await tx.store.put(snapshot)
-    await tx.done
-  })
+// Question objects are immutable after loading. Only the list grows in instant
+// mode. Let IndexedDB clone their HTML instead of serializing it on every tap.
+function snapshotSession(session: PracticeSession): PracticeSession {
+  const { questions, ...state } = toRaw(session)
+  return {
+    ...JSON.parse(JSON.stringify(state)),
+    questions: toRaw(questions).slice(),
+  }
+}
+
+export function createPracticeWriter() {
+  let pending: PracticeSession | undefined
+  let running: Promise<void> | undefined
+
+  async function drain() {
+    try {
+      while (pending) {
+        const snapshot = pending
+        pending = undefined
+        try {
+          await saveSnapshot(snapshot)
+        } catch (cause) {
+          // A newer full snapshot can still save all changes.
+          if (!pending) throw cause
+        }
+      }
+    } finally {
+      running = undefined
+    }
+  }
+
+  return (session: PracticeSession) =>
+    trackLocalWrite(() => {
+      pending = snapshotSession(session)
+      return (running ??= drain())
+    })
+}
+
+async function saveSnapshot(snapshot: PracticeSession) {
+  validateWrite(snapshot)
+  const tx = (await dbPromise).transaction('practice_sessions', 'readwrite')
+  const existing = (await tx.store.get([snapshot.owner, snapshot.id])) as
+    | PracticeSession
+    | undefined
+  validateWrite(snapshot)
+  if (existing?.submittedAt && !snapshot.submittedAt)
+    throw new Error('这次测试已交卷，请返回记录查看分析')
+  await tx.store.put(snapshot)
+  await tx.done
 }
 export async function getPracticeSessions(): Promise<PracticeSession[]> {
   const owner = studyScope()
@@ -84,7 +120,7 @@ export async function getPracticeSessions(): Promise<PracticeSession[]> {
   ).sort((a, b) => b.startedAt - a.startedAt)
 }
 export async function submitPracticeSession(session: PracticeSession) {
-  const snapshot: PracticeSession = JSON.parse(JSON.stringify(session))
+  const snapshot = snapshotSession(session)
   await trackLocalWrite(async () => {
     validateWrite(snapshot)
     const db = await dbPromise

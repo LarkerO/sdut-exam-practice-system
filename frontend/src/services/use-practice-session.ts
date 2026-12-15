@@ -5,7 +5,7 @@ import { studyRecordVersion } from '@/services/study-changes'
 import {
   practiceWriteVersion,
   submitPracticeSession,
-  savePracticeSession,
+  createPracticeWriter,
   type PracticeSession,
   type SessionQuestion,
 } from '@/services/practice-sessions'
@@ -50,11 +50,11 @@ export function usePracticeSession(
   let timer: ReturnType<typeof setInterval>
   let lastTick = Date.now()
   let disposed = false
+  const save = createPracticeWriter()
   let writes = Promise.resolve()
   function persist() {
     if (reviewOnly) return Promise.resolve()
-    const snapshot: PracticeSession = JSON.parse(JSON.stringify(record.value))
-    writes = writes.catch(() => {}).then(() => savePracticeSession(snapshot))
+    writes = save(record.value)
     return writes
   }
   function report(cause: unknown) {

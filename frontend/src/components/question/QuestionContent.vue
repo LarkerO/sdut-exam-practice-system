@@ -61,9 +61,13 @@ export default defineComponent({
             props.as,
             {
               onClick: (event: MouseEvent) => {
+                // Only isolate embedded controls, never the enclosing option button.
+                if (!(event.target instanceof Element)) return
+                const button = event.target.closest('button')
                 if (
-                  event.target instanceof Element &&
-                  event.target.closest('button')
+                  button &&
+                  event.currentTarget instanceof Element &&
+                  event.currentTarget.contains(button)
                 )
                   event.stopPropagation()
               },
