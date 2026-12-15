@@ -9,11 +9,11 @@ additionalProperties:
       rule: paramPort
       type: number
 
-    - default: "ghcr.io/your-org/sdut-exam-practice-system"
+    - default: "ghcr.io/larkero/sdut-exam-practice-system"
       edit: true
       envKey: IMAGE_PREFIX
       labelEn: Image Prefix
-      labelZh: 镜像仓库前缀（大陆可填 ACR/TCR 前缀，海外填 GHCR）
+      labelZh: 镜像仓库前缀（大陆可填 ccr.ccs.tencentyun.com/larkernet/sdut-exam-practice-system）
       required: true
       type: text
 

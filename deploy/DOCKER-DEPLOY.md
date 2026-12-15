@@ -19,8 +19,8 @@
 如果需要中国大陆服务器高速拉取，可在 GitHub 仓库 **Settings -> Secrets and variables -> Actions** 中额外配置以下变量（例如阿里云 ACR 个人免费版或腾讯云 TCR）：
 
 - **Variables**:
-  - `MIRROR_REGISTRY`：仓库域名，例如 `registry.cn-hangzhou.aliyuncs.com` 或 `ccr.ccs.tencentyun.com`
-  - `MIRROR_NAMESPACE`：命名空间 + 应用前缀，例如 `your-ns/sdut-exam-practice-system`（推送后镜像名为 `.../your-ns/sdut-exam-practice-system-backend` 与 `-frontend`）
+  - `MIRROR_REGISTRY`：仓库域名，例如 `ccr.ccs.tencentyun.com`（腾讯云 TCR）或 `registry.cn-hangzhou.aliyuncs.com`（阿里云 ACR）
+  - `MIRROR_NAMESPACE`：命名空间 + 应用前缀，例如 `larkernet/sdut-exam-practice-system`（推送后镜像名为 `ccr.ccs.tencentyun.com/larkernet/sdut-exam-practice-system-backend` 与 `-frontend`）
 - **Secrets**:
   - `MIRROR_USERNAME`：镜像仓库用户名
   - `MIRROR_PASSWORD`：镜像仓库密码 / 访问令牌
@@ -38,7 +38,10 @@
    将仓库中的 `deploy/docker-compose.prod.yml` 复制为 `docker-compose.yml`，并将 `.env.example` 复制为 `.env` 按实际环境填写。
 2. 在 `.env` 顶部补充镜像与端口变量（默认端口 `18080`，避免与 80/443 冲突）：
    ```env
-   IMAGE_PREFIX=ghcr.io/your-org/sdut-exam-practice-system
+   # 海外节点使用 GHCR：
+   IMAGE_PREFIX=ghcr.io/larkero/sdut-exam-practice-system
+   # 中国大陆节点可替换为腾讯云 TCR 加速源：
+   # IMAGE_PREFIX=ccr.ccs.tencentyun.com/larkernet/sdut-exam-practice-system
    IMAGE_TAG=latest
    APP_PORT=18080
    RUN_MIGRATIONS=true
@@ -64,7 +67,7 @@
 2. 登录 1Panel -> **应用商店** -> 点击右上角 **更新应用列表**。
 3. 切换到 **本地应用** 分类，找到 **沙梨磨磨** 点击安装：
    - 端口默认 `18080`（可按需修改，不会与 OpenResty 冲突）。
-   - 大陆服务器将「镜像仓库前缀」填为国内 ACR/TCR 前缀，海外服务器填 GHCR 前缀。
+   - 大陆服务器将「镜像仓库前缀」填为 `ccr.ccs.tencentyun.com/larkernet/sdut-exam-practice-system`，海外服务器填 `ghcr.io/larkero/sdut-exam-practice-system`。
    - PostgreSQL / Redis 若由 1Panel 安装，主机名直接填对应容器名即可通过 `1panel-network` 内网直连。
 4. 在 1Panel **网站** 中新建 **反向代理** 站点：
    - 代理地址填写 `http://127.0.0.1:18080`（与安装时所选端口一致）。

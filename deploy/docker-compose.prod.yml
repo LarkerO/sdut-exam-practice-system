@@ -1,6 +1,6 @@
 services:
   backend:
-    image: ${IMAGE_PREFIX:-ghcr.io/your-org/sdut-exam-practice-system}-backend:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-backend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     env_file:
       - .env
@@ -18,7 +18,7 @@ services:
       - sdut-exam-internal
 
   frontend:
-    image: ${IMAGE_PREFIX:-ghcr.io/your-org/sdut-exam-practice-system}-frontend:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-frontend:${IMAGE_TAG:-latest}
     restart: unless-stopped
     depends_on:
       backend:
