@@ -39,17 +39,28 @@ const typeItems = [
 const subjectName = (question: CatalogQuestion) =>
   questions.renderQuestionSubject(question.course, question.subject) ||
   '其他科目'
-const subjectItems = computed(() => [
-  ...new Map(
-    catalog.value.map((question) => [
-      `${question.course}:${question.subject}`,
-      {
-        label: subjectName(question),
-        value: `${question.course}:${question.subject}`,
-      },
+const subjectItems = computed(() => {
+  const order = new Map(
+    questions.questionInfo.cultural_lesson.map((lesson, index) => [
+      `1:${lesson.subject}`,
+      index,
     ]),
-  ).values(),
-])
+  )
+  return [
+    ...new Map(
+      catalog.value.map((question) => [
+        `${question.course}:${question.subject}`,
+        {
+          label: subjectName(question),
+          value: `${question.course}:${question.subject}`,
+        },
+      ]),
+    ).values(),
+  ].sort(
+    (a, b) =>
+      (order.get(a.value) ?? order.size) - (order.get(b.value) ?? order.size),
+  )
+})
 const selected = computed(() =>
   catalog.value.filter(
     (question) =>

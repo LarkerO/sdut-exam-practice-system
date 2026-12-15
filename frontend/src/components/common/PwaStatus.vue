@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { cookieAccepted, withdrawalOpen } from '@/services/privacy'
+import { useNotifyStore } from '@/stores/notify'
+import BrowserNotice from './BrowserNotice.vue'
 import { incompatibleClient } from '@/services/app-compatibility'
 import { databaseReloadRequired } from '@/services/local-writes'
 import {
@@ -15,6 +18,15 @@ import {
 
 const route = useRoute()
 const postponed = ref(false)
+const notifications = useNotifyStore()
+const browser = /MicroMessenger/i.test(navigator.userAgent)
+  ? '微信'
+  : /AlipayClient/i.test(navigator.userAgent)
+    ? '支付宝'
+    : /(?:M?QQBrowser|\bQQ\/|V1_AND_SQ_|V1_IPH_SQ_)/i.test(navigator.userAgent)
+      ? 'QQ'
+      : ''
+const browserDismissed = ref(false)
 const studying = computed(() => ['/practice', '/test'].includes(route.path))
 watch([needsAppUpdate, () => route.path], () => {
   postponed.value = false
@@ -34,7 +46,11 @@ const showUpdate = computed(
     aria-hidden="true"
   />
   <aside
-    v-if="offline || showUpdate || preparingReload || pwaError"
+    v-if="
+      preparingReload ||
+      mandatory ||
+      (cookieAccepted && (offline || showUpdate || pwaError))
+    "
     role="status"
     aria-live="polite"
     class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[210] mx-auto max-w-xl space-y-2 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-sm text-(--color-base) shadow-(--box-shadow-diverge)"
@@ -107,4 +123,17 @@ const showUpdate = computed(
       </div>
     </template>
   </aside>
+  <BrowserNotice
+    v-else-if="
+      browser &&
+      !browserDismissed &&
+      cookieAccepted &&
+      !withdrawalOpen &&
+      !notifications.messageStack.length &&
+      route.name &&
+      route.name !== 'authCallback'
+    "
+    :browser="browser"
+    @dismiss="browserDismissed = true"
+  />
 </template>

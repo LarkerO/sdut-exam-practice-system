@@ -3,10 +3,6 @@ export const culturalSubjects = [
   { subject: 2, id: 'math', name: '数学' },
   { subject: 3, id: 'english', name: '英语' },
   { subject: 4, id: 'politics', name: '政治' },
-  { subject: 1001, id: 'sdut-computer', name: '计算机基础' },
-  { subject: 1002, id: 'sdut-information', name: '信息' },
-  { subject: 1003, id: 'sdut-politics', name: '思政' },
-  { subject: 1004, id: 'sdut-linear-algebra', name: '线代' },
   {
     subject: 1005,
     id: 'sdut-pta-v2611',
@@ -14,4 +10,8 @@ export const culturalSubjects = [
   },
   { subject: 1006, id: 'sdut-morality-v2609', name: '思想道德与法治_V2609' },
   { subject: 1007, id: 'sdut-chemistry-v2609', name: '无机化学_V2609' },
+  { subject: 1001, id: 'sdut-computer', name: '计算机基础（旧）' },
+  { subject: 1002, id: 'sdut-information', name: '信息（旧）' },
+  { subject: 1003, id: 'sdut-politics', name: '思政（旧）' },
+  { subject: 1004, id: 'sdut-linear-algebra', name: '线代（旧）' },
 ];

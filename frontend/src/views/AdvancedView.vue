@@ -138,26 +138,15 @@ const saveNick = async () => {
       <FontSettings />
       <ConsentSettings />
       <RecordCleanup />
-      <div
-        class="page-advanced-basic__mainsubject"
+      <URadioGroup
         v-if="questionStore.questionInfo.profession_lesson.length"
-      >
-        <div class="page-advanced-basic__name">切换主专业课</div>
-        <div
-          class="page-advanced-basic__subject"
-          v-for="subject in questionStore.questionInfo.profession_lesson"
-          :key="subject.subject"
-          :class="{
-            active:
-              userStore.setting.user_main_profession_subject ===
-              subject.subject,
-          }"
-          @click="changeMainSubject(subject.subject)"
-        >
-          <div class="id">{{ subject.subject }}</div>
-          {{ subject.name }}
-        </div>
-      </div>
+        legend="切换主专业课"
+        :items="questionStore.questionInfo.profession_lesson"
+        label-key="name"
+        value-key="subject"
+        :model-value="userStore.setting.user_main_profession_subject"
+        @update:model-value="changeMainSubject"
+      />
       <div class="page-advanced-basic__nick" v-if="userStore.login.isLogged">
         <div class="page-advanced-basic__name">
           昵称
@@ -188,59 +177,27 @@ const saveNick = async () => {
           />
         </div>
       </div>
-      <div class="page-advanced-basic__setting">
-        <div class="page-advanced-basic__desc">
-          账号认证由磨磨号管理，学习记录仅在当前账号内同步。
-        </div>
-      </div>
-      <div class="page-advanced-basic__setting">
-        <div
-          class="page-advanced-basic__button material-icons"
-          @click="changeSetting(1, !userStore.setting.auto_sync_data)"
-        >
-          {{
-            userStore.setting.auto_sync_data
-              ? 'check_circle'
-              : 'check_circle_outline'
-          }}
-        </div>
-        <div class="page-advanced-basic__title">自动对齐数据</div>
-        <div class="page-advanced-basic__desc">
-          如果勾选，当本地的做题进度比服务器数据多的时候，会合并同步本地和远程的数据到服务器。
-        </div>
-      </div>
-      <div class="page-advanced-basic__setting">
-        <div
-          class="page-advanced-basic__button material-icons"
-          @click="changeSetting(2, !userStore.setting.auto_save_progress)"
-        >
-          {{
-            userStore.setting.auto_save_progress
-              ? 'check_circle'
-              : 'check_circle_outline'
-          }}
-        </div>
-        <div class="page-advanced-basic__title">自动保存进度</div>
-        <div class="page-advanced-basic__desc">
-          如果勾选，做完一题后，这题会自动标记已完成。
-        </div>
-      </div>
-      <div class="page-advanced-basic__setting">
-        <div
-          class="page-advanced-basic__button material-icons"
-          @click="changeSetting(3, !userStore.setting.auto_star_question)"
-        >
-          {{
-            userStore.setting.auto_star_question
-              ? 'check_circle'
-              : 'check_circle_outline'
-          }}
-        </div>
-        <div class="page-advanced-basic__title">自动收藏错题</div>
-        <div class="page-advanced-basic__desc">
-          如果勾选，做错一题后，这题会自动收藏至错题集。
-        </div>
-      </div>
+      <p class="page-advanced-basic__desc">
+        账号认证由磨磨号管理，学习记录仅在当前账号内同步。
+      </p>
+      <UCheckbox
+        :model-value="userStore.setting.auto_sync_data"
+        label="自动对齐数据"
+        description="本地做题进度多于云端时，合并并同步两端的数据。"
+        @update:model-value="changeSetting(1, $event === true)"
+      />
+      <UCheckbox
+        :model-value="userStore.setting.auto_save_progress"
+        label="自动保存进度"
+        description="答题后自动将该题标记为已完成。"
+        @update:model-value="changeSetting(2, $event === true)"
+      />
+      <UCheckbox
+        :model-value="userStore.setting.auto_star_question"
+        label="自动收藏错题"
+        description="答错的题目会自动加入错题集。"
+        @update:model-value="changeSetting(3, $event === true)"
+      />
     </div>
   </div>
 </template>
@@ -338,7 +295,6 @@ const saveNick = async () => {
     gap: 0.75rem;
     margin-bottom: $value-page-gap * 1.75;
 
-    .page-advanced-basic__mainsubject,
     .page-advanced-basic__idnumber,
     .page-advanced-basic__nick {
       display: flex;
@@ -352,46 +308,7 @@ const saveNick = async () => {
       .page-advanced-basic__name {
         flex: 0 0 100%;
         color: var(--color-base--subtle);
-        font-size: 12px;
-      }
-
-      .page-advanced-basic__subject {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        gap: 2px;
-        color: var(--color-base--subtle);
-        font-size: 12px;
-        text-align: center;
-        width: 70px;
-        height: 100%;
-        padding: 0.5rem;
-        background: var(--background-color-primary--active);
-        border-radius: 8px;
-        transition: 150ms;
-        user-select: none;
-        cursor: pointer;
-
-        &.active {
-          color: var(--color-surface-0);
-          background: var(--color-primary);
-        }
-
-        .id {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          color: var(--color-primary);
-          font-size: 8px;
-          width: 12px;
-          height: 12px;
-          border-radius: 50%;
-          background: var(--color-surface-0);
-        }
-
-        &:hover {
-          background: var(--color-base--subtle);
-        }
+        font-size: 1rem;
       }
 
       .page-advanced-basic__tags {
@@ -403,7 +320,7 @@ const saveNick = async () => {
 
         .page-advanced-basic__tag {
           background: var(--border-color-input);
-          padding: 1px 10px;
+          padding: 5px 12px;
           border-radius: 16px;
           transition: 300ms;
 
@@ -445,45 +362,10 @@ const saveNick = async () => {
       }
     }
 
-    .page-advanced-basic__setting {
-      display: grid;
-      grid-template-columns: 24px auto;
-      column-gap: 0.25rem;
-
-      .page-advanced-basic__button {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: var(--color-primary);
-        font-size: 20px;
-        padding: 3px;
-        border-radius: 50%;
-        transition: 150ms;
-        user-select: none;
-        cursor: pointer;
-
-        &:hover {
-          background: var(--border-color-base);
-        }
-
-        &:active {
-          transform: scale(0.85);
-        }
-      }
-
-      .page-advanced-basic__title {
-        display: flex;
-        align-items: center;
-        color: var(--color-base--subtle);
-        letter-spacing: 0.75px;
-      }
-
-      .page-advanced-basic__desc {
-        grid-column: 2;
-        color: var(--color-surface-4);
-        font-size: 12px;
-        line-height: 1;
-      }
+    .page-advanced-basic__desc {
+      color: var(--color-base--subtle);
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
   }
 

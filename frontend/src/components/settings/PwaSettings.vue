@@ -54,18 +54,18 @@ const commitId = __APP_COMMIT_ID__
     <p
       v-if="updateCheckMessage"
       role="status"
-      class="text-xs text-(--color-base--subtle)"
+      class="text-sm leading-relaxed text-(--color-base--subtle)"
     >
       {{ updateCheckMessage }}
     </p>
     <p
       v-if="!installed && !canInstall"
-      class="text-xs text-(--color-base--subtle)"
+      class="text-sm leading-relaxed text-(--color-base--subtle)"
     >
       iPhone / iPad：在 Safari
       分享菜单选择“添加到主屏幕”。其他浏览器可在菜单查找“安装应用”或“添加到主屏幕”；不支持安装时仍可正常使用网页。
     </p>
-    <p class="break-all text-xs text-(--color-base--subtle)">
+    <p class="break-all text-sm leading-relaxed text-(--color-base--subtle)">
       当前构建：{{ builtAt }} (UTC+8)
       <a
         v-if="commitId !== 'unknown'"

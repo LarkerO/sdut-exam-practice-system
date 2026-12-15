@@ -139,7 +139,8 @@ export async function checkAppUpdate(manual = false) {
       checkCompatibility(),
       checkWorker(),
     ])
-    if (registration?.waiting) updateAvailable.value = true
+    // During first installation a worker can briefly be waiting without a predecessor.
+    if (registration?.waiting && registration.active) updateAvailable.value = true
     if (updateAvailable.value) {
       pwaError.value = ''
       if (manual) updateCheckMessage.value = '新版本已准备好。'

@@ -107,6 +107,9 @@ export class ExportService {
       ...row,
       count: Number(row.count),
     }));
+    const order = new Map(
+      culturalSubjects.map(({ subject }, index) => [subject, index]),
+    );
     const subjects = [
       ...new Map(
         availability.map((row) => {
@@ -130,7 +133,14 @@ export class ExportService {
           ];
         }),
       ).values(),
-    ].sort((a, b) => a.courseId - b.courseId || a.id - b.id);
+    ].sort((a, b) => {
+      if (a.courseId !== b.courseId) return a.courseId - b.courseId;
+      if (a.courseId === 1) {
+        const rank = (id: number) => order.get(id) ?? order.size;
+        return rank(a.id) - rank(b.id) || a.id - b.id;
+      }
+      return a.id - b.id;
+    });
     const courses = [
       { id: 1, name: '通识课' },
       { id: 2, name: '专业课' },

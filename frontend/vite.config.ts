@@ -186,52 +186,60 @@ export default defineConfig({
           defaultVariants: {
             color: 'neutral',
             variant: 'outline',
-            size: 'md',
+            size: 'xl',
           },
         },
         input: {
           slots: {
-            base: 'rounded-lg bg-transparent text-sm text-highlighted transition-colors',
+            base: 'rounded-lg bg-transparent text-highlighted transition-colors',
           },
           defaultVariants: {
             color: 'neutral',
             variant: 'outline',
-            size: 'sm',
+            size: 'xl',
           },
         },
         select: {
           slots: {
-            base: 'rounded-lg bg-transparent text-sm text-highlighted transition-colors',
+            base: 'rounded-lg bg-transparent text-highlighted transition-colors',
           },
           defaultVariants: {
             color: 'neutral',
             variant: 'outline',
-            size: 'sm',
+            size: 'xl',
           },
         },
         textarea: {
           slots: {
-            base: 'rounded-lg bg-transparent text-sm text-highlighted transition-colors',
+            base: 'rounded-lg bg-transparent text-highlighted transition-colors',
           },
           defaultVariants: {
             color: 'neutral',
             variant: 'outline',
-            size: 'sm',
+            size: 'xl',
           },
         },
+        formField: {
+          defaultVariants: { size: 'xl' },
+          slots: { description: 'text-sm leading-relaxed' },
+        },
+        radioGroup: {
+          defaultVariants: { color: 'primary', size: 'xl' },
+        },
         checkbox: {
+          slots: { description: 'text-sm leading-relaxed' },
           defaultVariants: {
             color: 'primary',
-            size: 'md',
+            size: 'xl',
           },
         },
         switch: {
           slots: {
-            label: 'text-sm text-default',
+            label: 'text-default',
           },
           defaultVariants: {
             color: 'primary',
-            size: 'md',
+            size: 'xl',
           },
         },
         modal: {

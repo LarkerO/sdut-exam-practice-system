@@ -54,7 +54,7 @@ async function change(field: 'latin' | 'chinese', value: string) {
     <p class="rounded-lg bg-(--color-surface-2) p-3 text-base">
       学习有进度，复习有方向。 Aa Bb 0123456789 + − × ÷ =
     </p>
-    <p class="text-xs text-(--color-base--subtle)">
+    <p class="text-sm leading-relaxed text-(--color-base--subtle)">
       仅加载已选字体；设置保存在本浏览器。
     </p>
   </section>
