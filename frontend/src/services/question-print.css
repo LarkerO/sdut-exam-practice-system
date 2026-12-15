@@ -17,13 +17,14 @@ body {
 .frame {
   position: fixed;
   inset: 0.3mm;
+  border-radius: 2mm;
   border: 0.5pt solid #19263066;
 }
 .frame::before {
   content: '';
   position: absolute;
   inset: 4mm 50% 4mm auto;
-  border-left: 0.5pt solid #19263040;
+  border-left: 0.5pt dashed #19263066;
 }
 section {
   box-decoration-break: clone;
@@ -34,14 +35,26 @@ section {
 section + section {
   break-before: page;
 }
-h1 {
-  font-size: 15pt;
+header {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  break-inside: avoid;
   margin: 0 0 3mm;
   break-after: avoid;
 }
+header > svg {
+  width: 21mm;
+  height: 21mm;
+  flex: none;
+}
+h1 {
+  font-size: 14pt;
+  margin: 0;
+}
 small {
   display: block;
-  margin: -2mm 0 3mm;
+  margin-top: 1mm;
   break-after: avoid;
 }
 article,
@@ -64,8 +77,20 @@ article > strong {
   font-weight: 800;
 }
 .type {
+  border-radius: 1mm;
+  padding: 0 0.45em;
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
   font-size: 8pt;
   line-height: 1.72;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2mm;
+  break-inside: avoid;
+}
+.pairs article > strong {
+  min-width: 2.3em;
 }
 .option {
   display: grid;
@@ -76,7 +101,6 @@ article > strong {
   min-width: 0;
 }
 .option > b,
-.judge > b,
 .group > b {
   color: color-mix(in srgb, var(--accent) 50%, transparent);
   font-weight: 700;

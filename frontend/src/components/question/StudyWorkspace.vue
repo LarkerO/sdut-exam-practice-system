@@ -113,10 +113,12 @@ const canResume = computed(() => {
   )
 })
 let selectionVersion = 0
-async function select(course: number, subject: number) {
+async function select(course: number, subject: number, linkedType?: number) {
   const version = ++selectionVersion
   const scope = studyScope()
-  const saved = readReadingSession(storageMode.value, course, subject)
+  const saved =
+    linkedType === undefined &&
+    readReadingSession(storageMode.value, course, subject)
   selected.value = saved
     ? {
         ...saved,
@@ -130,7 +132,7 @@ async function select(course: number, subject: number) {
     : {
         course,
         subject,
-        type: -1,
+        type: linkedType ?? -1,
         sort_column: 'pid',
         order: 'asc',
         categories: [],
@@ -139,6 +141,7 @@ async function select(course: number, subject: number) {
         favorite_only: props.favorites,
       }
   normalizeSelection()
+  if (linkedType !== undefined) return
   const initialKey = readingConfigKey(selected.value)
   if (!saved && !props.favorites) {
     const migrated = await readSubjectReadingSession(
@@ -232,6 +235,34 @@ watch(
     active.value = null
     mock.value = null
   },
+)
+// Wait for the subject catalogue before applying a printed link.
+watch(
+  () => {
+    if (props.favorites || direct.value || route.name !== props.mode) return
+    const course = Number(route.query.course)
+    const subject = Number(route.query.subject)
+    const type = Number(route.query.type ?? -1)
+    const lesson = groups.value
+      .find((group) => group.course === course)
+      ?.lessons.find((item) => item.subject === subject)
+    if (
+      !lesson ||
+      (type !== -1 &&
+        !lesson.question_types.some(
+          (item) => item.type === type && item.count > 0,
+        ))
+    )
+      return
+    return [course, subject, type].join('/')
+  },
+  (key) => {
+    if (!key) return
+    const [course, subject, type] = key.split('/').map(Number)
+    showFilters.value = true
+    void select(course, subject, type)
+  },
+  { immediate: true },
 )
 // Account changes must not persist a previous account's reading position.
 watch(studyRecordVersion, () => {

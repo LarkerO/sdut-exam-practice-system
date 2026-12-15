@@ -46,6 +46,7 @@
     "misans-vf": "1.0.0",
     "pdf-lib": "1.17.1",
     "pinia": "^3.0.4",
+    "qrcode-generator": "2.0.4",
     "qs": "^6.15.0",
     "simple-icons": "^14.15.0",
     "sm-crypto-v2": "^1.15.1",

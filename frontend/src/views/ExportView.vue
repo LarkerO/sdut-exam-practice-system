@@ -4,6 +4,8 @@ import { get, type ApiEnvelope } from '@/api/api'
 import { useNotifyStore } from '@/stores/notify'
 import { printQuestions, type PrintQuestion } from '@/services/question-print'
 import { useQuestionStore } from '@/stores/question'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 interface ExportConfig {
   courses: { id: number; name: string }[]
@@ -131,10 +133,24 @@ async function exportQuestions() {
       },
     )
     if (disposed) return
+    const studyUrl = (name: 'practice' | 'view') =>
+      new URL(
+        router.resolve({
+          name,
+          query: {
+            course: settings.course,
+            subject: settings.subject,
+            type: settings.questionType,
+          },
+        }).href,
+        location.origin,
+      ).href
     await printQuestions(
       response.data.data,
       {
         ...settings,
+        practiceUrl: studyUrl('practice'),
+        viewUrl: studyUrl('view'),
         title: title + ' · 练习题',
         typeLabel: questionStore.renderQuestionType,
       },

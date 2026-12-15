@@ -1,3 +1,4 @@
+import qrcode from 'qrcode-generator'
 import mathCss from 'katex/dist/katex.min.css?inline'
 import printCss from './question-print.css?inline'
 
@@ -19,6 +20,8 @@ export interface PrintQuestion {
 }
 
 interface PrintSettings {
+  practiceUrl: string
+  viewUrl: string
   title: string
   includeAnswers: boolean
   includeExplanations: boolean
@@ -47,12 +50,39 @@ function richText(parent: HTMLElement, html: string) {
   parent.append(template.content)
 }
 
+function heading(
+  parent: HTMLElement,
+  title: string,
+  url: string,
+  caption: string,
+) {
+  const header = append(parent, 'header')
+  const qr = qrcode(0, 'M')
+  qr.addData(url)
+  qr.make()
+  header.innerHTML = qr.createSvgTag(2, 8)
+  const text = append(header, 'div')
+  append(text, 'h1', title)
+  append(text, 'small', caption)
+  parent.prepend(header)
+}
+
 function options(parent: HTMLElement, items: Option[] = []) {
+  if (!items.length) return
+  const list = append(parent, 'div', '', 'choices')
   for (const item of items) {
-    const row = append(parent, 'div', '', 'option')
+    const row = append(list, 'div', '', 'option')
     append(row, 'b', item.xx + '.')
     richText(append(row, 'div'), item.txt)
   }
+  if (
+    [...list.children].every(
+      (row) =>
+        row.textContent!.trim().length <= 11 &&
+        !row.querySelector('img,table,pre,br,.katex-display,p + p'),
+    )
+  )
+    list.classList.add('pairs')
 }
 
 function answerText(q: PrintQuestion) {
@@ -97,8 +127,12 @@ function renderSheet(
   doc.title = settings.title
   append(doc.body, 'div', '', 'frame')
   const sheet = append(doc.body, 'section')
-  append(sheet, 'h1', settings.title)
-  append(sheet, 'small', '共 ' + questions.length + ' 题')
+  heading(
+    sheet,
+    settings.title,
+    settings.practiceUrl,
+    '共 ' + questions.length + ' 题 · 扫码刷题',
+  )
   const answers = doc.createElement('section')
   questions.forEach((q, i) => {
     const number = String(i + 1).padStart(2, '0')
@@ -107,11 +141,15 @@ function renderSheet(
     append(item, 'span', settings.typeLabel(q.type) || '', 'type')
     richText(item, q.content)
     if (q.type === 2) {
-      const row = append(item, 'div', '', 'judge')
-      append(row, 'b', 'T.')
-      row.append(' 对　　 ')
-      append(row, 'b', 'F.')
-      row.append(' 错')
+      const row = append(item, 'div', '', 'pairs')
+      for (const [label, text] of [
+        ['T.', '对'],
+        ['F.', '错'],
+      ]) {
+        const cell = append(row, 'div', '', 'option')
+        append(cell, 'b', label)
+        append(cell, 'div', text)
+      }
     } else if (q.type === 8) {
       for (const [index, sub] of (q.sub_options ?? []).entries()) {
         const group = append(item, 'div', '', 'group')
@@ -144,16 +182,28 @@ function renderSheet(
     }
     if (result.childElementCount) {
       result.prepend(append(result, 'strong', number))
-      answers.append(result)
+      if (
+        answer &&
+        answer.length <= 9 &&
+        result.childElementCount === 2 &&
+        !hasReference
+      ) {
+        const last = answers.lastElementChild
+        const pair =
+          last?.classList.contains('pairs') && last.childElementCount === 1
+            ? last
+            : append(answers, 'div', '', 'pairs')
+        pair.append(result)
+      } else answers.append(result)
     }
   })
   if (answers.childElementCount) {
-    const heading = settings.includeAnswers
+    const title = settings.includeAnswers
       ? settings.includeExplanations
         ? '答案与解析'
         : '参考答案'
       : '题目解析'
-    answers.prepend(append(answers, 'h1', heading))
+    heading(answers, title, settings.viewUrl, '扫码看题')
     doc.body.append(answers)
   }
 }
