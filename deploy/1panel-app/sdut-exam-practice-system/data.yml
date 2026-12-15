@@ -1,0 +1,19 @@
+name: 沙梨磨磨
+title: 沙梨磨磨（SDUT 期末复习与刷题系统）
+description: 基于 NestJS + Vue 的在线期末复习与刷题系统（前后端双容器部署）
+tags:
+  - Website
+additionalProperties:
+  key: sdut-exam-practice-system
+  name: 沙梨磨磨
+  tags:
+    - Website
+  shortDescZh: 沙梨磨磨在线期末复习与刷题系统（前后端双容器，内置 PWA 缓存与自动迁移）
+  shortDescEn: SDUT Exam Practice System (frontend + backend dual-container)
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  website: https://github.com/
+  github: https://github.com/
+  document: https://github.com/

@@ -1,0 +1,204 @@
+additionalProperties:
+  formFields:
+    - default: 18080
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: HTTP Port
+      labelZh: 前端监听端口（供 OpenResty 反代）
+      required: true
+      rule: paramPort
+      type: number
+
+    - default: "ghcr.io/your-org/sdut-exam-practice-system"
+      edit: true
+      envKey: IMAGE_PREFIX
+      labelEn: Image Prefix
+      labelZh: 镜像仓库前缀（大陆可填 ACR/TCR 前缀，海外填 GHCR）
+      required: true
+      type: text
+
+    - default: "latest"
+      edit: true
+      envKey: IMAGE_TAG
+      labelEn: Image Tag
+      labelZh: 镜像标签
+      required: true
+      type: text
+
+    - default: "true"
+      edit: true
+      envKey: RUN_MIGRATIONS
+      labelEn: Run DB Migrations on Start
+      labelZh: 启动时自动执行数据库迁移
+      required: true
+      type: select
+      values:
+        - label: "开启（推荐）"
+          value: "true"
+        - label: "关闭"
+          value: "false"
+
+    - default: "postgres"
+      edit: true
+      envKey: DB_HOST
+      labelEn: PostgreSQL Host
+      labelZh: PostgreSQL 主机（1Panel 数据库可填容器名）
+      required: true
+      type: text
+
+    - default: 5432
+      edit: true
+      envKey: DB_PORT
+      labelEn: PostgreSQL Port
+      labelZh: PostgreSQL 端口
+      required: true
+      rule: paramPort
+      type: number
+
+    - default: "sdut_exam"
+      edit: true
+      envKey: DB_USER
+      labelEn: PostgreSQL User
+      labelZh: PostgreSQL 用户名
+      required: true
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: DB_PASSWORD
+      labelEn: PostgreSQL Password
+      labelZh: PostgreSQL 密码
+      required: true
+      type: password
+
+    - default: "sdut_exam"
+      edit: true
+      envKey: DB_NAME
+      labelEn: PostgreSQL Database
+      labelZh: PostgreSQL 数据库名
+      required: true
+      type: text
+
+    - default: "false"
+      edit: true
+      envKey: DB_SSL
+      labelEn: PostgreSQL SSL
+      labelZh: PostgreSQL SSL
+      required: true
+      type: select
+      values:
+        - label: "关闭"
+          value: "false"
+        - label: "开启"
+          value: "true"
+
+    - default: "redis"
+      edit: true
+      envKey: REDIS_HOST
+      labelEn: Redis Host
+      labelZh: Redis 主机（1Panel Redis 可填容器名）
+      required: true
+      type: text
+
+    - default: 6379
+      edit: true
+      envKey: REDIS_PORT
+      labelEn: Redis Port
+      labelZh: Redis 端口
+      required: true
+      rule: paramPort
+      type: number
+
+    - default: ""
+      edit: true
+      envKey: REDIS_PASSWORD
+      labelEn: Redis Password
+      labelZh: Redis 密码（无密码留空）
+      required: false
+      type: password
+
+    - default: ""
+      edit: true
+      envKey: JWT_SECRET
+      labelEn: JWT Secret
+      labelZh: JWT 密钥（请填写长随机字符串）
+      random: true
+      required: true
+      type: password
+
+    - default: ""
+      edit: true
+      envKey: PUBLIC_URL
+      labelEn: Public URL
+      labelZh: 站点公网地址（如 https://exam.example.com）
+      required: true
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: AUTHING_APP_URL
+      labelEn: Authing App URL
+      labelZh: Authing 应用地址（可选）
+      required: false
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: AUTHING_USERPOOL_ID
+      labelEn: Authing UserPool ID
+      labelZh: Authing 用户池 ID（可选）
+      required: false
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: AUTHING_CLIENT_ID
+      labelEn: Authing Client ID
+      labelZh: Authing Client ID（可选）
+      required: false
+      type: text
+
+    - default: ""
+      edit: true
+      envKey: AUTHING_CLIENT_SECRET
+      labelEn: Authing Client Secret
+      labelZh: Authing Client Secret（可选）
+      required: false
+      type: password
+
+    - default: 10
+      edit: true
+      envKey: REQ_TIMES_ROUND
+      labelEn: Requests Per Round
+      labelZh: 单轮请求次数限制
+      required: true
+      type: number
+
+    - default: "05-15"
+      edit: true
+      envKey: EXAM_TIME
+      labelEn: Exam Date
+      labelZh: 考试日期（MM-DD 或 YYYY-MM-DD）
+      required: true
+      type: text
+
+    - default: "false"
+      edit: true
+      envKey: EXAM_TRUST
+      labelEn: Official Exam Date Confirmed
+      labelZh: 考试日期是否已官方确认
+      required: true
+      type: select
+      values:
+        - label: "否（预估日期）"
+          value: "false"
+        - label: "是（官方已公布）"
+          value: "true"
+
+    - default: 1
+      edit: true
+      envKey: APP_MIN_CLIENT_PROTOCOL
+      labelEn: Min Client Protocol
+      labelZh: 最低客户端协议版本
+      required: true
+      type: number
