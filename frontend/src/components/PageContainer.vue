@@ -178,6 +178,11 @@ const isViewActive = computed(() => {
 })
 
 const isMobile = ref(window.innerWidth <= 1080)
+// Safari can warn about typing even when users only scroll in fullscreen
+// (WebKit #205917). Keep the focus layout inside the browser instead.
+const isSafari =
+  /Macintosh|iPhone|iPad|iPod/i.test(navigator.userAgent) &&
+  /\bVersion\/\S+.*\bSafari\//i.test(navigator.userAgent)
 let focusTransitionPending = false
 let ownsFullscreen = false
 
@@ -193,6 +198,7 @@ const showFocusMode = async () => {
   try {
     if (cardStore.questionFocusMode) {
       if (
+        !isSafari &&
         !document.fullscreenElement &&
         document.documentElement.requestFullscreen
       ) {
