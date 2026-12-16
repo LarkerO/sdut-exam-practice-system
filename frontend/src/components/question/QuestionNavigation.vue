@@ -6,6 +6,7 @@ const props = defineProps<{
   total: number
   direct?: boolean
   busy?: boolean
+  nextIndex?: number
 }>()
 const emit = defineEmits<{ back: []; navigate: [index: number] }>()
 const editing = ref(false)
@@ -106,8 +107,10 @@ watch(
         :ui="{ leadingIcon: 'size-6' }"
         aria-label="下一题"
         title="下一题"
-        :disabled="busy || index >= total"
-        @click="emit('navigate', index + 1)"
+        :disabled="
+          busy || (nextIndex !== undefined ? !nextIndex : index >= total)
+        "
+        @click="emit('navigate', nextIndex ?? index + 1)"
       />
     </template>
     <span v-else class="text-xs text-(--color-base--subtle)">单题模式</span>

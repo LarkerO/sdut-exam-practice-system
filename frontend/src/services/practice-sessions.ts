@@ -25,6 +25,10 @@ export interface PracticeSession {
   id: string
   mode: 'instant' | 'mock'
   config: ReadingSession
+  // Optional for records created before question order and write versions were saved.
+  sequence?: string[]
+  writeVersion?: number
+  conflictCopy?: boolean
   startedAt: number
   submittedAt?: number
   elapsed: number
@@ -32,6 +36,7 @@ export interface PracticeSession {
   questions: SessionQuestion[]
   answers: Record<string, string[] | string[][]>
   draft?: { pid: string; choice: string[] | string[][] }
+  drafts?: Record<string, string[] | string[][]>
   results: Record<string, boolean | null>
 }
 export function newPracticeSession(
@@ -82,17 +87,36 @@ function snapshotSession(session: PracticeSession): PracticeSession {
   }
 }
 
-export function createPracticeWriter() {
+function workState(record: PracticeSession) {
+  return JSON.stringify([record.answers, record.drafts, record.draft])
+}
+
+export function createPracticeWriter(
+  initial?: PracticeSession | null,
+  onCopy?: () => void,
+) {
   let pending: PracticeSession | undefined
   let running: Promise<void> | undefined
+  let baseline = initial ? workState(initial) : undefined
 
-  async function drain() {
+  async function drain(session: PracticeSession) {
     try {
       while (pending) {
         const snapshot = pending
         pending = undefined
         try {
-          await saveSnapshot(snapshot)
+          // Queued edits may predate the preceding transaction's commit.
+          snapshot.id = session.id
+          snapshot.writeVersion = session.writeVersion
+          snapshot.conflictCopy = session.conflictCopy
+          if (await saveSnapshot(snapshot, baseline)) {
+            baseline = workState(snapshot)
+            const copied = snapshot.id !== session.id
+            session.id = snapshot.id
+            session.writeVersion = snapshot.writeVersion
+            session.conflictCopy = snapshot.conflictCopy
+            if (copied) onCopy?.()
+          }
         } catch (cause) {
           // A newer full snapshot can still save all changes.
           if (!pending) throw cause
@@ -106,21 +130,34 @@ export function createPracticeWriter() {
   return (session: PracticeSession) =>
     trackLocalWrite(() => {
       pending = snapshotSession(session)
-      return (running ??= drain())
+      return (running ??= drain(session))
     })
 }
 
-async function saveSnapshot(snapshot: PracticeSession) {
+async function saveSnapshot(snapshot: PracticeSession, baseline?: string) {
   validateWrite(snapshot)
   const tx = (await dbPromise).transaction('practice_sessions', 'readwrite')
   const existing = (await tx.store.get([snapshot.owner, snapshot.id])) as
     | PracticeSession
     | undefined
   validateWrite(snapshot)
-  if (existing?.submittedAt && !snapshot.submittedAt)
-    throw new Error('这次测试已交卷，请返回记录查看分析')
+  if (
+    existing &&
+    ((existing.writeVersion ?? 0) !== (snapshot.writeVersion ?? 0) ||
+      existing.submittedAt)
+  ) {
+    // A background timer must never roll back another tab. Keep divergent
+    // answers separately, including mock edits and partial instant answers.
+    const work = workState(snapshot)
+    if (work === baseline || work === workState(existing)) return false
+    snapshot.id = createEventId()
+    snapshot.conflictCopy = true
+    snapshot.writeVersion = 0
+  }
+  snapshot.writeVersion = (snapshot.writeVersion ?? 0) + 1
   await tx.store.put(snapshot)
   await tx.done
+  return true
 }
 export async function getPracticeSessions(): Promise<PracticeSession[]> {
   const owner = studyScope()
@@ -143,6 +180,9 @@ export async function submitPracticeSession(session: PracticeSession) {
     validateWrite(snapshot)
     if (existing?.submittedAt)
       throw new Error('这次测试已经交卷，请返回记录查看分析')
+    if ((existing?.writeVersion ?? 0) !== (snapshot.writeVersion ?? 0))
+      throw new Error('其他页面已更新这次测试，请返回刷题记录后重新打开')
+    snapshot.writeVersion = (snapshot.writeVersion ?? 0) + 1
     const hadPrevious =
       (await tx
         .objectStore('practice_attempts')

@@ -60,6 +60,9 @@ onMounted(load)
             <UBadge color="neutral" variant="soft">{{
               item.mode === 'mock' ? '模拟测试' : '即时反馈'
             }}</UBadge>
+            <UBadge v-if="item.conflictCopy" color="warning" variant="soft">
+              多页面保存的副本
+            </UBadge>
             <UBadge
               :color="item.submittedAt ? 'success' : 'neutral'"
               variant="subtle"

@@ -11,6 +11,7 @@ import {
 } from '@/services/practice-sessions'
 import { getWrongQuestionPage } from '@/services/wrong-question-page'
 import { useUserStore } from '@/stores/user'
+import { useNotifyStore } from '@/stores/notify'
 import {
   preparingReload,
   databaseReloadRequired,
@@ -50,7 +51,10 @@ export function usePracticeSession(
   let timer: ReturnType<typeof setInterval>
   let lastTick = Date.now()
   let disposed = false
-  const save = createPracticeWriter()
+  const notify = useNotifyStore()
+  const save = createPracticeWriter(record.value, () =>
+    notify.addMessage('success', '其他页面已更新记录，本页进度已另存为副本'),
+  )
   let writes = Promise.resolve()
   function persist() {
     if (reviewOnly) return Promise.resolve()
@@ -98,6 +102,7 @@ export function usePracticeSession(
       if (!record.value.questions.length) {
         const config = record.value.config
         const items = new Map<number, SessionQuestion>()
+        let order: string[] | undefined
         let total = 1
         for (let index = 1; index <= total; ) {
           const page =
@@ -118,6 +123,12 @@ export function usePracticeSession(
                   })
                 ).data.data
           if (disposed || invalid.value) return
+          const expected = (order ??= page.sequence)
+          if (
+            expected.length !== page.sequence.length ||
+            page.questions.some((q) => expected[q.index - 1] !== q.pid)
+          )
+            throw new Error('加载期间题目顺序发生变化，请重试')
           total = page.sequence.length
           for (const q of page.questions) items.set(q.index, q)
           const next =

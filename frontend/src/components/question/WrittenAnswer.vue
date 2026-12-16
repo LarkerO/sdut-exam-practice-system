@@ -34,11 +34,7 @@ watch(
   },
 )
 watch(draft, (value) => {
-  if (
-    props.deferred &&
-    !props.review &&
-    value !== (props.modelValue?.[0] || '')
-  )
+  if (!props.review && value !== (props.modelValue?.[0] || ''))
     emit('update:modelValue', [value])
 })
 watch(
