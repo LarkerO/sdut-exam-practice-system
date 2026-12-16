@@ -98,6 +98,10 @@ export function createPracticeWriter(
   let pending: PracticeSession | undefined
   let running: Promise<void> | undefined
   let baseline = initial ? workState(initial) : undefined
+  // Resumed tabs must not bump writeVersion until they actually modify work
+  // or migrate legacy fields, or merely opening a record forces the active tab
+  // into a conflict copy.
+  let activeWriter = !initial?.writeVersion
 
   async function drain(session: PracticeSession) {
     try {
@@ -109,7 +113,8 @@ export function createPracticeWriter(
           snapshot.id = session.id
           snapshot.writeVersion = session.writeVersion
           snapshot.conflictCopy = session.conflictCopy
-          if (await saveSnapshot(snapshot, baseline)) {
+          if (await saveSnapshot(snapshot, baseline, activeWriter)) {
+            activeWriter = true
             baseline = workState(snapshot)
             const copied = snapshot.id !== session.id
             session.id = snapshot.id
@@ -134,25 +139,41 @@ export function createPracticeWriter(
     })
 }
 
-async function saveSnapshot(snapshot: PracticeSession, baseline?: string) {
+async function saveSnapshot(
+  snapshot: PracticeSession,
+  baseline?: string,
+  activeWriter = true,
+) {
   validateWrite(snapshot)
   const tx = (await dbPromise).transaction('practice_sessions', 'readwrite')
   const existing = (await tx.store.get([snapshot.owner, snapshot.id])) as
     | PracticeSession
     | undefined
   validateWrite(snapshot)
-  if (
-    existing &&
-    ((existing.writeVersion ?? 0) !== (snapshot.writeVersion ?? 0) ||
-      existing.submittedAt)
-  ) {
-    // A background timer must never roll back another tab. Keep divergent
-    // answers separately, including mock edits and partial instant answers.
-    const work = workState(snapshot)
-    if (work === baseline || work === workState(existing)) return false
-    snapshot.id = createEventId()
-    snapshot.conflictCopy = true
-    snapshot.writeVersion = 0
+  const work = workState(snapshot)
+  if (existing) {
+    const migrated =
+      (!existing.sequence?.length && Boolean(snapshot.sequence?.length)) ||
+      (Boolean(existing.draft) && !snapshot.draft)
+    const submitting = Boolean(snapshot.submittedAt && !existing.submittedAt)
+    if (!activeWriter && work === baseline && !migrated && !submitting) {
+      await tx.done
+      return false
+    }
+    if (
+      (existing.writeVersion ?? 0) !== (snapshot.writeVersion ?? 0) ||
+      existing.submittedAt
+    ) {
+      // A background timer must never roll back another tab. Keep divergent
+      // answers separately, including mock edits and partial instant answers.
+      if (work === baseline || work === workState(existing)) {
+        await tx.done
+        return false
+      }
+      snapshot.id = createEventId()
+      snapshot.conflictCopy = true
+      snapshot.writeVersion = 0
+    }
   }
   snapshot.writeVersion = (snapshot.writeVersion ?? 0) + 1
   await tx.store.put(snapshot)

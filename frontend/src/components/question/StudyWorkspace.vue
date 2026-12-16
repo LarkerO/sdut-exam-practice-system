@@ -5,6 +5,7 @@ import { useQuestionStore } from '@/stores/question'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import {
+  getPracticeSessions,
   newPracticeSession,
   type PracticeSession,
 } from '@/services/practice-sessions'
@@ -35,10 +36,15 @@ const QuestionView = defineAsyncComponent({
 
 const practiceMode = ref<'instant' | 'mock'>('instant')
 const mock = ref<PracticeSession | null>(null)
+const resumed = ref<PracticeSession | null>(null)
+let startVersion = 0
 function closeActive() {
+  startVersion++
   active.value = null
+  resumed.value = null
 }
 function closeMock() {
+  startVersion++
   mock.value = null
 }
 const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
@@ -185,30 +191,36 @@ function changeWrongOnly(value: boolean | string) {
   )
     selected.value.sort_column = 'pid'
 }
-function start() {
+async function start() {
   if (!selected.value) return
-  const saved = readReadingSession(
-    storageMode.value,
-    selected.value.course,
-    selected.value.subject,
-  )
-  const resume =
-    saved && readingConfigKey(saved) === readingConfigKey(selected.value)
-  active.value = {
+  const version = ++startVersion
+  const currentOwner = studyScope()
+  const selection: ReadingConfig = {
     ...selected.value,
     categories: [...selected.value.categories],
     knowledge: [...selected.value.knowledge],
-    seed: resume ? saved.seed : createEventId(),
-    pid: resume ? saved.pid : undefined,
-    index: resume ? saved.index : 1,
+  }
+  const saved = readReadingSession(
+    storageMode.value,
+    selection.course,
+    selection.subject,
+  )
+  const configKey = readingConfigKey(selection)
+  const resume = Boolean(saved && readingConfigKey(saved) === configKey)
+  const nextActive: ReadingSession = {
+    ...selection,
+    seed: resume && saved ? saved.seed : createEventId(),
+    pid: resume && saved ? saved.pid : undefined,
+    index: resume && saved ? saved.index : 1,
   }
   if (
     props.mode === 'practice' &&
     practiceMode.value === 'mock' &&
     !props.favorites
   ) {
+    resumed.value = null
     mock.value = newPracticeSession('mock', {
-      ...active.value,
+      ...nextActive,
       seed: createEventId(),
       pid: undefined,
       index: 1,
@@ -216,6 +228,37 @@ function start() {
     active.value = null
     return
   }
+  let matched: PracticeSession | null = null
+  const isPracticeActivity =
+    (props.favorites ? favoriteActivity.value : props.mode) === 'practice'
+  if (resume && isPracticeActivity) {
+    try {
+      const sessions = await getPracticeSessions()
+      if (version !== startVersion || currentOwner !== studyScope()) return
+      matched =
+        sessions.find(
+          (item) =>
+            item.mode === 'instant' &&
+            !item.submittedAt &&
+            !item.conflictCopy &&
+            item.config.seed === nextActive.seed &&
+            readingConfigKey(item.config) === configKey,
+        ) ??
+        sessions.find(
+          (item) =>
+            item.mode === 'instant' &&
+            !item.submittedAt &&
+            item.config.seed === nextActive.seed &&
+            readingConfigKey(item.config) === configKey,
+        ) ??
+        null
+    } catch {
+      /* IndexedDB may be unavailable; fall back to a fresh session. */
+    }
+  }
+  if (version !== startVersion || currentOwner !== studyScope()) return
+  resumed.value = matched
+  active.value = matched ? matched.config : nextActive
   saveReadingSession(storageMode.value, active.value)
 }
 function position(value: { pid: string; index: number }) {
@@ -232,7 +275,9 @@ function changeType(type: number) {
 watch(
   () => route.fullPath,
   () => {
+    startVersion++
     active.value = null
+    resumed.value = null
     mock.value = null
   },
 )
@@ -267,7 +312,9 @@ watch(
 // Account changes must not persist a previous account's reading position.
 watch(studyRecordVersion, () => {
   if (owner.value !== studyScope()) {
+    startVersion++
     active.value = null
+    resumed.value = null
     selected.value = null
     mock.value = null
     owner.value = studyScope()
@@ -288,12 +335,15 @@ watch(studyRecordVersion, () => {
     :key="route.fullPath"
     @back="active = null"
   />
-  <component
-    :is="
-      (favorites ? favoriteActivity : mode) === 'practice'
-        ? QuestionRender
-        : QuestionView
-    "
+  <QuestionRender
+    v-else-if="active && (favorites ? favoriteActivity : mode) === 'practice'"
+    :key="resumed?.id ?? active.seed"
+    :session="active"
+    :resume-session="resumed ?? undefined"
+    @back="closeActive"
+    @position="position"
+  />
+  <QuestionView
     v-else-if="active"
     :session="active"
     @back="closeActive"

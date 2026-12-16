@@ -278,8 +278,8 @@ function saveRecord() {
     )
   }
   if (
-    practiceRecord.sequence?.length &&
-    practiceRecord.sequence.every((pid) => pid in practiceRecord.answers)
+    sequence.value.length &&
+    sequence.value.every((pid) => pid in practiceRecord.answers)
   )
     practiceRecord.submittedAt = now
   const recordWrites = saveSession(practiceRecord)
@@ -929,10 +929,17 @@ const loadSession = async () => {
   await getQuestions()
   if (disposed || loadFailed.value || !sequence.value.length) return
   const saved = props.session
+  const savedIndex = saved?.pid ? sequence.value.indexOf(saved.pid) : -1
+  const fallbackIndex = Math.min(
+    Math.max(1, saved?.index || 1),
+    sequence.value.length,
+  )
   const target =
     practiceRecord && props.resumeSession
       ? resumeIndex(practiceRecord, sequence.value)
-      : Math.max(1, saved?.pid ? sequence.value.indexOf(saved.pid) + 1 : 1)
+      : savedIndex >= 0
+        ? savedIndex + 1
+        : fallbackIndex
   if (!questions.value.some((q) => q.index === target))
     await getQuestions(target)
   if (
