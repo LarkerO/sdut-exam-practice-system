@@ -2,9 +2,11 @@
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuestionStore } from '@/stores/question'
+import { useUserStore, type StarItem } from '@/stores/user'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import {
+  getPracticeSessions,
   newPracticeSession,
   type PracticeSession,
 } from '@/services/practice-sessions'
@@ -35,16 +37,43 @@ const QuestionView = defineAsyncComponent({
 
 const practiceMode = ref<'instant' | 'mock'>('instant')
 const mock = ref<PracticeSession | null>(null)
+const resumed = ref<PracticeSession | null>(null)
+let startVersion = 0
 function closeActive() {
+  startVersion++
   active.value = null
+  resumed.value = null
 }
 function closeMock() {
+  startVersion++
   mock.value = null
 }
 const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
 const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
 const route = useRoute()
 const store = useQuestionStore()
+const userStore = useUserStore()
+const favoriteItems = ref<StarItem[]>([])
+let favoriteVersion = 0
+async function loadFavorites() {
+  if (!props.favorites) return
+  const request = ++favoriteVersion
+  const scope = studyScope()
+  try {
+    const items = await userStore.getFolderContent('favorite')
+    if (request === favoriteVersion && scope === studyScope())
+      favoriteItems.value = items
+  } catch {
+    if (request === favoriteVersion) favoriteItems.value = []
+  }
+}
+if (props.favorites) {
+  watch(studyRecordVersion, () => void loadFavorites(), { immediate: true })
+}
+const favoriteSubjectItems = (course: number, subject: number) =>
+  favoriteItems.value.filter(
+    (item) => item.course === course && item.subject === subject,
+  )
 const selected = ref<ReadingConfig | null>(null)
 const active = ref<ReadingSession | null>(null)
 const showFilters = ref(true)
@@ -56,10 +85,29 @@ const direct = computed(
     (typeof route.params.pid === 'string' ||
       typeof route.query.pid === 'string'),
 )
-const groups = computed(() => [
-  { title: '通识课', course: 1, lessons: store.questionInfo.cultural_lesson },
-  { title: '专业课', course: 2, lessons: store.questionInfo.profession_lesson },
-])
+const groups = computed(() =>
+  [
+    { title: '通识课', course: 1, lessons: store.questionInfo.cultural_lesson },
+    {
+      title: '专业课',
+      course: 2,
+      lessons: store.questionInfo.profession_lesson,
+    },
+  ].map((group) =>
+    props.favorites
+      ? {
+          ...group,
+          lessons: group.lessons.map((lesson) => {
+            const count = favoriteSubjectItems(
+              group.course,
+              lesson.subject,
+            ).length
+            return { ...lesson, count, disabled: !count }
+          }),
+        }
+      : group,
+  ),
+)
 const types = computed(() => {
   const lesson = groups.value
     .find((group) => group.course === selected.value?.course)
@@ -141,6 +189,17 @@ async function select(course: number, subject: number, linkedType?: number) {
         favorite_only: props.favorites,
       }
   normalizeSelection()
+  if (props.favorites && selected.value) {
+    const subjectFavorites = favoriteSubjectItems(course, subject)
+    if (
+      selected.value.type !== -1 &&
+      !subjectFavorites.some((item) => item.type === selected.value?.type)
+    ) {
+      selected.value.type = -1
+      selected.value.categories = []
+      selected.value.knowledge = []
+    }
+  }
   if (linkedType !== undefined) return
   const initialKey = readingConfigKey(selected.value)
   if (!saved && !props.favorites) {
@@ -185,30 +244,43 @@ function changeWrongOnly(value: boolean | string) {
   )
     selected.value.sort_column = 'pid'
 }
-function start() {
+function changeAutoRemoveWrong(value: boolean | string) {
   if (!selected.value) return
-  const saved = readReadingSession(
-    storageMode.value,
-    selected.value.course,
-    selected.value.subject,
-  )
-  const resume =
-    saved && readingConfigKey(saved) === readingConfigKey(selected.value)
-  active.value = {
+  selected.value.auto_remove_wrong = value === true
+}
+async function start() {
+  if (!selected.value) return
+  const version = ++startVersion
+  const currentOwner = studyScope()
+  const selection: ReadingConfig = {
     ...selected.value,
     categories: [...selected.value.categories],
     knowledge: [...selected.value.knowledge],
-    seed: resume ? saved.seed : createEventId(),
-    pid: resume ? saved.pid : undefined,
-    index: resume ? saved.index : 1,
+  }
+  const saved = readReadingSession(
+    storageMode.value,
+    selection.course,
+    selection.subject,
+  )
+  const configKey = readingConfigKey(selection)
+  const resume = Boolean(saved && readingConfigKey(saved) === configKey)
+  const nextActive: ReadingSession = {
+    ...selection,
+    auto_remove_wrong: selection.wrong_only
+      ? Boolean(selection.auto_remove_wrong)
+      : false,
+    seed: resume && saved ? saved.seed : createEventId(),
+    pid: resume && saved ? saved.pid : undefined,
+    index: resume && saved ? saved.index : 1,
   }
   if (
     props.mode === 'practice' &&
     practiceMode.value === 'mock' &&
     !props.favorites
   ) {
+    resumed.value = null
     mock.value = newPracticeSession('mock', {
-      ...active.value,
+      ...nextActive,
       seed: createEventId(),
       pid: undefined,
       index: 1,
@@ -216,6 +288,46 @@ function start() {
     active.value = null
     return
   }
+  let matched: PracticeSession | null = null
+  const isPracticeActivity =
+    (props.favorites ? favoriteActivity.value : props.mode) === 'practice'
+  if (resume && isPracticeActivity) {
+    try {
+      const sessions = await getPracticeSessions()
+      if (version !== startVersion || currentOwner !== studyScope()) return
+      matched =
+        sessions.find(
+          (item) =>
+            item.mode === 'instant' &&
+            !item.submittedAt &&
+            !item.conflictCopy &&
+            item.config.seed === nextActive.seed &&
+            readingConfigKey(item.config) === configKey,
+        ) ??
+        sessions.find(
+          (item) =>
+            item.mode === 'instant' &&
+            !item.submittedAt &&
+            item.config.seed === nextActive.seed &&
+            readingConfigKey(item.config) === configKey,
+        ) ??
+        null
+    } catch {
+      /* IndexedDB may be unavailable; fall back to a fresh session. */
+    }
+  }
+  if (version !== startVersion || currentOwner !== studyScope()) return
+  const resumedSession = matched
+    ? {
+        ...matched,
+        config: {
+          ...matched.config,
+          auto_remove_wrong: nextActive.auto_remove_wrong,
+        },
+      }
+    : null
+  resumed.value = resumedSession
+  active.value = resumedSession ? resumedSession.config : nextActive
   saveReadingSession(storageMode.value, active.value)
 }
 function position(value: { pid: string; index: number }) {
@@ -232,7 +344,9 @@ function changeType(type: number) {
 watch(
   () => route.fullPath,
   () => {
+    startVersion++
     active.value = null
+    resumed.value = null
     mock.value = null
   },
 )
@@ -267,7 +381,9 @@ watch(
 // Account changes must not persist a previous account's reading position.
 watch(studyRecordVersion, () => {
   if (owner.value !== studyScope()) {
+    startVersion++
     active.value = null
+    resumed.value = null
     selected.value = null
     mock.value = null
     owner.value = studyScope()
@@ -288,12 +404,15 @@ watch(studyRecordVersion, () => {
     :key="route.fullPath"
     @back="active = null"
   />
-  <component
-    :is="
-      (favorites ? favoriteActivity : mode) === 'practice'
-        ? QuestionRender
-        : QuestionView
-    "
+  <QuestionRender
+    v-else-if="active && (favorites ? favoriteActivity : mode) === 'practice'"
+    :key="resumed?.id ?? active.seed"
+    :session="active"
+    :resume-session="resumed ?? undefined"
+    @back="closeActive"
+    @position="position"
+  />
+  <QuestionView
     v-else-if="active"
     :session="active"
     @back="closeActive"
@@ -334,6 +453,7 @@ watch(studyRecordVersion, () => {
       :selected="selected"
       :loading="store.isGetQuestionInfo"
       :description="favorites ? '收藏 · 选择科目查看已收藏的题目。' : undefined"
+      :count-label="favorites ? '道收藏' : '道题'"
       :activity="mode === 'practice' ? '练习' : '读题'"
       @select="select"
     />
@@ -366,6 +486,13 @@ watch(studyRecordVersion, () => {
               label="只看错题"
               class="shrink-0"
               @update:model-value="changeWrongOnly"
+            />
+            <UCheckbox
+              v-if="mode === 'practice' && !favorites && selected.wrong_only"
+              :model-value="Boolean(selected.auto_remove_wrong)"
+              label="答对后自动移出错题集"
+              class="shrink-0"
+              @update:model-value="changeAutoRemoveWrong"
             />
             <USelect
               v-if="favorites"

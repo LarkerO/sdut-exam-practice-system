@@ -98,42 +98,54 @@ async function withdraw() {
 }
 </script>
 <template>
-  <aside
-    v-if="!cookieAccepted"
-    aria-label="Cookies 使用提示"
-    class="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[180] mx-auto max-h-[80dvh] overflow-y-auto flex max-w-4xl flex-col gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4 text-base leading-relaxed text-(--color-base) shadow-(--box-shadow-diverge) sm:flex-row sm:items-center"
+  <UModal
+    :open="!cookieAccepted"
+    :dismissible="false"
+    :close="false"
+    title="Cookies 使用提示"
+    :ui="{
+      overlay: 'z-[300] bg-neutral-600/50',
+      content:
+        'z-[301] top-auto bottom-[max(0.75rem,env(safe-area-inset-bottom))] translate-y-0 w-[calc(100vw-1.5rem)] max-w-4xl max-h-[80dvh] sm:max-h-[80dvh] overflow-y-auto rounded-[10px] bg-(--color-surface-0) ring-0 shadow-(--box-shadow-diverge)',
+    }"
   >
-    <p class="flex items-start gap-3">
-      <UIcon
-        name="i-lucide-cookie"
-        class="size-8 shrink-0 text-primary"
-        aria-hidden="true"
-      />
-      <span class="min-w-0"
-        >为了让您的浏览体验更加高效、方便和个性化，遵照<a
-          href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary underline"
-          >《中华人民共和国网络安全法》</a
-        >和<a
-          href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4568F276E0F8346EB0FBA097AA0CE05E"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-primary underline"
-          >《信息安全技术个人信息安全规范》</a
-        >，我们需要您允许本站使用Cookies。在某些情况下，Cookies是使网站正常运行的必要条件。</span
+    <template #content>
+      <aside
+        class="flex flex-col gap-3 rounded-[10px] border border-(--border-color-base) p-4 text-base leading-relaxed text-(--color-base) sm:flex-row sm:items-center"
       >
-    </p>
-    <UButton
-      color="primary"
-      variant="solid"
-      icon="i-lucide-check"
-      class="shrink-0 self-end sm:self-center"
-      @click="acceptCookies"
-      >了解并同意</UButton
-    >
-  </aside>
+        <p class="flex items-start gap-3">
+          <UIcon
+            name="i-lucide-cookie"
+            class="size-8 shrink-0 text-primary"
+            aria-hidden="true"
+          />
+          <span class="min-w-0"
+            >为了让您的浏览体验更加高效、方便和个性化，遵照<a
+              href="https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary underline"
+              >《中华人民共和国网络安全法》</a
+            >和<a
+              href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4568F276E0F8346EB0FBA097AA0CE05E"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-primary underline"
+              >《信息安全技术个人信息安全规范》</a
+            >，我们需要您允许本站使用Cookies。在某些情况下，Cookies是使网站正常运行的必要条件。</span
+          >
+        </p>
+        <UButton
+          color="primary"
+          variant="solid"
+          icon="i-lucide-check"
+          class="shrink-0 self-end sm:self-center"
+          @click="acceptCookies"
+          >了解并同意</UButton
+        >
+      </aside>
+    </template>
+  </UModal>
   <UModal
     v-model:open="withdrawalOpen"
     :dismissible="!busy"

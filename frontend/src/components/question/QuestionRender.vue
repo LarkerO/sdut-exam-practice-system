@@ -1,5 +1,7 @@
 <script lang="ts" setup>
+import StudyEmpty from './StudyEmpty.vue'
 import QuestionShareButton from './QuestionShareButton.vue'
+import RemoveWrongButton from './RemoveWrongButton.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
 import {
@@ -20,10 +22,12 @@ import {
   preparingReload,
   databaseReloadRequired,
 } from '@/services/local-writes'
+import { getWrongQuestionPage } from '@/services/wrong-question-page'
 import {
-  getWrongQuestionPage,
-  type QuestionPageRequest,
-} from '@/services/wrong-question-page'
+  availableOrder,
+  nextUnanswered,
+  resumeIndex,
+} from '@/services/practice-order'
 import { useQuestionKeyboard } from '@/services/question-keyboard'
 import QuestionAnswerComparison from './QuestionAnswerComparison.vue'
 import QuestionOptions from './QuestionOptions.vue'
@@ -37,7 +41,7 @@ import QuestionExplanation from './QuestionExplanation.vue'
 import WrittenAnswer from './WrittenAnswer.vue'
 import * as _ from 'lodash-es'
 
-import { get, post } from '@/api/api'
+import { get, type ApiEnvelope } from '@/api/api'
 import { debounce } from '@/utils/debounce'
 
 import { useUserStore } from '@/stores/user'
@@ -125,7 +129,7 @@ interface Question {
 
 interface QuestionsResponse {
   questions: Question[]
-  offset_pid: string
+  sequence: string[]
   stat: {
     course: number | null
     subject: number
@@ -145,6 +149,7 @@ const userSetting = ref<UserSetting>({
 })
 
 const wrongOnly = Boolean(props.session?.wrong_only)
+const autoRemoveWrong = Boolean(wrongOnly && props.session?.auto_remove_wrong)
 const favoriteOnly = Boolean(props.session?.favorite_only)
 const attempts = ref<PracticeAttempt[]>([])
 const answerResults = computed(() => latestAttemptResults(attempts.value))
@@ -157,9 +162,7 @@ const sessionAnswers = computed(() =>
   ),
 )
 function sheetResult(pid: string) {
-  return examMode
-    ? examRecord.value?.results[pid]
-    : (localResults.value[pid] ?? answerResults.value[pid])
+  return examMode ? examRecord.value?.results[pid] : localResults.value[pid]
 }
 const graded = ref(false)
 const sessionCorrect = computed(() =>
@@ -172,6 +175,11 @@ const sessionCorrect = computed(() =>
 useSessionStatistics(
   sessionOwner,
   computed(() => {
+    const gradedCount = examMode
+      ? Object.values(examRecord.value?.results || {}).filter(
+          (result) => typeof result === 'boolean',
+        ).length
+      : sessionAnswers.value.length
     const metrics: SessionMetric[] =
       examMode && !examSubmitted.value
         ? [
@@ -196,22 +204,12 @@ useSessionStatistics(
             { label: '正确数量', value: sessionCorrect.value },
             {
               label: '正确率',
-              value: (
-                examMode
-                  ? Object.values(examRecord.value.results).filter(
-                      (result) => typeof result === 'boolean',
-                    ).length
-                  : sessionAnswers.value.length
-              )
-                ? (100 * sessionCorrect.value) /
-                  (examMode
-                    ? Object.values(examRecord.value.results).filter(
-                        (result) => typeof result === 'boolean',
-                      ).length
-                    : sessionAnswers.value.length)
+              value: gradedCount
+                ? (100 * sessionCorrect.value) / gradedCount
                 : 0,
+              accuracyAttempts: examMode ? undefined : gradedCount,
               suffix: '%',
-              decimals: 1,
+              decimals: gradedCount || examMode ? 1 : 0,
             },
           ]
     if (examMode) {
@@ -234,10 +232,29 @@ const practiceRecord =
       : newPracticeSession('instant', props.session)
     : null
 let recordTick = Date.now()
-const saveSession = createPracticeWriter()
+if (practiceRecord?.draft) {
+  const { pid, choice } = practiceRecord.draft
+  practiceRecord.drafts ??= {}
+  practiceRecord.drafts[pid] ??= choice
+  delete practiceRecord.draft
+}
+const saveSession = createPracticeWriter(practiceRecord, () =>
+  notifyStore.addMessage('success', '其他页面已更新记录，本页进度已另存为副本'),
+)
+const answeredPids = ref(new Set(Object.keys(practiceRecord?.answers ?? {})))
+const nextIndex = computed(() => {
+  if (!practiceRecord) return undefined
+  const index = nextUnanswered(
+    sequence.value,
+    answeredPids.value,
+    currentId.value,
+  )
+  return index === currentId.value ? 0 : index
+})
 function saveRecord() {
   if (
     !practiceRecord ||
+    restoringSession.value ||
     sessionOwner !== studyScope() ||
     practiceRecord.revision !== practiceWriteVersion(sessionOwner)
   )
@@ -246,15 +263,10 @@ function saveRecord() {
   if (!document.hidden) practiceRecord.elapsed += now - recordTick
   recordTick = now
   const question = currentQuestion.value
-  if (question && !restoringSession) {
-    practiceRecord.draft =
-      !graded.value &&
-      userChoice.value.length &&
-      !practiceRecord.answers[question.pid]
-        ? { pid: question.pid, choice: userChoice.value }
-        : undefined
+  if (question) {
     practiceRecord.config = {
       ...practiceRecord.config,
+      seed: randomSeed,
       pid: question.pid,
       index: currentId.value,
     }
@@ -304,8 +316,8 @@ const questionsInfo = ref<QuestionsResponse['stat']>({
 })
 
 const sequence = ref<string[]>([])
-const nextPid = ref<string | null>(null)
-const prevPid = ref<string | null>(null)
+let liveSequence: string[] = []
+let positions = new Map<string, number>()
 
 const currentId = ref<number>(1)
 const isLoadQuestion = ref<boolean>(examMode)
@@ -370,6 +382,7 @@ const updateBookmark = async () => {
   const question = currentQuestion.value
   if (!question || updatingBookmark.has(question.pid)) return
   const marked = !isMark.value
+  isMark.value = marked
   updatingBookmark.add(question.pid)
   try {
     if (marked)
@@ -380,8 +393,8 @@ const updateBookmark = async () => {
         question.type,
       )
     else await userStore.deleteStar(question.pid)
-    if (currentQuestion.value?.pid === question.pid) isMark.value = marked
   } catch {
+    if (currentQuestion.value?.pid === question.pid) isMark.value = !marked
     notifyStore.addMessage('failed', '本机收藏未能保存，请检查浏览器存储后重试')
   } finally {
     updatingBookmark.delete(question.pid)
@@ -404,26 +417,45 @@ const renderQuestionType = (type: number) => {
   return result
 }
 
-const addQuestion = (newQuestions: Question[]) => {
-  newQuestions.forEach((newQuestion) => {
-    const exists = questions.value.some((q) => q.index === newQuestion.index)
-
-    if (!exists) {
-      questions.value.push(newQuestion)
-    }
-  })
-
-  questions.value.sort((a, b) => a.index - b.index)
-}
-
 let pageRequest = 0
 let nextPrefetchRequest = 0
 let prevPrefetchRequest = 0
-const getQuestions = async (params?: QuestionPageRequest) => {
-  if (disposed || sessionOwner !== studyScope()) return
-  // Cursor requests warm the cache while the current question stays usable.
-  const prefetch = params?.next_pid ? 'next' : params?.prev_pid ? 'prev' : null
-  if (prefetch && isLoadQuestion.value) return
+async function fetchPage(index: number) {
+  const config = {
+    ...userSetting.value,
+    categories: categories.value,
+    knowledge: knowledge.value,
+  }
+  if (wrongOnly || favoriteOnly)
+    return getWrongQuestionPage<Question>(
+      {
+        ...config,
+        wrong_only: wrongOnly,
+        favorite_only: favoriteOnly,
+        seed: randomSeed,
+      },
+      { index },
+    )
+  const response = await get<ApiEnvelope<QuestionsResponse>>(
+    '/question/practice',
+    {
+      ...config,
+      random_seed: randomSeed,
+      categories: config.categories.join('|'),
+      knowledge: config.knowledge.join('|'),
+      index,
+    },
+  )
+  return response.data.data
+}
+
+async function getQuestions(index?: number, prefetch?: 'next' | 'prev') {
+  if (
+    disposed ||
+    sessionOwner !== studyScope() ||
+    (prefetch && isLoadQuestion.value)
+  )
+    return
   const epoch = prefetch ? pageRequest : ++pageRequest
   const token =
     prefetch === 'next'
@@ -441,98 +473,50 @@ const getQuestions = async (params?: QuestionPageRequest) => {
     loadFailed.value = false
     isLoadQuestion.value = true
   }
-
-  if (wrongOnly || favoriteOnly) {
-    try {
-      const page = await getWrongQuestionPage<Question>(
-        {
-          ...userSetting.value,
-          categories: categories.value,
-          knowledge: knowledge.value,
-          wrong_only: wrongOnly,
-          favorite_only: favoriteOnly,
-          seed: randomSeed,
-        },
-        params,
-      )
+  try {
+    const pid = index ? sequence.value[index - 1] : undefined
+    const start = pid ? liveSequence.indexOf(pid) + 1 : 1
+    let page = await fetchPage(start || 1)
+    if (stale()) return
+    // A changed filter result can move the target while the request is in flight.
+    if (pid && !prefetch && !page.questions.some((q) => q.pid === pid)) {
+      if (!page.sequence.length) page = await fetchPage(1)
       if (stale()) return
-      addQuestion(page.questions)
-      sequence.value = page.sequence
+      const updated = page.sequence.indexOf(pid)
+      if (updated < 0) throw new Error('题目暂不可用')
+      page = await fetchPage(updated + 1)
+      if (stale()) return
+      if (!page.questions.some((q) => q.pid === pid))
+        throw new Error('题目暂不可用')
+    }
+    if (!index) {
+      sequence.value = practiceRecord
+        ? availableOrder(practiceRecord, page.sequence)
+        : page.sequence
+      positions = new Map(sequence.value.map((id, i) => [id, i + 1]))
       questionsInfo.value = {
         ...userSetting.value,
-        total_questions: page.sequence.length,
+        total_questions: sequence.value.length,
       }
-      if (prefetch !== 'prev') nextPid.value = page.next_pid
-      if (prefetch !== 'next') prevPid.value = page.prev_pid
-    } catch {
-      if (prefetch || stale()) return
-      loadFailed.value = true
-      if (!disposed)
-        notifyStore.addMessage('failed', '无法加载当前科目的题目，请稍后重试。')
-    } finally {
-      if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
-    }
-    return
-  }
-
-  if (userSetting.value.subject < 1) {
-    if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
-    return
-  }
-  const sendParams = {
-    random_seed: randomSeed,
-    categories: categories.value.join('|'),
-    knowledge: knowledge.value.join('|'),
-    course: userSetting.value.course,
-    subject: userSetting.value.subject,
-    type: userSetting.value.type,
-    sort_column: userSetting.value.sort_column,
-    order: userSetting.value.order,
-    ...params,
-  }
-
-  try {
-    const response: any = await get('/question/practice', sendParams)
-    if (stale()) return
-    if (
-      sendParams.course !== userSetting.value.course ||
-      sendParams.subject !== userSetting.value.subject ||
-      sendParams.type !== userSetting.value.type ||
-      sendParams.order !== userSetting.value.order ||
-      sendParams.sort_column !== userSetting.value.sort_column ||
-      sendParams.categories !== categories.value.join('|') ||
-      sendParams.knowledge !== knowledge.value.join('|')
-    )
-      return
-
-    if (response.data.data.questions.length === 0) {
-      if (questions.value.length || prefetch) return
       questions.value = []
-      sequence.value = []
-      questionsInfo.value = response.data.data.stat
-      nextPid.value = null
-      prevPid.value = null
-      isLoadQuestion.value = false
-      return
     }
-    addQuestion(response.data.data.questions)
-
-    sequence.value = response.data.data.sequence
-    questionsInfo.value = response.data.data.stat
-    if (prefetch !== 'prev') nextPid.value = response.data.data.next_pid
-    if (prefetch !== 'next') prevPid.value = response.data.data.prev_pid
-
-    if (questions.value.length === 0) {
-      await getQuestions({ index: 1 })
+    if (page.sequence.length) liveSequence = page.sequence
+    // Never mix a server page number with the saved answer-sheet position.
+    const cached = new Set(questions.value.map((q) => q.pid))
+    for (const question of page.questions) {
+      const position = positions.get(question.pid)
+      if (!position || cached.has(question.pid)) continue
+      questions.value.push({ ...question, index: position })
+      cached.add(question.pid)
     }
+    questions.value.sort((a, b) => a.index - b.index)
   } catch {
     if (prefetch || stale()) return
     loadFailed.value = true
-    if (!disposed)
-      notifyStore.addMessage(
-        'failed',
-        '无法请求题库信息，请检查网络连接后重试。',
-      )
+    notifyStore.addMessage(
+      'failed',
+      '题目加载失败，请检查网络或重新打开刷题记录。',
+    )
   } finally {
     if (!prefetch && epoch === pageRequest) isLoadQuestion.value = false
   }
@@ -555,11 +539,10 @@ const resetQuestionComplete = () => {
   const pid = currentQuestion.value?.pid
   if (pid && practiceRecord) {
     const answer = practiceRecord.answers[pid]
-    const draft = practiceRecord.draft
     graded.value = showAnswer.value = Boolean(answer)
     isAnswerCorrect.value = practiceRecord.results[pid] === true
     userChoice.value = JSON.parse(
-      JSON.stringify(answer ?? (draft?.pid === pid ? draft.choice : [])),
+      JSON.stringify(answer ?? practiceRecord.drafts?.[pid] ?? []),
     )
     return
   }
@@ -616,7 +599,7 @@ const prevQuestion = () => {
 }
 
 const nextQuestion = () => {
-  toQuestionByIndex(currentId.value + 1)
+  toQuestionByIndex(nextIndex.value ?? currentId.value + 1)
 }
 
 const activeSheets = () => {
@@ -655,7 +638,19 @@ const toQuestionByIndex = async (indexNumber: number) => {
   }
   const version = ++navigationVersion
   if (!questions.value.some((question) => question.index === indexNumber)) {
-    await getQuestions({ index: indexNumber })
+    const targetPid = sequence.value[indexNumber - 1]
+    const recorded = targetPid
+      ? practiceRecord?.questions.find((q) => q.pid === targetPid)
+      : undefined
+    if (recorded) {
+      questions.value.push({
+        ...(recorded as unknown as Question),
+        index: indexNumber,
+      })
+      questions.value.sort((a, b) => a.index - b.index)
+    } else {
+      await getQuestions(indexNumber)
+    }
   }
   if (
     disposed ||
@@ -668,7 +663,7 @@ const toQuestionByIndex = async (indexNumber: number) => {
 }
 
 const debouncedWatchHandler = debounce((newVal: number) => {
-  if (disposed || restoringSession || examMode || !questions.value.length)
+  if (disposed || restoringSession.value || examMode || !questions.value.length)
     return
   let min = questions.value[0].index
   let max = questions.value[questions.value.length - 1].index
@@ -678,29 +673,38 @@ const debouncedWatchHandler = debounce((newVal: number) => {
     if (!questions.value.length) return
     min = questions.value[0].index
     max = questions.value[questions.value.length - 1].index
-    prevPid.value = min > 1 ? questions.value[0].pid : null
   }
 
   minIndex.value = min
   maxIndex.value = max
 
-  if (max - newVal <= 5 && nextPid.value) {
-    if (max < questionsInfo.value.total_questions) {
-      void getQuestions({ next_pid: nextPid.value })
-    }
-  }
-
-  if (newVal - min < 5 && prevPid.value) {
-    if (min > 1) {
-      void getQuestions({ prev_pid: prevPid.value })
-    }
-  }
+  if (max - newVal <= 5 && max < sequence.value.length)
+    void getQuestions(max + 1, 'next')
+  if (newVal - min < 5 && min > 1)
+    void getQuestions(Math.max(1, min - 10), 'prev')
 }, 750)
 
 watch(currentId, (index) => {
   if (!examMode && sequence.value[index - 1]) debouncedWatchHandler(index)
 })
 
+const saveDraft = debounce(() => {
+  if (!disposed) saveRecord()
+}, 400)
+function updateDraft() {
+  if (examMode) return exam.update(userChoice.value)
+  const pid = currentQuestion.value?.pid
+  if (!practiceRecord || !pid || graded.value || restoringSession.value) return
+  const drafts = (practiceRecord.drafts ??= {})
+  delete drafts[pid]
+  if (
+    userChoice.value.some((item) =>
+      typeof item === 'string' ? item.trim() : item.length,
+    )
+  )
+    drafts[pid] = userChoice.value
+  saveDraft()
+}
 const addChoice = (id: number, type?: string, subOptionId?: number) => {
   if (
     showAnswer.value ||
@@ -738,11 +742,11 @@ const addChoice = (id: number, type?: string, subOptionId?: number) => {
       ;(userChoice.value as string[]).splice(index, 1)
     }
   }
-  if (examMode) exam.update(userChoice.value)
+  updateDraft()
 }
 function updateWrittenDraft(answer: string[]) {
   userChoice.value = answer
-  if (examMode) exam.update(answer)
+  updateDraft()
 }
 
 const checkAnswerCorrect = () => {
@@ -814,14 +818,15 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     return
   graded.value = true
   showAnswer.value = true
-  // Unresolved source answers are readable, but must never produce a wrong attempt.
-  if (!currentQuestion.value.answer?.length) return
+  // Keep ungradable responses in this session without reporting a wrong attempt.
+  const gradable = Boolean(currentQuestion.value.answer?.length)
   isAnswerCorrect.value =
     typeof correct === 'boolean' ? correct : checkAnswerCorrect()
 
   if (currentQuestion.value) {
     if (writtenAnswer) userChoice.value = writtenAnswer
-    localResults.value[currentQuestion.value.pid] = isAnswerCorrect.value
+    const result = gradable ? isAnswerCorrect.value : null
+    localResults.value[currentQuestion.value.pid] = result
     if (practiceRecord) {
       const q = currentQuestion.value
       if (!practiceRecord.questions.some((item) => item.pid === q.pid))
@@ -829,9 +834,12 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
       practiceRecord.answers[q.pid] = JSON.parse(
         JSON.stringify(writtenAnswer || userChoice.value),
       )
-      practiceRecord.results[q.pid] = isAnswerCorrect.value
+      practiceRecord.results[q.pid] = result
+      if (practiceRecord.drafts) delete practiceRecord.drafts[q.pid]
+      answeredPids.value.add(q.pid)
       saveRecord()
     }
+    if (!gradable) return
     void userStore.recordAttempt(
       currentQuestion.value,
       isAnswerCorrect.value,
@@ -843,7 +851,13 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     updateDone()
   }
 
-  if (!isAnswerCorrect.value && userStore.setting.auto_star_question) {
+  if (isAnswerCorrect.value && autoRemoveWrong) {
+    const question = currentQuestion.value
+    if (question)
+      void userStore.deleteWrong(question.pid).catch(() => {
+        notifyStore.addMessage('failed', '本机错题未能移除，请重试')
+      })
+  } else if (!isAnswerCorrect.value && userStore.setting.auto_star_question) {
     const question = currentQuestion.value
     if (question)
       void userStore
@@ -902,21 +916,27 @@ watch(
   async ([newQuestion]) => {
     const owner = studyScope()
     const revision = studyRecordVersion.value
-    const [progress, stars, history] = await Promise.all([
-      userStore.getAllProgress(),
-      userStore.getFolderContent(),
-      getAttempts(),
-    ])
-    if (
-      owner !== studyScope() ||
-      revision !== studyRecordVersion.value ||
-      newQuestion?.pid !== currentQuestion.value?.pid
-    )
-      return
-    attempts.value = history
-    doneStatus.value = progress.map((item) => item.pid)
-    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
-    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    try {
+      const [progress, stars, history] = await Promise.all([
+        userStore.getAllProgress(),
+        userStore.getFolderContent(),
+        getAttempts(),
+      ])
+      if (
+        owner !== studyScope() ||
+        revision !== studyRecordVersion.value ||
+        newQuestion?.pid !== currentQuestion.value?.pid
+      )
+        return
+      attempts.value = history
+      doneStatus.value = progress.map((item) => item.pid)
+      if (!newQuestion || !updatingDone.has(newQuestion.pid))
+        isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+      if (!newQuestion || !updatingBookmark.has(newQuestion.pid))
+        isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    } catch {
+      /* Preserve current indicators when local storage read fails transiently. */
+    }
   },
   { immediate: true },
 )
@@ -925,29 +945,47 @@ const formatMileTimestamp = (timestamp: string | number): string => {
   return dayjs(Number(timestamp)).format('YYYY-MM-DD HH:mm:ss')
 }
 
-let restoringSession = true
+const restoringSession = ref(!examMode)
 const loadSession = async () => {
-  restoringSession = true
-  const saved = props.session
+  restoringSession.value = true
+  currentId.value = 0
   await getQuestions()
-  if (disposed) return
-  const target = saved?.pid ? sequence.value.indexOf(saved.pid) + 1 : 1
-  if (target > 0 && target !== 1) {
-    if (!questions.value.some((question) => question.index === target))
-      await getQuestions({ index: target })
-    currentId.value = target
-  } else currentId.value = 1
-  restoringSession = false
+  if (disposed || loadFailed.value || !sequence.value.length) return
+  const saved = props.session
+  const savedIndex = saved?.pid ? sequence.value.indexOf(saved.pid) : -1
+  const fallbackIndex = Math.min(
+    Math.max(1, saved?.index || 1),
+    sequence.value.length,
+  )
+  const target =
+    practiceRecord && props.resumeSession
+      ? resumeIndex(practiceRecord, sequence.value)
+      : savedIndex >= 0
+        ? savedIndex + 1
+        : fallbackIndex
+  if (!questions.value.some((q) => q.index === target))
+    await getQuestions(target)
+  if (
+    disposed ||
+    loadFailed.value ||
+    !questions.value.some((q) => q.index === target)
+  )
+    return
+  currentId.value = target
   await nextTick()
+  if (disposed) return
+  restoringSession.value = false
   const question = currentQuestion.value
-  if (question && !disposed)
+  if (question) {
     emit('position', { pid: question.pid, index: question.index })
+    saveRecord()
+  }
 }
 watch(
   () => currentQuestion.value?.pid,
   () => {
     const question = currentQuestion.value
-    if (question && !disposed && !restoringSession)
+    if (question && !disposed && !restoringSession.value)
       emit('position', { pid: question.pid, index: question.index })
   },
   { flush: 'post' },
@@ -991,37 +1029,38 @@ onBeforeUnmount(() => {
         >重试</UButton
       >
     </div>
-    <div
+    <StudyEmpty
       v-if="!isLoadQuestion && !currentQuestion"
-      class="p-5 text-sm text-(--color-base--subtle)"
+      class="my-auto overflow-y-auto"
     >
-      <UButton
-        icon="i-lucide-arrow-left"
-        color="neutral"
-        variant="ghost"
-        @click="leaveSession()"
-        >返回选择科目</UButton
-      >
-      <p class="mt-3">
-        {{
-          loadFailed
-            ? '题目加载失败，请检查网络后重试。'
-            : favoriteOnly
-              ? '当前筛选下暂无收藏题。'
-              : wrongOnly
-                ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
-                : '当前条件下暂无题目，可返回调整筛选条件。'
-        }}
-      </p>
-      <UButton
-        v-if="loadFailed"
-        class="mt-3"
-        icon="i-lucide-refresh-cw"
-        color="neutral"
-        @click="loadSession"
-        >重新加载</UButton
-      >
-    </div>
+      {{
+        loadFailed
+          ? '题目加载失败，请检查网络后重试。'
+          : favoriteOnly
+            ? '当前筛选下暂无收藏题。'
+            : wrongOnly
+              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+              : '没有匹配的题目，请调整科目、题型或标签。'
+      }}
+      <template #actions>
+        <div class="flex flex-wrap justify-center gap-2">
+          <UButton
+            icon="i-lucide-arrow-left"
+            color="neutral"
+            variant="ghost"
+            @click="leaveSession()"
+            >返回选择科目</UButton
+          >
+          <UButton
+            v-if="loadFailed"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            @click="loadSession"
+            >重新加载</UButton
+          >
+        </div>
+      </template>
+    </StudyEmpty>
     <div
       class="question-render-info"
       v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
@@ -1030,6 +1069,7 @@ onBeforeUnmount(() => {
         :index="currentQuestion?.index ?? 1"
         :total="questionsInfo.total_questions"
         :busy="isLoadQuestion"
+        :next-index="nextIndex"
         @back="leaveSession()"
         @navigate="toQuestionByIndex"
       />
@@ -1069,7 +1109,11 @@ onBeforeUnmount(() => {
         class="question-render-info__sheets"
         :class="{ active: isSheetsActive }"
       >
-        <div class="question-render-info__title">答题卡</div>
+        <div class="question-render-info__title">
+          答题卡<span v-if="!examMode">
+            · 对错仅计本次，下划线表示以往答过</span
+          >
+        </div>
         <div class="question-render-info__wrapper">
           <div
             class="question-render-info__sheet"
@@ -1078,12 +1122,15 @@ onBeforeUnmount(() => {
             :ref="(el) => (questionRefs[n - 1] = el as HTMLElement)"
             :class="{
               current: currentId === n,
+              'underline underline-offset-4':
+                !examMode &&
+                !answeredPids.has(sequence[n - 1]) &&
+                answerResults[sequence[n - 1]] !== undefined,
               done: sheetResult(sequence[n - 1]) === true,
               wrong: sheetResult(sequence[n - 1]) === false,
-              answered:
-                examMode &&
-                !examSubmitted &&
-                exam.complete(examRecord.questions[n - 1]),
+              answered: examMode
+                ? !examSubmitted && exam.complete(examRecord.questions[n - 1])
+                : localResults[sequence[n - 1]] === null,
             }"
             @click="toQuestionByIndex(n)"
             :pid="sequence[n - 1]"
@@ -1093,7 +1140,10 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-    <div class="question-render-questions">
+    <div
+      v-if="isLoadQuestion || currentQuestion"
+      class="question-render-questions"
+    >
       <div
         class="question-render-question"
         v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
@@ -1103,14 +1153,7 @@ onBeforeUnmount(() => {
           v-if="isLoadQuestion && questions.length > 0"
         >
           {{ minIndex }} ~ {{ maxIndex
-          }}<span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-          <p v-else class="text-sm text-(--color-base--subtle)">
-            {{
-              loadFailed
-                ? '题目暂时无法加载。'
-                : '没有匹配的题目，请调整科目、题型或标签。'
-            }}
-          </p>
+          }}<span class="material-icons">autorenew</span>
         </div>
         <div class="question-type">
           {{ renderQuestionType(currentQuestion?.type ?? 0) }}
@@ -1151,6 +1194,7 @@ onBeforeUnmount(() => {
             (currentQuestion.type === 3 || currentQuestion.type === 4)
           "
           class="mt-4"
+          :disabled="nextIndex === 0"
           @click="nextQuestion"
           >下一题</UButton
         >
@@ -1223,14 +1267,7 @@ onBeforeUnmount(() => {
         />
       </div>
       <div class="question-render-loading" v-else>
-        <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-        <p v-else class="text-sm text-(--color-base--subtle)">
-          {{
-            loadFailed
-              ? '题目暂时无法加载。'
-              : '没有匹配的题目，请调整科目、题型或标签。'
-          }}
-        </p>
+        <span class="material-icons">autorenew</span>
       </div>
     </div>
     <div class="question-render-tools">
@@ -1277,12 +1314,13 @@ onBeforeUnmount(() => {
           v-tippy="{
             appendTo: 'parent',
             content:
-              '其实电脑上可以按左右键切题和回车键确定题目哦，点来点去有点累。',
+              '其实电脑上可以按数字键选择选项（如按2对应B、按5对应E）、按左右键切题和回车键确定题目哦，点来点去有点累。',
           }"
         >
           检查
         </UButton>
         <UButton
+          :disabled="nextIndex === 0"
           @click="nextQuestion"
           v-else-if="showAnswer || examMode"
           color="primary"
@@ -1309,18 +1347,20 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
+          :class="{ active: isMark }"
           @click="updateBookmark"
-          content="收藏"
-          v-tippy="{ appendTo: 'parent' }"
+          :content="isMark ? '取消收藏' : '收藏'"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ isMark ? 'bookmark' : 'bookmark_border' }}
         </div>
+        <RemoveWrongButton v-if="wrongOnly" :pid="currentQuestion?.pid" />
         <div
           class="question-render-tools__button material-icons"
           v-if="!examMode && !graded"
           @click="showQuestionAnswer"
           content="显示答案"
-          v-tippy="{ appendTo: 'parent' }"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ showAnswer ? 'circle' : 'block' }}
         </div>

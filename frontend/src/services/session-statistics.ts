@@ -11,6 +11,7 @@ export interface SessionMetric {
   formattedValue?: string
   suffix?: string
   decimals?: number
+  accuracyAttempts?: number
 }
 interface SessionStatistics {
   owner: string

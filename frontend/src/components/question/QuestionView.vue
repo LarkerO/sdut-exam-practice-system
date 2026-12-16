@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import StudyEmpty from './StudyEmpty.vue'
 import { latestAttemptResults } from '@/services/answer-sheet'
 import QuestionShareButton from './QuestionShareButton.vue'
+import RemoveWrongButton from './RemoveWrongButton.vue'
 import {
   ref,
   computed,
@@ -12,7 +14,6 @@ import {
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import dayjs from 'dayjs'
-import { useSessionStatistics } from '@/services/session-statistics'
 import { getAttempts, type PracticeAttempt } from '@/services/learning'
 import { createEventId } from '@/utils/uuid'
 import {
@@ -127,26 +128,6 @@ const userSetting = ref<UserSetting>({
 const wrongOnly = Boolean(props.session?.wrong_only)
 const favoriteOnly = Boolean(props.session?.favorite_only)
 const history = ref<PracticeAttempt[]>([])
-const viewed = ref(new Set<string>())
-const correctCount = computed(
-  () => history.value.filter((attempt) => attempt.correct).length,
-)
-useSessionStatistics(
-  sessionOwner,
-  computed(() => [
-    { label: '本次背题', value: viewed.value.size },
-    { label: '错题数量', value: history.value.length - correctCount.value },
-    { label: '正确数量', value: correctCount.value },
-    {
-      label: '正确率',
-      value: history.value.length
-        ? (100 * correctCount.value) / history.value.length
-        : 0,
-      suffix: '%',
-      decimals: 1,
-    },
-  ]),
-)
 const randomSeed = props.session?.seed ?? createEventId()
 
 const lastUserSetting = ref<UserSetting>({
@@ -427,14 +408,6 @@ const currentQuestion = computed(() => {
   )
 })
 
-watch(
-  () => currentQuestion.value?.pid,
-  (pid) => {
-    if (pid && sessionOwner === studyScope()) viewed.value.add(pid)
-  },
-  { immediate: true },
-)
-
 const resetQuestionComplete = () => {
   showAnswer.value = true
   userChoice.value = []
@@ -612,12 +585,13 @@ const renderAnswerNumber = (
   }
 }
 
-const bookmarkBusy = ref(false)
+const updatingBookmark = new Set<string>()
 const updateBookmark = async () => {
   const question = currentQuestion.value
-  if (!question || bookmarkBusy.value) return
+  if (!question || updatingBookmark.has(question.pid)) return
   const marked = !isMark.value
-  bookmarkBusy.value = true
+  isMark.value = marked
+  updatingBookmark.add(question.pid)
   try {
     if (marked)
       await userStore.addStar(
@@ -627,11 +601,11 @@ const updateBookmark = async () => {
         question.type,
       )
     else await userStore.deleteStar(question.pid)
-    if (currentQuestion.value?.pid === question.pid) isMark.value = marked
   } catch {
+    if (currentQuestion.value?.pid === question.pid) isMark.value = !marked
     notifyStore.addMessage('failed', '本机收藏未能保存，请检查浏览器存储后重试')
   } finally {
-    bookmarkBusy.value = false
+    updatingBookmark.delete(question.pid)
   }
 }
 
@@ -696,21 +670,26 @@ watch(
   async ([newQuestion]) => {
     const owner = studyScope()
     const revision = studyRecordVersion.value
-    const [progress, stars, attempts] = await Promise.all([
-      userStore.getAllProgress(),
-      userStore.getFolderContent(),
-      getAttempts(),
-    ])
-    if (
-      owner !== studyScope() ||
-      revision !== studyRecordVersion.value ||
-      newQuestion?.pid !== currentQuestion.value?.pid
-    )
-      return
-    history.value = attempts
-    doneStatus.value = progress.map((item) => item.pid)
-    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
-    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    try {
+      const [progress, stars, attempts] = await Promise.all([
+        userStore.getAllProgress(),
+        userStore.getFolderContent(),
+        getAttempts(),
+      ])
+      if (
+        owner !== studyScope() ||
+        revision !== studyRecordVersion.value ||
+        newQuestion?.pid !== currentQuestion.value?.pid
+      )
+        return
+      history.value = attempts
+      doneStatus.value = progress.map((item) => item.pid)
+      isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+      if (!newQuestion || !updatingBookmark.has(newQuestion.pid))
+        isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    } catch {
+      /* Preserve current indicators when local storage read fails transiently. */
+    }
   },
   { immediate: true },
 )
@@ -840,40 +819,41 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
-    <div
+    <StudyEmpty
       v-if="!isLoadQuestion && !currentQuestion"
-      class="p-5 text-sm text-(--color-base--subtle)"
+      class="my-auto overflow-y-auto"
     >
-      <UButton
-        icon="i-lucide-arrow-left"
-        color="neutral"
-        variant="ghost"
-        @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
-        >返回选择科目</UButton
-      >
-      <p class="mt-3">
-        {{
-          loadFailed
-            ? '题目加载失败，请检查网络后重试。'
-            : favoriteOnly
-              ? '当前筛选下暂无收藏题。'
-              : wrongOnly
-                ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
-                : '当前条件下暂无题目，可返回调整筛选条件。'
-        }}
-      </p>
-      <UButton
-        v-if="loadFailed"
-        class="mt-3"
-        icon="i-lucide-refresh-cw"
-        color="neutral"
-        @click="loadSession"
-        >重新加载</UButton
-      >
-    </div>
+      {{
+        loadFailed
+          ? '题目加载失败，请检查网络后重试。'
+          : favoriteOnly
+            ? '当前筛选下暂无收藏题。'
+            : wrongOnly
+              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+              : '没有匹配的题目，请调整科目、题型或标签。'
+      }}
+      <template #actions>
+        <div class="flex flex-wrap justify-center gap-2">
+          <UButton
+            icon="i-lucide-arrow-left"
+            color="neutral"
+            variant="ghost"
+            @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+            >返回选择科目</UButton
+          >
+          <UButton
+            v-if="loadFailed"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            @click="loadSession"
+            >重新加载</UButton
+          >
+        </div>
+      </template>
+    </StudyEmpty>
     <div
       class="question-single-mode question-mode"
-      v-if="renderMode === 'single' || isDirectQuestionMode"
+      v-else-if="renderMode === 'single' || isDirectQuestionMode"
     >
       <div
         class="question-render-info"
@@ -1042,14 +1022,7 @@ onBeforeUnmount(() => {
           <QuestionExplanation v-if="showAnswer" :question="currentQuestion" />
         </div>
         <div class="question-render-loading" v-else>
-          <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-          <p v-else class="text-sm text-(--color-base--subtle)">
-            {{
-              loadFailed
-                ? '题目暂时无法加载。'
-                : '没有匹配的题目，请调整科目、题型或标签。'
-            }}
-          </p>
+          <span class="material-icons">autorenew</span>
         </div>
       </div>
     </div>
@@ -1194,14 +1167,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div class="question-render-loading" v-else>
-        <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-        <p v-else class="text-sm text-(--color-base--subtle)">
-          {{
-            loadFailed
-              ? '题目暂时无法加载。'
-              : '没有匹配的题目，请调整科目、题型或标签。'
-          }}
-        </p>
+        <span class="material-icons">autorenew</span>
       </div>
     </div>
     <div class="question-render-tools">
@@ -1300,18 +1266,23 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
+          :class="{ active: isMark }"
           v-if="renderMode === 'single'"
           @click="updateBookmark"
-          content="收藏"
-          v-tippy="{ appendTo: 'parent' }"
+          :content="isMark ? '取消收藏' : '收藏'"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ isMark ? 'bookmark' : 'bookmark_border' }}
         </div>
+        <RemoveWrongButton
+          v-if="wrongOnly && renderMode === 'single'"
+          :pid="currentQuestion?.pid"
+        />
         <div
           class="question-render-tools__button material-icons"
           @click="showQuestionAnswer"
           content="显示答案"
-          v-tippy="{ appendTo: 'parent' }"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ showAnswer ? 'circle' : 'block' }}
         </div>
@@ -1920,8 +1891,14 @@ onBeforeUnmount(() => {
         color: var(--color-base--subtle);
         padding: 4px;
         border-radius: 50%;
+        cursor: pointer;
+        touch-action: manipulation;
         transition: 150ms ease;
         user-select: none;
+
+        &.active {
+          color: var(--color-primary);
+        }
 
         &:hover {
           background: var(--border-color-base);

@@ -29,7 +29,7 @@ const importedHtml = () =>
         />
         参考答案
       </div>
-      <p class="whitespace-pre-wrap break-words">
+      <p class="whitespace-pre-wrap break-words leading-[1.75]">
         {{ question.answer.join(' / ') || '见下方参考解答' }}
       </p>
     </div>
@@ -43,7 +43,7 @@ const importedHtml = () =>
         />
         解析
       </div>
-      <p class="whitespace-pre-wrap break-words leading-7">
+      <p class="whitespace-pre-wrap break-words leading-[1.75]">
         {{ question.explanation }}
       </p>
     </div>
@@ -56,7 +56,7 @@ const importedHtml = () =>
         />
         做题方法
       </div>
-      <p class="whitespace-pre-wrap break-words leading-7">
+      <p class="whitespace-pre-wrap break-words leading-[1.75]">
         {{ question.method }}
       </p>
     </div>
@@ -69,7 +69,7 @@ const importedHtml = () =>
         />
         易错点
       </div>
-      <p class="whitespace-pre-wrap break-words leading-7">
+      <p class="whitespace-pre-wrap break-words leading-[1.75]">
         {{ question.pitfall }}
       </p>
     </div>

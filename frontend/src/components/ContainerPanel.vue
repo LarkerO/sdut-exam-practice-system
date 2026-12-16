@@ -25,6 +25,13 @@ export default defineComponent({
     }
   },
   methods: {
+    accuracyColor(metric: SessionMetric) {
+      if (!metric.accuracyAttempts) return 'var(--color-surface-3)'
+      if (metric.value >= 75) return 'var(--color-green-700)'
+      if (metric.value >= 60) return 'var(--color-green-500)'
+      if (metric.value >= 40) return 'var(--color-orange-500)'
+      return 'var(--color-red-500)'
+    },
     handleLoginCard(state: string): void {
       switch (state) {
         case 'open':
@@ -155,6 +162,16 @@ export default defineComponent({
             :decimals="metric.decimals"
             :suffix="metric.suffix"
           />
+        </div>
+        <div
+          v-if="metric.accuracyAttempts !== undefined"
+          class="accuracy-track"
+          role="progressbar"
+          :aria-label="metric.label"
+          :aria-valuenow="metric.value"
+          :style="{ '--accuracy-color': accuracyColor(metric) }"
+        >
+          <div :style="{ width: metric.value + '%' }" />
         </div>
         <div class="container-panel-header-countdown__label">
           {{ metric.label }}
@@ -446,6 +463,36 @@ export default defineComponent({
       .container-panel-header-countdown {
         font-size: 14px;
         padding: 2px 6px;
+
+        .accuracy-track {
+          height: 8px;
+          margin: 4px 0 7px;
+          border-radius: 8px;
+          overflow: hidden;
+          background: color-mix(
+            in srgb,
+            var(--accuracy-color) 24%,
+            var(--color-surface-3)
+          );
+
+          > div {
+            height: 100%;
+            border-radius: inherit;
+            background: var(--accuracy-color);
+          }
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: background-color 300ms ease;
+            > div {
+              transition:
+                width 650ms ease-out,
+                background-color 300ms ease;
+              @starting-style {
+                width: 0 !important;
+              }
+            }
+          }
+        }
 
         .container-panel-header-countdown__value {
           width: fit-content;

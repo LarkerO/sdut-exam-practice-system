@@ -166,7 +166,7 @@ function renderBlock(block: BlockNode, idx: number): VNode {
   if (block.type === 'plain') {
     return h(
       'p',
-      { key: `plain-${idx}`, class: 'whitespace-pre-wrap break-words leading-8' },
+      { key: `plain-${idx}`, class: 'whitespace-pre-wrap break-words' },
       renderTextRun(block.start, block.end),
     )
   }
@@ -451,7 +451,7 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     :key="entry"
-    class="annotated-text break-words leading-8"
+    class="annotated-text break-words"
     :class="{ 'annotated-markdown': markdown }"
     @contextmenu="contextMenu"
     @pointerdown="$event.button === 0 && closeToolbar()"
@@ -524,6 +524,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .annotated-text {
   font-size: var(--study-font-size, 16px);
+  line-height: 2;
 }
 .annotated-text :deep(.annotation-segment) {
   background-color: transparent;

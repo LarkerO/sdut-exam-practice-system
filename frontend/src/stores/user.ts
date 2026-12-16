@@ -24,6 +24,7 @@ import { useNotifyStore } from './notify'
 import { withBrowserLock } from '@/utils/browser-lock'
 import {
   migrateStudyQueue,
+  resetStudyQueueCache,
   acknowledgeChanges,
   changeStudyRecord,
   mergeStudySnapshot,
@@ -92,7 +93,12 @@ async function syncRecords(kind: RecordKind, owner: string) {
   const response = await get<ApiEnvelope<ProgressData[]>>(
     '/user/' + kind,
     undefined,
-    config,
+    {
+      headers: {
+        ...config.headers,
+        'Cache-Control': 'no-cache',
+      },
+    },
   )
   if (owner !== studyScope()) return
   await mergeStudySnapshot(kind, owner, response.data.data)
@@ -151,6 +157,7 @@ export const useUserStore = defineStore('user', {
         }
         const db = await dbPromise
         await db.delete('study_sync', owner)
+        resetStudyQueueCache(owner)
         for (const key of Object.keys(localStorage)) {
           if (
             key.endsWith(':' + owner) ||
@@ -359,6 +366,14 @@ export const useUserStore = defineStore('user', {
         owner,
       )
       this.scheduleSync()
+    },
+    async deleteWrong(pid: string) {
+      const owner = studyScope()
+      const items = await this.getFolderContent('wrong')
+      if (!items.some((item) => item.pid === pid)) return false
+      await changeStudyRecord('star', pid, undefined, owner)
+      this.scheduleSync()
+      return true
     },
     async addStar(pid: string, course: number, subject: number, type: number) {
       const owner = studyScope()

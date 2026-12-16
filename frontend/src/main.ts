@@ -27,6 +27,7 @@ app.use(router)
 app.use(VueTippy, {
   directive: 'tippy',
   defaultProps: {
+    zIndex: 160,
     placement: 'auto-end',
     allowHTML: true,
     theme: 'light',

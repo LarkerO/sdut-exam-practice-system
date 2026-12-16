@@ -58,6 +58,7 @@ export class UserController {
   }
   @Get('record-resets')
   async recordResets(@Req() request: Request) {
+    request.res?.setHeader('Cache-Control', 'no-store');
     return ApiResponseUtil.success(
       200,
       await this.records.resets((request.user as AuthenticatedUser).uuid),
@@ -79,6 +80,7 @@ export class UserController {
 
   @Get('profile')
   async profile(@Req() request: Request) {
+    request.res?.setHeader('Cache-Control', 'no-store');
     const user = request.user as AuthenticatedUser;
     const current = await this.done
       .createQueryBuilder('d')
@@ -113,6 +115,7 @@ export class UserController {
   }
   @Get('progress')
   async progress(@Req() request: Request) {
+    request.res?.setHeader('Cache-Control', 'no-store');
     const records = await this.done.findBy({
       user: (request.user as AuthenticatedUser).uuid,
     });
@@ -136,6 +139,7 @@ export class UserController {
     return this.readStars(request, 'favorite');
   }
   private async readStars(request: Request, folder: 'wrong' | 'favorite') {
+    request.res?.setHeader('Cache-Control', 'no-store');
     const records = await this.stars.findBy({
       user: (request.user as AuthenticatedUser).uuid,
       folder,
@@ -268,6 +272,7 @@ export class UserController {
   }
   @Get('setting')
   async setting(@Req() request: Request) {
+    request.res?.setHeader('Cache-Control', 'no-store');
     const user = (request.user as AuthenticatedUser).uuid;
     const template = await this.users.userSettingTemplate(user);
     const stored = await this.settings.findOneBy({ user });

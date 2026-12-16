@@ -82,9 +82,10 @@ const openEmail = (email: string) => {
         <div class="page-guide-desc__text">
           <div class="page-guide-desc__title">需要登录才能刷题吗？</div>
           <div class="page-guide-desc__subtitle">
-            不登录也能做题，访客记录保存在当前浏览器。通过磨磨号登录后，可在多台设备间同步账号的学习记录。磨磨号用邮箱注册登录，但是用
-            Gmail/Outlook 收不到验证码 (@stumail.sdut.edu.cn
-            被大厂拉黑了神了🤯)，用 QQ 邮箱去吧😂。
+            不登录也能做题，访客记录保存在当前浏览器。通过磨磨号登录后，可在多台设备间同步账号的学习记录。磨磨号用邮箱注册登录
+            (与学校的其他账号无关，是独立的一套账号系统)，但是用 Gmail/Outlook
+            收不到验证码 (@stumail.sdut.edu.cn 被拉黑了神了🤯)，建议用 QQ
+            邮箱注册😂。
           </div>
         </div>
       </div>
@@ -113,8 +114,8 @@ const openEmail = (email: string) => {
       <div class="material-icons">warning</div>
       <div class="context">
         站长尊重广大内容创作者的权益，如您希望调整/下架相关内容，烦请联系开发者邮箱
-        <span class="email" @click="openEmail('33577753408@qq.com')"
-          >33577753408@qq.com</span
+        <span class="email" @click="openEmail('3357753408@qq.com')"
+          >3357753408@qq.com</span
         >
         或
         <span

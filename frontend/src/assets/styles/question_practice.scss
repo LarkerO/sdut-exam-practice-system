@@ -416,8 +416,14 @@
         color: var(--color-base--subtle);
         padding: 4px;
         border-radius: 50%;
+        cursor: pointer;
+        touch-action: manipulation;
         transition: 150ms ease;
         user-select: none;
+
+        &.active {
+          color: var(--color-primary);
+        }
 
         &:hover {
           background: var(--border-color-base);
