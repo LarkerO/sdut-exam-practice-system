@@ -113,8 +113,8 @@ const openEmail = (email: string) => {
       <div class="material-icons">warning</div>
       <div class="context">
         站长尊重广大内容创作者的权益，如您希望调整/下架相关内容，烦请联系开发者邮箱
-        <span class="email" @click="openEmail('33577753408@qq.com')"
-          >33577753408@qq.com</span
+        <span class="email" @click="openEmail('3357753408@qq.com')"
+          >3357753408@qq.com</span
         >
         或
         <span
