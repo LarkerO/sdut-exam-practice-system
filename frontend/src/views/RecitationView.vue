@@ -193,6 +193,7 @@ const back = () => router.push({ name: 'recitation' })
           </h1>
           <article
             v-if="selectedUnit.entries[selectedEntry]"
+            :key="selectedUnit.id + ':' + selectedEntry"
             class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-3 md:p-5"
           >
             <h2 class="mb-4 text-lg font-semibold">
@@ -262,6 +263,17 @@ const back = () => router.push({ name: 'recitation' })
   }
   .reader:not(.collapsed) section {
     visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader article {
+    animation: entry-in 200ms ease-out;
+  }
+}
+@keyframes entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
