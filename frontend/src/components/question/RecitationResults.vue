@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudyEmpty from './StudyEmpty.vue'
 import { computed } from 'vue'
 import type { RecitationUnit } from '@/types/recitation'
 import { getRecitationPlainText } from '@/utils/recitation-markdown'
@@ -50,12 +51,11 @@ const results = computed(() => {
 </script>
 
 <template>
-  <p role="status" class="mb-3 text-sm text-(--color-base--subtle)">
-    {{
-      results.length
-        ? `找到 ${results.length} 条背诵内容`
-        : '没有匹配的背诵内容，请尝试其他关键词或科目。'
-    }}
+  <StudyEmpty v-if="!results.length"
+    >没有匹配的背诵内容，请尝试其他关键词或科目。</StudyEmpty
+  >
+  <p v-else role="status" class="mb-3 text-sm text-(--color-base--subtle)">
+    找到 {{ results.length }} 条背诵内容
   </p>
   <div class="space-y-3">
     <button

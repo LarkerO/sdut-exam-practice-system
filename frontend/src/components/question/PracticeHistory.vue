@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import StudyEmpty from './StudyEmpty.vue'
 import { onMounted, ref, watch } from 'vue'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
@@ -35,12 +36,7 @@ onMounted(load)
       记录保存在当前浏览器，按账号隔离。旧版单题作答历史仍保留在统计和看题页。
     </p>
     <p v-if="error" role="alert">{{ error }}</p>
-    <p
-      v-else-if="!items.length"
-      class="py-6 text-sm text-(--color-base--subtle)"
-    >
-      暂无刷题记录
-    </p>
+    <StudyEmpty v-else-if="!items.length">暂无刷题记录</StudyEmpty>
     <ul v-else class="space-y-3">
       <li v-for="item in items" :key="item.id">
         <UCard

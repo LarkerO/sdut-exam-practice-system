@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import StudyEmpty from './StudyEmpty.vue'
 import { latestAttemptResults } from '@/services/answer-sheet'
 import QuestionShareButton from './QuestionShareButton.vue'
 import RemoveWrongButton from './RemoveWrongButton.vue'
@@ -13,7 +14,6 @@ import {
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import dayjs from 'dayjs'
-import { useSessionStatistics } from '@/services/session-statistics'
 import { getAttempts, type PracticeAttempt } from '@/services/learning'
 import { createEventId } from '@/utils/uuid'
 import {
@@ -128,26 +128,6 @@ const userSetting = ref<UserSetting>({
 const wrongOnly = Boolean(props.session?.wrong_only)
 const favoriteOnly = Boolean(props.session?.favorite_only)
 const history = ref<PracticeAttempt[]>([])
-const viewed = ref(new Set<string>())
-const correctCount = computed(
-  () => history.value.filter((attempt) => attempt.correct).length,
-)
-useSessionStatistics(
-  sessionOwner,
-  computed(() => [
-    { label: '本次背题', value: viewed.value.size },
-    { label: '错题数量', value: history.value.length - correctCount.value },
-    { label: '正确数量', value: correctCount.value },
-    {
-      label: '正确率',
-      value: history.value.length
-        ? (100 * correctCount.value) / history.value.length
-        : 0,
-      suffix: '%',
-      decimals: 1,
-    },
-  ]),
-)
 const randomSeed = props.session?.seed ?? createEventId()
 
 const lastUserSetting = ref<UserSetting>({
@@ -427,14 +407,6 @@ const currentQuestion = computed(() => {
     null
   )
 })
-
-watch(
-  () => currentQuestion.value?.pid,
-  (pid) => {
-    if (pid && sessionOwner === studyScope()) viewed.value.add(pid)
-  },
-  { immediate: true },
-)
 
 const resetQuestionComplete = () => {
   showAnswer.value = true
@@ -847,40 +819,41 @@ onBeforeUnmount(() => {
     class="question-render-wrapper"
     :class="{ loading: isLoadQuestion && questions.length <= 0 }"
   >
-    <div
+    <StudyEmpty
       v-if="!isLoadQuestion && !currentQuestion"
-      class="p-5 text-sm text-(--color-base--subtle)"
+      class="my-auto overflow-y-auto"
     >
-      <UButton
-        icon="i-lucide-arrow-left"
-        color="neutral"
-        variant="ghost"
-        @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
-        >返回选择科目</UButton
-      >
-      <p class="mt-3">
-        {{
-          loadFailed
-            ? '题目加载失败，请检查网络后重试。'
-            : favoriteOnly
-              ? '当前筛选下暂无收藏题。'
-              : wrongOnly
-                ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
-                : '当前条件下暂无题目，可返回调整筛选条件。'
-        }}
-      </p>
-      <UButton
-        v-if="loadFailed"
-        class="mt-3"
-        icon="i-lucide-refresh-cw"
-        color="neutral"
-        @click="loadSession"
-        >重新加载</UButton
-      >
-    </div>
+      {{
+        loadFailed
+          ? '题目加载失败，请检查网络后重试。'
+          : favoriteOnly
+            ? '当前筛选下暂无收藏题。'
+            : wrongOnly
+              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+              : '没有匹配的题目，请调整科目、题型或标签。'
+      }}
+      <template #actions>
+        <div class="flex flex-wrap justify-center gap-2">
+          <UButton
+            icon="i-lucide-arrow-left"
+            color="neutral"
+            variant="ghost"
+            @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+            >返回选择科目</UButton
+          >
+          <UButton
+            v-if="loadFailed"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            @click="loadSession"
+            >重新加载</UButton
+          >
+        </div>
+      </template>
+    </StudyEmpty>
     <div
       class="question-single-mode question-mode"
-      v-if="renderMode === 'single' || isDirectQuestionMode"
+      v-else-if="renderMode === 'single' || isDirectQuestionMode"
     >
       <div
         class="question-render-info"
@@ -1049,14 +1022,7 @@ onBeforeUnmount(() => {
           <QuestionExplanation v-if="showAnswer" :question="currentQuestion" />
         </div>
         <div class="question-render-loading" v-else>
-          <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-          <p v-else class="text-sm text-(--color-base--subtle)">
-            {{
-              loadFailed
-                ? '题目暂时无法加载。'
-                : '没有匹配的题目，请调整科目、题型或标签。'
-            }}
-          </p>
+          <span class="material-icons">autorenew</span>
         </div>
       </div>
     </div>
@@ -1201,14 +1167,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div class="question-render-loading" v-else>
-        <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-        <p v-else class="text-sm text-(--color-base--subtle)">
-          {{
-            loadFailed
-              ? '题目暂时无法加载。'
-              : '没有匹配的题目，请调整科目、题型或标签。'
-          }}
-        </p>
+        <span class="material-icons">autorenew</span>
       </div>
     </div>
     <div class="question-render-tools">

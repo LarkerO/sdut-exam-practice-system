@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import StudyEmpty from './StudyEmpty.vue'
 import { ref, watch, computed, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { debounce } from 'lodash'
@@ -220,13 +221,13 @@ onUnmounted(() => {
         <span>搜索中...</span>
       </div>
 
-      <div class="no-results" v-else-if="!searchResults.length">
+      <StudyEmpty v-else-if="!searchResults.length">
         <span>{{
           keyword.trim()
             ? '没有找到相关题目'
             : '输入多个关键词时，题目须同时包含所有关键词'
         }}</span>
-      </div>
+      </StudyEmpty>
 
       <template v-else>
         <div class="results-info">
@@ -376,8 +377,7 @@ onUnmounted(() => {
     overflow: hidden;
     min-height: 200px;
 
-    .search-loading,
-    .no-results {
+    .search-loading {
       padding: 4rem 1rem;
       text-align: center;
       color: var(--color-base--subtle);

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import StudyEmpty from './StudyEmpty.vue'
 import QuestionShareButton from './QuestionShareButton.vue'
 import RemoveWrongButton from './RemoveWrongButton.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
@@ -174,6 +175,11 @@ const sessionCorrect = computed(() =>
 useSessionStatistics(
   sessionOwner,
   computed(() => {
+    const gradedCount = examMode
+      ? Object.values(examRecord.value?.results || {}).filter(
+          (result) => typeof result === 'boolean',
+        ).length
+      : sessionAnswers.value.length
     const metrics: SessionMetric[] =
       examMode && !examSubmitted.value
         ? [
@@ -198,22 +204,12 @@ useSessionStatistics(
             { label: '正确数量', value: sessionCorrect.value },
             {
               label: '正确率',
-              value: (
-                examMode
-                  ? Object.values(examRecord.value.results).filter(
-                      (result) => typeof result === 'boolean',
-                    ).length
-                  : sessionAnswers.value.length
-              )
-                ? (100 * sessionCorrect.value) /
-                  (examMode
-                    ? Object.values(examRecord.value.results).filter(
-                        (result) => typeof result === 'boolean',
-                      ).length
-                    : sessionAnswers.value.length)
+              value: gradedCount
+                ? (100 * sessionCorrect.value) / gradedCount
                 : 0,
+              accuracyAttempts: examMode ? undefined : gradedCount,
               suffix: '%',
-              decimals: 1,
+              decimals: gradedCount || examMode ? 1 : 0,
             },
           ]
     if (examMode) {
@@ -1033,37 +1029,38 @@ onBeforeUnmount(() => {
         >重试</UButton
       >
     </div>
-    <div
+    <StudyEmpty
       v-if="!isLoadQuestion && !currentQuestion"
-      class="p-5 text-sm text-(--color-base--subtle)"
+      class="my-auto overflow-y-auto"
     >
-      <UButton
-        icon="i-lucide-arrow-left"
-        color="neutral"
-        variant="ghost"
-        @click="leaveSession()"
-        >返回选择科目</UButton
-      >
-      <p class="mt-3">
-        {{
-          loadFailed
-            ? '题目加载失败，请检查网络后重试。'
-            : favoriteOnly
-              ? '当前筛选下暂无收藏题。'
-              : wrongOnly
-                ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
-                : '当前条件下暂无题目，可返回调整筛选条件。'
-        }}
-      </p>
-      <UButton
-        v-if="loadFailed"
-        class="mt-3"
-        icon="i-lucide-refresh-cw"
-        color="neutral"
-        @click="loadSession"
-        >重新加载</UButton
-      >
-    </div>
+      {{
+        loadFailed
+          ? '题目加载失败，请检查网络后重试。'
+          : favoriteOnly
+            ? '当前筛选下暂无收藏题。'
+            : wrongOnly
+              ? '当前科目暂无符合条件的错题，可返回调整筛选条件。'
+              : '没有匹配的题目，请调整科目、题型或标签。'
+      }}
+      <template #actions>
+        <div class="flex flex-wrap justify-center gap-2">
+          <UButton
+            icon="i-lucide-arrow-left"
+            color="neutral"
+            variant="ghost"
+            @click="leaveSession()"
+            >返回选择科目</UButton
+          >
+          <UButton
+            v-if="loadFailed"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            @click="loadSession"
+            >重新加载</UButton
+          >
+        </div>
+      </template>
+    </StudyEmpty>
     <div
       class="question-render-info"
       v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
@@ -1143,7 +1140,10 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-    <div class="question-render-questions">
+    <div
+      v-if="isLoadQuestion || currentQuestion"
+      class="question-render-questions"
+    >
       <div
         class="question-render-question"
         v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
@@ -1153,14 +1153,7 @@ onBeforeUnmount(() => {
           v-if="isLoadQuestion && questions.length > 0"
         >
           {{ minIndex }} ~ {{ maxIndex
-          }}<span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-          <p v-else class="text-sm text-(--color-base--subtle)">
-            {{
-              loadFailed
-                ? '题目暂时无法加载。'
-                : '没有匹配的题目，请调整科目、题型或标签。'
-            }}
-          </p>
+          }}<span class="material-icons">autorenew</span>
         </div>
         <div class="question-type">
           {{ renderQuestionType(currentQuestion?.type ?? 0) }}
@@ -1274,14 +1267,7 @@ onBeforeUnmount(() => {
         />
       </div>
       <div class="question-render-loading" v-else>
-        <span v-if="isLoadQuestion" class="material-icons">autorenew</span>
-        <p v-else class="text-sm text-(--color-base--subtle)">
-          {{
-            loadFailed
-              ? '题目暂时无法加载。'
-              : '没有匹配的题目，请调整科目、题型或标签。'
-          }}
-        </p>
+        <span class="material-icons">autorenew</span>
       </div>
     </div>
     <div class="question-render-tools">
