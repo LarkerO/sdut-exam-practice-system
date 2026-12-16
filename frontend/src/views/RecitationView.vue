@@ -5,9 +5,9 @@ import AnnotatedText from '@/components/question/AnnotatedText.vue'
 import FontSizeControl from '@/components/question/FontSizeControl.vue'
 import RecitationSubjectRow from '@/components/question/RecitationSubjectRow.vue'
 import RecitationDirectory from '@/components/question/RecitationDirectory.vue'
+import RecitationResults from '@/components/question/RecitationResults.vue'
 import unitsData from '@/content/recitation.json'
 import type { RecitationUnit } from '@/types/recitation'
-import { getRecitationPlainText } from '@/utils/recitation-markdown'
 
 const units = unitsData as RecitationUnit[]
 
@@ -19,11 +19,7 @@ const subject = ref('全部科目')
 const subjects = ['全部科目', ...new Set(units.map((unit) => unit.subject))]
 const filteredUnits = computed(() =>
   units.filter(
-    (unit) =>
-      (subject.value === '全部科目' || unit.subject === subject.value) &&
-      `${unit.title} ${unit.subject} ${unit.entries.map((entry) => `${entry.title} ${getRecitationPlainText(entry.content, entry.markdown)}`).join(' ')}`.includes(
-        keyword.value.trim(),
-      ),
+    (unit) => subject.value === '全部科目' || unit.subject === subject.value,
   ),
 )
 const selectedUnit = computed(() =>
@@ -86,30 +82,32 @@ const back = () => router.push({ name: 'recitation' })
           v-model="subject"
           :items="subjects"
           aria-label="筛选科目"
-          class="w-56"
+          class="w-full sm:w-56"
         />
         <UInput
           v-model="keyword"
           icon="i-lucide-search"
           placeholder="搜索知识点或内容"
           aria-label="搜索背诵内容"
-          class="min-w-0 flex-1"
+          class="w-full min-w-0 sm:flex-1"
         />
       </div>
-      <RecitationSubjectRow
-        v-for="(group, index) in bookGroups"
-        :key="group.name"
-        :subject="group.name"
-        :units="group.units"
-        :index="index"
+      <RecitationResults
+        v-if="keyword.trim()"
+        :units="filteredUnits"
+        :keyword="keyword.trim()"
         @open="openUnit"
       />
-      <p
-        v-if="!filteredUnits.length"
-        class="py-10 text-center text-sm text-(--color-base--subtle)"
-      >
-        没有匹配的背诵内容，请尝试其他关键词或科目。
-      </p>
+      <template v-else>
+        <RecitationSubjectRow
+          v-for="(group, index) in bookGroups"
+          :key="group.name"
+          :subject="group.name"
+          :units="group.units"
+          :index="index"
+          @open="openUnit"
+        />
+      </template>
     </template>
     <template v-else>
       <div class="mb-4 flex flex-wrap items-center justify-between gap-2">

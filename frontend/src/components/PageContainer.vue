@@ -300,7 +300,7 @@ onBeforeUnmount(() => {
             <keep-alive :include="['SearchView', 'TestView', 'StarView']">
               <component
                 :is="Component"
-                :key="route.fullPath"
+                :key="route.name === 'recitation' ? route.path : route.fullPath"
                 :inert="cardStore.showQrScanner"
                 :class="{ 'route-pending': !!pendingRoute }"
               />
