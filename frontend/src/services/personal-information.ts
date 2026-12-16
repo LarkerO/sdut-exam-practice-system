@@ -264,6 +264,28 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
       cloudMark('settings'),
       '/advanced',
     )
+    add(
+      '账号与云端服务',
+      'peer_profile',
+      '自习室状态与头像',
+      '在在线同学列表中展示头像、学习签名与在线可见性',
+      '设置或修改自习室状态时',
+      '头像编号、学习签名、在线可见性及更新时间；前往“同学”查看',
+      !!cloudMark('peer_profile'),
+      cloudMark('peer_profile'),
+      '/peers',
+    )
+    add(
+      '账号与云端服务',
+      'peer_messages',
+      '同学私信记录',
+      '提供同时在线同学之间的私信交流与离线留言',
+      '向同学发送文字消息或学习贴纸时',
+      '发送方、接收方、消息内容、贴纸标识、发送与已读时间；前往“同学”查看',
+      !!cloudMark('peer_messages'),
+      cloudMark('peer_messages'),
+      '/peers',
+    )
     for (const item of learningDefinitions)
       add(
         '云端学习记录',

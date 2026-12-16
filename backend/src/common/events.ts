@@ -34,6 +34,34 @@ export interface AuthingCredentialAvailableEvent {
   idToken: string;
   expiresAt: number;
 }
+export interface AccountLoggedOutEvent {
+  userUuid: string;
+}
+export interface AccountDeletedEvent {
+  userUuid: string;
+}
+export interface PeerMessageSentEvent {
+  messageId: string;
+  senderUuid: string;
+  recipientUuid: string;
+  kind: 'text' | 'sticker';
+  content: string;
+  sticker: string | null;
+  createdAt: number;
+}
+export interface PeerConversationReadEvent {
+  readerUuid: string;
+  peerUuid: string;
+  readAt: number;
+}
+export interface PeerPresenceUpdatedEvent {
+  userUuid: string;
+  online: boolean;
+  visible: boolean;
+  activity: string;
+  subjectLabel: string;
+  updatedAt: number;
+}
 interface ApplicationEvents {
   'authing.credential-available': AuthingCredentialAvailableEvent;
   'memory.recorded': MemoryRecordedEvent;
@@ -41,6 +69,11 @@ interface ApplicationEvents {
   'recitation.annotated': RecitationAnnotatedEvent;
   'practice.recorded': PracticeRecordedEvent;
   'account.authenticated': AccountAuthenticatedEvent;
+  'account.logged-out': AccountLoggedOutEvent;
+  'account.deleted': AccountDeletedEvent;
+  'peer.message-sent': PeerMessageSentEvent;
+  'peer.conversation-read': PeerConversationReadEvent;
+  'peer.presence-updated': PeerPresenceUpdatedEvent;
 }
 
 @Injectable()

@@ -114,10 +114,15 @@ export class UserService {
         'memory_attempts',
         'memory_states',
         'study_record_resets',
+        'peer_profiles',
       ])
         await manager.query('DELETE FROM "' + table + '" WHERE "user" = $1', [
           uuid,
         ]);
+      await manager.query(
+        'DELETE FROM peer_messages WHERE sender = $1 OR recipient = $1',
+        [uuid],
+      );
       const deleted = (await manager.delete(User, { uuid })).affected > 0;
       return { deleted, pids: pids.map((item) => item.pid) };
     });
@@ -126,6 +131,9 @@ export class UserService {
       kinds: [...studyRecordKinds],
       pids: result.pids,
     });
+    if (result.deleted) {
+      await this.events.publish('account.deleted', { userUuid: uuid });
+    }
     return result.deleted;
   }
   async userSettingTemplate(uuid: string) {

@@ -72,6 +72,11 @@ const router = createRouter({
       component: () => import('../views/StatView.vue'),
     },
     {
+      path: '/peers',
+      name: 'peers',
+      component: () => import('../views/PeersView.vue'),
+    },
+    {
       path: '/export',
       name: 'export',
       component: () => import('../views/ExportView.vue'),

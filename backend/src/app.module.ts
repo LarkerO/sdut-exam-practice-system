@@ -14,6 +14,7 @@ import { databaseOptions, entities } from './database/database.config';
 import { RedisModule } from './redis/redis.module';
 
 import { ExportModule } from './export/export.module';
+import { PeersModule } from './peers/peers.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
@@ -45,6 +46,7 @@ import { AppMetaController } from './app-meta.controller';
     QuestionModule,
     AdminModule,
     ExportModule,
+    PeersModule,
   ],
   controllers: [HealthController, AppMetaController],
 })

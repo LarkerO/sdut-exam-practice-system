@@ -221,7 +221,15 @@ export class AuthController {
   @Post('logout')
   async logout(@Req() request: Request) {
     const token = request.headers.authorization?.split(' ')[1];
-    if (token) await this.tokens.revoke(token);
+    if (token) {
+      const validated = await this.tokens.validateAccessToken(token);
+      await this.tokens.revoke(token);
+      if (validated.valid && validated.result?.uuid) {
+        await this.events.publish('account.logged-out', {
+          userUuid: validated.result.uuid,
+        });
+      }
+    }
     return ApiResponseUtil.success(200, { logged_out: true });
   }
 }

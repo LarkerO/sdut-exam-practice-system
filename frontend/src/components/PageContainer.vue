@@ -14,6 +14,7 @@ import { RouterLink, RouterView, useRoute } from 'vue-router'
 
 import { useCardStore } from '@/stores/card'
 import { useUserStore } from '@/stores/user'
+import { usePeersStore } from '@/stores/peers'
 import ContainerPanel from '@/components/ContainerPanel.vue'
 import PageFooter from '@/components/PageFooter.vue'
 import PageViewContainer from '@/components/PageViewContainer.vue'
@@ -25,6 +26,7 @@ const QrLoginScanner = defineAsyncComponent(
 )
 const cardStore = useCardStore()
 const userStore = useUserStore()
+const peersStore = usePeersStore()
 
 const route = useRoute()
 const navigationTabs = computed(() =>
@@ -42,6 +44,7 @@ const navigationTabs = computed(() =>
     { path: '/test', label: '练习', focus: false },
     { path: '/star', label: '收藏', focus: true },
     { path: '/stat', label: '统计', focus: true },
+    { path: '/peers', label: '同学', focus: false },
     { path: '/export', label: '导出', focus: false },
     { path: '/faq', label: 'FAQ', focus: false },
     { path: '/advanced', label: '设置', focus: false },
@@ -275,7 +278,14 @@ onBeforeUnmount(() => {
                 : tab.path === '/admin' && route.path.startsWith('/admin'),
           }"
           active-class="active"
-          >{{ tab.label }}</RouterLink
+          >{{ tab.label
+          }}<span
+            v-if="tab.path === '/peers' && peersStore.unreadTotal > 0"
+            class="peers-tab-badge"
+            >{{
+              peersStore.unreadTotal > 99 ? '99+' : peersStore.unreadTotal
+            }}</span
+          ></RouterLink
         >
       </TransitionGroup>
       <div class="page-container-main-wrapper" :aria-busy="!!pendingRoute">
@@ -651,6 +661,23 @@ onBeforeUnmount(() => {
           &:hover {
             color: var(--color-surface-0);
           }
+        }
+
+        .peers-tab-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 15px;
+          height: 15px;
+          padding: 0 4px;
+          margin-left: 3px;
+          border-radius: 999px;
+          background: var(--color-primary);
+          color: #fff;
+          font-size: 10px;
+          font-weight: 600;
+          line-height: 1;
+          vertical-align: 1px;
         }
       }
       .focus-tab-move,

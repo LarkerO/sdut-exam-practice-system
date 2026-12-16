@@ -1,6 +1,8 @@
 import { DataSourceOptions } from 'typeorm';
 import config from '../config/config';
 import { DoneQuestion } from './entities/done_question.entity';
+import { PeerMessage } from './entities/peer_message.entity';
+import { PeerProfile } from './entities/peer_profile.entity';
 import { PracticeAttempt } from './entities/practice_attempt.entity';
 import { Question } from './entities/question.entity';
 import { RequestInfo } from './entities/request_info.entity';
@@ -22,6 +24,8 @@ export const entities = [
   DoneQuestion,
   StarQuestion,
   UpdatedQuestion,
+  PeerProfile,
+  PeerMessage,
 ];
 
 export const databaseOptions = (): DataSourceOptions => {
