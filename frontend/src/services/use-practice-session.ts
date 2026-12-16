@@ -201,6 +201,17 @@ export function usePracticeSession(
       record.value.index = 0
       await writes.catch(() => {})
       await submitPracticeSession(record.value)
+      if (
+        record.value.config.wrong_only &&
+        record.value.config.auto_remove_wrong
+      ) {
+        const solvedPids = record.value.questions
+          .filter((q) => record.value.results[q.pid] === true)
+          .map((q) => q.pid)
+        for (const pid of solvedPids) {
+          await user.deleteWrong(pid).catch(() => {})
+        }
+      }
       user.scheduleSync()
     } catch (cause) {
       record.value.submittedAt = undefined

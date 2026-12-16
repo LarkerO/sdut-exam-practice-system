@@ -12,6 +12,7 @@ export interface ReadingConfig {
   knowledge: string[]
   favorite_only?: boolean
   wrong_only: boolean
+  auto_remove_wrong?: boolean
 }
 export interface ReadingSession extends ReadingConfig {
   seed: string
@@ -63,6 +64,7 @@ export function readReadingSession(
     return {
       ...value,
       wrong_only: value.wrong_only === true || course === 3,
+      auto_remove_wrong: value.auto_remove_wrong === true,
       index: Number.isInteger(value.index) && value.index > 0 ? value.index : 1,
     }
   } catch {

@@ -147,6 +147,7 @@ const userSetting = ref<UserSetting>({
 })
 
 const wrongOnly = Boolean(props.session?.wrong_only)
+const autoRemoveWrong = Boolean(wrongOnly && props.session?.auto_remove_wrong)
 const favoriteOnly = Boolean(props.session?.favorite_only)
 const attempts = ref<PracticeAttempt[]>([])
 const answerResults = computed(() => latestAttemptResults(attempts.value))
@@ -639,7 +640,19 @@ const toQuestionByIndex = async (indexNumber: number) => {
   }
   const version = ++navigationVersion
   if (!questions.value.some((question) => question.index === indexNumber)) {
-    await getQuestions(indexNumber)
+    const targetPid = sequence.value[indexNumber - 1]
+    const recorded = targetPid
+      ? practiceRecord?.questions.find((q) => q.pid === targetPid)
+      : undefined
+    if (recorded) {
+      questions.value.push({
+        ...(recorded as unknown as Question),
+        index: indexNumber,
+      })
+      questions.value.sort((a, b) => a.index - b.index)
+    } else {
+      await getQuestions(indexNumber)
+    }
   }
   if (
     disposed ||
@@ -840,7 +853,13 @@ const checkAnswer = (correct?: boolean, writtenAnswer?: string[]) => {
     updateDone()
   }
 
-  if (!isAnswerCorrect.value && userStore.setting.auto_star_question) {
+  if (isAnswerCorrect.value && autoRemoveWrong) {
+    const question = currentQuestion.value
+    if (question)
+      void userStore.deleteWrong(question.pid).catch(() => {
+        notifyStore.addMessage('failed', '本机错题未能移除，请重试')
+      })
+  } else if (!isAnswerCorrect.value && userStore.setting.auto_star_question) {
     const question = currentQuestion.value
     if (question)
       void userStore

@@ -191,6 +191,10 @@ function changeWrongOnly(value: boolean | string) {
   )
     selected.value.sort_column = 'pid'
 }
+function changeAutoRemoveWrong(value: boolean | string) {
+  if (!selected.value) return
+  selected.value.auto_remove_wrong = value === true
+}
 async function start() {
   if (!selected.value) return
   const version = ++startVersion
@@ -209,6 +213,9 @@ async function start() {
   const resume = Boolean(saved && readingConfigKey(saved) === configKey)
   const nextActive: ReadingSession = {
     ...selection,
+    auto_remove_wrong: selection.wrong_only
+      ? Boolean(selection.auto_remove_wrong)
+      : false,
     seed: resume && saved ? saved.seed : createEventId(),
     pid: resume && saved ? saved.pid : undefined,
     index: resume && saved ? saved.index : 1,
@@ -257,8 +264,17 @@ async function start() {
     }
   }
   if (version !== startVersion || currentOwner !== studyScope()) return
-  resumed.value = matched
-  active.value = matched ? matched.config : nextActive
+  const resumedSession = matched
+    ? {
+        ...matched,
+        config: {
+          ...matched.config,
+          auto_remove_wrong: nextActive.auto_remove_wrong,
+        },
+      }
+    : null
+  resumed.value = resumedSession
+  active.value = resumedSession ? resumedSession.config : nextActive
   saveReadingSession(storageMode.value, active.value)
 }
 function position(value: { pid: string; index: number }) {
@@ -416,6 +432,13 @@ watch(studyRecordVersion, () => {
               label="只看错题"
               class="shrink-0"
               @update:model-value="changeWrongOnly"
+            />
+            <UCheckbox
+              v-if="mode === 'practice' && !favorites && selected.wrong_only"
+              :model-value="Boolean(selected.auto_remove_wrong)"
+              label="答对后自动移出错题集"
+              class="shrink-0"
+              @update:model-value="changeAutoRemoveWrong"
             />
             <USelect
               v-if="favorites"

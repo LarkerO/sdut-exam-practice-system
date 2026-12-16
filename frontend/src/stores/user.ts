@@ -360,6 +360,14 @@ export const useUserStore = defineStore('user', {
       )
       this.scheduleSync()
     },
+    async deleteWrong(pid: string) {
+      const owner = studyScope()
+      const items = await this.getFolderContent('wrong')
+      if (!items.some((item) => item.pid === pid)) return false
+      await changeStudyRecord('star', pid, undefined, owner)
+      this.scheduleSync()
+      return true
+    },
     async addStar(pid: string, course: number, subject: number, type: number) {
       const owner = studyScope()
       await changeStudyRecord(
