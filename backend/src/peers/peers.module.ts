@@ -1,20 +1,20 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TokenModule } from '../auth/token.module';
-import { PeerMessage } from '../database/entities/peer_message.entity';
 import { PeerProfile } from '../database/entities/peer_profile.entity';
+import { StudyRoom } from '../database/entities/study_room.entity';
 import { User } from '../database/entities/user.entity';
-import { PeerMessageService } from './peer-message.service';
 import { PeerPresenceService } from './peer-presence.service';
 import { PeerStreamListener } from './peer-stream.listener';
 import { PeersController } from './peers.controller';
+import { StudyRoomService } from './study-room.service';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([User, PeerProfile, PeerMessage]),
+    TypeOrmModule.forFeature([User, PeerProfile, StudyRoom]),
     TokenModule,
   ],
   controllers: [PeersController],
-  providers: [PeerPresenceService, PeerMessageService, PeerStreamListener],
+  providers: [PeerPresenceService, StudyRoomService, PeerStreamListener],
 })
 export class PeersModule {}

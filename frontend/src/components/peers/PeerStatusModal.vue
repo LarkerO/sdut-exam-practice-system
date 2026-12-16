@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import {
-  defaultAvatarIdForUuid,
+  defaultAvatarIdForKey,
   PEER_AVATARS,
-  PEER_STATUS_PRESETS,
+  PEER_MOODS,
   type PeerAvatarId,
+  type PeerMoodId,
 } from '@/services/peer-assets'
-import type { MyPeerProfile } from '@/services/peers'
+import type { MyStudyRoomState } from '@/services/peers'
 
 const props = defineProps<{
   open: boolean
-  userUuid: string
-  profile: MyPeerProfile | null
+  profile: MyStudyRoomState | null
   saving: boolean
 }>()
 
@@ -20,24 +20,21 @@ const emit = defineEmits<{
   save: [
     payload: {
       avatar: PeerAvatarId
-      statusText: string
-      visible: boolean
+      mood: PeerMoodId
     },
   ]
 }>()
 
 const selectedAvatar = ref<PeerAvatarId>('avatar-01')
-const statusText = ref('')
-const visible = ref(true)
+const selectedMood = ref<PeerMoodId>('focus')
 
 watch(
-  () => [props.open, props.profile, props.userUuid] as const,
-  ([isOpen, profile, uuid]) => {
+  () => [props.open, props.profile] as const,
+  ([isOpen, profile]) => {
     if (!isOpen) return
     selectedAvatar.value =
-      profile?.avatar || defaultAvatarIdForUuid(uuid || 'peer')
-    statusText.value = profile?.statusText || ''
-    visible.value = profile ? profile.visible : true
+      profile?.avatar || defaultAvatarIdForKey(profile?.memberId || 'peer')
+    selectedMood.value = profile?.mood || 'focus'
   },
   { immediate: true },
 )
@@ -45,8 +42,7 @@ watch(
 function submit() {
   emit('save', {
     avatar: selectedAvatar.value,
-    statusText: statusText.value.trim(),
-    visible: visible.value,
+    mood: selectedMood.value,
   })
 }
 </script>
@@ -55,8 +51,8 @@ function submit() {
   <UModal
     :open="open"
     :dismissible="!saving"
-    title="我的自习室状态"
-    description="挑选插画头像并写一句复习状态，方便同时在线的同学认识你。"
+    title="自习室头像与状态"
+    description="挑选插画头像与预设学习状态标签，仅在主动加入公共自习室后向同房同学展示。"
     :ui="{ content: 'max-w-lg' }"
     @update:open="emit('update:open', $event)"
   >
@@ -97,40 +93,33 @@ function submit() {
           </div>
         </div>
 
-        <UFormField
-          label="学习签名"
-          description="最多 40 字，展示在在线同学列表与聊天顶部。"
-        >
-          <UInput
-            v-model="statusText"
-            maxlength="40"
-            size="md"
-            placeholder="例如：冲刺期末高数，欢迎讨论错题"
-            class="w-full"
-          />
-          <div class="mt-2 flex flex-wrap gap-1.5">
+        <div class="space-y-2">
+          <span class="text-sm font-medium text-(--color-base--emphasized)">
+            当前学习状态
+          </span>
+          <div class="flex flex-wrap gap-2">
             <button
-              v-for="preset in PEER_STATUS_PRESETS"
-              :key="preset"
+              v-for="mood in PEER_MOODS"
+              :key="mood.id"
               type="button"
-              class="rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-2.5 py-0.5 text-xs text-(--color-base--subtle) transition-colors hover:border-(--color-primary) hover:text-(--color-primary) cursor-pointer"
-              @click="statusText = preset"
+              class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+              :class="
+                selectedMood === mood.id
+                  ? 'border-(--color-primary) bg-(--background-color-primary--hover) text-(--color-primary)'
+                  : 'border-(--border-color-base--darker) bg-(--color-surface-1) text-(--color-base--subtle) hover:text-(--color-base)'
+              "
+              :aria-pressed="selectedMood === mood.id"
+              @click="selectedMood = mood.id"
             >
-              {{ preset }}
+              <UIcon :name="mood.icon" class="size-3.5" />
+              {{ mood.label }}
             </button>
           </div>
-        </UFormField>
-
-        <div
-          class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) p-3.5"
-        >
-          <USwitch
-            v-model="visible"
-            size="md"
-            label="在“在线同学”列表中显示我"
-            description="关闭后进入隐身模式，其他同学不会看到你的在线状态，你仍可正常收发私信。"
-          />
         </div>
+
+        <p class="text-xs leading-relaxed text-(--color-base--subtle)">
+          隐身或未加入状态下修改不会向任何同学广播，也不会暴露你的账号编号。
+        </p>
       </div>
     </template>
 
@@ -152,7 +141,7 @@ function submit() {
           :loading="saving"
           @click="submit"
         >
-          保存状态
+          保存设置
         </UButton>
       </div>
     </template>

@@ -3,119 +3,216 @@ import { clientProtocol } from '@/services/app-compatibility'
 import type {
   PeerActivityKey,
   PeerAvatarId,
+  PeerMoodId,
   PeerStickerId,
 } from '@/services/peer-assets'
 
-export interface PeerUserSummary {
-  uuid: string
+export const DEFAULT_ROOM_ID = 'hall'
+
+export interface StudyRoomMember {
+  memberId: string
   nick: string
   avatar: PeerAvatarId
-  statusText: string
+  mood: PeerMoodId
   activity: PeerActivityKey
   subjectLabel: string
-  online: boolean
+  roomId: string
+  joinedAt: number
   lastActiveAt: number
-  isAdmin: boolean
+  isSelf: boolean
 }
 
-export interface MyPeerProfile extends PeerUserSummary {
+export interface MyStudyRoomState {
+  memberId: string
+  nick: string
+  avatar: PeerAvatarId
+  mood: PeerMoodId
   visible: boolean
-}
-
-export interface PeerMessage {
-  id: string
-  senderUuid: string
-  recipientUuid: string
-  kind: 'text' | 'sticker'
-  content: string
-  sticker: PeerStickerId | null
-  createdAt: number
-  readAt: number | null
-}
-
-export interface PeerConversationSummary {
-  peer: PeerUserSummary
-  lastMessage: PeerMessage
-  unreadCount: number
-}
-
-export interface OnlinePeersResponse {
-  onlineCount: number
-  self: MyPeerProfile
-  peers: PeerUserSummary[]
-  unreadTotal: number
-}
-
-export interface PresenceHeartbeatResponse {
-  self: MyPeerProfile
-  onlineCount: number
-  unreadTotal: number
-}
-
-export interface ConversationsResponse {
-  conversations: PeerConversationSummary[]
-  unreadTotal: number
-}
-
-export interface MessagesResponse {
-  peer: PeerUserSummary
-  messages: PeerMessage[]
-  hasMore: boolean
-}
-
-export interface PeerStreamReadyPayload {
-  unreadTotal: number
-  onlineCount: number
-}
-
-export interface PeerStreamMessagePayload {
-  message: PeerMessage
-  sender: {
-    uuid: string
-    nick: string
-    avatar: PeerAvatarId
-  }
-}
-
-export interface PeerStreamReadPayload {
-  readerUuid: string
-  peerUuid: string
-  readAt: number
-}
-
-export interface PeerStreamPresencePayload {
-  userUuid: string
-  online: boolean
-  visible: boolean
+  roomId: string
   activity: PeerActivityKey
   subjectLabel: string
-  updatedAt: number
+  joinedAt: number
+  activeSessionCount: number
 }
 
-export async function fetchPeersSummary(): Promise<{ onlineCount: number }> {
+export interface StudyRoomSummary {
+  id: string
+  name: string
+  subjectLabel: string
+  creatorName: string
+  memberCount: number
+  isDefault: boolean
+  isOwner: boolean
+  createdAt: number
+}
+
+export interface StudyRoomCheer {
+  id: string
+  seq: number
+  roomId: string
+  memberId: string
+  senderNick: string
+  senderAvatar: PeerAvatarId
+  sticker: PeerStickerId
+  caption: string
+  createdAt: number
+}
+
+export interface PeersSummaryResponse {
+  onlineCount: number
+  roomCount: number
+}
+
+export interface MyStudyRoomResponse {
+  self: MyStudyRoomState
+  onlineCount: number
+  rooms: StudyRoomSummary[]
+}
+
+export interface StudyRoomStateResponse {
+  seq: number
+  onlineCount: number
+  rooms: StudyRoomSummary[]
+  room: StudyRoomSummary
+  members: StudyRoomMember[]
+  cheers: StudyRoomCheer[]
+}
+
+export interface JoinStudyRoomResponse extends StudyRoomStateResponse {
+  self: MyStudyRoomState
+}
+
+export interface StudyRoomSyncPayload {
+  seq: number
+  onlineCount: number
+  roomId: string
+  rooms: StudyRoomSummary[]
+  members: StudyRoomMember[]
+}
+
+export interface StudyRoomReadyPayload {
+  seq: number
+  roomId: string
+  onlineCount: number
+}
+
+let cachedClientId = ''
+export function getTabClientId(): string {
+  if (cachedClientId) return cachedClientId
+  try {
+    const existing = sessionStorage.getItem('study_room_client_id')
+    if (existing && /^[a-zA-Z0-9_-]{8,64}$/.test(existing)) {
+      cachedClientId = existing
+      return cachedClientId
+    }
+  } catch {
+    // Ignore storage restriction.
+  }
+  const generated =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `tab_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
+  cachedClientId = generated
+  try {
+    sessionStorage.setItem('study_room_client_id', generated)
+  } catch {
+    // Ignore storage restriction.
+  }
+  return cachedClientId
+}
+
+export async function fetchPeersSummary(): Promise<PeersSummaryResponse> {
   const response =
-    await get<ApiEnvelope<{ onlineCount: number }>>('/peers/summary')
+    await get<ApiEnvelope<PeersSummaryResponse>>('/peers/summary')
   return response.data.data
 }
 
-export async function fetchOnlinePeers(): Promise<OnlinePeersResponse> {
-  const response = await get<ApiEnvelope<OnlinePeersResponse>>('/peers/online')
+export async function fetchMyStudyRoomState(): Promise<MyStudyRoomResponse> {
+  const response = await get<ApiEnvelope<MyStudyRoomResponse>>('/peers/me')
   return response.data.data
 }
 
-export async function sendPresenceHeartbeat(
-  activity: PeerActivityKey,
-  subjectLabel = '',
-): Promise<PresenceHeartbeatResponse> {
-  const response = await post<ApiEnvelope<PresenceHeartbeatResponse>>(
-    '/peers/presence',
-    { activity, subjectLabel },
+export async function fetchStudyRooms(): Promise<{
+  onlineCount: number
+  rooms: StudyRoomSummary[]
+}> {
+  const response =
+    await get<ApiEnvelope<{ onlineCount: number; rooms: StudyRoomSummary[] }>>(
+      '/peers/rooms',
+    )
+  return response.data.data
+}
+
+export async function createStudyRoom(payload: {
+  name: string
+  subjectLabel?: string
+}): Promise<{ room: StudyRoomSummary }> {
+  const response = await post<ApiEnvelope<{ room: StudyRoomSummary }>>(
+    '/peers/rooms',
+    payload,
   )
   return response.data.data
 }
 
-export function sendPresenceLeaveKeepalive(token: string) {
-  if (!token) return
+export async function renameStudyRoom(
+  roomId: string,
+  payload: { name: string; subjectLabel?: string },
+): Promise<{ room: StudyRoomSummary }> {
+  const response = await post<ApiEnvelope<{ room: StudyRoomSummary }>>(
+    `/peers/rooms/${encodeURIComponent(roomId)}/rename`,
+    payload,
+  )
+  return response.data.data
+}
+
+export async function deleteStudyRoom(
+  roomId: string,
+): Promise<{ deleted: boolean }> {
+  const response = await post<ApiEnvelope<{ deleted: boolean }>>(
+    `/peers/rooms/${encodeURIComponent(roomId)}/delete`,
+    {},
+  )
+  return response.data.data
+}
+
+export async function fetchRoomState(
+  roomId: string,
+  sinceSeq?: number,
+): Promise<StudyRoomStateResponse> {
+  const response = await get<ApiEnvelope<StudyRoomStateResponse>>(
+    `/peers/rooms/${encodeURIComponent(roomId)}/state`,
+    sinceSeq ? { sinceSeq } : undefined,
+  )
+  return response.data.data
+}
+
+export async function joinStudyRoom(payload: {
+  roomId: string
+  clientId: string
+  activity: PeerActivityKey
+  subjectLabel?: string
+}): Promise<JoinStudyRoomResponse> {
+  const response = await post<ApiEnvelope<JoinStudyRoomResponse>>(
+    '/peers/join',
+    payload,
+  )
+  return response.data.data
+}
+
+export async function sendPresenceHeartbeat(payload: {
+  clientId: string
+  roomId: string
+  activity: PeerActivityKey
+  subjectLabel?: string
+}): Promise<{ self: MyStudyRoomState; onlineCount: number }> {
+  const response = await post<
+    ApiEnvelope<{ self: MyStudyRoomState; onlineCount: number }>
+  >('/peers/presence', payload)
+  return response.data.data
+}
+
+export function sendPresenceLeaveKeepalive(token: string, clientId: string) {
+  if (!token || !clientId) return
   try {
     void fetch('/api/peers/presence/leave', {
       method: 'POST',
@@ -125,75 +222,60 @@ export function sendPresenceLeaveKeepalive(token: string) {
         'Content-Type': 'application/json',
         'X-App-Protocol': String(clientProtocol),
       },
-      body: '{}',
+      body: JSON.stringify({ clientId }),
     })
   } catch {
     // Ignore unload transport failures.
   }
 }
 
+export async function optOutStudyRoom(): Promise<{
+  self: MyStudyRoomState
+  onlineCount: number
+}> {
+  const response = await post<
+    ApiEnvelope<{ self: MyStudyRoomState; onlineCount: number }>
+  >('/peers/opt-out', {})
+  return response.data.data
+}
+
 export async function updatePeerProfile(patch: {
   avatar?: PeerAvatarId | ''
-  statusText?: string
-  visible?: boolean
-}): Promise<{ self: MyPeerProfile; onlineCount: number }> {
-  const response = await post<
-    ApiEnvelope<{ self: MyPeerProfile; onlineCount: number }>
-  >('/peers/profile', patch)
-  return response.data.data
-}
-
-export async function fetchConversations(): Promise<ConversationsResponse> {
-  const response = await get<ApiEnvelope<ConversationsResponse>>(
-    '/peers/conversations',
+  mood?: PeerMoodId
+}): Promise<{ self: MyStudyRoomState }> {
+  const response = await post<ApiEnvelope<{ self: MyStudyRoomState }>>(
+    '/peers/profile',
+    patch,
   )
   return response.data.data
 }
 
-export async function fetchPeerMessages(
-  peerUuid: string,
-  options?: { before?: number; limit?: number },
-): Promise<MessagesResponse> {
-  const response = await get<ApiEnvelope<MessagesResponse>>(
-    `/peers/messages/${encodeURIComponent(peerUuid)}`,
-    options,
+export async function sendRoomCheer(
+  roomId: string,
+  sticker: PeerStickerId,
+): Promise<{ sent: boolean }> {
+  const response = await post<ApiEnvelope<{ sent: boolean }>>(
+    `/peers/rooms/${encodeURIComponent(roomId)}/cheer`,
+    { sticker },
   )
   return response.data.data
 }
 
-export async function sendPeerMessage(payload: {
-  recipientUuid: string
-  kind?: 'text' | 'sticker'
-  content?: string
-  sticker?: PeerStickerId
-}): Promise<{ message: PeerMessage }> {
-  const response = await post<ApiEnvelope<{ message: PeerMessage }>>(
-    '/peers/messages',
-    payload,
-  )
-  return response.data.data
-}
-
-export async function markPeerConversationRead(
-  peerUuid: string,
-): Promise<{ marked: number; readAt: number; unreadTotal: number }> {
-  const response = await post<
-    ApiEnvelope<{ marked: number; readAt: number; unreadTotal: number }>
-  >(`/peers/messages/${encodeURIComponent(peerUuid)}/read`, {})
-  return response.data.data
-}
-
-export interface PeerStreamHandlers {
+export interface StudyRoomStreamHandlers {
+  getRoomId: () => string
+  getClientId: () => string
   getToken: () => string | null
   refreshToken: (failedToken?: string) => Promise<void>
   onConnectionChange: (connected: boolean) => void
-  onReady: (payload: PeerStreamReadyPayload) => void
-  onMessage: (payload: PeerStreamMessagePayload) => void
-  onRead: (payload: PeerStreamReadPayload) => void
-  onPresence: (payload: PeerStreamPresencePayload) => void
+  onReady: (payload: StudyRoomReadyPayload) => void
+  onRoomSync: (payload: StudyRoomSyncPayload) => void
+  onCheer: (payload: StudyRoomCheer) => void
+  onOptOutDetected: () => void
 }
 
-export function createPeerStream(handlers: PeerStreamHandlers): () => void {
+export function createStudyRoomStream(
+  handlers: StudyRoomStreamHandlers,
+): () => void {
   let closed = false
   let controller: AbortController | null = null
   let reconnectTimer: number | undefined
@@ -209,7 +291,10 @@ export function createPeerStream(handlers: PeerStreamHandlers): () => void {
     }, delay)
   }
 
-  const dispatchBlock = (rawBlock: string) => {
+  const dispatchBlock = (
+    rawBlock: string,
+    activeToken: string,
+  ): 'continue' | 'auth_expired' => {
     let eventName = 'message'
     const dataLines: string[] = []
     for (const line of rawBlock.split(/\r?\n/)) {
@@ -220,16 +305,20 @@ export function createPeerStream(handlers: PeerStreamHandlers): () => void {
         dataLines.push(line.slice(5).trim())
       }
     }
-    if (!dataLines.length) return
+    if (!dataLines.length) return 'continue'
     try {
       const parsed = JSON.parse(dataLines.join('\n'))
       if (eventName === 'ready') handlers.onReady(parsed)
-      else if (eventName === 'message') handlers.onMessage(parsed)
-      else if (eventName === 'read') handlers.onRead(parsed)
-      else if (eventName === 'presence') handlers.onPresence(parsed)
+      else if (eventName === 'room_sync') handlers.onRoomSync(parsed)
+      else if (eventName === 'cheer') handlers.onCheer(parsed)
+      else if (eventName === 'auth_expired') {
+        void handlers.refreshToken(activeToken).catch(() => {})
+        return 'auth_expired'
+      }
     } catch {
       // Ignore malformed SSE payload.
     }
+    return 'continue'
   }
 
   const connect = async () => {
@@ -243,8 +332,13 @@ export function createPeerStream(handlers: PeerStreamHandlers): () => void {
     controller?.abort()
     controller = new AbortController()
 
+    const params = new URLSearchParams({
+      roomId: handlers.getRoomId(),
+      clientId: handlers.getClientId(),
+    })
+
     try {
-      const response = await fetch('/api/peers/stream', {
+      const response = await fetch(`/api/peers/stream?${params.toString()}`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -262,6 +356,12 @@ export function createPeerStream(handlers: PeerStreamHandlers): () => void {
             data?: { type?: string }
           } | null
           const errType = body?.data?.type
+          if (errType === 'not_opted_in') {
+            handlers.onConnectionChange(false)
+            handlers.onOptOutDetected()
+            closed = true
+            return
+          }
           if (
             errType &&
             ['expiry_token', 'token_not_exist', 'lack_token'].includes(errType)
@@ -294,7 +394,12 @@ export function createPeerStream(handlers: PeerStreamHandlers): () => void {
         const parts = buffer.split(/\r?\n\r?\n/)
         buffer = parts.pop() || ''
         for (const block of parts) {
-          if (block.trim()) dispatchBlock(block)
+          if (!block.trim()) continue
+          const outcome = dispatchBlock(block, token)
+          if (outcome === 'auth_expired') {
+            controller?.abort()
+            break
+          }
         }
       }
     } catch {

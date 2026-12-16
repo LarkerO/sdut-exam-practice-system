@@ -38,32 +38,32 @@ function openPeers() {
       <span class="truncate text-xs font-medium text-(--color-base)">
         {{
           peersStore.onlineCount > 0
-            ? `${peersStore.onlineCount} 人同在自习`
-            : '在线同学自习室'
+            ? `${peersStore.onlineCount} 人在公共自习室`
+            : '公共自习室'
         }}
       </span>
     </div>
 
     <div class="flex shrink-0 items-center gap-1.5">
       <div
-        v-if="peersStore.previewOnlinePeers.length"
+        v-if="peersStore.isOptedIn && peersStore.previewMembers.length"
         class="flex -space-x-2"
         aria-hidden="true"
       >
         <PeerAvatar
-          v-for="peer in peersStore.previewOnlinePeers"
-          :key="peer.uuid"
-          :avatar="peer.avatar"
-          :uuid="peer.uuid"
-          :alt="peer.nick"
+          v-for="member in peersStore.previewMembers"
+          :key="member.memberId"
+          :avatar="member.avatar"
+          :uuid="member.memberId"
+          :alt="member.nick"
           size="xs"
         />
       </div>
       <span
-        v-if="peersStore.unreadTotal > 0"
-        class="inline-flex min-w-4.5 items-center justify-center rounded-full bg-(--color-primary) px-1.5 py-0.5 text-[10px] font-semibold text-white tabular-nums"
+        v-if="peersStore.isOptedIn"
+        class="rounded-full bg-(--color-primary)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--color-primary)"
       >
-        {{ peersStore.unreadTotal > 99 ? '99+' : peersStore.unreadTotal }}
+        自习中
       </span>
       <UIcon
         v-else

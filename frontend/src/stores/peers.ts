@@ -1,129 +1,395 @@
 import { defineStore } from 'pinia'
 import {
-  createPeerStream,
-  fetchConversations,
-  fetchOnlinePeers,
-  fetchPeerMessages,
+  createStudyRoom,
+  createStudyRoomStream,
+  DEFAULT_ROOM_ID,
+  deleteStudyRoom,
+  fetchMyStudyRoomState,
   fetchPeersSummary,
-  markPeerConversationRead,
-  sendPeerMessage,
+  fetchRoomState,
+  fetchStudyRooms,
+  getTabClientId,
+  joinStudyRoom,
+  optOutStudyRoom,
+  renameStudyRoom,
   sendPresenceHeartbeat,
   sendPresenceLeaveKeepalive,
+  sendRoomCheer,
   updatePeerProfile,
-  type MyPeerProfile,
-  type PeerConversationSummary,
-  type PeerMessage,
-  type PeerStreamMessagePayload,
-  type PeerStreamPresencePayload,
-  type PeerStreamReadPayload,
-  type PeerUserSummary,
+  type MyStudyRoomState,
+  type StudyRoomCheer,
+  type StudyRoomMember,
+  type StudyRoomSummary,
+  type StudyRoomSyncPayload,
 } from '@/services/peers'
-import {
-  getPeerSticker,
-  type PeerActivityKey,
-  type PeerAvatarId,
-  type PeerStickerId,
+import type {
+  PeerActivityKey,
+  PeerAvatarId,
+  PeerMoodId,
+  PeerStickerId,
 } from '@/services/peer-assets'
 import { useAuthStore } from '@/stores/auth'
-import { useCardStore } from '@/stores/card'
 import { useNotifyStore } from '@/stores/notify'
 import { useUserStore } from '@/stores/user'
 
 const HEARTBEAT_INTERVAL_MS = 25_000
-const FALLBACK_POLL_INTERVAL_MS = 12_000
-const GUEST_SUMMARY_INTERVAL_MS = 60_000
+const FALLBACK_POLL_INTERVAL_MS = 18_000
+const SUMMARY_POLL_INTERVAL_MS = 60_000
 
 let heartbeatTimer: number | undefined
 let fallbackTimer: number | undefined
-let guestTimer: number | undefined
-let presenceRefreshTimer: number | undefined
+let summaryTimer: number | undefined
 let stopStream: (() => void) | null = null
 let activeRouteActivity: PeerActivityKey = 'home'
 let activeRouteSubject = ''
 let isPeersPageOpen = false
 let lifecycleBound = false
-let sessionActive = false
+let realtimeRunning = false
 
 export const usePeersStore = defineStore('peers', {
   state: () => ({
     onlineCount: 0,
-    self: null as MyPeerProfile | null,
-    onlinePeers: [] as PeerUserSummary[],
-    conversations: [] as PeerConversationSummary[],
-    unreadTotal: 0,
-    selectedPeerUuid: null as string | null,
-    activePeer: null as PeerUserSummary | null,
-    messagesByPeer: {} as Record<string, PeerMessage[]>,
-    hasMoreByPeer: {} as Record<string, boolean>,
-    loadingOnline: false,
-    loadingConversations: false,
-    loadingMessages: false,
-    loadingMore: false,
-    sending: false,
+    roomCount: 1,
+    self: null as MyStudyRoomState | null,
+    rooms: [] as StudyRoomSummary[],
+    activeRoomId: DEFAULT_ROOM_ID,
+    members: [] as StudyRoomMember[],
+    cheers: [] as StudyRoomCheer[],
+    lastSeq: 0,
+    loading: false,
+    joining: false,
     savingProfile: false,
+    savingRoom: false,
+    sendingCheer: false,
     streamConnected: false,
     error: '',
   }),
   getters: {
-    activeMessages(state): PeerMessage[] {
-      if (!state.selectedPeerUuid) return []
-      return state.messagesByPeer[state.selectedPeerUuid] || []
+    isOptedIn(state): boolean {
+      return Boolean(state.self?.visible)
     },
-    activeHasMore(state): boolean {
-      if (!state.selectedPeerUuid) return false
-      return Boolean(state.hasMoreByPeer[state.selectedPeerUuid])
+    activeRoom(state): StudyRoomSummary | null {
+      return (
+        state.rooms.find((room) => room.id === state.activeRoomId) ||
+        state.rooms[0] ||
+        null
+      )
     },
-    previewOnlinePeers(state): PeerUserSummary[] {
-      return state.onlinePeers.slice(0, 3)
+    previewMembers(state): StudyRoomMember[] {
+      return state.members.slice(0, 3)
     },
   },
   actions: {
     setPeersPageOpen(open: boolean) {
       isPeersPageOpen = open
-      if (
-        open &&
-        this.selectedPeerUuid &&
-        document.visibilityState === 'visible'
-      ) {
-        void this.markSelectedRead()
+      if (open && this.isOptedIn && document.visibilityState === 'visible') {
+        void this.resyncActiveRoomState()
       }
     },
 
-    async refreshGuestSummary() {
+    async refreshSummary() {
       try {
         const data = await fetchPeersSummary()
         this.onlineCount = data.onlineCount
+        this.roomCount = data.roomCount
       } catch {
-        // Ignore transient summary fetch failures.
+        // Summary polling is best-effort.
       }
     },
 
-    startGuestSummary() {
-      this.stopGuestSummary()
-      void this.refreshGuestSummary()
-      guestTimer = window.setInterval(() => {
-        if (document.visibilityState === 'visible') {
-          void this.refreshGuestSummary()
+    startSummaryPolling() {
+      this.stopSummaryPolling()
+      void this.refreshSummary()
+      summaryTimer = window.setInterval(() => {
+        if (document.visibilityState === 'visible' && !realtimeRunning) {
+          void this.refreshSummary()
         }
-      }, GUEST_SUMMARY_INTERVAL_MS)
+      }, SUMMARY_POLL_INTERVAL_MS)
     },
 
-    stopGuestSummary() {
-      window.clearInterval(guestTimer)
-      guestTimer = undefined
+    stopSummaryPolling() {
+      window.clearInterval(summaryTimer)
+      summaryTimer = undefined
+    },
+
+    // Issue 0 fix: on login, check persisted opt-in preference WITHOUT exposing user or opening SSE.
+    async syncLoginState(activity: PeerActivityKey, subjectLabel = '') {
+      activeRouteActivity = activity
+      activeRouteSubject = subjectLabel
+      if (!useUserStore().readLogin()) {
+        this.stopRealtime(false)
+        this.self = null
+        this.members = []
+        this.cheers = []
+        this.startSummaryPolling()
+        return
+      }
+      this.loading = true
+      try {
+        const data = await fetchMyStudyRoomState()
+        this.self = data.self
+        this.onlineCount = data.onlineCount
+        this.rooms = data.rooms
+        this.roomCount = Math.max(1, data.rooms.length)
+        this.activeRoomId = data.self.roomId || DEFAULT_ROOM_ID
+        this.error = ''
+        if (data.self.visible) {
+          await this.activateRealtimeSession()
+        } else {
+          this.stopRealtime(false)
+          this.startSummaryPolling()
+        }
+      } catch {
+        this.stopRealtime(false)
+        this.startSummaryPolling()
+      } finally {
+        this.loading = false
+      }
+    },
+
+    async refreshLobby() {
+      if (!useUserStore().readLogin()) {
+        await this.refreshSummary()
+        return
+      }
+      this.loading = true
+      try {
+        const data = await fetchMyStudyRoomState()
+        this.self = data.self
+        this.onlineCount = data.onlineCount
+        this.rooms = data.rooms
+        this.roomCount = Math.max(1, data.rooms.length)
+        this.error = ''
+      } catch {
+        this.error = '暂时无法获取自习室列表，请稍后重试'
+      } finally {
+        this.loading = false
+      }
+    },
+
+    async refreshRooms() {
+      if (!useUserStore().readLogin()) return
+      try {
+        const data = await fetchStudyRooms()
+        this.onlineCount = data.onlineCount
+        this.rooms = data.rooms
+        this.roomCount = Math.max(1, data.rooms.length)
+      } catch {
+        // Keep existing cached room list.
+      }
+    },
+
+    // Explicit opt-in / switch room action
+    async joinRoom(roomId = DEFAULT_ROOM_ID): Promise<boolean> {
+      if (!useUserStore().readLogin() || this.joining) return false
+      this.joining = true
+      try {
+        const data = await joinStudyRoom({
+          roomId,
+          clientId: getTabClientId(),
+          activity: activeRouteActivity,
+          subjectLabel: activeRouteSubject,
+        })
+        this.self = data.self
+        this.activeRoomId = data.room.id
+        this.onlineCount = data.onlineCount
+        this.rooms = data.rooms
+        this.roomCount = Math.max(1, data.rooms.length)
+        this.members = data.members
+        this.cheers = [...data.cheers].sort((a, b) => a.seq - b.seq)
+        this.lastSeq = data.seq
+        this.error = ''
+        this.ensureRealtimeTransport()
+        return true
+      } catch {
+        useNotifyStore().addMessage('failed', '加入自习室失败，请稍后重试')
+        return false
+      } finally {
+        this.joining = false
+      }
+    },
+
+    async optOut(): Promise<boolean> {
+      if (!useUserStore().readLogin()) return false
+      this.stopRealtime(false)
+      try {
+        const data = await optOutStudyRoom()
+        this.self = data.self
+        this.onlineCount = data.onlineCount
+        this.members = []
+        this.cheers = []
+        this.lastSeq = 0
+        this.startSummaryPolling()
+        useNotifyStore().addMessage('success', '已退出公共自习室并回到隐身模式')
+        return true
+      } catch {
+        useNotifyStore().addMessage('failed', '退出自习室失败，请稍后重试')
+        return false
+      }
+    },
+
+    async createAndJoinRoom(name: string, subjectLabel = ''): Promise<boolean> {
+      if (!useUserStore().readLogin() || this.savingRoom) return false
+      this.savingRoom = true
+      try {
+        const { room } = await createStudyRoom({ name, subjectLabel })
+        const ok = await this.joinRoom(room.id)
+        if (ok) {
+          useNotifyStore().addMessage('success', `已创建并进入「${room.name}」`)
+        }
+        return ok
+      } catch {
+        useNotifyStore().addMessage(
+          'failed',
+          '创建自习室失败，请检查名称（2–20 字）或稍后重试',
+        )
+        return false
+      } finally {
+        this.savingRoom = false
+      }
+    },
+
+    async renameRoom(
+      roomId: string,
+      name: string,
+      subjectLabel?: string,
+    ): Promise<boolean> {
+      if (!useUserStore().readLogin() || this.savingRoom) return false
+      this.savingRoom = true
+      try {
+        const { room } = await renameStudyRoom(roomId, { name, subjectLabel })
+        this.rooms = this.rooms.map((item) =>
+          item.id === room.id
+            ? { ...item, name: room.name, subjectLabel: room.subjectLabel }
+            : item,
+        )
+        useNotifyStore().addMessage('success', `已更名为「${room.name}」`)
+        return true
+      } catch {
+        useNotifyStore().addMessage('failed', '修改自习室名称失败，请稍后重试')
+        return false
+      } finally {
+        this.savingRoom = false
+      }
+    },
+
+    async dissolveRoom(roomId: string): Promise<boolean> {
+      if (!useUserStore().readLogin() || this.savingRoom) return false
+      this.savingRoom = true
+      try {
+        await deleteStudyRoom(roomId)
+        useNotifyStore().addMessage('success', '已解散该自习室，返回综合大厅')
+        if (this.activeRoomId === roomId && this.isOptedIn) {
+          await this.joinRoom(DEFAULT_ROOM_ID)
+        } else {
+          await this.refreshRooms()
+        }
+        return true
+      } catch {
+        useNotifyStore().addMessage('failed', '解散自习室失败，请稍后重试')
+        return false
+      } finally {
+        this.savingRoom = false
+      }
+    },
+
+    async saveProfile(patch: {
+      avatar?: PeerAvatarId | ''
+      mood?: PeerMoodId
+    }): Promise<boolean> {
+      if (this.savingProfile) return false
+      this.savingProfile = true
+      try {
+        const data = await updatePeerProfile(patch)
+        this.self = data.self
+        useNotifyStore().addMessage('success', '自习室头像与状态已更新')
+        return true
+      } catch {
+        useNotifyStore().addMessage('failed', '更新状态失败，请稍后重试')
+        return false
+      } finally {
+        this.savingProfile = false
+      }
+    },
+
+    async sendCheer(sticker: PeerStickerId): Promise<boolean> {
+      if (!this.isOptedIn || this.sendingCheer) return false
+      this.sendingCheer = true
+      try {
+        await sendRoomCheer(this.activeRoomId, sticker)
+        return true
+      } catch {
+        useNotifyStore().addMessage(
+          'failed',
+          '发送过于频繁或暂不可用，请稍后重试',
+        )
+        return false
+      } finally {
+        this.sendingCheer = false
+      }
+    },
+
+    // Issue 4 fix: full room snapshot resync on initial connect & every SSE reconnect, sorted strictly by seq
+    async resyncActiveRoomState() {
+      if (!this.isOptedIn || !useUserStore().readLogin()) return
+      try {
+        const data = await fetchRoomState(this.activeRoomId)
+        this.activeRoomId = data.room.id
+        this.onlineCount = data.onlineCount
+        this.rooms = data.rooms
+        this.roomCount = Math.max(1, data.rooms.length)
+        this.members = data.members
+        this.mergeCheers(data.cheers)
+        this.lastSeq = Math.max(this.lastSeq, data.seq)
+        this.error = ''
+      } catch {
+        // Ignore transient sync error.
+      }
+    },
+
+    mergeCheers(incoming: StudyRoomCheer[]) {
+      const byId = new Map<string, StudyRoomCheer>()
+      for (const item of this.cheers) {
+        if (item.roomId === this.activeRoomId) byId.set(item.id, item)
+      }
+      for (const item of incoming) {
+        if (item.roomId === this.activeRoomId) byId.set(item.id, item)
+      }
+      this.cheers = [...byId.values()]
+        .sort((a, b) => a.seq - b.seq || a.createdAt - b.createdAt)
+        .slice(-20)
+    },
+
+    applyCoalescedSync(payload: StudyRoomSyncPayload) {
+      if (payload.seq < this.lastSeq) return
+      this.lastSeq = payload.seq
+      this.onlineCount = payload.onlineCount
+      this.rooms = payload.rooms
+      this.roomCount = Math.max(1, payload.rooms.length)
+      if (payload.roomId === this.activeRoomId) {
+        this.members = payload.members
+      } else if (!payload.rooms.some((r) => r.id === this.activeRoomId)) {
+        this.activeRoomId = DEFAULT_ROOM_ID
+        this.members = payload.members
+        this.cheers = []
+      }
     },
 
     async heartbeatNow() {
-      const userStore = useUserStore()
-      if (!userStore.readLogin()) return
+      if (!this.isOptedIn || !useUserStore().readLogin()) return
       try {
-        const data = await sendPresenceHeartbeat(
-          activeRouteActivity,
-          activeRouteSubject,
-        )
+        const data = await sendPresenceHeartbeat({
+          clientId: getTabClientId(),
+          roomId: this.activeRoomId,
+          activity: activeRouteActivity,
+          subjectLabel: activeRouteSubject,
+        })
         this.self = data.self
         this.onlineCount = data.onlineCount
-        this.unreadTotal = data.unreadTotal
+        if (!data.self.visible) {
+          this.stopRealtime(false)
+          this.startSummaryPolling()
+        }
       } catch {
         // Presence heartbeat is best-effort.
       }
@@ -134,449 +400,105 @@ export const usePeersStore = defineStore('peers', {
         activeRouteActivity !== activity || activeRouteSubject !== subjectLabel
       activeRouteActivity = activity
       activeRouteSubject = subjectLabel
-      if (changed && sessionActive && useUserStore().readLogin()) {
+      // Issue 0 fix: never send heartbeat if user has not opted in.
+      if (changed && realtimeRunning && this.isOptedIn) {
         void this.heartbeatNow()
       }
     },
 
-    async refreshOnline() {
-      if (!useUserStore().readLogin()) return
-      this.loadingOnline = true
-      try {
-        const data = await fetchOnlinePeers()
-        this.onlineCount = data.onlineCount
-        this.self = data.self
-        this.onlinePeers = data.peers
-        this.unreadTotal = data.unreadTotal
-        this.syncActivePeerMeta()
-        this.error = ''
-      } catch {
-        this.error = '暂时无法获取在线同学列表，请稍后重试'
-      } finally {
-        this.loadingOnline = false
-      }
+    async activateRealtimeSession() {
+      this.ensureRealtimeTransport()
+      await this.heartbeatNow()
+      await this.resyncActiveRoomState()
     },
 
-    async refreshConversations() {
-      if (!useUserStore().readLogin()) return
-      this.loadingConversations = true
-      try {
-        const data = await fetchConversations()
-        this.conversations = data.conversations
-        this.unreadTotal = data.unreadTotal
-        this.syncActivePeerMeta()
-      } catch {
-        // Keep existing cached conversation list.
-      } finally {
-        this.loadingConversations = false
-      }
-    },
-
-    async refreshAll() {
-      await Promise.all([this.refreshOnline(), this.refreshConversations()])
-    },
-
-    syncActivePeerMeta() {
-      if (!this.selectedPeerUuid) return
-      const fromOnline = this.onlinePeers.find(
-        (peer) => peer.uuid === this.selectedPeerUuid,
-      )
-      if (fromOnline) {
-        this.activePeer = { ...fromOnline }
-        return
-      }
-      const fromConv = this.conversations.find(
-        (item) => item.peer.uuid === this.selectedPeerUuid,
-      )
-      if (fromConv) {
-        this.activePeer = { ...fromConv.peer }
-      }
-    },
-
-    async selectPeer(peerUuid: string, peerSnapshot?: PeerUserSummary) {
-      if (!peerUuid) return
-      this.selectedPeerUuid = peerUuid
-      if (peerSnapshot) {
-        this.activePeer = { ...peerSnapshot }
-      } else {
-        this.syncActivePeerMeta()
-      }
-      await this.loadMessages(peerUuid)
-      await this.markSelectedRead()
-    },
-
-    clearSelectedPeer() {
-      this.selectedPeerUuid = null
-      this.activePeer = null
-    },
-
-    async loadMessages(peerUuid: string) {
-      if (!useUserStore().readLogin()) return
-      this.loadingMessages = true
-      try {
-        const data = await fetchPeerMessages(peerUuid, { limit: 40 })
-        this.messagesByPeer[peerUuid] = data.messages
-        this.hasMoreByPeer[peerUuid] = data.hasMore
-        if (this.selectedPeerUuid === peerUuid) {
-          this.activePeer = data.peer
-        }
-        this.error = ''
-      } catch {
-        this.error = '聊天记录加载失败，请稍后重试'
-      } finally {
-        this.loadingMessages = false
-      }
-    },
-
-    async loadEarlierMessages() {
-      const peerUuid = this.selectedPeerUuid
-      if (!peerUuid || this.loadingMore || !this.hasMoreByPeer[peerUuid]) return
-      const existing = this.messagesByPeer[peerUuid] || []
-      const oldest = existing[0]
-      if (!oldest) return
-      this.loadingMore = true
-      try {
-        const data = await fetchPeerMessages(peerUuid, {
-          before: oldest.createdAt,
-          limit: 40,
-        })
-        const knownIds = new Set(existing.map((m) => m.id))
-        const older = data.messages.filter((m) => !knownIds.has(m.id))
-        this.messagesByPeer[peerUuid] = [...older, ...existing]
-        this.hasMoreByPeer[peerUuid] = data.hasMore
-      } catch {
-        useNotifyStore().addMessage('failed', '加载更早消息失败，请稍后重试')
-      } finally {
-        this.loadingMore = false
-      }
-    },
-
-    async markSelectedRead() {
-      const peerUuid = this.selectedPeerUuid
-      if (!peerUuid || !useUserStore().readLogin()) return
-      const myUuid = useUserStore().profile.uuid
-      const existing = this.messagesByPeer[peerUuid] || []
-      const conv = this.conversations.find((c) => c.peer.uuid === peerUuid)
-      const hasUnread =
-        (conv?.unreadCount || 0) > 0 ||
-        existing.some(
-          (m) =>
-            m.senderUuid === peerUuid &&
-            m.recipientUuid === myUuid &&
-            !m.readAt,
-        )
-      if (!hasUnread) return
-      try {
-        const result = await markPeerConversationRead(peerUuid)
-        this.unreadTotal = result.unreadTotal
-        if (conv) conv.unreadCount = 0
-        this.messagesByPeer[peerUuid] = existing.map((m) =>
-          m.senderUuid === peerUuid && !m.readAt
-            ? { ...m, readAt: result.readAt }
-            : m,
-        )
-      } catch {
-        // Ignore transient read receipt failures.
-      }
-    },
-
-    async sendText(content: string): Promise<boolean> {
-      const peerUuid = this.selectedPeerUuid
-      const trimmed = content.trim()
-      if (!peerUuid || !trimmed || this.sending) return false
-      this.sending = true
-      try {
-        const { message } = await sendPeerMessage({
-          recipientUuid: peerUuid,
-          kind: 'text',
-          content: trimmed,
-        })
-        this.appendMessage(peerUuid, message)
-        this.upsertConversationPreview(peerUuid, message, false)
-        return true
-      } catch {
-        useNotifyStore().addMessage('failed', '消息发送失败，请稍后重试')
-        return false
-      } finally {
-        this.sending = false
-      }
-    },
-
-    async sendSticker(sticker: PeerStickerId): Promise<boolean> {
-      const peerUuid = this.selectedPeerUuid
-      if (!peerUuid || this.sending) return false
-      const meta = getPeerSticker(sticker)
-      this.sending = true
-      try {
-        const { message } = await sendPeerMessage({
-          recipientUuid: peerUuid,
-          kind: 'sticker',
-          sticker,
-          content: meta?.caption,
-        })
-        this.appendMessage(peerUuid, message)
-        this.upsertConversationPreview(peerUuid, message, false)
-        return true
-      } catch {
-        useNotifyStore().addMessage('failed', '贴纸发送失败，请稍后重试')
-        return false
-      } finally {
-        this.sending = false
-      }
-    },
-
-    async saveProfile(patch: {
-      avatar?: PeerAvatarId | ''
-      statusText?: string
-      visible?: boolean
-    }): Promise<boolean> {
-      if (this.savingProfile) return false
-      this.savingProfile = true
-      try {
-        const data = await updatePeerProfile(patch)
-        this.self = data.self
-        this.onlineCount = data.onlineCount
-        await this.refreshOnline()
-        useNotifyStore().addMessage('success', '自习室状态已更新')
-        return true
-      } catch {
-        useNotifyStore().addMessage('failed', '状态更新失败，请稍后重试')
-        return false
-      } finally {
-        this.savingProfile = false
-      }
-    },
-
-    appendMessage(peerUuid: string, message: PeerMessage) {
-      const list = this.messagesByPeer[peerUuid] || []
-      if (list.some((item) => item.id === message.id)) return
-      this.messagesByPeer[peerUuid] = [...list, message]
-    },
-
-    upsertConversationPreview(
-      peerUuid: string,
-      message: PeerMessage,
-      incrementUnread: boolean,
-      senderMeta?: { nick: string; avatar: PeerAvatarId },
-    ) {
-      const index = this.conversations.findIndex(
-        (item) => item.peer.uuid === peerUuid,
-      )
-      if (index >= 0) {
-        const current = this.conversations[index]
-        const updated: PeerConversationSummary = {
-          ...current,
-          lastMessage: message,
-          unreadCount: incrementUnread
-            ? current.unreadCount + 1
-            : current.unreadCount,
-        }
-        this.conversations.splice(index, 1)
-        this.conversations.unshift(updated)
-        return
-      }
-      const fromOnline =
-        this.onlinePeers.find((p) => p.uuid === peerUuid) ||
-        (this.activePeer?.uuid === peerUuid ? this.activePeer : null)
-      const peer: PeerUserSummary = fromOnline
-        ? { ...fromOnline }
-        : {
-            uuid: peerUuid,
-            nick: senderMeta?.nick || '同学',
-            avatar: senderMeta?.avatar || 'avatar-01',
-            statusText: '',
-            activity: 'other',
-            subjectLabel: '',
-            online: false,
-            lastActiveAt: message.createdAt,
-            isAdmin: false,
-          }
-      this.conversations.unshift({
-        peer,
-        lastMessage: message,
-        unreadCount: incrementUnread ? 1 : 0,
-      })
-    },
-
-    handleStreamMessage(payload: PeerStreamMessagePayload) {
-      const myUuid = useUserStore().profile.uuid
-      const { message, sender } = payload
-      const isIncoming = message.recipientUuid === myUuid
-      const otherUuid = isIncoming ? message.senderUuid : message.recipientUuid
-      const existing = this.messagesByPeer[otherUuid] || []
-      const alreadyKnown = existing.some((item) => item.id === message.id)
-      if (alreadyKnown) return
-
-      this.appendMessage(otherUuid, message)
-
-      const activelyReading =
-        isPeersPageOpen &&
-        this.selectedPeerUuid === otherUuid &&
-        document.visibilityState === 'visible'
-
-      if (isIncoming && activelyReading) {
-        this.upsertConversationPreview(otherUuid, message, false, sender)
-        void this.markSelectedRead()
-        return
-      }
-
-      if (isIncoming) {
-        this.unreadTotal += 1
-        this.upsertConversationPreview(otherUuid, message, true, sender)
-        if (!useCardStore().questionFocusMode) {
-          const preview =
-            message.kind === 'sticker'
-              ? `[贴纸] ${message.content}`
-              : message.content.length > 24
-                ? `${message.content.slice(0, 24)}…`
-                : message.content
-          useNotifyStore().addMessage(
-            'info',
-            `${sender.nick} 发来消息：${preview}`,
-            4000,
-          )
-        }
-      } else {
-        this.upsertConversationPreview(otherUuid, message, false)
-      }
-    },
-
-    handleStreamRead(payload: PeerStreamReadPayload) {
-      const myUuid = useUserStore().profile.uuid
-      if (payload.peerUuid === myUuid) {
-        const list = this.messagesByPeer[payload.readerUuid]
-        if (list?.length) {
-          this.messagesByPeer[payload.readerUuid] = list.map((m) =>
-            m.senderUuid === myUuid && !m.readAt
-              ? { ...m, readAt: payload.readAt }
-              : m,
-          )
-        }
-      } else if (payload.readerUuid === myUuid) {
-        const conv = this.conversations.find(
-          (item) => item.peer.uuid === payload.peerUuid,
-        )
-        if (conv && conv.unreadCount > 0) {
-          this.unreadTotal = Math.max(0, this.unreadTotal - conv.unreadCount)
-          conv.unreadCount = 0
-        }
-      }
-    },
-
-    handleStreamPresence(payload: PeerStreamPresencePayload) {
-      const updatePeer = (peer: PeerUserSummary) => {
-        if (peer.uuid !== payload.userUuid) return
-        peer.online = payload.online && payload.visible
-        peer.activity = payload.activity
-        peer.subjectLabel = payload.subjectLabel
-        peer.lastActiveAt = payload.updatedAt
-      }
-      this.onlinePeers.forEach(updatePeer)
-      this.conversations.forEach((c) => updatePeer(c.peer))
-      if (this.activePeer) updatePeer(this.activePeer)
-
-      window.clearTimeout(presenceRefreshTimer)
-      presenceRefreshTimer = window.setTimeout(() => {
-        if (sessionActive && document.visibilityState === 'visible') {
-          void this.refreshOnline()
-        }
-      }, 600)
-    },
-
-    startSession(activity: PeerActivityKey, subjectLabel = '') {
-      activeRouteActivity = activity
-      activeRouteSubject = subjectLabel
-      if (sessionActive) {
-        void this.heartbeatNow()
-        return
-      }
-      sessionActive = true
-      this.stopGuestSummary()
+    ensureRealtimeTransport() {
+      if (realtimeRunning) return
+      realtimeRunning = true
+      this.stopSummaryPolling()
       this.bindLifecycleListeners()
-
-      void this.heartbeatNow().then(() => this.refreshAll())
 
       window.clearInterval(heartbeatTimer)
       heartbeatTimer = window.setInterval(() => {
-        if (document.visibilityState === 'visible') {
+        if (document.visibilityState === 'visible' && this.isOptedIn) {
           void this.heartbeatNow()
         }
       }, HEARTBEAT_INTERVAL_MS)
 
       window.clearInterval(fallbackTimer)
       fallbackTimer = window.setInterval(() => {
-        if (document.visibilityState !== 'visible') return
-        if (!this.streamConnected) {
-          void this.refreshAll()
-          if (isPeersPageOpen && this.selectedPeerUuid) {
-            void this.loadMessages(this.selectedPeerUuid)
-          }
-        } else if (isPeersPageOpen) {
-          void this.refreshOnline()
+        if (document.visibilityState !== 'visible' || !this.isOptedIn) return
+        if (!this.streamConnected && isPeersPageOpen) {
+          void this.resyncActiveRoomState()
         }
       }, FALLBACK_POLL_INTERVAL_MS)
 
       const authStore = useAuthStore()
       stopStream?.()
-      stopStream = createPeerStream({
+      stopStream = createStudyRoomStream({
+        getRoomId: () => this.activeRoomId,
+        getClientId: () => getTabClientId(),
         getToken: () => authStore.readToken(),
         refreshToken: (failedToken) =>
           authStore.refreshTokenAndRetry(failedToken),
         onConnectionChange: (connected) => {
           this.streamConnected = connected
         },
-        onReady: (payload) => {
-          this.unreadTotal = payload.unreadTotal
-          this.onlineCount = payload.onlineCount
+        onReady: () => {
+          // Issue 4 fix: immediately fetch full state on connect & every reconnect
+          void this.resyncActiveRoomState()
         },
-        onMessage: (payload) => this.handleStreamMessage(payload),
-        onRead: (payload) => this.handleStreamRead(payload),
-        onPresence: (payload) => this.handleStreamPresence(payload),
+        onRoomSync: (payload) => {
+          // Issue 1 fix: consume coalesced snapshot directly without refetch storm
+          this.applyCoalescedSync(payload)
+        },
+        onCheer: (cheer) => {
+          this.mergeCheers([cheer])
+          this.lastSeq = Math.max(this.lastSeq, cheer.seq)
+        },
+        onOptOutDetected: () => {
+          this.stopRealtime(false)
+          if (this.self) this.self.visible = false
+          this.members = []
+          this.cheers = []
+          this.startSummaryPolling()
+        },
       })
     },
 
-    stopSession(notifyServer = false) {
-      if (notifyServer) {
+    stopRealtime(notifyTabLeave = false) {
+      if (notifyTabLeave) {
         const token = useAuthStore().readToken()
-        if (token) sendPresenceLeaveKeepalive(token)
+        if (token) sendPresenceLeaveKeepalive(token, getTabClientId())
       }
-      sessionActive = false
+      realtimeRunning = false
       stopStream?.()
       stopStream = null
       window.clearInterval(heartbeatTimer)
       window.clearInterval(fallbackTimer)
-      window.clearTimeout(presenceRefreshTimer)
       heartbeatTimer = undefined
       fallbackTimer = undefined
-      presenceRefreshTimer = undefined
       this.streamConnected = false
-      this.self = null
-      this.onlinePeers = []
-      this.conversations = []
-      this.unreadTotal = 0
-      this.selectedPeerUuid = null
-      this.activePeer = null
-      this.messagesByPeer = {}
-      this.hasMoreByPeer = {}
-      this.error = ''
     },
 
     bindLifecycleListeners() {
       if (lifecycleBound) return
       lifecycleBound = true
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && sessionActive) {
+        if (
+          document.visibilityState === 'visible' &&
+          realtimeRunning &&
+          this.isOptedIn
+        ) {
           void this.heartbeatNow()
-          if (isPeersPageOpen) {
-            void this.refreshAll()
-            if (this.selectedPeerUuid) void this.markSelectedRead()
-          }
+          if (isPeersPageOpen) void this.resyncActiveRoomState()
         }
       })
       window.addEventListener('pagehide', () => {
-        if (!sessionActive) return
+        if (!realtimeRunning || !this.isOptedIn) return
         const token = useAuthStore().readToken()
-        if (token) sendPresenceLeaveKeepalive(token)
+        // Issue 2 fix: only remove THIS tab's clientId, keeping other tabs/devices online.
+        if (token) sendPresenceLeaveKeepalive(token, getTabClientId())
       })
     },
   },

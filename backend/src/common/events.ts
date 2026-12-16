@@ -36,31 +36,36 @@ export interface AuthingCredentialAvailableEvent {
 }
 export interface AccountLoggedOutEvent {
   userUuid: string;
+  tokenHash: string;
+}
+export interface AccountSessionRevokedEvent {
+  userUuid: string;
+  tokenHashes: string[];
 }
 export interface AccountDeletedEvent {
   userUuid: string;
 }
-export interface PeerMessageSentEvent {
-  messageId: string;
-  senderUuid: string;
-  recipientUuid: string;
-  kind: 'text' | 'sticker';
-  content: string;
-  sticker: string | null;
-  createdAt: number;
-}
-export interface PeerConversationReadEvent {
-  readerUuid: string;
-  peerUuid: string;
-  readAt: number;
-}
-export interface PeerPresenceUpdatedEvent {
+export interface StudyRoomPresenceChangedEvent {
   userUuid: string;
+  memberId: string;
+  roomId: string;
+  previousRoomId?: string;
   online: boolean;
-  visible: boolean;
-  activity: string;
-  subjectLabel: string;
   updatedAt: number;
+}
+export interface StudyRoomCatalogChangedEvent {
+  roomId: string;
+  action: 'created' | 'renamed' | 'deleted';
+  updatedAt: number;
+}
+export interface StudyRoomCheerSentEvent {
+  id: string;
+  roomId: string;
+  memberId: string;
+  senderNick: string;
+  senderAvatar: string;
+  sticker: string;
+  createdAt: number;
 }
 interface ApplicationEvents {
   'authing.credential-available': AuthingCredentialAvailableEvent;
@@ -70,10 +75,11 @@ interface ApplicationEvents {
   'practice.recorded': PracticeRecordedEvent;
   'account.authenticated': AccountAuthenticatedEvent;
   'account.logged-out': AccountLoggedOutEvent;
+  'account.session-revoked': AccountSessionRevokedEvent;
   'account.deleted': AccountDeletedEvent;
-  'peer.message-sent': PeerMessageSentEvent;
-  'peer.conversation-read': PeerConversationReadEvent;
-  'peer.presence-updated': PeerPresenceUpdatedEvent;
+  'study-room.presence-changed': StudyRoomPresenceChangedEvent;
+  'study-room.catalog-changed': StudyRoomCatalogChangedEvent;
+  'study-room.cheer-sent': StudyRoomCheerSentEvent;
 }
 
 @Injectable()

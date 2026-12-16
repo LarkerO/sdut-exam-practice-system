@@ -11,7 +11,7 @@ import {
 import { Request, Response } from 'express';
 import { ApiResponseUtil } from '../common/api.response';
 import { OidcService, OidcError } from './oidc.service';
-import { TokenService } from './token.service';
+import { hashAccessToken, TokenService } from './token.service';
 import { EventBus } from '../common/events';
 import { UserService } from '../user/user.service';
 
@@ -227,6 +227,7 @@ export class AuthController {
       if (validated.valid && validated.result?.uuid) {
         await this.events.publish('account.logged-out', {
           userUuid: validated.result.uuid,
+          tokenHash: hashAccessToken(token),
         });
       }
     }

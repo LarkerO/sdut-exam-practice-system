@@ -37,6 +37,8 @@ export type PeerAvatarId =
   | 'avatar-11'
   | 'avatar-12'
 
+export type PeerMoodId = 'focus' | 'sprint' | 'recite' | 'review' | 'rest'
+
 export type PeerStickerId =
   | 'cheer'
   | 'study'
@@ -66,6 +68,12 @@ export interface PeerAvatarOption {
   src: string
 }
 
+export interface PeerMoodOption {
+  id: PeerMoodId
+  label: string
+  icon: string
+}
+
 export interface PeerStickerOption {
   id: PeerStickerId
   label: string
@@ -86,6 +94,14 @@ export const PEER_AVATARS: PeerAvatarOption[] = [
   { id: 'avatar-10', label: '银杏', src: avatar10 },
   { id: 'avatar-11', label: '细雨', src: avatar11 },
   { id: 'avatar-12', label: '星夜', src: avatar12 },
+]
+
+export const PEER_MOODS: PeerMoodOption[] = [
+  { id: 'focus', label: '专心刷题', icon: 'i-lucide-target' },
+  { id: 'sprint', label: '冲刺期末', icon: 'i-lucide-flame' },
+  { id: 'recite', label: '背诵打卡', icon: 'i-lucide-book-open-check' },
+  { id: 'review', label: '错题复盘', icon: 'i-lucide-list-checks' },
+  { id: 'rest', label: '短暂歇息', icon: 'i-lucide-coffee' },
 ]
 
 export const PEER_STICKERS: PeerStickerOption[] = [
@@ -118,7 +134,7 @@ export const PEER_ILLUSTRATIONS = {
   chatEmpty: {
     light: studyRoomLight,
     dark: studyRoomDark,
-    alt: '自习室交流人物立绘',
+    alt: '公共自习室人物立绘',
   },
 } as const
 
@@ -139,45 +155,46 @@ export const PEER_ACTIVITY_META: Record<
   other: { label: '在线复习中', icon: 'i-lucide-sparkles' },
 }
 
-export const PEER_STATUS_PRESETS = [
-  '冲刺期末，稳过！',
-  '专心刷题中',
-  '求互相监督打卡',
-  '写完这一章就睡',
-  '欢迎讨论错题',
-  '歇会儿喝杯水',
-]
-
-export const QUICK_GREETINGS = [
-  '你好！也在复习期末吗？',
-  '加油，一起冲刺期末！',
-  '学累了记得喝水歇会儿~',
+export const STUDY_ROOM_NAME_PRESETS = [
+  '高数期末冲刺房',
+  '思修背诵打卡房',
+  '无机化学刷题房',
+  '图书馆静音自习',
+  '早八冲刺小队',
 ]
 
 const avatarMap = new Map<string, PeerAvatarOption>(
   PEER_AVATARS.map((item) => [item.id, item]),
 )
+const moodMap = new Map<string, PeerMoodOption>(
+  PEER_MOODS.map((item) => [item.id, item]),
+)
 const stickerMap = new Map<string, PeerStickerOption>(
   PEER_STICKERS.map((item) => [item.id, item]),
 )
 
-export function defaultAvatarIdForUuid(uuid: string): PeerAvatarId {
+export function defaultAvatarIdForKey(key: string): PeerAvatarId {
   let hash = 0
-  for (let i = 0; i < uuid.length; i += 1) {
-    hash = (hash * 31 + uuid.charCodeAt(i)) >>> 0
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0
   }
   return PEER_AVATARS[hash % PEER_AVATARS.length].id
 }
 
 export function getPeerAvatarSrc(
   avatarId?: string | null,
-  fallbackUuid = '',
+  fallbackKey = '',
 ): string {
   if (avatarId && avatarMap.has(avatarId)) {
     return avatarMap.get(avatarId)!.src
   }
-  const fallbackId = defaultAvatarIdForUuid(fallbackUuid || 'peer')
+  const fallbackId = defaultAvatarIdForKey(fallbackKey || 'peer')
   return avatarMap.get(fallbackId)!.src
+}
+
+export function getPeerMood(moodId?: string | null): PeerMoodOption {
+  if (moodId && moodMap.has(moodId)) return moodMap.get(moodId)!
+  return PEER_MOODS[0]
 }
 
 export function getPeerSticker(

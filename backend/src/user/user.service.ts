@@ -119,10 +119,7 @@ export class UserService {
         await manager.query('DELETE FROM "' + table + '" WHERE "user" = $1', [
           uuid,
         ]);
-      await manager.query(
-        'DELETE FROM peer_messages WHERE sender = $1 OR recipient = $1',
-        [uuid],
-      );
+      await manager.query('DELETE FROM study_rooms WHERE creator = $1', [uuid]);
       const deleted = (await manager.delete(User, { uuid })).affected > 0;
       return { deleted, pids: pids.map((item) => item.pid) };
     });

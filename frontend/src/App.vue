@@ -37,13 +37,13 @@ watch(
   () => [userStore.login.isLogged, Boolean(authStore.token)] as const,
   ([logged, hasToken]) => {
     if (logged && hasToken) {
-      peersStore.startSession(
+      void peersStore.syncLoginState(
         routePathToActivity(route.path),
         resolveCurrentSubjectLabel(),
       )
     } else {
-      peersStore.stopSession(false)
-      peersStore.startGuestSummary()
+      peersStore.stopRealtime(false)
+      peersStore.startSummaryPolling()
     }
   },
   { immediate: true },
@@ -92,8 +92,8 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   stopPwa?.()
-  peersStore.stopSession(false)
-  peersStore.stopGuestSummary()
+  peersStore.stopRealtime(false)
+  peersStore.stopSummaryPolling()
   window.removeEventListener('online', sync)
   window.removeEventListener('storage', handleStorage)
   window.clearInterval(syncTimer)
