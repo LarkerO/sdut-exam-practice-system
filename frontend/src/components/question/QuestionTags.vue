@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { getCatalog, type CatalogQuestion } from '@/services/learning'
+import { questionLabels } from '@/utils/question-labels'
 const props = defineProps<{ course: number; subject: number; type: number }>()
 const categories = defineModel<string[]>('categories', { default: () => [] })
 const knowledge = defineModel<string[]>('knowledge', { default: () => [] })
@@ -24,26 +25,14 @@ const groups = computed(() => [
   {
     label: duplicateLabels.value ? '知识点/分类' : '知识点',
     key: 'knowledge' as const,
-    values: [
-      ...new Set(
-        available.value
-          .map((q) => q.knowledge_label)
-          .filter((value): value is string => Boolean(value)),
-      ),
-    ],
+    values: questionLabels(available.value.map((q) => q.knowledge_label)),
   },
   {
     label: '分类',
     key: 'categories' as const,
     values: duplicateLabels.value
       ? []
-      : [
-          ...new Set(
-            available.value
-              .map((q) => q.category)
-              .filter((value): value is string => Boolean(value)),
-          ),
-        ],
+      : questionLabels(available.value.map((q) => q.category)),
   },
 ])
 function toggle(key: 'knowledge' | 'categories', value: string) {
