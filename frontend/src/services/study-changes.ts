@@ -30,10 +30,26 @@ export function recordsChanged() {
   channel?.postMessage('changed')
 }
 
+const migratedOwners = new Set<string>()
+export function resetStudyQueueCache(owner?: string) {
+  if (owner) migratedOwners.delete(owner)
+  else migratedOwners.clear()
+}
+
 // Import the old queue once. Keep it until the IndexedDB transaction commits.
 export async function migrateStudyQueue(owner = studyScope()) {
   const legacyKey = 'study_pending:' + owner
+  if (migratedOwners.has(owner) && !localStorage.getItem(legacyKey)) return
   const db = await dbPromise
+  if (!localStorage.getItem(legacyKey)) {
+    const existingState = (await db.get('study_sync', owner)) as
+      | SyncData
+      | undefined
+    if (existingState?.favoritesSeparated) {
+      migratedOwners.add(owner)
+      return
+    }
+  }
   const tx = db.transaction(['study_sync', 'star_questions'], 'readwrite')
   const sync = tx.objectStore('study_sync')
   const state: SyncData = (await sync.get(owner)) || {
@@ -76,6 +92,7 @@ export async function migrateStudyQueue(owner = studyScope()) {
   await sync.put(state, owner)
   await tx.done
   localStorage.removeItem(legacyKey)
+  migratedOwners.add(owner)
 }
 
 export async function pendingChanges(owner: string): Promise<PendingChange[]> {

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import QuestionShareButton from './QuestionShareButton.vue'
+import RemoveWrongButton from './RemoveWrongButton.vue'
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import dayjs from 'dayjs'
 import {
@@ -385,6 +386,7 @@ const updateBookmark = async () => {
   const question = currentQuestion.value
   if (!question || updatingBookmark.has(question.pid)) return
   const marked = !isMark.value
+  isMark.value = marked
   updatingBookmark.add(question.pid)
   try {
     if (marked)
@@ -395,8 +397,8 @@ const updateBookmark = async () => {
         question.type,
       )
     else await userStore.deleteStar(question.pid)
-    if (currentQuestion.value?.pid === question.pid) isMark.value = marked
   } catch {
+    if (currentQuestion.value?.pid === question.pid) isMark.value = !marked
     notifyStore.addMessage('failed', '本机收藏未能保存，请检查浏览器存储后重试')
   } finally {
     updatingBookmark.delete(question.pid)
@@ -918,21 +920,27 @@ watch(
   async ([newQuestion]) => {
     const owner = studyScope()
     const revision = studyRecordVersion.value
-    const [progress, stars, history] = await Promise.all([
-      userStore.getAllProgress(),
-      userStore.getFolderContent(),
-      getAttempts(),
-    ])
-    if (
-      owner !== studyScope() ||
-      revision !== studyRecordVersion.value ||
-      newQuestion?.pid !== currentQuestion.value?.pid
-    )
-      return
-    attempts.value = history
-    doneStatus.value = progress.map((item) => item.pid)
-    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
-    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    try {
+      const [progress, stars, history] = await Promise.all([
+        userStore.getAllProgress(),
+        userStore.getFolderContent(),
+        getAttempts(),
+      ])
+      if (
+        owner !== studyScope() ||
+        revision !== studyRecordVersion.value ||
+        newQuestion?.pid !== currentQuestion.value?.pid
+      )
+        return
+      attempts.value = history
+      doneStatus.value = progress.map((item) => item.pid)
+      if (!newQuestion || !updatingDone.has(newQuestion.pid))
+        isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+      if (!newQuestion || !updatingBookmark.has(newQuestion.pid))
+        isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    } catch {
+      /* Preserve current indicators when local storage read fails transiently. */
+    }
   },
   { immediate: true },
 )
@@ -1353,18 +1361,20 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
+          :class="{ active: isMark }"
           @click="updateBookmark"
-          content="收藏"
-          v-tippy="{ appendTo: 'parent' }"
+          :content="isMark ? '取消收藏' : '收藏'"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ isMark ? 'bookmark' : 'bookmark_border' }}
         </div>
+        <RemoveWrongButton v-if="wrongOnly" :pid="currentQuestion?.pid" />
         <div
           class="question-render-tools__button material-icons"
           v-if="!examMode && !graded"
           @click="showQuestionAnswer"
           content="显示答案"
-          v-tippy="{ appendTo: 'parent' }"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ showAnswer ? 'circle' : 'block' }}
         </div>

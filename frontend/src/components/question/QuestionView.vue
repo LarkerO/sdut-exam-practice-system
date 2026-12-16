@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { latestAttemptResults } from '@/services/answer-sheet'
 import QuestionShareButton from './QuestionShareButton.vue'
+import RemoveWrongButton from './RemoveWrongButton.vue'
 import {
   ref,
   computed,
@@ -612,12 +613,13 @@ const renderAnswerNumber = (
   }
 }
 
-const bookmarkBusy = ref(false)
+const updatingBookmark = new Set<string>()
 const updateBookmark = async () => {
   const question = currentQuestion.value
-  if (!question || bookmarkBusy.value) return
+  if (!question || updatingBookmark.has(question.pid)) return
   const marked = !isMark.value
-  bookmarkBusy.value = true
+  isMark.value = marked
+  updatingBookmark.add(question.pid)
   try {
     if (marked)
       await userStore.addStar(
@@ -627,11 +629,11 @@ const updateBookmark = async () => {
         question.type,
       )
     else await userStore.deleteStar(question.pid)
-    if (currentQuestion.value?.pid === question.pid) isMark.value = marked
   } catch {
+    if (currentQuestion.value?.pid === question.pid) isMark.value = !marked
     notifyStore.addMessage('failed', '本机收藏未能保存，请检查浏览器存储后重试')
   } finally {
-    bookmarkBusy.value = false
+    updatingBookmark.delete(question.pid)
   }
 }
 
@@ -696,21 +698,26 @@ watch(
   async ([newQuestion]) => {
     const owner = studyScope()
     const revision = studyRecordVersion.value
-    const [progress, stars, attempts] = await Promise.all([
-      userStore.getAllProgress(),
-      userStore.getFolderContent(),
-      getAttempts(),
-    ])
-    if (
-      owner !== studyScope() ||
-      revision !== studyRecordVersion.value ||
-      newQuestion?.pid !== currentQuestion.value?.pid
-    )
-      return
-    history.value = attempts
-    doneStatus.value = progress.map((item) => item.pid)
-    isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
-    isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    try {
+      const [progress, stars, attempts] = await Promise.all([
+        userStore.getAllProgress(),
+        userStore.getFolderContent(),
+        getAttempts(),
+      ])
+      if (
+        owner !== studyScope() ||
+        revision !== studyRecordVersion.value ||
+        newQuestion?.pid !== currentQuestion.value?.pid
+      )
+        return
+      history.value = attempts
+      doneStatus.value = progress.map((item) => item.pid)
+      isDone.value = progress.some((item) => item.pid === newQuestion?.pid)
+      if (!newQuestion || !updatingBookmark.has(newQuestion.pid))
+        isMark.value = stars.some((item) => item.pid === newQuestion?.pid)
+    } catch {
+      /* Preserve current indicators when local storage read fails transiently. */
+    }
   },
   { immediate: true },
 )
@@ -1300,18 +1307,23 @@ onBeforeUnmount(() => {
         </div>
         <div
           class="question-render-tools__button material-icons"
+          :class="{ active: isMark }"
           v-if="renderMode === 'single'"
           @click="updateBookmark"
-          content="收藏"
-          v-tippy="{ appendTo: 'parent' }"
+          :content="isMark ? '取消收藏' : '收藏'"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ isMark ? 'bookmark' : 'bookmark_border' }}
         </div>
+        <RemoveWrongButton
+          v-if="wrongOnly && renderMode === 'single'"
+          :pid="currentQuestion?.pid"
+        />
         <div
           class="question-render-tools__button material-icons"
           @click="showQuestionAnswer"
           content="显示答案"
-          v-tippy="{ appendTo: 'parent' }"
+          v-tippy="{ appendTo: 'parent', touch: false }"
         >
           {{ showAnswer ? 'circle' : 'block' }}
         </div>
@@ -1920,8 +1932,14 @@ onBeforeUnmount(() => {
         color: var(--color-base--subtle);
         padding: 4px;
         border-radius: 50%;
+        cursor: pointer;
+        touch-action: manipulation;
         transition: 150ms ease;
         user-select: none;
+
+        &.active {
+          color: var(--color-primary);
+        }
 
         &:hover {
           background: var(--border-color-base);

@@ -2,6 +2,7 @@
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuestionStore } from '@/stores/question'
+import { useUserStore, type StarItem } from '@/stores/user'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import {
@@ -51,6 +52,28 @@ const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
 const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
 const route = useRoute()
 const store = useQuestionStore()
+const userStore = useUserStore()
+const favoriteItems = ref<StarItem[]>([])
+let favoriteVersion = 0
+async function loadFavorites() {
+  if (!props.favorites) return
+  const request = ++favoriteVersion
+  const scope = studyScope()
+  try {
+    const items = await userStore.getFolderContent('favorite')
+    if (request === favoriteVersion && scope === studyScope())
+      favoriteItems.value = items
+  } catch {
+    if (request === favoriteVersion) favoriteItems.value = []
+  }
+}
+if (props.favorites) {
+  watch(studyRecordVersion, () => void loadFavorites(), { immediate: true })
+}
+const favoriteSubjectItems = (course: number, subject: number) =>
+  favoriteItems.value.filter(
+    (item) => item.course === course && item.subject === subject,
+  )
 const selected = ref<ReadingConfig | null>(null)
 const active = ref<ReadingSession | null>(null)
 const showFilters = ref(true)
@@ -62,10 +85,29 @@ const direct = computed(
     (typeof route.params.pid === 'string' ||
       typeof route.query.pid === 'string'),
 )
-const groups = computed(() => [
-  { title: '通识课', course: 1, lessons: store.questionInfo.cultural_lesson },
-  { title: '专业课', course: 2, lessons: store.questionInfo.profession_lesson },
-])
+const groups = computed(() =>
+  [
+    { title: '通识课', course: 1, lessons: store.questionInfo.cultural_lesson },
+    {
+      title: '专业课',
+      course: 2,
+      lessons: store.questionInfo.profession_lesson,
+    },
+  ].map((group) =>
+    props.favorites
+      ? {
+          ...group,
+          lessons: group.lessons.map((lesson) => {
+            const count = favoriteSubjectItems(
+              group.course,
+              lesson.subject,
+            ).length
+            return { ...lesson, count, disabled: !count }
+          }),
+        }
+      : group,
+  ),
+)
 const types = computed(() => {
   const lesson = groups.value
     .find((group) => group.course === selected.value?.course)
@@ -147,6 +189,17 @@ async function select(course: number, subject: number, linkedType?: number) {
         favorite_only: props.favorites,
       }
   normalizeSelection()
+  if (props.favorites && selected.value) {
+    const subjectFavorites = favoriteSubjectItems(course, subject)
+    if (
+      selected.value.type !== -1 &&
+      !subjectFavorites.some((item) => item.type === selected.value?.type)
+    ) {
+      selected.value.type = -1
+      selected.value.categories = []
+      selected.value.knowledge = []
+    }
+  }
   if (linkedType !== undefined) return
   const initialKey = readingConfigKey(selected.value)
   if (!saved && !props.favorites) {
@@ -400,6 +453,7 @@ watch(studyRecordVersion, () => {
       :selected="selected"
       :loading="store.isGetQuestionInfo"
       :description="favorites ? '收藏 · 选择科目查看已收藏的题目。' : undefined"
+      :count-label="favorites ? '道收藏' : '道题'"
       :activity="mode === 'practice' ? '练习' : '读题'"
       @select="select"
     />
