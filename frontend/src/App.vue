@@ -70,4 +70,20 @@ onBeforeUnmount(() => {
   height: 100dvh;
   min-height: 0;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .notice-enter-active,
+  .notice-leave-active {
+    transition:
+      opacity 180ms ease,
+      translate 180ms ease;
+  }
+
+  .notice-enter-from,
+  .notice-leave-to {
+    opacity: 0;
+
+    translate: 0 12px;
+  }
+}
 </style>
