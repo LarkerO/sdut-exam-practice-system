@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch, ref } from 'vue'
+import { computed, watch, ref, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AnnotatedText from '@/components/question/AnnotatedText.vue'
 import FontSizeControl from '@/components/question/FontSizeControl.vue'
@@ -13,7 +13,15 @@ const units = unitsData as RecitationUnit[]
 
 const route = useRoute()
 const router = useRouter()
-const directoryOpen = ref(true)
+const narrow = window.matchMedia('(max-width: 767px)')
+const directoryOpen = ref(!narrow.matches)
+const reader = ref<HTMLElement>()
+const directory = ref<HTMLElement>()
+function resetDirectory() {
+  directoryOpen.value = !narrow.matches
+}
+narrow.addEventListener('change', resetDirectory)
+onUnmounted(() => narrow.removeEventListener('change', resetDirectory))
 const keyword = ref('')
 const subject = ref('全部科目')
 const subjects = ['全部科目', ...new Set(units.map((unit) => unit.subject))]
@@ -52,25 +60,36 @@ const bookGroups = computed(() =>
     .filter((group) => group.units.length),
 )
 function openUnit(id: string, entry = 0) {
-  if (id === selectedUnit.value?.id) {
-    selectedEntry.value = entry
-    return
-  }
-  return router.push({
+  if (narrow.matches) directoryOpen.value = false
+  const navigate = selectedUnit.value ? router.replace : router.push
+  return navigate({
     name: 'recitation',
     query: { unit: id, ...(entry > 0 ? { entry: String(entry) } : {}) },
   })
 }
+watch([selectedUnit, selectedEntry], () => reader.value?.scrollTo(0, 0), {
+  flush: 'post',
+})
+watch(
+  [selectedUnit, selectedEntry, directoryOpen],
+  () => {
+    if (directoryOpen.value)
+      directory.value
+        ?.querySelector('[aria-selected="true"]')
+        ?.scrollIntoView({ block: 'nearest' })
+  },
+  { flush: 'post' },
+)
 const back = () => router.push({ name: 'recitation' })
 </script>
 
 <template>
-  <div class="page-container-slide overflow-y-auto text-(--color-base)">
-    <div class="flex items-center justify-between">
-      <div class="page-container-title">背诵区</div>
-      <FontSizeControl />
-    </div>
+  <div
+    class="page-container-slide text-(--color-base)"
+    :class="selectedUnit ? 'overflow-hidden !p-0' : 'overflow-y-auto'"
+  >
     <template v-if="!selectedUnit">
+      <div class="page-container-title">背诵区</div>
       <p class="mb-5 text-sm text-(--color-base--subtle)">
         按科目和知识点复习，共 {{ units.length }} 个知识点、{{
           units.reduce((sum, unit) => sum + unit.entries.length, 0)
@@ -110,58 +129,71 @@ const back = () => router.push({ name: 'recitation' })
       </template>
     </template>
     <template v-else>
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <UButton
-          color="neutral"
-          variant="ghost"
-          icon="i-lucide-arrow-left"
-          @click="back"
-          >返回背诵目录</UButton
-        >
-        <UButton
-          color="neutral"
-          variant="ghost"
-          :icon="
-            directoryOpen
-              ? 'i-lucide-panel-left-close'
-              : 'i-lucide-panel-left-open'
-          "
-          :aria-expanded="directoryOpen"
-          aria-controls="recitation-directory"
-          @click="directoryOpen = !directoryOpen"
-          >{{ directoryOpen ? '收起目录' : '展开目录' }}</UButton
-        >
-      </div>
-      <div
-        class="grid min-w-0 gap-5"
-        :class="
-          directoryOpen ? 'lg:grid-cols-[230px_minmax(0,1fr)]' : 'grid-cols-1'
-        "
-      >
+      <div class="reader" :class="{ collapsed: !directoryOpen }">
         <aside
-          v-show="directoryOpen"
-          id="recitation-directory"
-          class="min-w-0 space-y-3"
+          class="flex min-h-0 flex-col overflow-hidden border-r border-(--border-color-base) p-2"
         >
-          <p class="mb-3 text-sm font-semibold">{{ selectedUnit.subject }}</p>
-          <RecitationDirectory
-            :units="subjectUnits"
-            :unit-id="selectedUnit.id"
-            :entry="selectedEntry"
-            class="max-h-56 overflow-y-auto lg:max-h-[calc(100dvh-16rem)]"
-            @select="openUnit"
-          />
+          <div
+            class="flex gap-1"
+            :class="directoryOpen ? 'justify-between' : 'flex-col'"
+          >
+            <UButton
+              color="neutral"
+              variant="ghost"
+              icon="i-lucide-arrow-left"
+              aria-label="返回背诵目录"
+              title="返回背诵目录"
+              @click="back"
+            />
+            <UButton
+              color="neutral"
+              variant="ghost"
+              :icon="
+                directoryOpen
+                  ? 'i-lucide-panel-left-close'
+                  : 'i-lucide-panel-left-open'
+              "
+              :aria-label="directoryOpen ? '收起目录' : '展开目录'"
+              :title="directoryOpen ? '收起目录' : '展开目录'"
+              :aria-expanded="directoryOpen"
+              aria-controls="recitation-directory"
+              @click="directoryOpen = !directoryOpen"
+            />
+          </div>
+          <div
+            id="recitation-directory"
+            ref="directory"
+            :inert="!directoryOpen"
+            class="directory mt-3 flex min-h-0 flex-1 flex-col"
+          >
+            <p class="mb-3 px-2 text-sm font-semibold">
+              {{ selectedUnit.subject }}
+            </p>
+            <RecitationDirectory
+              :units="subjectUnits"
+              :unit-id="selectedUnit.id"
+              :entry="selectedEntry"
+              class="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              @select="openUnit"
+            />
+          </div>
         </aside>
-        <section class="min-w-0">
-          <p class="text-sm text-(--color-base--subtle)">
-            {{ selectedUnit.subject }}
-          </p>
+        <section
+          ref="reader"
+          class="min-w-0 overflow-y-auto overscroll-contain p-3 md:p-5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm text-(--color-base--subtle)">
+              {{ selectedUnit.subject }}
+            </p>
+            <FontSizeControl />
+          </div>
           <h1 class="mb-4 mt-1 text-xl font-semibold">
             {{ selectedUnit.title }}
           </h1>
           <article
             v-if="selectedUnit.entries[selectedEntry]"
-            class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-5"
+            class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-3 md:p-5"
           >
             <h2 class="mb-4 text-lg font-semibold">
               {{ selectedUnit.entries[selectedEntry].title }}
@@ -178,7 +210,7 @@ const back = () => router.push({ name: 'recitation' })
               variant="outline"
               icon="i-lucide-chevron-left"
               :disabled="selectedEntry === 0"
-              @click="selectedEntry--"
+              @click="openUnit(selectedUnit.id, selectedEntry - 1)"
               >上一条</UButton
             >
             <span class="text-sm text-(--color-base--subtle)"
@@ -189,7 +221,7 @@ const back = () => router.push({ name: 'recitation' })
               variant="outline"
               trailing-icon="i-lucide-chevron-right"
               :disabled="selectedEntry === selectedUnit.entries.length - 1"
-              @click="selectedEntry++"
+              @click="openUnit(selectedUnit.id, selectedEntry + 1)"
               >下一条</UButton
             >
           </div>
@@ -198,3 +230,44 @@ const back = () => router.push({ name: 'recitation' })
     </template>
   </div>
 </template>
+
+<style scoped>
+.reader {
+  display: grid;
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 16rem minmax(0, 1fr);
+  transition: grid-template-columns 240ms ease;
+}
+.directory {
+  width: calc(16rem - 1rem - 1px);
+  transition:
+    opacity 160ms ease,
+    transform 240ms ease;
+}
+.reader.collapsed {
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+}
+.collapsed .directory {
+  opacity: 0;
+  transform: translateX(-1rem);
+}
+@media (max-width: 767px) {
+  .reader {
+    container-type: inline-size;
+    grid-template-columns: 100% minmax(0, 1fr);
+  }
+  .directory {
+    width: calc(100cqw - 1rem - 1px);
+  }
+  .reader:not(.collapsed) section {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader,
+  .directory {
+    transition: none;
+  }
+}
+</style>
