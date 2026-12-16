@@ -1,3 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-focus-hint] .tippy-box {
+    animation: focus-hint-slide 2s ease-in-out 5;
+  }
+
+  @keyframes focus-hint-slide {
+    50% {
+      translate: -7px 0;
+    }
+  }
+}
+
 .tippy-tooltip {
   $tooltip-color-background: var(--h2-bgColor-light--2);
 

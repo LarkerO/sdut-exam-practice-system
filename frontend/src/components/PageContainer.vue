@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { cookieAccepted } from '@/services/privacy'
 import StudySpinner from '@/components/question/StudySpinner.vue'
 import type { Instance } from 'tippy.js'
 import {
@@ -74,6 +75,7 @@ function stopFocusHintPositioning() {
 }
 function trackFocusHintPosition(instance: Instance) {
   stopFocusHintPositioning()
+  instance.popper.dataset.focusHint = ''
   const update = () => {
     if (focusHintFrame !== undefined) cancelAnimationFrame(focusHintFrame)
     focusHintFrame = requestAnimationFrame(() => {
@@ -101,7 +103,7 @@ function dismissFocusHint() {
 function showFocusHint() {
   if (
     !hintRequested ||
-    !['/', '/memory', '/practice', '/view'].includes(route.path) ||
+    !cookieAccepted.value ||
     cardStore.questionFocusMode ||
     !focusTooltip
   )
@@ -115,12 +117,19 @@ function bindFocusHint(instance: Instance) {
   void nextTick(showFocusHint)
 }
 watch(
-  () => route.fullPath,
+  [() => route.fullPath, cookieAccepted],
   () => {
     dismissFocusHint()
     cardStore.showQrScanner = false
     if (
-      ['/', '/memory', '/practice', '/view'].includes(route.path) &&
+      [
+        'home',
+        'memory',
+        'practice',
+        'view',
+        'viewQuestion',
+        'recitation',
+      ].includes(String(route.name)) &&
       !cardStore.questionFocusMode
     ) {
       hintRequested = true
@@ -147,12 +156,6 @@ function preloadTab(event: Event) {
   )
   if (link) preloadStudyPage(new URL(link.href).pathname)
 }
-function dismissHintForTab(event: Event) {
-  const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
-    'a[href]',
-  )
-  if (link && new URL(link.href).pathname !== '/') dismissFocusHint()
-}
 const sidebarHidden = ref(
   localStorage.getItem('study_sidebar_hidden') === 'true',
 )
@@ -167,7 +170,6 @@ watch(
   { immediate: true },
 )
 function toggleSidebar() {
-  dismissFocusHint()
   sidebarHidden.value = !sidebarHidden.value
   localStorage.setItem('study_sidebar_hidden', String(sidebarHidden.value))
   cardStore.mobileShowPanel = false
@@ -217,7 +219,6 @@ const showFocusMode = async () => {
 }
 
 const openDashboard = () => {
-  dismissFocusHint()
   if (!isMobile.value) {
     toggleSidebar()
     return
@@ -228,17 +229,35 @@ const openDashboard = () => {
 
 onMounted(() => {
   window.addEventListener('resize', handleFocusModeResize)
+  window.addEventListener('keydown', handleFocusEscape)
   document.addEventListener('fullscreenchange', handleFullscreenChange)
 })
 function handleFullscreenChange() {
-  if (ownsFullscreen && !document.fullscreenElement) {
-    ownsFullscreen = false
-    cardStore.questionFocusMode = false
-  }
+  if (!document.fullscreenElement) ownsFullscreen = false
+}
+function handleFocusEscape(event: KeyboardEvent) {
+  // Leave the first Escape to the browser while fullscreen is active.
+  if (
+    event.key !== 'Escape' ||
+    event.repeat ||
+    event.isComposing ||
+    event.defaultPrevented ||
+    document.fullscreenElement ||
+    ownsFullscreen ||
+    !cardStore.questionFocusMode ||
+    cardStore.isViewContainerOn() ||
+    cardStore.showQrScanner ||
+    document.querySelector(
+      'dialog[open], [role="dialog"], [role="listbox"], [role="menu"]',
+    )
+  )
+    return
+  void showFocusMode()
 }
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleFocusModeResize)
+  window.removeEventListener('keydown', handleFocusEscape)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   dismissFocusHint()
   stopFocusHintPositioning()
@@ -264,7 +283,6 @@ onBeforeUnmount(() => {
         @pointerover="preloadTab"
         @focusin="preloadTab"
         @pointerdown="preloadTab"
-        @click="dismissHintForTab"
       >
         <RouterLink
           v-for="tab in navigationTabs"
@@ -346,6 +364,8 @@ onBeforeUnmount(() => {
           content: '点击开启专注模式，简洁视图更易读',
           trigger: 'manual',
           placement: 'left',
+          duration: [200, 250],
+          maxWidth: 'min(350px, calc(100vw - 88px))',
           hideOnClick: false,
           onCreate: bindFocusHint,
           onMount: trackFocusHintPosition,
