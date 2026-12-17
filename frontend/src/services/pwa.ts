@@ -14,6 +14,7 @@ export const offline = ref(!navigator.onLine)
 export const updateAvailable = ref(false)
 export const controllerChanged = ref(false)
 export const checkingUpdate = ref(false)
+export const downloadingUpdate = ref(false)
 export const updateCheckMessage = ref('')
 export const pwaError = ref('')
 export const installed = ref(
@@ -36,7 +37,7 @@ let active = false
 
 async function withUpdateTimeout<T>(
   task: Promise<T>,
-  timeout = 12000,
+  timeout = 5000,
 ): Promise<T> {
   let timer: number | undefined
   try {
@@ -80,17 +81,28 @@ function observeRegistration(value: ServiceWorkerRegistration) {
   registration = value
   const inspect = () => {
     if (value.waiting && value.active) {
+      downloadingUpdate.value = false
       updateAvailable.value = true
-      updateCheckMessage.value = ''
+      updateCheckMessage.value = '新版本已准备好。'
       pwaError.value = ''
     }
   }
   const watchInstalling = () => {
     const worker = value.installing
-    worker?.addEventListener('statechange', () => {
+    if (!worker) return
+    downloadingUpdate.value = worker.state === 'installing'
+    worker.addEventListener('statechange', () => {
       inspect()
-      if (worker.state === 'redundant' && !value.waiting && !value.installing)
+      if (worker.state === 'installed' || worker.state === 'activated') {
+        downloadingUpdate.value = false
+      } else if (
+        worker.state === 'redundant' &&
+        !value.waiting &&
+        !value.installing
+      ) {
+        downloadingUpdate.value = false
         pwaError.value = '新版本下载未完成，请联网后重新检查更新。'
+      }
     })
   }
   inspect()
@@ -98,53 +110,63 @@ function observeRegistration(value: ServiceWorkerRegistration) {
   value.addEventListener('updatefound', watchInstalling)
 }
 
-async function checkWorker() {
+async function checkWorker(): Promise<'idle' | 'downloading' | 'ready'> {
   await ensureRegistration()
   const current = registration
-  if (!current) return
-  if (!current.installing) await withUpdateTimeout(current.update())
-  // update() resolves before the install event finishes precaching.
-  const worker = current.installing
-  if (!worker) return
-  let inspect: () => void
-  const installed = new Promise<void>((resolve, reject) => {
-    inspect = () => {
-      if (worker.state === 'redundant') reject(new Error('安装失败'))
-      else if (worker.state !== 'installing') resolve()
-    }
-    worker.addEventListener('statechange', inspect)
-    inspect()
-  })
-  try {
-    await withUpdateTimeout(installed, 90000)
-  } finally {
-    worker.removeEventListener('statechange', inspect!)
+  if (!current) return 'idle'
+  if (current.waiting && current.active) return 'ready'
+  if (current.installing) {
+    downloadingUpdate.value = true
+    return 'downloading'
   }
+  await withUpdateTimeout(current.update(), 5000)
+  if (current.waiting && current.active) return 'ready'
+  if (current.installing) {
+    downloadingUpdate.value = true
+    return 'downloading'
+  }
+  return 'idle'
 }
 
 export async function checkAppUpdate(manual = false) {
   if (
     checkingUpdate.value ||
     offline.value ||
-    (!manual && Date.now() - lastCheck < 60000)
+    (!manual && Date.now() - lastCheck < 15000)
   )
     return
+  if (registration?.waiting && registration.active) {
+    updateAvailable.value = true
+    downloadingUpdate.value = false
+    if (manual) updateCheckMessage.value = '新版本已准备好。'
+    return
+  }
   checkingUpdate.value = true
   updateCheckMessage.value = ''
   lastCheck = Date.now()
   pwaError.value = ''
   try {
-    // A failed initial registration can be retried without clearing any storage.
-    const results = await Promise.allSettled([
+    // Do not block the UI waiting for full precache download; observeRegistration flips updateAvailable when ready.
+    const [compatResult, workerResult] = await Promise.allSettled([
       checkCompatibility(),
       checkWorker(),
     ])
-    // During first installation a worker can briefly be waiting without a predecessor.
-    if (registration?.waiting && registration.active) updateAvailable.value = true
-    if (updateAvailable.value) {
+    if (registration?.waiting && registration.active) {
+      updateAvailable.value = true
+      downloadingUpdate.value = false
+    }
+    const workerState =
+      workerResult.status === 'fulfilled' ? workerResult.value : 'idle'
+    if (updateAvailable.value || workerState === 'ready') {
       pwaError.value = ''
       if (manual) updateCheckMessage.value = '新版本已准备好。'
-    } else if (results.some((result) => result.status === 'rejected')) {
+    } else if (workerState === 'downloading') {
+      pwaError.value = ''
+      updateCheckMessage.value = '发现新版本，正在后台下载…'
+    } else if (
+      compatResult.status === 'rejected' ||
+      workerResult.status === 'rejected'
+    ) {
       lastCheck = 0
       pwaError.value = '暂时无法完成更新检查，现有本机记录已保留。'
     } else if (manual && !pwaError.value && !needsAppUpdate.value) {
@@ -231,6 +253,9 @@ export function startPwa() {
   const visible = () => {
     if (document.visibilityState === 'visible') void checkAppUpdate()
   }
+  const focused = () => {
+    if (document.visibilityState === 'visible') void checkAppUpdate()
+  }
   let previousController = navigator.serviceWorker?.controller
   const changed = () => {
     if (previousController) {
@@ -244,6 +269,7 @@ export function startPwa() {
   window.addEventListener('appinstalled', appInstalled)
   window.addEventListener('online', connection)
   window.addEventListener('offline', connection)
+  window.addEventListener('focus', focused)
   document.addEventListener('visibilitychange', visible)
   if (
     import.meta.env.PROD &&
@@ -255,7 +281,7 @@ export function startPwa() {
   void checkAppUpdate()
   const timer = window.setInterval(() => {
     if (document.visibilityState === 'visible') void checkAppUpdate()
-  }, 5 * 60000)
+  }, 2 * 60000)
   return () => {
     active = false
     window.clearInterval(timer)
@@ -263,6 +289,7 @@ export function startPwa() {
     window.removeEventListener('appinstalled', appInstalled)
     window.removeEventListener('online', connection)
     window.removeEventListener('offline', connection)
+    window.removeEventListener('focus', focused)
     document.removeEventListener('visibilitychange', visible)
     navigator.serviceWorker?.removeEventListener('controllerchange', changed)
   }

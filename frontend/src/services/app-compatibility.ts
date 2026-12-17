@@ -18,7 +18,7 @@ export function requireCompatibleClient() {
 
 export async function checkCompatibility() {
   const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), 8000)
+  const timer = window.setTimeout(() => controller.abort(), 4000)
   try {
     const response = await fetch('/api/app-meta', {
       cache: 'no-store',
