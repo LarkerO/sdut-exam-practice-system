@@ -1,0 +1,261 @@
+#函数与极限
+求y=\sqrt{3-x}+\arcsin(x-3)的定义域|[2,3]|由x\le3和-1\le x-3\le1取交集。
+求y=\sqrt{3-x}+\arctan\frac1x的定义域|(-\infty,0)\cup(0,3]|根号要求x\le3，反正切的自变量要求x\ne0。
+\lim_{n\to\infty}\sum_{k=1}^{n-1}\frac1{k(k+1)}|1|拆为1/k-1/(k+1)，相消后剩1-1/n。
+\lim_{n\to\infty}\frac{(n+1)(n+2)(n+3)}{4n^3}|1/4|分子各因子分别除以n，所得三个因子均趋于1。
+\lim_{x\to\infty}\frac{2x^2+1}{x^3+3}\arctan x|0|有理式趋于0，而反正切有界。
+\lim_{x\to\infty}(1-2/x)^x|e^{-2}|取对数，x\ln(1-2/x)\to-2。
+\lim_{x\to0}\frac{\sin3x}{\tan2x}|3/2|分子等价于3x，分母等价于2x。
+\lim_{x\to0}x\cot x|1|写成\cos x/(\sin x/x)，分子分母都趋于1。
+\lim_{x\to1}\frac{\sin(x-1)}{x^2-1}|1/2|约去等价因子x-1后剩1/(x+1)。
+\lim_{x\to0}\frac{\int_0^x\cos(t^2)dt}{x}|1|由变上限积分求导，极限为\cos0。
+f(x)=\begin{cases}(1+x)^{1/x}&x<0\\a+x&x\ge0\end{cases}在0连续，求a|e|左极限为e，右极限与函数值均为a。
+求x\sin(1/x)的间断点及类型|0为可去间断点|绝对值不超过\lvert x\rvert，极限为0，原式在0无定义。
+1/\ln(x+1)的定义域是|C|真数为正且不能为1，故x>-1且x\ne0。|(-1,0)\cup(0,1)|(-1,e)\cup(e,+\infty)|(-1,0)\cup(0,+\infty)|(-1,+\infty)
+哪组极限全正确？各项依次列出\lim_{x\to0}\frac{\sin x}x与\lim_{x\to\infty}x\sin\frac1x的值，D项第二式改取x\to0。|A|第二式令t=1/x便化为第一式，两者均为1。|1,1|1,0|0,1|0,0
+f(x)=2^x+\sqrt{1+x}-2，当x\to0时，f(x)与x的关系是|B|比值趋于f'(0)=\ln2+1/2，有限非零且不为1。|等价|同阶非等价|f为高阶|f为低阶
+f(x)=\int_0^x\sin(t^2)dt，g(x)=x^3，当x\to0时，f是g的哪类无穷小？|B|比值用洛必达法则得\sin(x^2)/(3x^2)\to1/3。|等价|同阶非等价|高阶|低阶
+x\to0时，\sqrt[3]{1+kx^2}-1与\sin^2x等价，求k。|B|两式之比趋于k/3，令其为1。|1|3|1/3|2/3
+f(x)=\begin{cases}x+2&x\le0\\\sin x/x&x>0\end{cases}，则|C|左右极限分别为2和1，均存在而不相等。|在0连续|0为可去间断点|0为跳跃间断点|以上都不对
+\lim_{n\to\infty}\frac{1+2+\cdots+n}{(2n-1)(n+2)}|1/4|分子为n(n+1)/2，比较二次项系数。
+\lim_{x\to+\infty}x(\sqrt{x^2+1}-x)|1/2|有理化得1/(\sqrt{1+1/x^2}+1)。
+\lim_{x\to2}\frac{\sqrt{7x-5}-\sqrt{x+7}}{x^2-3x+2}|1|分子有理化出现6(x-2)，约分后代入得6/(3+3)。
+\lim_{x\to0}\frac{e^x-1+x^2\sin(1/x)}x|1|第一项商趋于1，余项x\sin(1/x)趋于0。
+\lim_{n\to\infty}\sum_{k=1}^n\frac n{n^2+k\pi}|1|和介于n^2/(n^2+n\pi)与1之间，夹逼得解。
+\lim_{n\to\infty}\sum_{k=1}^n\frac1{n^2+k\pi}|0|各项为正且小于1/n^2，故和小于1/n。
+\lim_{x\to0}(1+2x)^{3/\sin x}|e^6|对数为3\ln(1+2x)/\sin x\to6。
+\lim_{x\to\infty}((1+x)/x)^{2x}|e^2|底数为1+1/x，利用第二重要极限后平方。
+f(t)=\lim_{x\to\infty}((x+t)/(x-t))^x，求f'(t)|2e^{2t}|取对数得x\ln(1+2t/(x-t))\to2t，故f(t)=e^{2t}。
+\lim_{x\to0}(\cot x-\frac{e^{2x}}{\sin x})|-2|通分后分子为\cos x-e^{2x}，在0处导数为-2，分母导数为1。
+\lim_{x\to0}\frac{\sin x+x^2\sin(1/x)}{\ln(1+x)}|1|同除以x，振荡项乘x趋于0，其余两项都趋于1。
+\lim_{x\to0}\frac{\tan x-\sin x}{x\sqrt{1+\sin^2x}-x}|1|分子为\tan x(1-\cos x)\sim x^3/2，分母有理化也等价于x^3/2。
+\lim_{x\to0}\frac{x-\sin x}{x^3}|1/6|求导作商得(1-\cos x)/(3x^2)，利用半角公式。
+\lim_{x\to0^+}x^{\sin x}|1|对数为\sin x\ln x，因x\ln x\to0，故对数趋于0。
+\lim_{x\to1}(\frac1{1-x}-\frac3{1-x^3})|-1|通分并约去x-1得-(x+2)/(1+x+x^2)。
+\lim_{x\to0}\frac{\int_0^{x^2}\sin2t\,dt}{x^4}|1|分子为(1-\cos2x^2)/2=\sin^2(x^2)。
+\lim_{x\to0}\frac{\int_{\cos x}^1 e^{-t^2}dt}{x^2}|1/(2e)|洛必达法则得e^{-\cos^2x}\sin x/(2x)，注意下限求导的负号。
+求f(x)=\frac{x^2-x}{\lvert x\rvert(x^2-1)}的间断点及类型|-1为无穷间断点，0为跳跃间断点，1为可去间断点|约分后为\operatorname{sgn}(x)/(x+1)，在-1附近无界，在0左右极限为-1和1，在1极限为1/2。
+#导数与微分
+f'(x_0)=A，求\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}h|-A|实际增量为-h，将分母换为-h后需在外面补负号。
+f'(a)存在，求\lim_{h\to0}\frac{f(a+2h)-f(a-h)}h|3f'(a)|中间加减f(a)，两部分分别趋于2f'(a)和f'(a)。
+f'(0)=1，求\lim_{h\to0}\frac{f(2h)-f(-h)}h|3|用f(t)=f(0)+t+o(t)，分子为3h+o(h)。
+f'(x_0)存在是f在x_0可微的什么条件？|充要条件|一元函数可导等价于增量能写成Ah+o(h)，其中A=f'(x_0)。
+y=f(x^2)，f可微，求dy/dx|2xf'(x^2)|内层x^2的导数为2x，乘以外层在x^2处的导数。
+求y=\cos x在(\pi/6,\sqrt3/2)处的切线|y-\sqrt3/2=-(x-\pi/6)/2|切线斜率为-\sin(\pi/6)=-1/2，代入点斜式。
+求过原点且与y=e^x相切的直线|y=ex|设切点横坐标为a，则0=e^a(1-a)，解得a=1。
+x=e^{2t}，y=e^{-t}，求t=1处的切线|y-1/e=-(x-e^2)/(2e^3)|切点为(e^2,1/e)，斜率为-e^{-1}/(2e^2)。
+f(x)=\lvert x\rvert在0处的左右导数如何？|A|差商为\lvert h\rvert/h，右侧为1，左侧为-1。|都存在但不相等|都存在且相等|仅右导数存在|仅左导数存在
+f(x)=x\sin(1/x)在0补定义f(0)=0，则在0处|C|函数由夹逼趋于0，差商\sin(1/h)却没有极限。|连续且可导|不连续且不可导|连续但不可导|不连续但可导
+y=\lvert x\rvert在x=0处|A|左右极限均为0，但左右斜率为-1和1。|连续但不可导|可导但不连续|既不可导也不连续|既连续又可导
+以下哪项不是f在x_0连续的充分条件？|A|左右极限相等仍可能与函数值不同。可导或可微都能推出连续。|\lim_{x\to x_0^-}f(x)=\lim_{x\to x_0^+}f(x)|\lim_{x\to x_0}f(x)=f(x_0)|f在该点可导|f在该点可微
+f在x_0可导是其在该点连续的什么条件？|A|可导必连续，反例y=\lvert x\rvert在0连续却不可导。|充分条件|充要条件|必要条件|以上都不对
+y=\ln^2(1-x)，则dy等于|D|内层导数为-1，求微分还要乘dx。|\frac{2\ln(1-x)}{1-x}|-\frac{2\ln(1-x)}{1-x}|\frac{2\ln(1-x)}{1-x}dx|-\frac{2\ln(1-x)}{1-x}dx
+f(x)=\begin{cases}\sin x&x<0\\x&x\ge0\end{cases}，求f'(x)|\begin{cases}\cos x&x<0\\1&x\ge0\end{cases}|分段求导后单查0，左右差商分别为\sin h/h和1，都趋于1。
+y=(3x^3+2x^2+\sqrt x+4)/x，求y'|6x+2-\frac1{2x^{3/2}}-\frac4{x^2}|先除以x得到3x^2+2x+x^{-1/2}+4/x，再逐项求导。
+y=(1-x)^{2001}+\ln(1+\cos\pi x)，求y'|-2001(1-x)^{2000}-\frac{\pi\sin\pi x}{1+\cos\pi x}|两项内函数导数分别为-1与-\pi\sin\pi x。
+y=\ln(\cos x^2)，求y'(\sqrt{\pi/4})|-\sqrt\pi|由链式法则y'=-2x\tan(x^2)，代入时正切为1。
+y=1/\sqrt{1-x^2}，求dy/dx|x(1-x^2)^{-3/2}|外层幂指数-1/2下移，与内层导数-2x相乘。
+y=e^{\sin^2(1/x)}，求y'|-\frac{e^{\sin^2(1/x)}\sin(2/x)}{x^2}|令u=1/x，则(\sin^2u)'=\sin(2u)u'，再乘原指数函数。
+y=\ln(x+\sqrt{1+x^2})，求y'和y''|y'=1/\sqrt{1+x^2}，y''=-x/(1+x^2)^{3/2}|真数的导数等于真数除以\sqrt{1+x^2}，约分后再求导。
+f(x)=x^2\ln(1+x)，求f''(0)|0|展开得f(x)=x^3+O(x^4)，二次项系数为0。
+xy=e^{x+y}，求dy/dx|\frac{y-e^{x+y}}{e^{x+y}-x}|对两边求导得y+xy'=e^{x+y}(1+y')，合并含y'的项。
+e^y+xy=e，求y'(0)|-1/e|代入得y(0)=1，求导得(e^y+x)y'=-y。
+\sin y+xe^y=0，求y'(0)和y''(0)|取y(0)=0时为-1和2|原题未指定分支。令a=y(0)=k\pi，求导得(\cos y+xe^y)y'=-e^y，故y'(0)=-e^a/\cos a。再求导得\cos a\,y''(0)=-2e^a y'(0)，即y''(0)=2e^{2a}。
+x=t-\ln(1+t)，y=t^3-t^2，求d^2y/dx^2|\frac{(6t+1)(1+t)}t|用x'=t/(1+t)除y'得3t^2+t-2，再对t求导并除以x'，其中t>-1且t\ne0。
+x=f'(t)，y=tf'(t)-f(t)，f''(t)存在且非零，求d^2y/dx^2|1/f''(t)|一阶导数为tf''(t)/f''(t)=t，再求dt/dx。
+x=\ln\sqrt{1+t^2}，y=\arctan t，求d^2y/dx^2|-(1+t^2)/t^3|一阶导数为1/t，再将-1/t^2除以t/(1+t^2)，要求t\ne0。
+x=\ln(1+t^2)，y=t-\arctan t，求一、二阶导数|t/2，(1+t^2)/(4t)|分别对t求导得2t/(1+t^2)和t^2/(1+t^2)，相除后再对x求导，取t\ne0。
+\tan y=x+y，求dy|\cot^2y\,dx|微分得(\sec^2y-1)dy=dx，利用\sec^2y-1=\tan^2y。
+(\sin x)^y=(\cos y)^x，求dy|\frac{\ln\cos y-y\cot x}{\ln\sin x+x\tan y}dx|在底数为正处取对数，y\ln\sin x=x\ln\cos y，两边微分，合并dy项并在系数非零时相除。
+#微分中值定理与导数的应用
+哪项满足罗尔定理的条件？|C|前两项在区间内部有不可导点，末项端点值不同。第三项光滑且端点值同为-\ln2。|1-\sqrt[3]{x^2}，[-1,1]|\lvert x-1\rvert，[0,2]|\ln\sin x，[\pi/6,5\pi/6]|x^2，[0,1]
+f(x)=(x^2-3x+2)\sin x，f'(x)=0在(0,\pi)内有多少根？|D|在0,1,2,\pi处函数值均为0，相邻零点间各用一次罗尔定理。|0个|至多1个|2个|至少3个
+f在内点x_0取得极大值，必有|D|若可导，费马定理给出导数为零。尖点也可能取极大值。|f'(x_0)=0|f''(x_0)>0|f''(x_0)<0|f'(x_0)=0或不存在
+f在内点x_0连续且有极值，必有|D|若导数存在，左右差商符号相反或为零，共同极限只能为零。|f'(x_0)=0|f'(x_0)\ne0|f'(x_0)不存在|f'(x_0)=0或不存在
+f在内点x_0连续，f(x_0)为极值，则|C|平方函数在0导数为零，绝对值函数在0不可导，两者均有极小值。|f'(x_0)=0|f'(x_0)不存在|f'(x_0)=0或不存在|以上都不对
+y=x\sin(1/x)的渐近线情况为|A|无穷远处趋于1，在0处趋于0，故只有水平渐近线y=1。|只有水平渐近线|只有铅直渐近线|水平和铅直渐近线都有|两者都没有
+求y=e^x-e^{-x}的凹区间|(0,+\infty)|按凹向上为凹，y''=e^x-e^{-x}>0等价于x>0。
+求y=2x^3-6x^2-18x+7的拐点|(1,-15)|二阶导数12(x-1)在1处变号，代入原式求纵坐标。
+求y=x^2-4x+3的最大曲率|2|曲率为2/[1+(2x-4)^2]^{3/2}，在x=2分母最小。
+求y=x^2-2x+1的最大曲率|2|曲率为2/[1+4(x-1)^2]^{3/2}，顶点处取最大值。
+0<a<b，f在[a,b]连续、在(a,b)可导，f(a)=b，f(b)=a。证明存在\xi\in(a,b)使f'(\xi)=-f(\xi)/\xi。|对xf(x)用罗尔定理|令F(x)=xf(x)，则F(a)=F(b)=ab，存在内点使F'(\xi)=f(\xi)+\xi f'(\xi)=0。因\xi>0可除以它。
+a>0，f在[0,a]连续、在(0,a)可导，f(a)=0。证明存在\xi\in(0,a)使f(\xi)+\xi f'(\xi)=0。|取辅助函数g(x)=xf(x)|有g(0)=g(a)=0，连续性与可导性满足罗尔定理，故存在内点使g'(\xi)=f(\xi)+\xi f'(\xi)=0。
+用拉格朗日中值定理证明x>0时\ln\frac{1+x}x>\frac1{1+x}。|在[x,x+1]上考察\ln t|存在x<\xi<x+1使对数差为1/\xi，因倒数递减即得结论。
+b>a>0，证明\frac{b-a}b<\ln\frac ba<\frac{b-a}a。|用对数函数的中值定理|对数差为(b-a)/\xi，其中a<\xi<b，故1/b<1/\xi<1/a，再乘正数b-a。
+证明x>0时\frac x{1+x}<\ln(1+x)<x。|在[1,1+x]上取中值点|由\ln(1+x)-\ln1=x/\xi及1<\xi<1+x得到两侧严格界。
+证明x\ge0时\arctan x\le x。|等号仅在0成立|令g=x-\arctan x，则g(0)=0且g'=x^2/(1+x^2)在正半轴为正。
+证明\lvert\arctan a-\arctan b\rvert\le\lvert a-b\rvert。|反正切的导数绝对值不超过1|两点重合时显然。否则由中值定理，左侧等于\lvert a-b\rvert/(1+\xi^2)，分母至少为1。
+长为l的铁丝分两段围成正方形与圆，怎样分配使面积之和最小？|正方形用4l/(4+\pi)，圆用\pi l/(4+\pi)|设正方形周长为x，则S=x^2/16+(l-x)^2/(4\pi)。令S'=x/8-(l-x)/(2\pi)=0，二次项系数为正，故取最小值。
+求y=\ln(1+x^2)的极值|在0处极小值为0，无极大值|y'=2x/(1+x^2)在0左负右正，其余处不为零。
+在y=a(1-x^2)，a>0中选一条曲线，使(-1,0)与(1,0)之间的弧和两端法线围成的面积最小。|y=\frac{\sqrt6}4(1-x^2)|两法线交于(0,-1/(2a))。面积为下方三角形加上弧下积分，即1/(2a)+4a/3，两项相等时由均值不等式取最小值。
+f在[0,+\infty)连续可微，f(0)=1且f'(x)<f(x)。证明x>0时f(x)<e^x。|正半轴严格成立，原点取等|令g=e^{-x}f(x)，则g'=e^{-x}(f'-f)<0，故x>0时g(x)<g(0)=1。原题若包含0则须改为非严格不等式。
+体积为V的无盖圆柱容器表面积最小时，底面半径与高之比是多少？|1:1|消去高得S=\pi r^2+2V/r，导数在r^3=V/\pi时由负转正，此时h=V/(\pi r^2)=r。
+证明x>0时1+x\ln(x+\sqrt{1+x^2})>\sqrt{1+x^2}。|两边之差在正半轴递增|左减右记为g，求导后含x/\sqrt{1+x^2}的项相消，剩g'=\ln(x+\sqrt{1+x^2})>0，且g(0)=0。
+#不定积分
+F为f的原函数，a\ne0，求\int f(ax+b)dx|F(ax+b)/a+C|令u=ax+b，则dx=du/a。
+\int(2x+1)^4dx|(2x+1)^5/10+C|换元u=2x+1后积分为\frac12\int u^4du。
+f的原函数为\sin x/x，求\int xf'(x)dx|\frac{x\cos x-2\sin x}x+C|分部积分得xf(x)-\sin x/x，再代入f(x)=(x\cos x-\sin x)/x^2。
+\int f(x)dx=\arctan x+C，则f(x)为|A|两边求导，常数项消失，反正切的导数为1/(1+x^2)。|\frac1{1+x^2}|-\frac1{1+x^2}|\sec^2x|-\sec^2x
+下列哪个等式正确？|C|前两项漏任意常数，末项微分应为f(x)dx。|\int f'(x)dx=f(x)|\int df(x)=f(x)|\frac d{dx}\int f(x)dx=f(x)|d\int f(x)dx=f(x)
+f(x)=e^{-x}，求\int\frac{f'(\ln x)}x dx。|B|令u=\ln x，原式为f(u)+C=e^{-\ln x}+C。|-1/x+C|1/x+C|-\ln x+C|\ln x+C
+\int xf''(x)dx等于|A|把f''(x)dx写作df'(x)，分部积分后减去\int f'(x)dx。|xf'(x)-f(x)+C|xf'(x)-f'(x)+C|xf'(x)+f'(x)+C|xf'(x)-\int f(x)dx
+\int\tan^2x\,dx|\tan x-x+C|用\tan^2x=\sec^2x-1逐项积分。
+\int e^{\sqrt{2x-1}}dx|(\sqrt{2x-1}-1)e^{\sqrt{2x-1}}+C|令t=\sqrt{2x-1}，则dx=t\,dt，分部积分得(t-1)e^t。
+\int\frac{dx}{1+\cos x}|\tan(x/2)+C|分母为2\cos^2(x/2)，凑出\sec^2(x/2)d(x/2)。
+\int\frac{dx}{e^x+e^{-x}}|\arctan(e^x)+C|分子分母乘e^x，令u=e^x得到\int du/(1+u^2)。
+\int\frac{1+\ln x}{(x\ln x)^2}dx|-\frac1{x\ln x}+C|令u=x\ln x，分子连同dx恰为du，积分为\int u^{-2}du。
+\int\frac{dx}{x(x^2-1)}|\frac12\ln\lvert x^2-1\rvert-\ln\lvert x\rvert+C|拆为x/(x^2-1)-1/x。保留绝对值也适用于0<\lvert x\rvert<1。
+\int\frac{\sqrt{x-1}}x dx|2\sqrt{x-1}-2\arctan\sqrt{x-1}+C|令t=\sqrt{x-1}，积分化为\int(2-2/(1+t^2))dt。
+\int\frac{dx}{\sqrt{(1+x^2)^3}}|x/\sqrt{1+x^2}+C|令x=\tan t，取-\pi/2<t<\pi/2，约去因子后积分为\int\cos t\,dt。
+\int x^2\ln x\,dx|\frac{x^3}3\ln x-\frac{x^3}9+C|分部积分令u=\ln x，dv=x^2dx，余项为-\int x^2dx/3。
+\int\arccos x\,dx|x\arccos x-\sqrt{1-x^2}+C|分部积分后余项为\int x/\sqrt{1-x^2}\,dx，令u=1-x^2。
+\int\frac{x+1}{x^2-5x+6}dx|4\ln\lvert x-3\rvert-3\ln\lvert x-2\rvert+C|分母分解为(x-2)(x-3)，部分分式为4/(x-3)-3/(x-2)。
+F'=f，F(0)=1，x\ge0时f(x)F(x)=\sin^2x且F(x)\ge0，求F(x)。|\sqrt{1+x-\frac12\sin2x}|因(F^2)'=2\sin^2x=1-\cos2x，从0到x积分，代入初值后取非负根。
+#定积分及其应用
+f在[a,b]有界是其黎曼可积的什么条件？|必要不充分条件|可积必有界，但有理数取1、无理数取0的函数在非退化区间上有界，上下和却始终不同。
+f是[-1,1]上的连续偶函数，求\int_{-\pi}^{\pi}[2+xf(\sin x)]dx。|4\pi|f(\sin x)为偶函数，乘x后为奇函数，只有常数项贡献积分。
+\int_{-1/2}^{1/2}\frac{x^2\arcsin x+1}{\sqrt{1-x^2}}dx|\pi/3|含反正弦的一项为奇函数，剩余项积分为2\arcsin(1/2)。
+\int_{-2}^2\frac{\sin x\sqrt{4-x^2}}{1+\sin^2x}dx|0|分母与根式均为偶函数，乘上奇函数\sin x后关于原点对称。
+f连续且\int_0^x f(t)dt=x^2+\cos x，求f(x)。|按原式不存在这样的函数|取x=0得到0=1。册中答案2x-\sin x仅由求导得到，积分回去为x^2+\cos x-1，右端应补-1。
+\frac d{dx}\int_0^{x^2}\sqrt{1+t^2}dt|2x\sqrt{1+x^4}|将上限代入被积函数，再乘上限导数2x。
+\frac d{dx}\int_0^x xf(t)dt|\int_0^x f(t)dt+xf(x)|先将x提出积分号，再用乘积求导法则，按f连续计算。
+f连续，求\frac d{dx}\int_0^x(x-t)f(t)dt。|\int_0^x f(t)dt|拆为x\int_0^x f(t)dt-\int_0^x tf(t)dt，求导后两项xf(x)相消。
+\int_{-1}^1f(x)dx=6，\int_{-1}^3f(x)dx=4，求\int_1^3f(x)dx。|-2|按区间可加性，用全段积分减去左段得4-6。
+求\sin x在[0,\pi]的平均值|2/\pi|积分为[-\cos x]_0^\pi=2，再除以区间长度\pi。
+\int_0^{+\infty}e^{-x}dx|1|先积到R得1-e^{-R}，再令R\to+\infty。
+判断\int_e^{+\infty}\frac{\ln x}x dx的敛散性|发散|截到R的积分为((\ln R)^2-1)/2，无上界。
+\int_0^{+\infty}\frac{e^x}{1+e^{2x}}dx|\pi/4|令u=e^x，积分为\int_1^\infty du/(1+u^2)=\pi/2-\pi/4。
+\int_0^\infty e^{-x}dx|1|原函数为-e^{-x}，在正无穷处极限为0，在0处为-1。
+求y=(e^x+e^{-x})/2在[0,a]上的弧长，a>0。|(e^a-e^{-a})/2|求导得y'=(e^x-e^{-x})/2，故\sqrt{1+(y')^2}=y，积分即可。
+f在[a,b]连续是其可积的什么条件？|A|闭区间连续函数可积，但只有一个跳跃间断点的阶梯函数也可积。|充分非必要|必要非充分|充要|既不充分也不必要
+\int_{-5}^5\frac{x\sin^2x}{x^4+2x^2+1}dx等于|D|分母恒正且为偶函数，分子为奇函数，积分区间对称。|1|-1|2|0
+\frac d{dx}\int_{\sin x}^1\sqrt{1+t^2}dt等于|C|下限变化带负号，还需乘其导数\cos x。|\sqrt{1+\sin^2x}|1-\sqrt{1+\sin^2x}|-\cos x\sqrt{1+\sin^2x}|\cos x\sqrt{1+\sin^2x}
+f连续，F(x)=\int_{x^2}^{\ln x}f(t)dt，则F'(x)为|C|上限贡献f(\ln x)/x，减去下限贡献2xf(x^2)。|f(\ln x)-f(x^2)|f(\ln x)+f(x^2)|f(\ln x)/x-2xf(x^2)|f(\ln x)/x+2xf(x^2)
+I,J,K依次为\ln\sin x、\ln\cot x、\ln\cos x在[\pi/6,\pi/4]上的积分，比较大小。|B|区间内部有\sin x<\cos x<1<\cot x，取对数再积分保持严格大小关系。|I<J<K|I<K<J|J<I<K|K<J<I
+下列反常积分收敛的是|A|首项幂指数3大于1。第二项在0两侧各自发散，第三项幂指数不足，末项正半轴呈对数发散。|\int_1^\infty x^{-3}dx|\int_{-1}^1 dx/x|\int_1^\infty dx/\sqrt x|\int_{-\infty}^\infty\frac x{1+x^2}dx
+\int_{-1}^1\frac{x^2+\sin x}{1+x^2}dx|2-\pi/2|去掉奇函数部分，得2\int_0^1(1-1/(1+x^2))dx=2(1-\arctan1)。
+\int_0^{2\pi}\lvert\sin x\rvert dx|4|两个半周期面积相同，各为\int_0^\pi\sin x\,dx=2。
+\int_{1/e}^e\lvert\ln x\rvert dx|2-2/e|在1处分段，左段对原函数x\ln x-x取反得1-2/e，右段得1。
+\int_0^{2\pi}\sqrt{1-\cos x}\,dx|4\sqrt2|在该区间\sin(x/2)\ge0，故根式为\sqrt2\sin(x/2)，积分得-2\sqrt2[\cos(x/2)]_0^{2\pi}。
+\int_1^{e^3}\frac{dx}{x\sqrt{1+\ln x}}|2|令u=1+\ln x，得到\int_1^4u^{-1/2}du=2(2-1)。
+\int_0^{\sqrt2}x^3e^{-x^2}dx|(1-3e^{-2})/2|令u=x^2，积分为\frac12\int_0^2ue^{-u}du，原函数取-(u+1)e^{-u}/2。
+\int_{1/4}^1\frac{dx}{\sqrt{1-x}-1}|\sqrt3+2\ln(1-\sqrt3/2)|令t=\sqrt{1-x}，反转上下限后为\int_0^{\sqrt3/2}(2+2/(t-1))dt，取原函数2t+2\ln(1-t)。
+\int_{-1}^1\frac x{\sqrt{5-4x}}dx|1/6|令t=\sqrt{5-4x}，则x=(5-t^2)/4，积分为\frac18\int_1^3(5-t^2)dt。
+\int_0^2\frac{dx}{1+\sqrt{2x}}|2-\ln3|令t=\sqrt{2x}，得\int_0^2(1-1/(1+t))dt。
+\int_0^1x^2\sqrt{1-x^2}dx|\pi/16|令x=\sin t，得\int_0^{\pi/2}\sin^2t\cos^2t\,dt，被积函数化为(1-\cos4t)/8。
+\int_1^e x\ln x\,dx|(e^2+1)/4|分部积分得原函数x^2\ln x/2-x^2/4，端点值为e^2/4与-1/4。
+\int_e^{e^2}\ln x\,dx|e^2|分部积分得x\ln x-x，上端值为e^2，下端值为0。
+\int_0^1x\arctan x\,dx|\pi/4-1/2|分部积分得\pi/8-\frac12\int_0^1x^2/(1+x^2)dx，余下积分为1-\pi/4。
+\int_0^1xe^{-x}dx|1-2/e|分部积分取原函数-(x+1)e^{-x}，代入上下限。
+\int_1^2\frac x{\sqrt{x-1}}dx|8/3|令t=\sqrt{x-1}，消去下端奇性，得2\int_0^1(t^2+1)dt。
+求星形线x=a\cos^3t，y=a\sin^3t在第一象限0\le t\le\pi/2的弧长，a>0。|3a/2|参数速度为3a\sin t\cos t，积分得3a[\sin^2t]_0^{\pi/2}/2。
+y=x^3、x=2、y=0围成的图形分别绕两坐标轴旋转，求体积。|V_x=128\pi/7，V_y=64\pi/5|绕横轴用圆盘法得\pi\int_0^2x^6dx，绕纵轴用柱壳法得2\pi\int_0^2x^4dx。
+求y=x^3、x=1与横轴所围面积及绕纵轴旋转的体积。|S=1/4，V=2\pi/5|面积为\int_0^1x^3dx，柱壳半径为x、高为x^3，体积为2\pi\int_0^1x^4dx。
+求y=\sqrt x在0<x<4的一条切线，使它与曲线及x=0、x=4围成的面积最小。|y=\sqrt2/2+\sqrt2 x/4|设切点纵坐标为u，则切线y=u/2+x/(2u)在曲线上方。积分得面积2u+4/u-16/3，前两项相等时最小，即u=\sqrt2。
+f(x)=\begin{cases}x^2&0\le x<1\\x&1\le x<2\end{cases}，求\varphi(x)=\int_0^x f(t)dt在[0,2]的表达式，讨论在1的连续性。|\varphi(x)=\begin{cases}x^3/3&0\le x<1\\x^2/2-1/6&1\le x\le2\end{cases}，在1连续|过1后累加1/3+\int_1^x t\,dt，两侧极限与函数值均为1/3。端点2按左极限延拓。
+f连续且f(x)=2x-\int_0^1 f(t)dt，求f(x)。|2x-1/2|记定积分为A，两边从0到1积分得A=1-A，解得A=1/2。
+f在[a,b]连续且为正，a<b。证明有唯一\xi\in[a,b]使\int_a^\xi f(x)dx=\int_\xi^b dx/f(x)。|两积分之差恰有一个零点|把上式左减右记为F(\xi)，则F(a)<0<F(b)，连续性保证存在零点。又F'=f+1/f>0，故唯一。
+f在[0,\pi]连续，\int_0^\pi f(x)dx=\int_0^\pi f(x)\cos x\,dx=0。证明存在\xi\in(0,\pi)使\int_0^\xi f(x)dx=0。|令F(x)=\int_0^x f(t)dt|两端F均为0，第二个积分分部得\int_0^\pi F(x)\sin x\,dx=0。若内部无零点，连续函数F恒正或恒负，与正权积分为零矛盾。
+f,g在[-a,a]连续，g为偶函数，f(x)+f(-x)=A为常数，证明\int_{-a}^af(x)g(x)dx=A\int_0^ag(x)dx。|把负半区间折到正半区间|左半段换元x=-t得\int_0^af(-t)g(t)dt。与右半段合并，被积函数为[f(t)+f(-t)]g(t)=Ag(t)。
+#微分方程
+x(y''')^3+2x^2(y')^2+x^3y=x^4+1是几阶微分方程？|三阶|最高阶导数为y'''，幂次不改变阶数。
+求y'=e^{2x-y}的通解|e^y=e^{2x}/2+C|分离变量得e^ydy=e^{2x}dx，积分后右端需为正。
+\cos x\sin y\,dx+\sin x\cos y\,dy=0，求满足y(\pi/2)=\pi/2的特解。|形式上\sin x\sin y=1，无实函数局部解|左端是d(\sin x\sin y)，初值给常数1。但在初值附近只要x\ne\pi/2就有\lvert\sin x\rvert<1，无法满足等式。册中给出的等值集不能定义区间上的解。
+求y'+p(x)y=0的通解|y=Ce^{-\int p(x)dx}|乘以e^{\int p(x)dx}后左侧成为乘积的导数，故乘积为常数。
+求y'+P(x)y=Q(x)的通解|y=e^{-H(x)}(\int e^{H(x)}Q(x)dx+C)，H'=P|乘积分因子e^H，左端为(e^Hy)'，积分后除以e^H。
+求y''-5y'+6y=0的通解|C_1e^{2x}+C_2e^{3x}|特征多项式为(r-2)(r-3)，两个不同实根各给一个指数解。
+写出y''-2y'+5y=0的特征方程|r^2-2r+5=0|令y=e^{rx}代入后消去非零因子e^{rx}。
+y''-5y'+6y=xe^{2x}有特解-(x^2+2x)e^{2x}/2，求通解。|C_1e^{2x}+C_2e^{3x}-(x^2+2x)e^{2x}/2|对应齐次方程的特征根为2和3，齐次通解加给定特解即可。
+(y')^2+y^3=x^4的阶数是|A|只出现一阶导数，平方表示次数。|一阶|二阶|三阶|四阶
+y''-5y'+6y=xe^{2x}应设哪种特解？|B|2为特征单根，一次多项式乘指数的试探式需再乘x。|(ax+b)e^{2x}|x(ax+b)e^{2x}|ae^{2x}|axe^{2x}
+对y''-5y'+6y=xe^{2x}，写出对应齐次方程的通解，并选择非齐次特解形式。A．x(Ax+B)e^{2x}，B．(Ax+B)e^{2x}，C．x^2(Ax+B)e^{2x}，D．Ae^{2x}+Bx+C。|齐次通解为C_1e^{2x}+C_2e^{3x}，特解形式选A|特征方程(r-2)(r-3)=0给出两个独立指数解。指数2与单根重合，试探式乘一次x，得到x(Ax+B)e^{2x}。
+y_1,y_2为y''+P(x)y'+Q(x)y=0的两个解，C_1,C_2任意，关于C_1y_1+C_2y_2必然成立的是|A|线性叠加保证仍为解，是否为通解还取决于两解是否线性无关。|是方程的解|是通解|不是通解|以上都不对
+y_1,y_2,y_3是y''+P(x)y'+Q(x)y=f(x)的三个线性无关解，该非齐次方程的通解为|D|y_1-y_3和y_2-y_3是两个线性无关齐次解，线性组合后加回y_3。|C_1y_1+C_2y_2+y_3|C_1y_1+C_2y_2-(C_1+C_2)y_3|C_1y_1+C_2y_2-(1-C_1+C_2)y_3|C_1y_1+C_2y_2+(1-C_1-C_2)y_3
+求y'+3y=8，y(0)=2的特解|y=8/3-2e^{-3x}/3|常数特解为8/3，齐次解为Ce^{-3x}，初值得C=-2/3。
+求y''-10y'+9y=e^{2x}的通解|C_1e^x+C_2e^{9x}-e^{2x}/7|特征根为1和9，代入特解Ae^{2x}得(4-20+9)A=1。
+求y''-5y'+6y=xe^x的通解|C_1e^{2x}+C_2e^{3x}+(x/2+3/4)e^x|特征根为2和3。代入(ax+b)e^x得2ax+2b-3a=x，比较系数求解。
+求y''-3y'+2y=2e^x的通解|C_1e^x+C_2e^{2x}-2xe^x|特征根为1和2，设特解Axe^x，代入得-A=2。
+求y''+y'-12y=e^{3x}的通解|C_1e^{3x}+C_2e^{-4x}+xe^{3x}/7|特征根为3和-4，设特解Axe^{3x}，代入得7A=1。
+求y''+5y'+4y=3-2x的通解|C_1e^{-x}+C_2e^{-4x}-x/2+11/8|特征根为-1和-4，设特解ax+b，比较系数得4a=-2，5a+4b=3。
+#综合复习题（一）
+\lim_{n\to\infty}(\frac{\sin n}n-n\sin\frac1n)|-1|第一项由夹逼趋于0，第二项令t=1/n得到\sin t/t\to1。
+\lim_{x\to0}\frac{e^x-e^{-x}}{\sin x}|2|分子分母同时趋于0，求导作商得(e^x+e^{-x})/\cos x。
+f(x)=\begin{cases}(1+2x)^{1/x}&x>0\\a&x\le0\end{cases}在0连续，求a。|e^2|右侧取对数后极限为2，函数值需等于右极限。
+\lim_{x\to0}\frac{\int_0^x\ln(1+t^2)dt}{x^3}|1/3|求导作商得\ln(1+x^2)/(3x^2)，用\ln(1+u)\sim u。
+f'(x_0)=-3，求\lim_{h\to0}\frac{f(x_0-h)-f(x_0)}h。|3|实际增量为-h，故极限为-f'(x_0)。
+\int_{-1}^\infty\frac{dx}{1+x^2}|3\pi/4|原函数为\arctan x，两端分别取\pi/2与-\pi/4。
+y=\ln\cos x，求dy|-\tan x\,dx|真数求导得-\sin x，除以\cos x再乘dx。
+求y=\cos x/(x+2)的铅直渐近线|x=-2|分母趋零时分子趋于非零的\cos2，函数无界。
+求y=3x^2+2x^3的拐点|(-1/2,1/2)|y''=6+12x在-1/2变号，代回得纵坐标1/2。
+x+2y-\sin y=0，求原点处法线。|y=x|由1+(2-\cos y)y'=0求出切线斜率-1，法线斜率为1。
+f在闭区间[a,b]连续是其在该区间有界的充分条件。|T|闭区间上连续函数必能取得最大值与最小值。
+x\to1时x^3-1与x-1为同阶无穷小。|T|比值为x^2+x+1\to3，有限非零。
+f(x)=\sin x/(x^2-x)在0有第一类间断点。|T|约出\sin x/x，极限为-1，属于可去间断点。
+f在x_0连续且取极大值，必有f'(x_0)=0。|F|反例为-\lvert x\rvert，在0取最大值但不可导。
+微分方程含任意常数的解就是通解。|F|还需足够多的独立任意常数。例如y''=0的常数解y=C漏掉斜率，通解为C_1x+C_2。
+当x\to\infty时，下列哪项极限为1？|B|第二项为1+1/x，其余三项分子有界且分母绝对值趋于无穷。|\sin x/x|x(x+1)/x^2|\arctan x/x^2|\arctan x/x
+f二阶可导，y=f(x^2)，则y''等于|C|先得y'=2xf'(x^2)，再用乘积和链式法则。|f''(x^2)|4x^2f''(x^2)|2f'(x^2)+4x^2f''(x^2)|2f'(x^2)+2x^2f''(x^2)
+\int e^xf(x)dx=e^x\sin x+C，则f(x)为|C|两边求导后约去e^x，右端按乘积求导。|\sin x|\cos x|\sin x+\cos x|\sin x-\cos x
+同一区间内f'=g'，则|D|差函数的导数恒为零，故差为常数。|f=g|\int fdx=\int gdx|\int fdx=\int gdx+C|f=g+C
+\lim_{x\to0}f(x)/x^2=-4且f在0连续，则在0处|D|连续性给出f(0)=0，去心邻域中f(x)<0，故为极大值。|不可导|可导且导数非零|取极小值|取极大值
+\int_0^{\sqrt2/2}\frac{\arctan x}{\sqrt{1-x^2}}dx|\approx0.27129555|令x=\sin t，在[0,\pi/4]积分\arctan(\sin t)。展开得\sum_{k=0}^\infty(-1)^k I_k/(2k+1)，其中I_k=\int_0^{\pi/4}\sin^{2k+1}t\,dt。由分部积分I_0=1-\sqrt2/2，I_k=(2kI_{k-1}-2^{-k-1/2})/(2k+1)。取前26项，误差不超过(\pi/4)2^{-26.5}/53。册中把分子写成\arcsin x才得到\pi^2/32。
+\int\frac{dx}{1+\sqrt{3x}}|\frac23(\sqrt{3x}-\ln(1+\sqrt{3x}))+C|令t=\sqrt{3x}，有dx=2t\,dt/3，拆开t/(1+t)=1-1/(1+t)。
+x=\ln(1+t^2)，y=t-\arctan t，求dy/dx和d^2y/dx^2。|t/2，(1+t^2)/(4t)|取t\ne0，一阶导数为t^2/(2t)，再将1/2除以dx/dt=2t/(1+t^2)。
+f(0)=1，f(2)=5，f'(2)=2，求\int_0^1xf''(2x)dx。|0|分部积分得f'(2)/2-[f(2)-f(0)]/4=1-1。
+求y''-2y'-3y=8e^{-x}的通解|C_1e^{-x}+C_2e^{3x}-2xe^{-x}|特征根为-1和3，代入特解Axe^{-x}得-4A=8。
+曲线过(0,2)，任一点(x,y)处切线斜率为x+y，求曲线方程。|y=3e^x-x-1|由y'-y=x得通解Ce^x-x-1，代入初值得C=3。
+0<a<1，求x=0与x=1之间y=x^2和y=a所夹两部分的总面积，并求面积最小时的a。|S=\frac43a^{3/2}-a+1/3，a=1/4|在交点\sqrt a处分段，面积为\int_0^{\sqrt a}(a-x^2)dx+\int_{\sqrt a}^1(x^2-a)dx。导数2\sqrt a-1在1/4由负转正。
+f在[0,1]连续，在(0,1)可导，f(0)=0。证明存在\xi\in(0,1)使(1-\xi)f'(\xi)-f(\xi)=0。|对F(x)=(1-x)f(x)用罗尔定理|有F(0)=F(1)=0，故内部存在导数为零的点。由乘积法则F'=(1-x)f'-f，即得。
+#综合复习题（二）
+数列有界是数列收敛的充分条件。|F|数列(-1)^n有界，奇偶子列却分别趋于-1和1。
+\sin x与x是等价无穷小，未限定趋近过程。|F|原命题缺少趋近过程。若补充x\to0，则\sin x/x\to1，命题成立。
+函数可微，则一定有\Delta y>dy。|F|可微只保证\Delta y-dy=o(\Delta x)，例如线性函数的增量与微分相等。
+驻点未必是极值点，极值点也未必是驻点。|T|x^3在0有驻点却无极值，\lvert x\rvert在0取极小值却不可导。
+f(x)=\lvert x\rvert/\lvert x\rvert，则\lim_{x\to0}f(x)=1。|T|去心邻域内分子分母相同且非零，函数恒为1。
+\lim_{x\to\infty}\frac{(x+1)^{95}(ax-1)^5}{(x^2+1)^{50}}=3，求a。|\sqrt[5]3|上下同除以x^{100}得极限a^5，故a^5=3。
+f(x)=\begin{cases}x+a&x<x_0\\3&x=x_0\\2x+1&x>x_0\end{cases}在实轴连续，求a和x_0。|a=2，x_0=1|左右极限均为3，联立x_0+a=3与2x_0+1=3。
+y=x^x，x>0，求dy|x^x(\ln x+1)dx|取对数得\ln y=x\ln x，求导得y'/y=\ln x+1。
+求y=1/(1+x)的铅直渐近线|x=-1|在-1两侧分母趋零而分子为1，函数绝对值趋于无穷。
+\int_{-2}^2\frac{x+\sin x}{2+x^2}dx|0|分子奇、分母偶且恒正，在对称区间上积分相消。
+求y=\sqrt[3]{x^5}的凹区间与拐点|(0,+\infty)，(0,0)|x\ne0时y''=10/(9\sqrt[3]x)，在0由负变正。曲线在原点连续且有水平切线。
+求xy+\ln y=x^2在(0,1)处的切线斜率|-1|求导得y+(x+1/y)y'=2x，代入得1+y'=0。
+\int f(x)dx=x/(1-x^2)+C，求\int\sin x f(\cos x)dx。|-\cos x/\sin^2x+C|令u=\cos x，积分为-\int f(u)du，代回用1-\cos^2x=\sin^2x。
+f(x)=\begin{cases}e^x+1&x>0\\x-1&x\le0\end{cases}在0处|C|左极限为-1，右极限为2，两者存在但不同。|连续|极限存在但不连续|左右极限存在|左右极限不存在
+下列哪项是f在1处可导的充分条件？|D|首项与第三项分别只检验一侧，单侧导数也可能不等。末项令h=\sin x，因x/h\to1且能从两侧趋零，得到导数定义。|\lim_{x\to0}\frac{f(\cos x)-f(1)}{\cos x-1}存在|左右导数存在|\lim_{x\to0}\frac{f(1+x^2)-f(1)}{x^2}存在|\lim_{x\to0}\frac{f(1+\sin x)-f(1)}x存在
+y=x\ln x，则y^{(10)}为|C|y''=1/x，再求八阶导数得(-1)^8 8!x^{-9}。|9!x^{-10}|-9!x^{-10}|8!x^{-9}|-8!x^{-9}
+下列计算错误的是|C|第三项取对数得\ln(1+x)/x\to1，所以原极限为e。|\lim_{x\to0}\sin x/x=1|\lim_{x\to\infty}\sin x/x=0|\lim_{x\to0}(1+x)^{1/x}=1|\lim_{x\to\infty}(1+1/x)^x=e
+计算\int dx/\sqrt{1+x^2}宜作哪种代换？|C|用1+\tan^2t=\sec^2t，在正割为正的区间消去根号。|x=\sec t|x=\sin t|x=\tan t|t=x^2
+f(x)=x^3-2x在[-2,2]有几个拉格朗日中值点？|C|割线斜率为2，令3x^2-2=2得到x=\pm2/\sqrt3，都在区间内部。|0|1|2|3
+若\int_2^\infty\frac{dx}{x(\ln x)^k}收敛，则|D|令t=\ln x，得到\int_{\ln2}^\infty t^{-k}dt，仅在k>1时收敛。|k\le1|k\ge1|k<1|k>1
+y=x^2与y=x所围区域绕横轴旋转，体积为|C|在[0,1]外半径为x，内半径为x^2，截面积为两圆面积之差。|\pi\int_0^1(x-x^2)^2dx|\pi\int_0^1(x-x^2)dx|\pi\int_0^1(x^2-x^4)dx|\int_0^1(x-x^2)dx
+下列哪个是可分离变量微分方程？|B|移项得y'=x(y-1)，除去常数解y=1后可写为dy/(y-1)=x\,dx。|y'=x+y|y'+x=xy|y'=(x-y)/(x+y)|xy'+y=x^2
+y''+ay'+by=ce^x的通解为(C_1+C_2x)e^{-x}+e^x，求(a,b,c)。|D|特征多项式为(r+1)^2，代入特解e^x得c=1+2+1。|(1,0,1)|(1,0,2)|(2,1,3)|(2,1,4)
+x=\ln(1+t^2)，y=\int_0^t\frac{u^2}{1+u^2}du，求dy/dx和d^2y/dx^2。|t/2，(1+t^2)/(4t)|变上限求导得dy/dt=t^2/(1+t^2)，除以2t/(1+t^2)得到一阶导数，再对t求导并除以dx/dt，取t\ne0。
+求f(x)=x+\frac32x^{2/3}在[-8,1/8]的最值。|最大值1/2，最小值-2|由f'=1+x^{-1/3}得驻点-1，另查不可导点0。按-8,-1,0,1/8顺序函数值为-2,1/2,0,1/2。
+\int x\arctan x\,dx|\frac{x^2+1}2\arctan x-\frac x2+C|分部积分得x^2\arctan x/2-\frac12\int x^2/(1+x^2)dx，余项拆成常数和反正切导数。
+\int_1^{e^2}\frac{dx}{x\sqrt{1+\ln x}}|2\sqrt3-2|令u=1+\ln x，积分为\int_1^3u^{-1/2}du。
+求y=2x与y=3-x^2围成的面积|32/3|交点横坐标为-3和1，抛物线在上，面积为[3x-x^3/3-x^2]_{-3}^1。
+求y'+y\cos x=e^{-\sin x}的通解|y=(x+C)e^{-\sin x}|乘以e^{\sin x}后得到(ye^{\sin x})'=1，两边积分。
+f在(a,b)可导且f'=0，证明f在该区间为常值函数。|任意两点函数值相等|任取区间内u<v，在[u,v]上应用中值定理，得f(v)-f(u)=f'(\xi)(v-u)=0。
+证明对x\in[-1,1]有\arcsin x+\arccos x=\pi/2。|和函数为常数\pi/2|在开区间两项导数分别为1/\sqrt{1-x^2}和-1/\sqrt{1-x^2}，相加为0。在0处取值\pi/2，再由连续性延至端点。
+#综合复习题（三）
+求y=2/(1+x)的铅直渐近线|x=-1|分母在-1处为零，分子为非零常数，故两侧函数无界。
+y=x^3，当x=1且\Delta x=0.02时求dy。|0.06|微分为3x^2\Delta x，代入得3\times0.02。
+求f(x)=xe^{-x}的一个单调递减且凸的区间|(1,2)|由f'=(1-x)e^{-x}<0知x>1，由f''=(x-2)e^{-x}<0知x<2。取交集即得。
+\int_{-1}^1(\frac{x\cos^{2022}x}{1+\sqrt{1+x^2}}+2021)dx|4042|分式为奇函数，常数项积分为2\times2021。
+\int_1^\infty\frac{dx}{1+x^2}|\pi/4|上限趋于无穷时反正切趋于\pi/2，再减去\arctan1。
+y=\sqrt x、横轴与x=1围成的曲边三角形绕横轴旋转一周，求体积。|\pi/2|圆盘截面积为\pi(\sqrt x)^2=\pi x，从0积分到1。
+f(x)=\begin{cases}\sin x/\lvert x\rvert&x\ne0\\1&x=0\end{cases}，则0为|C|左极限为-1，右极限为1，两个有限单侧极限不等。|连续点|可去间断点|跳跃间断点|振荡间断点
+f(x)=e^x-x-2在(0,2)内有几个零点？选择最精确的结论。|B|端点值为-1与e^2-4>0，内部导数e^x-1>0，故恰有一个。原选项中至少一个也成立，但未说明唯一性。|不存在|仅有一个|至少一个|有两个
+x\to0^+时，与\sqrt x等价的是|B|令u=\sqrt x，四项分别与-u、u、u/2、u^2/2等价。|1-e^{\sqrt x}|\ln(1+\sqrt x)|\sqrt{1+\sqrt x}-1|1-\cos\sqrt x
+下列哪个函数在[-1,2]上满足拉格朗日中值定理的条件？|D|前两项分别在1和0无定义，立方根在0不可导，对数项在整个区间光滑。|1/(1-x)|\cos x/x|\sqrt[3]x|\ln(1+x^2)
+\lim_{x\to0}\frac{\int_1^{\cos x}e^{-t^2}dt}{x^2}|-1/(2e)|变上限求导后作商得-e^{-\cos^2x}\sin x/(2x)，注意积分方向。
+求x^2+3xy+y^2+1=0确定的dy/dx及在(2,-1)处的切线。|y'=-\frac{2x+3y}{3x+2y}，y=-x/4-1/2|求导得2x+3y+(3x+2y)y'=0。代入斜率为-1/4，故y+1=-(x-2)/4。
+x=\arctan t，y=\ln(1+t^2)，求dy/dx和d^2y/dx^2。|2t，2(1+t^2)|对t求导后相除得2t，再将2除以dx/dt=1/(1+t^2)。
+\int\frac{dx}{1+\sqrt x}|2\sqrt x-2\ln(1+\sqrt x)+C|令t=\sqrt x，积分为2\int(1-1/(1+t))dt。
+求y=2x与y=3-x^2所围面积。|32/3|解得交点横坐标-3与1。令u=x+1，上下曲线之差为4-u^2，面积为2\int_0^2(4-u^2)du。
+求\sqrt{1-x^2}\,y'=\sqrt{1-y^2}的通解。|\arcsin y=\arcsin x+C，另有常数解y=\pm1|在\lvert x\rvert<1且\lvert y\rvert<1时分离变量，两边分别积分。显式解须满足-\pi/2\le\arcsin x+C\le\pi/2，达到边界时可与对应常数解光滑拼接。
+证明x\ge0时\ln(1+x)\ge x-x^2/2。|等号仅在x=0成立|设差函数g=\ln(1+x)-x+x^2/2，则g'=1/(1+x)-1+x=x^2/(1+x)\ge0，故g(x)\ge g(0)=0。
+用6米铝合金制作日字形窗框，两竖边各长x米，三横边等长。求面积最大时的x和最大面积。|x=3/2米，最大面积3/2平方米|横边长为(6-2x)/3，故0<x<3，面积为2x-2x^2/3。令导数2-4x/3=0，开口向下故顶点为最大值点。
+求y''+2y'-3y=x的通解|C_1e^{-3x}+C_2e^x-x/3-2/9|特征根为-3和1，代入特解ax+b得-3a=1与2a-3b=0。
+f连续，f(x)=\ln x-\int_1^e f(t)dt，求\int_1^e f(x)dx及f(x)。|积分为1/e，f(x)=\ln x-1/e|记积分为A，两边从1到e积分得A=[x\ln x-x]_1^e-(e-1)A=1-(e-1)A，故eA=1。
