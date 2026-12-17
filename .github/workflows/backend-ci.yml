@@ -7,6 +7,10 @@ on:
       - "**"
     paths:
       - "backend/**"
+      - "judge/**"
+      - "deploy/judge/**"
+      - "deploy/docker-compose.judge.yml"
+      - "packages/oj-contracts/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -15,6 +19,10 @@ on:
       - "**"
     paths:
       - "backend/**"
+      - "judge/**"
+      - "deploy/judge/**"
+      - "deploy/docker-compose.judge.yml"
+      - "packages/oj-contracts/**"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -44,3 +52,6 @@ jobs:
 
       - name: Build backend
         run: pnpm --filter ./backend build
+
+      - name: Build MySQL judge
+        run: pnpm --filter ./judge build

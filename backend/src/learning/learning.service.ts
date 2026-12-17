@@ -56,6 +56,8 @@ export class LearningService {
       status: true,
     });
     if (!question) throw new NotFoundException('题目不存在');
+    if (question.type === 10 || question.type === 11)
+      throw new BadRequestException('编程题须通过在线判题提交');
     let correct: boolean;
     if (question.type === 4) {
       if (typeof input.self_correct !== 'boolean')

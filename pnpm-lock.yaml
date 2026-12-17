@@ -33,7 +33,7 @@ importers:
     dependencies:
       '@nestjs-modules/ioredis':
         specifier: ^2.0.2
-        version: 2.0.2(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(ioredis@5.6.1(supports-color@8.1.1))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
+        version: 2.0.2(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(ioredis@5.6.1(supports-color@8.1.1))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
       '@nestjs/axios':
         specifier: ^4.0.1
         version: 4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2)
@@ -60,7 +60,7 @@ importers:
         version: 6.1.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)
       '@nestjs/typeorm':
         specifier: ^11.0.0
-        version: 11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
+        version: 11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
       axios:
         specifier: ^1.14.0
         version: 1.14.0(debug@4.4.3(supports-color@8.1.1))
@@ -126,7 +126,7 @@ importers:
         version: 2.8.1
       typeorm:
         specifier: ^0.3.28
-        version: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
+        version: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
       uuid:
         specifier: ^11.1.0
         version: 11.1.0
@@ -140,6 +140,9 @@ importers:
       '@nestjs/testing':
         specifier: ^11.1.0
         version: 11.1.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/platform-express@11.1.17)
+      '@sdut/oj-contracts':
+        specifier: workspace:*
+        version: link:../packages/oj-contracts
       '@types/bcryptjs':
         specifier: ^3.0.0
         version: 3.0.0
@@ -438,6 +441,24 @@ importers:
       vue-tsc:
         specifier: ^2.2.12
         version: 2.2.12(typescript@5.8.3)
+
+  judge:
+    dependencies:
+      mysql2:
+        specifier: ^3.15.3
+        version: 3.27.0(@types/node@22.19.15)
+    devDependencies:
+      '@sdut/oj-contracts':
+        specifier: workspace:*
+        version: link:../packages/oj-contracts
+      '@types/node':
+        specifier: ^22.15.3
+        version: 22.19.15
+      typescript:
+        specifier: ^5.8.3
+        version: 5.8.3
+
+  packages/oj-contracts: {}
 
 packages:
 
@@ -3866,6 +3887,10 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
+  aws-ssl-profiles@1.1.2:
+    resolution: {integrity: sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==}
+    engines: {node: '>= 6.0.0'}
+
   axios@1.14.0:
     resolution: {integrity: sha512-3Y8yrqLSwjuzpXuZ0oIYZ/XGgLwUIBU3uLvbcpb0pidD9ctpShJd43KSlEEkVQg6DS0G9NKyzOvBfUtDKEyHvQ==}
 
@@ -5013,6 +5038,9 @@ packages:
     resolution: {integrity: sha512-sQtrEfA+ez/3G0cCZecF70oqpCRttCexYUG4mUrtWL49ULUzUyxokt5kyqwtKzj1270RaKih+hcP3qLcumccow==}
     engines: {node: '>=10'}
 
+  generate-function@2.3.1:
+    resolution: {integrity: sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==}
+
   generator-function@2.0.1:
     resolution: {integrity: sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g==}
     engines: {node: '>= 0.4'}
@@ -5207,6 +5235,10 @@ packages:
 
   iconv-lite@0.7.2:
     resolution: {integrity: sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==}
+    engines: {node: '>=0.10.0'}
+
+  iconv-lite@0.7.3:
+    resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
   idb@7.1.1:
@@ -5405,6 +5437,9 @@ packages:
 
   is-promise@4.0.0:
     resolution: {integrity: sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==}
+
+  is-property@1.0.2:
+    resolution: {integrity: sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==}
 
   is-regex@1.2.1:
     resolution: {integrity: sha512-MjYsKHO5O7mCsmRGxWcLWheFqN9DJ/2TmngvjKXihe6efViPqc274+Fx/4fYj/r03+ESvBdTXK0V6tA3rgez1g==}
@@ -5945,12 +5980,19 @@ packages:
     resolution: {integrity: sha512-8XPvpAA8uyhfteu8pIvQxpJZ7SYYdpUivZpGy6sFsBuKRY/7rQGavedeB8aK+Zkyq6upMFVL/9AW6vOYzfRyLg==}
     engines: {node: '>=10'}
 
+  long@5.3.2:
+    resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
+
   lru-cache@11.2.7:
     resolution: {integrity: sha512-aY/R+aEsRelme17KGQa/1ZSIpLpNYYrhcrepKTZgE+W3WM16YMCaPwOHLHsmopZHELU0Ojin1lPVxKR0MihncA==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lru.min@1.1.5:
+    resolution: {integrity: sha512-5J9ysMYUpYIg9RF2vJpy9SinEmSviFSe0GyPpCQ4L5QSkLAgeLXlTAOu2ZwWUU5m+0SBl6gUU1R1ZQB3aKypfA==}
+    engines: {bun: '>=1.0.0', deno: '>=1.30.0', node: '>=8.0.0'}
 
   luxon@3.7.2:
     resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
@@ -6142,6 +6184,12 @@ packages:
   mute-stream@2.0.0:
     resolution: {integrity: sha512-WWdIxpyjEn+FhQJQQv9aQAYlHoNVdzIzUySNV1gHUPDSdZJ3yZn7pAAbQcV7B56Mvu881q9FZV+0Vx2xC44VWA==}
     engines: {node: ^18.17.0 || >=20.5.0}
+
+  mysql2@3.27.0:
+    resolution: {integrity: sha512-KpQtTHxL5zxnAgkxeTGxqD7IJozLIXleWLXw814ic07jY/+1N6r2CFjdvzdwGmN8hmKRbkFzWSPigEhpubliLw==}
+    engines: {node: '>= 8.0'}
+    peerDependencies:
+      '@types/node': '>= 8'
 
   nanoid@3.3.11:
     resolution: {integrity: sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==}
@@ -7077,6 +7125,10 @@ packages:
 
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
+
+  sql-escaper@1.10.5:
+    resolution: {integrity: sha512-DotNgN3M23/3vqZnryYwphKRx5gzKLgc/9jVQ73ZaD3JkgTvqLJh2dc+pXH//EbLbvORU9ibedWFbKUN389EFg==}
+    engines: {bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0'}
 
   sql-highlight@6.1.0:
     resolution: {integrity: sha512-ed7OK4e9ywpE7pgRMkMQmZDPKSVdm0oX5IEtZiKnFucSF0zu6c80GZBe38UqHuVhTWJ9xsKgSMjCG2bml86KvA==}
@@ -10110,13 +10162,13 @@ snapshots:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@nestjs-modules/ioredis@2.0.2(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(ioredis@5.6.1(supports-color@8.1.1))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
+  '@nestjs-modules/ioredis@2.0.2(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(ioredis@5.6.1(supports-color@8.1.1))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
     dependencies:
       '@nestjs/common': 11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/core': 11.1.17(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       ioredis: 5.6.1(supports-color@8.1.1)
     optionalDependencies:
-      '@nestjs/terminus': 10.2.0(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
+      '@nestjs/terminus': 10.2.0(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
     transitivePeerDependencies:
       - '@grpc/grpc-js'
       - '@grpc/proto-loader'
@@ -10241,7 +10293,7 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@nestjs/terminus@10.2.0(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
+  '@nestjs/terminus@10.2.0(@nestjs/axios@4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2))(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))))(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
     dependencies:
       '@nestjs/common': 11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/core': 11.1.17(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -10251,8 +10303,8 @@ snapshots:
       rxjs: 7.8.2
     optionalDependencies:
       '@nestjs/axios': 4.0.1(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(axios@1.14.0(debug@4.4.3(supports-color@8.1.1)))(rxjs@7.8.2)
-      '@nestjs/typeorm': 11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
-      typeorm: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
+      '@nestjs/typeorm': 11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))
+      typeorm: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
     optional: true
 
   '@nestjs/testing@11.1.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(@nestjs/platform-express@11.1.17)':
@@ -10263,13 +10315,13 @@ snapshots:
     optionalDependencies:
       '@nestjs/platform-express': 11.1.17(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(supports-color@8.1.1)
 
-  '@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
+  '@nestjs/typeorm@11.0.0(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)))':
     dependencies:
       '@nestjs/common': 11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
       '@nestjs/core': 11.1.17(@nestjs/common@11.1.17(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/platform-express@11.1.17)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
       rxjs: 7.8.2
-      typeorm: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
+      typeorm: 0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3))
 
   '@noble/ciphers@1.2.1': {}
 
@@ -12171,6 +12223,8 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
+  aws-ssl-profiles@1.1.2: {}
+
   axios@1.14.0(debug@4.4.3(supports-color@8.1.1)):
     dependencies:
       follow-redirects: 1.15.11(debug@4.4.3(supports-color@8.1.1))
@@ -13587,6 +13641,10 @@ snapshots:
 
   fuse.js@7.5.0: {}
 
+  generate-function@2.3.1:
+    dependencies:
+      is-property: 1.0.2
+
   generator-function@2.0.1: {}
 
   generic-pool@3.9.0:
@@ -13789,6 +13847,10 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
+  iconv-lite@0.7.3:
+    dependencies:
+      safer-buffer: 2.1.2
+
   idb@7.1.1: {}
 
   idb@8.0.3: {}
@@ -13977,6 +14039,8 @@ snapshots:
   is-plain-obj@4.1.0: {}
 
   is-promise@4.0.0: {}
+
+  is-property@1.0.2: {}
 
   is-regex@1.2.1:
     dependencies:
@@ -14643,11 +14707,15 @@ snapshots:
       chalk: 4.1.2
       is-unicode-supported: 0.1.0
 
+  long@5.3.2: {}
+
   lru-cache@11.2.7: {}
 
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lru.min@1.1.5: {}
 
   luxon@3.7.2: {}
 
@@ -14824,6 +14892,16 @@ snapshots:
       type-is: 1.6.18
 
   mute-stream@2.0.0: {}
+
+  mysql2@3.27.0(@types/node@22.19.15):
+    dependencies:
+      '@types/node': 22.19.15
+      aws-ssl-profiles: 1.1.2
+      generate-function: 2.3.1
+      iconv-lite: 0.7.3
+      long: 5.3.2
+      lru.min: 1.1.5
+      sql-escaper: 1.10.5
 
   nanoid@3.3.11: {}
 
@@ -15881,6 +15959,8 @@ snapshots:
 
   sprintf-js@1.0.3: {}
 
+  sql-escaper@1.10.5: {}
+
   sql-highlight@6.1.0: {}
 
   stack-utils@2.0.6:
@@ -16292,7 +16372,7 @@ snapshots:
 
   typedarray@0.0.6: {}
 
-  typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)):
+  typeorm@0.3.28(ioredis@5.6.1(supports-color@8.1.1))(mysql2@3.27.0(@types/node@22.19.15))(pg@8.23.0)(redis@4.7.0)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@22.19.15)(typescript@5.8.3)):
     dependencies:
       '@sqltools/formatter': 1.2.5
       ansis: 4.2.0
@@ -16311,6 +16391,7 @@ snapshots:
       yargs: 17.7.2
     optionalDependencies:
       ioredis: 5.6.1(supports-color@8.1.1)
+      mysql2: 3.27.0(@types/node@22.19.15)
       pg: 8.23.0
       redis: 4.7.0
       ts-node: 10.9.2(@types/node@22.19.15)(typescript@5.8.3)

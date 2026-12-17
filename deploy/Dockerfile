@@ -14,7 +14,9 @@ WORKDIR /workspace
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY backend/package.json backend/package.json
+COPY judge/package.json judge/package.json
 COPY frontend/package.json frontend/package.json
+COPY packages/oj-contracts/package.json packages/oj-contracts/package.json
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm config set store-dir /pnpm/store && \
     pnpm install --frozen-lockfile

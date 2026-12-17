@@ -34,7 +34,21 @@ export interface AuthingCredentialAvailableEvent {
   idToken: string;
   expiresAt: number;
 }
+export interface OjSubmissionEvent {
+  submissionId: string;
+}
+export interface OjFinishedEvent extends OjSubmissionEvent {
+  userUuid: string;
+  pid: string;
+  correct: boolean;
+  answeredAt: number;
+  studyRevision: string;
+}
 interface ApplicationEvents {
+  'oj.submitted': OjSubmissionEvent;
+  'oj.started': OjSubmissionEvent;
+  'oj.failed': OjSubmissionEvent;
+  'oj.finished': OjFinishedEvent;
   'authing.credential-available': AuthingCredentialAvailableEvent;
   'memory.recorded': MemoryRecordedEvent;
   'study.records-cleared': StudyRecordsClearedEvent;

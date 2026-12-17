@@ -4,6 +4,8 @@
   "version": "3.0.0",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "judge:build": "pnpm --filter ./judge build",
+    "judge:start": "pnpm --filter ./judge start",
     "build": "pnpm backend:build && pnpm frontend:build",
     "db:migrate": "pnpm --filter ./backend run migration:run",
     "db:migrate:revert": "pnpm --filter ./backend run migration:revert",
