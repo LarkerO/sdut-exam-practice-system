@@ -76,9 +76,7 @@ onUnmounted(() => window.clearTimeout(timer))
           >构建于 {{ builtAt }} &nbsp;|&nbsp; 今日浏览量
           {{ views ?? '—' }}.</span
         >
-        <span v-else
-          >Built with Vue.js and NestJS. Licensed under the MIT License.</span
-        >
+        <span v-else>Under the MIT and CC BY-SA 4.0 License.</span>
       </Transition>
     </div>
   </footer>
