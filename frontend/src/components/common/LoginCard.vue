@@ -1,14 +1,41 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { get, type ApiEnvelope } from '@/api/api'
 import { useAuthStore } from '@/stores/auth'
 import { useCardStore } from '@/stores/card'
+
 const auth = useAuthStore()
 const cards = useCardStore()
 const configured = ref(false)
 const loading = ref(true)
+const frameLoading = ref(true)
+const frameKey = ref(0)
 const error = ref('')
+
+const loginUrl = computed(() => {
+  const returnTo = location.pathname.startsWith('/auth/')
+    ? '/'
+    : location.pathname + location.search
+  return '/api/auth/login?return_to=' + encodeURIComponent(returnTo)
+})
+
+function reloadFrame() {
+  frameLoading.value = true
+  frameKey.value += 1
+}
+
+async function handleMessage(event: MessageEvent) {
+  if (event.origin !== location.origin) return
+  if (event.data?.type !== 'sdut-auth-complete') return
+  try {
+    await auth.initialize()
+  } finally {
+    cards.closeAllCard()
+  }
+}
+
 onMounted(async () => {
+  window.addEventListener('message', handleMessage)
   try {
     configured.value = (
       await get<ApiEnvelope<{ configured: boolean }>>('/auth/config')
@@ -19,45 +46,123 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+onBeforeUnmount(() => {
+  window.removeEventListener('message', handleMessage)
+})
 </script>
+
 <template>
   <section
-    class="mx-auto flex max-w-md flex-col gap-5 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-6 text-(--color-base) shadow-(--box-shadow-diverge)"
+    class="mx-auto flex h-full w-full max-w-5xl flex-col overflow-hidden rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) text-(--color-base) shadow-(--box-shadow-diverge)"
     role="dialog"
     aria-modal="true"
     aria-labelledby="login-title"
   >
-    <div class="flex items-center justify-between gap-3">
-      <h2 id="login-title" class="text-xl font-semibold">账号登录</h2>
-      <UButton
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-x"
-        aria-label="关闭登录面板"
-        @click="cards.closeAllCard()"
+    <header
+      class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-(--border-color-base) bg-(--color-surface-1) px-4 py-2.5"
+    >
+      <div class="flex items-center gap-2">
+        <UIcon name="i-lucide-log-in" class="h-4 w-4 text-(--color-primary)" />
+        <h2 id="login-title" class="text-sm font-semibold">磨磨号登录</h2>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <UButton
+          v-if="configured"
+          size="xs"
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-refresh-cw"
+          aria-label="刷新登录页"
+          @click="reloadFrame"
+        />
+        <UButton
+          v-if="configured"
+          size="xs"
+          color="neutral"
+          variant="outline"
+          icon="i-lucide-external-link"
+          @click="auth.startLogin()"
+        >
+          直接跳转
+        </UButton>
+        <UButton
+          size="xs"
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-x"
+          aria-label="关闭登录面板"
+          @click="cards.closeAllCard()"
+        />
+      </div>
+    </header>
+
+    <div class="relative min-h-0 flex-1 bg-(--color-surface-0)">
+      <div
+        v-if="loading || (configured && frameLoading)"
+        class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-(--color-surface-0) text-xs text-(--color-base--subtle)"
+      >
+        <span class="login-spinner material-icons">autorenew</span>
+        <span>正在加载磨磨号登录页面…</span>
+      </div>
+
+      <div
+        v-if="!loading && !configured"
+        class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center"
+      >
+        <p class="max-w-sm text-sm text-(--color-base--subtle)">
+          {{ error || '磨磨号暂未开放，请先使用访客模式学习。' }}
+        </p>
+        <UButton
+          color="neutral"
+          variant="outline"
+          @click="cards.closeAllCard()"
+        >
+          继续以访客身份学习
+        </UButton>
+      </div>
+
+      <iframe
+        v-else-if="configured"
+        :key="frameKey"
+        :src="loginUrl"
+        title="磨磨号登录"
+        class="h-full w-full border-0"
+        allow="clipboard-write"
+        @load="frameLoading = false"
       />
     </div>
-    <p class="text-sm leading-7 text-(--color-base--subtle)">
-      通过磨磨号登录后，可在不同设备同步做题进度、错题和作答记录。
-    </p>
-    <p
-      v-if="!loading && !configured"
-      class="text-sm text-(--color-base--subtle)"
+
+    <footer
+      v-if="configured"
+      class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-(--border-color-base) bg-(--color-surface-1) px-4 py-1.5 text-xs text-(--color-base--subtle)"
     >
-      {{ error || '磨磨号暂未开放，请先使用访客模式学习。' }}
-    </p>
-    <UButton
-      color="primary"
-      variant="solid"
-      block
-      :loading="loading"
-      :disabled="!configured || loading"
-      icon="i-lucide-log-in"
-      @click="auth.startLogin()"
-      >前往磨磨号</UButton
-    >
-    <UButton color="neutral" variant="ghost" block @click="cards.closeAllCard()"
-      >继续以访客身份学习</UButton
-    >
+      <span>如页面无法内嵌显示或受浏览器 Cookie 限制，请点击右上角「直接跳转」。</span>
+      <button
+        type="button"
+        class="text-(--color-primary) hover:underline"
+        @click="cards.closeAllCard()"
+      >
+        继续访客学习
+      </button>
+    </footer>
   </section>
 </template>
+
+<style scoped>
+@keyframes login-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-spinner {
+  font-size: 36px;
+  color: var(--color-base--subtle);
+  animation: login-spin 650ms linear infinite;
+  user-select: none;
+}
+</style>

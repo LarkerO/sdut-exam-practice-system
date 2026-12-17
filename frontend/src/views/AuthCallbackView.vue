@@ -55,6 +55,10 @@ onMounted(async () => {
   }
   try {
     await auth.finishLogin()
+    if (window.self !== window.top && window.parent) {
+      window.parent.postMessage({ type: 'sdut-auth-complete' }, location.origin)
+      return
+    }
     const target =
       typeof route.query.return_to === 'string' ? route.query.return_to : '/'
     await router.replace(
