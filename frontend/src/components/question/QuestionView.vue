@@ -25,6 +25,12 @@ import FontSizeControl from './FontSizeControl.vue'
 import WrongQuestionSources from './WrongQuestionSources.vue'
 import QuestionNavigation from './QuestionNavigation.vue'
 import type { ReadingSession } from '@/services/reading-session'
+import {
+  newViewSession,
+  readingWriteVersion,
+  saveViewSession,
+  type ViewSession,
+} from '@/services/view-sessions'
 import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
@@ -44,13 +50,28 @@ const router = useRouter()
 const isDirectQuestionMode = ref(false)
 const directQuestion = ref<Question | null>(null)
 
-const props = defineProps<{ session?: ReadingSession }>()
+const props = defineProps<{
+  session?: ReadingSession
+  resumeSession?: ViewSession
+}>()
 const emit = defineEmits<{
   back: []
   position: [value: { pid: string; index: number }]
 }>()
 let disposed = false
 const sessionOwner = studyScope()
+const viewRecord =
+  props.session && !props.session.favorite_only
+    ? props.resumeSession
+      ? (JSON.parse(JSON.stringify(props.resumeSession)) as ViewSession)
+      : newViewSession(props.session)
+    : null
+const viewedPidSet = new Set<string>(viewRecord?.viewedPids ?? [])
+let lastRecordedPosition: { pid: string; index: number } | null = viewRecord
+  ?.config.pid
+  ? { pid: viewRecord.config.pid, index: viewRecord.index }
+  : null
+let recordTick = Date.now()
 
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
@@ -186,6 +207,13 @@ const changeRenderMode = (mode: string) => {
 
   renderMode.value = mode
   saveRenderMode()
+  if (
+    mode === 'single' &&
+    lastRecordedPosition &&
+    lastRecordedPosition.index !== currentId.value
+  ) {
+    void toQuestionByIndex(lastRecordedPosition.index)
+  }
 }
 
 const categories = ref<string[]>([])
@@ -730,8 +758,10 @@ const handleListScroll = (event: any) => {
   ).find((element) => element.getBoundingClientRect().bottom > top + 24)
   const position = Number(visible?.dataset.index)
   const question = questions.value.find((item) => item.index === position)
-  if (question && !restoringSession)
-    emit('position', { pid: question.pid, index: question.index })
+  if (question && !restoringSession) {
+    recordPosition({ pid: question.pid, index: question.index }, false)
+    debouncedSaveViewRecord()
+  }
   const scrollTop = container.scrollTop
   const containerHeight = container.clientHeight
   const contentHeight = container.scrollHeight
@@ -774,36 +804,110 @@ watch(
 )
 
 let restoringSession = true
+function saveViewRecord() {
+  if (
+    !viewRecord ||
+    isDirectQuestionMode.value ||
+    restoringSession ||
+    loadFailed.value ||
+    !sequence.value.length ||
+    sessionOwner !== studyScope() ||
+    viewRecord.revision !== readingWriteVersion(sessionOwner)
+  )
+    return
+  const now = Date.now()
+  if (!document.hidden) viewRecord.elapsed += now - recordTick
+  recordTick = now
+  viewRecord.updatedAt = now
+  const pos =
+    lastRecordedPosition ||
+    (currentQuestion.value
+      ? { pid: currentQuestion.value.pid, index: currentQuestion.value.index }
+      : null)
+  if (pos) {
+    viewedPidSet.add(pos.pid)
+    viewRecord.index = pos.index
+    viewRecord.config = {
+      ...viewRecord.config,
+      seed: randomSeed,
+      pid: pos.pid,
+      index: pos.index,
+    }
+  }
+  viewRecord.totalQuestions =
+    questionsInfo.value.total_questions || sequence.value.length
+  viewRecord.viewedPids = [...viewedPidSet]
+  saveViewSession(viewRecord)
+}
+const debouncedSaveViewRecord = debounce(() => {
+  if (!disposed) saveViewRecord()
+}, 400)
+function recordPosition(
+  pos: { pid: string; index: number },
+  saveImmediately = true,
+) {
+  lastRecordedPosition = pos
+  viewedPidSet.add(pos.pid)
+  emit('position', pos)
+  if (saveImmediately) saveViewRecord()
+}
+function leaveSession() {
+  if (isDirectQuestionMode.value) {
+    exitDirectMode()
+    return
+  }
+  saveViewRecord()
+  emit('back')
+}
 const loadSession = async () => {
   restoringSession = true
   const saved = props.session
   await getQuestions()
   if (disposed) return
-  const target = saved?.pid ? sequence.value.indexOf(saved.pid) + 1 : 1
+  const savedIndex = saved?.pid ? sequence.value.indexOf(saved.pid) : -1
+  const fallbackIndex = sequence.value.length
+    ? Math.min(Math.max(1, saved?.index || 1), sequence.value.length)
+    : 1
+  const target = savedIndex >= 0 ? savedIndex + 1 : fallbackIndex
   if (target > 0 && target !== 1) {
     if (!questions.value.some((question) => question.index === target))
       await getQuestions({ index: target })
     currentId.value = target
   } else currentId.value = 1
   restoringSession = false
+  recordTick = Date.now()
   await nextTick()
   scrollToCurrentQuestion()
   const question = currentQuestion.value
   if (question && !disposed)
-    emit('position', { pid: question.pid, index: question.index })
+    recordPosition({ pid: question.pid, index: question.index }, true)
 }
 watch(
   () => currentQuestion.value?.pid,
   () => {
     const question = currentQuestion.value
     if (question && !disposed && !restoringSession)
-      emit('position', { pid: question.pid, index: question.index })
+      recordPosition({ pid: question.pid, index: question.index }, true)
   },
   { flush: 'post' },
 )
 
+let recordTimer: ReturnType<typeof setInterval> | undefined
+function finishRecord() {
+  saveViewRecord()
+}
+function recordVisibility() {
+  saveViewRecord()
+  recordTick = Date.now()
+}
+
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('pagehide', finishRecord)
+  document.addEventListener('visibilitychange', recordVisibility)
+  recordTimer = setInterval(() => {
+    if (viewRecord && sequence.value.length) saveViewRecord()
+  }, 5000)
   await checkRouteParams()
 
   if (!isDirectQuestionMode.value) {
@@ -814,6 +918,10 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  if (recordTimer) clearInterval(recordTimer)
+  window.removeEventListener('pagehide', finishRecord)
+  document.removeEventListener('visibilitychange', recordVisibility)
+  saveViewRecord()
   disposed = true
   window.removeEventListener('keydown', handleKeydown)
 })
@@ -843,7 +951,7 @@ onBeforeUnmount(() => {
             icon="i-lucide-arrow-left"
             color="neutral"
             variant="ghost"
-            @click="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+            @click="leaveSession"
             >返回选择科目</UButton
           >
           <UButton
@@ -869,7 +977,7 @@ onBeforeUnmount(() => {
           :total="questionsInfo.total_questions"
           :busy="isLoadQuestion"
           :direct="isDirectQuestionMode"
-          @back="isDirectQuestionMode ? exitDirectMode() : emit('back')"
+          @back="leaveSession"
           @navigate="toQuestionByIndex"
         />
         <div
@@ -923,122 +1031,79 @@ onBeforeUnmount(() => {
             {{ minIndex }} ~ {{ maxIndex
             }}<span class="material-icons">autorenew</span>
           </div>
-          <ReadingLayout :pid="currentQuestion.pid" :content="currentQuestion.content" v-slot="{ stem }">
-          <div class="question-type">
-            {{ renderQuestionType(currentQuestion?.type ?? 0) }}
-          </div>
-          <p
-            v-if="currentQuestion.category"
-            class="mb-2 text-sm text-(--color-base--subtle)"
-          >
-            {{ currentQuestion.category }}
-          </p>
-          <WrongQuestionSources
-            v-if="wrongOnly && currentQuestion"
+          <ReadingLayout
             :pid="currentQuestion.pid"
-          />
-          <QuestionContent
-            class="question-content"
-            :html="stem"
-          />
-          <div
-            v-if="
-              currentQuestion &&
-              (currentQuestion.type === 10 || currentQuestion.type === 11)
-            "
-            class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
+            :content="currentQuestion.content"
+            v-slot="{ stem }"
           >
-            <span>
-              该题为在线{{
-                currentQuestion.type === 10 ? ' Python 编程题' : ' MySQL 数据库题'
-              }}，参考答案与隐藏测试点暂不公开，请前往练习页编写代码并运行样例。
-            </span>
-            <UButton
-              size="sm"
-              color="primary"
-              variant="solid"
-              icon="i-lucide-code"
-              @click="
-                router.push({
-                  path: '/practice',
-                  query: {
-                    course: String(currentQuestion.course),
-                    subject: String(currentQuestion.subject),
-                    type: String(currentQuestion.type),
-                    pid: currentQuestion.pid,
-                  },
-                })
-              "
-            >
-              前往在线练习
-            </UButton>
-          </div>
-          <div
-            class="question-options"
-            v-else-if="currentQuestion && currentQuestion.options"
-          >
-            <div
-              class="question-option"
-              v-for="option in currentQuestion?.options"
-              :key="option.id"
-              :class="{
-                selected:
-                  Array.isArray(userChoice) &&
-                  userChoice.flat().includes(option.id.toString()),
-                answer:
-                  showAnswer &&
-                  currentQuestion.answer.includes(option.id.toString()),
-                error:
-                  showAnswer &&
-                  !currentQuestion.answer.includes(option.id.toString()) &&
-                  Array.isArray(userChoice) &&
-                  userChoice.flat().includes(option.id.toString()),
-              }"
-            >
-              <div class="question-option-number">
-                {{
-                  currentQuestion?.type !== 2
-                    ? option.xx
-                    : option.txt === '对'
-                      ? 'T'
-                      : 'F'
-                }}
-              </div>
-              <QuestionContent
-                class="question-option-content"
-                :html="option.txt"
-              />
+            <div class="question-type">
+              {{ renderQuestionType(currentQuestion?.type ?? 0) }}
             </div>
-          </div>
-          <div class="question-sub-options" v-else>
-            <div
-              class="question-sub-option"
-              v-for="(sub_option, index) in currentQuestion?.sub_options"
-              :key="index"
+            <p
+              v-if="currentQuestion.category"
+              class="mb-2 text-sm text-(--color-base--subtle)"
             >
-              <div
-                class="question-sub-option__content"
-                v-html="sub_option.tg"
-              ></div>
+              {{ currentQuestion.category }}
+            </p>
+            <WrongQuestionSources
+              v-if="wrongOnly && currentQuestion"
+              :pid="currentQuestion.pid"
+            />
+            <QuestionContent class="question-content" :html="stem" />
+            <div
+              v-if="
+                currentQuestion &&
+                (currentQuestion.type === 10 || currentQuestion.type === 11)
+              "
+              class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
+            >
+              <span>
+                该题为在线{{
+                  currentQuestion.type === 10
+                    ? ' Python 编程题'
+                    : ' MySQL 数据库题'
+                }}，参考答案与隐藏测试点暂不公开，请前往练习页编写代码并运行样例。
+              </span>
+              <UButton
+                size="sm"
+                color="primary"
+                variant="solid"
+                icon="i-lucide-code"
+                @click="
+                  router.push({
+                    path: '/practice',
+                    query: {
+                      course: String(currentQuestion.course),
+                      subject: String(currentQuestion.subject),
+                      type: String(currentQuestion.type),
+                      pid: currentQuestion.pid,
+                    },
+                  })
+                "
+              >
+                前往在线练习
+              </UButton>
+            </div>
+            <div
+              class="question-options"
+              v-else-if="currentQuestion && currentQuestion.options"
+            >
               <div
                 class="question-option"
-                v-for="option in sub_option.list"
+                v-for="option in currentQuestion?.options"
                 :key="option.id"
                 :class="{
                   selected:
-                    Array.isArray(userChoice[index]) &&
-                    userChoice[index].includes(option.id.toString()),
+                    Array.isArray(userChoice) &&
+                    userChoice.flat().includes(option.id.toString()),
                   answer:
                     showAnswer &&
-                    currentQuestion.answer[index].includes(
-                      option.id.toString(),
-                    ),
+                    currentQuestion.answer.includes(option.id.toString()),
                   error:
-                    !currentQuestion.answer[index].includes(
-                      option.id.toString(),
-                    ) &&
-                    userChoice[index] &&
-                    userChoice[index].includes(option.id.toString()),
+                    showAnswer &&
+                    !currentQuestion.answer.includes(option.id.toString()) &&
+                    Array.isArray(userChoice) &&
+                    userChoice.flat().includes(option.id.toString()),
                 }"
               >
                 <div class="question-option-number">
@@ -1056,8 +1121,57 @@ onBeforeUnmount(() => {
                 />
               </div>
             </div>
-          </div>
-          <QuestionExplanation v-if="showAnswer" :question="currentQuestion" />
+            <div class="question-sub-options" v-else>
+              <div
+                class="question-sub-option"
+                v-for="(sub_option, index) in currentQuestion?.sub_options"
+                :key="index"
+              >
+                <div
+                  class="question-sub-option__content"
+                  v-html="sub_option.tg"
+                ></div>
+                <div
+                  class="question-option"
+                  v-for="option in sub_option.list"
+                  :key="option.id"
+                  :class="{
+                    selected:
+                      Array.isArray(userChoice[index]) &&
+                      userChoice[index].includes(option.id.toString()),
+                    answer:
+                      showAnswer &&
+                      currentQuestion.answer[index].includes(
+                        option.id.toString(),
+                      ),
+                    error:
+                      !currentQuestion.answer[index].includes(
+                        option.id.toString(),
+                      ) &&
+                      userChoice[index] &&
+                      userChoice[index].includes(option.id.toString()),
+                  }"
+                >
+                  <div class="question-option-number">
+                    {{
+                      currentQuestion?.type !== 2
+                        ? option.xx
+                        : option.txt === '对'
+                          ? 'T'
+                          : 'F'
+                    }}
+                  </div>
+                  <QuestionContent
+                    class="question-option-content"
+                    :html="option.txt"
+                  />
+                </div>
+              </div>
+            </div>
+            <QuestionExplanation
+              v-if="showAnswer"
+              :question="currentQuestion"
+            />
           </ReadingLayout>
         </div>
         <div class="question-render-loading" v-else>
@@ -1076,7 +1190,7 @@ onBeforeUnmount(() => {
           :ui="{ leadingIcon: 'size-6' }"
           aria-label="返回选择科目"
           title="返回选择科目"
-          @click="emit('back')"
+          @click="leaveSession"
         />
         <span class="text-xs text-(--color-base--subtle)"
           >共 {{ questionsInfo.total_questions }} 题</span
@@ -1124,96 +1238,59 @@ onBeforeUnmount(() => {
             {{ question.category }}
           </p>
           <WrongQuestionSources v-if="wrongOnly" :pid="question.pid" />
-          <ReadingLayout inline :pid="question.pid" :content="question.content" v-slot="{ stem }">
-          <QuestionContent class="question-content" :html="stem" />
-          <div
-            v-if="question.type === 10 || question.type === 11"
-            class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
+          <ReadingLayout
+            inline
+            :pid="question.pid"
+            :content="question.content"
+            v-slot="{ stem }"
           >
-            <span>
-              该题为在线{{
-                question.type === 10 ? ' Python 编程题' : ' MySQL 数据库题'
-              }}，参考答案与隐藏测试点暂不公开。
-            </span>
-            <UButton
-              size="sm"
-              color="primary"
-              variant="solid"
-              icon="i-lucide-code"
-              @click="
-                router.push({
-                  path: '/practice',
-                  query: {
-                    course: String(question.course),
-                    subject: String(question.subject),
-                    type: String(question.type),
-                    pid: question.pid,
-                  },
-                })
-              "
-            >
-              前往在线练习
-            </UButton>
-          </div>
-          <div class="question-options" v-else-if="question.options">
+            <QuestionContent class="question-content" :html="stem" />
             <div
-              class="question-option"
-              v-for="option in question.options"
-              :key="option.id"
-              :class="{
-                selected:
-                  Array.isArray(userChoice) &&
-                  userChoice.flat().includes(option.id.toString()),
-                answer:
-                  showAnswer && question.answer.includes(option.id.toString()),
-                error:
-                  showAnswer &&
-                  !question.answer.includes(option.id.toString()) &&
-                  Array.isArray(userChoice) &&
-                  userChoice.flat().includes(option.id.toString()),
-              }"
+              v-if="question.type === 10 || question.type === 11"
+              class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
             >
-              <div class="question-option-number">
-                {{
-                  question.type !== 2
-                    ? option.xx
-                    : option.txt === '对'
-                      ? 'T'
-                      : 'F'
-                }}
-              </div>
-              <QuestionContent
-                class="question-option-content"
-                :html="option.txt"
-              />
+              <span>
+                该题为在线{{
+                  question.type === 10 ? ' Python 编程题' : ' MySQL 数据库题'
+                }}，参考答案与隐藏测试点暂不公开。
+              </span>
+              <UButton
+                size="sm"
+                color="primary"
+                variant="solid"
+                icon="i-lucide-code"
+                @click="
+                  router.push({
+                    path: '/practice',
+                    query: {
+                      course: String(question.course),
+                      subject: String(question.subject),
+                      type: String(question.type),
+                      pid: question.pid,
+                    },
+                  })
+                "
+              >
+                前往在线练习
+              </UButton>
             </div>
-          </div>
-
-          <div class="question-sub-options" v-else>
-            <div
-              class="question-sub-option"
-              v-for="(sub_option, index) in question.sub_options"
-              :key="index"
-            >
-              <div
-                class="question-sub-option__content"
-                v-html="sub_option.tg"
-              ></div>
+            <div class="question-options" v-else-if="question.options">
               <div
                 class="question-option"
-                v-for="option in sub_option.list"
+                v-for="option in question.options"
                 :key="option.id"
                 :class="{
                   selected:
-                    Array.isArray(userChoice[index]) &&
-                    userChoice[index].includes(option.id.toString()),
+                    Array.isArray(userChoice) &&
+                    userChoice.flat().includes(option.id.toString()),
                   answer:
                     showAnswer &&
-                    question.answer[index].includes(option.id.toString()),
+                    question.answer.includes(option.id.toString()),
                   error:
-                    !question.answer[index].includes(option.id.toString()) &&
-                    userChoice[index] &&
-                    userChoice[index].includes(option.id.toString()),
+                    showAnswer &&
+                    !question.answer.includes(option.id.toString()) &&
+                    Array.isArray(userChoice) &&
+                    userChoice.flat().includes(option.id.toString()),
                 }"
               >
                 <div class="question-option-number">
@@ -1231,8 +1308,51 @@ onBeforeUnmount(() => {
                 />
               </div>
             </div>
-          </div>
-          <QuestionExplanation v-if="showAnswer" :question="question" />
+
+            <div class="question-sub-options" v-else>
+              <div
+                class="question-sub-option"
+                v-for="(sub_option, index) in question.sub_options"
+                :key="index"
+              >
+                <div
+                  class="question-sub-option__content"
+                  v-html="sub_option.tg"
+                ></div>
+                <div
+                  class="question-option"
+                  v-for="option in sub_option.list"
+                  :key="option.id"
+                  :class="{
+                    selected:
+                      Array.isArray(userChoice[index]) &&
+                      userChoice[index].includes(option.id.toString()),
+                    answer:
+                      showAnswer &&
+                      question.answer[index].includes(option.id.toString()),
+                    error:
+                      !question.answer[index].includes(option.id.toString()) &&
+                      userChoice[index] &&
+                      userChoice[index].includes(option.id.toString()),
+                  }"
+                >
+                  <div class="question-option-number">
+                    {{
+                      question.type !== 2
+                        ? option.xx
+                        : option.txt === '对'
+                          ? 'T'
+                          : 'F'
+                    }}
+                  </div>
+                  <QuestionContent
+                    class="question-option-content"
+                    :html="option.txt"
+                  />
+                </div>
+              </div>
+            </div>
+            <QuestionExplanation v-if="showAnswer" :question="question" />
           </ReadingLayout>
         </div>
       </div>

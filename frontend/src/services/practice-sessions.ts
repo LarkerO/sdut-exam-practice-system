@@ -63,7 +63,9 @@ export function computeSessionScore(session: PracticeSession): SessionScore {
   let earned = 0
   let correctCount = 0
   let gradedCount = 0
+  const seen = new Set<string>()
   for (const q of session.questions) {
+    seen.add(q.pid)
     const result = session.results[q.pid]
     if (typeof result === 'boolean') {
       gradedCount += 1
@@ -73,10 +75,16 @@ export function computeSessionScore(session: PracticeSession): SessionScore {
       }
     }
   }
-  const total = weighted
-    ? session.examBlueprint!.totalPoints
-    : gradedCount
-  const percentage = total > 0 ? ((weighted ? earned : correctCount) / total) * 100 : 0
+  if (!weighted) {
+    for (const [pid, result] of Object.entries(session.results)) {
+      if (seen.has(pid) || typeof result !== 'boolean') continue
+      gradedCount += 1
+      if (result) correctCount += 1
+    }
+  }
+  const total = weighted ? session.examBlueprint!.totalPoints : gradedCount
+  const percentage =
+    total > 0 ? ((weighted ? earned : correctCount) / total) * 100 : 0
   return {
     weighted,
     earned: weighted ? earned : correctCount,

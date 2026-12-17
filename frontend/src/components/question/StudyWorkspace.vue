@@ -20,6 +20,13 @@ import {
   type ReadingConfig,
   type ReadingSession,
 } from '@/services/reading-session'
+import {
+  chosenReadingTypes,
+  formatReadingConfigSummary,
+  getViewSessions,
+  viewSessionVersion,
+  type ViewSession,
+} from '@/services/view-sessions'
 import QuestionTags from './QuestionTags.vue'
 import StudySubjectPicker from './StudySubjectPicker.vue'
 import QuestionPageLoading from './QuestionPageLoading.vue'
@@ -39,11 +46,13 @@ const QuestionView = defineAsyncComponent({
 const practiceMode = ref<'instant' | 'mock'>('instant')
 const mock = ref<PracticeSession | null>(null)
 const resumed = ref<PracticeSession | null>(null)
+const resumedView = ref<ViewSession | null>(null)
 let startVersion = 0
 function closeActive() {
   startVersion++
   active.value = null
   resumed.value = null
+  resumedView.value = null
 }
 function closeMock() {
   startVersion++
@@ -94,19 +103,32 @@ const recentSessions = ref<
   Partial<Record<PracticeSession['mode'], PracticeSession>>
 >({})
 const lastSession = computed(() => recentSessions.value[practiceMode.value])
+const lastViewSession = ref<ViewSession | null>(null)
 watch(
-  [expanded, selected, active, mock, studyRecordVersion],
+  [expanded, selected, active, mock, studyRecordVersion, viewSessionVersion],
   async (_, __, onCleanup) => {
     recentSessions.value = {}
+    lastViewSession.value = null
     if (
       !expanded.value ||
       props.favorites ||
-      props.mode !== 'practice' ||
       !selected.value ||
       active.value ||
       mock.value
     )
       return
+    if (props.mode === 'view') {
+      const targetCourse = selected.value.course
+      const targetSubject = selected.value.subject
+      lastViewSession.value =
+        getViewSessions().find(
+          (item) =>
+            !item.config.favorite_only &&
+            item.config.course === targetCourse &&
+            item.config.subject === targetSubject,
+        ) ?? null
+      return
+    }
     let cancelled = false
     onCleanup(() => {
       cancelled = true
@@ -138,6 +160,13 @@ function openLast(session: PracticeSession, review: boolean) {
     active.value = session.config
     saveReadingSession(storageMode.value, session.config)
   }
+}
+function openLastView(session: ViewSession) {
+  startVersion++
+  reviewing.value = false
+  resumedView.value = session
+  active.value = session.config
+  saveReadingSession(storageMode.value, session.config)
 }
 function collapse() {
   startVersion++
@@ -336,9 +365,7 @@ async function start() {
   )
   const configKey = readingConfigKey(selection)
   const resume = Boolean(
-    (props.mode === 'view' || props.favorites) &&
-    saved &&
-    readingConfigKey(saved) === configKey,
+    props.favorites && saved && readingConfigKey(saved) === configKey,
   )
   const nextActive: ReadingSession = {
     ...selection,
@@ -425,6 +452,7 @@ async function start() {
       }
     : null
   resumed.value = resumedSession
+  resumedView.value = null
   active.value = resumedSession ? resumedSession.config : nextActive
   saveReadingSession(storageMode.value, active.value)
 }
@@ -434,11 +462,7 @@ function position(value: { pid: string; index: number }) {
   saveReadingSession(storageMode.value, active.value)
 }
 function chosenTypes(config: ReadingConfig) {
-  return config.types?.length
-    ? config.types
-    : config.type === -1
-      ? []
-      : [config.type]
+  return chosenReadingTypes(config)
 }
 function setTypes(values: number[]) {
   if (!selected.value) return
@@ -460,19 +484,9 @@ function changeTypes(values: number[]) {
   selected.value.knowledge = []
 }
 function summary(config: ReadingConfig) {
-  const values = chosenTypes(config)
-  return [
-    config.wrong_only && '只看错题',
-    config.wrong_only && config.auto_remove_wrong && '答对后自动移出错题',
-    values.length
-      ? values.map((value) => store.renderQuestionType(value)).join('、')
-      : '全部题型',
-    orders.find((item) => item.value === config.order)?.label,
-    ...config.knowledge,
-    ...config.categories,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  return formatReadingConfigSummary(config, (value) =>
+    store.renderQuestionType(value),
+  )
 }
 watch(
   () => route.fullPath,
@@ -482,6 +496,7 @@ watch(
     reviewing.value = false
     active.value = null
     resumed.value = null
+    resumedView.value = null
     mock.value = null
   },
 )
@@ -540,6 +555,8 @@ watch(studyRecordVersion, () => {
     startVersion++
     active.value = null
     resumed.value = null
+    resumedView.value = null
+    lastViewSession.value = null
     expanded.value = false
     selected.value = null
     mock.value = null
@@ -572,7 +589,9 @@ watch(studyRecordVersion, () => {
   />
   <QuestionView
     v-else-if="active"
+    :key="resumedView?.id ?? active.seed"
     :session="active"
+    :resume-session="resumedView ?? undefined"
     @back="closeActive"
     @position="position"
   />
@@ -593,13 +612,13 @@ watch(studyRecordVersion, () => {
       @select="select"
       :inert="expanded"
     >
-      <template v-if="mode === 'practice' && !favorites" #actions>
+      <template v-if="!favorites" #actions>
         <UButton
           color="neutral"
           variant="ghost"
           icon="i-lucide-history"
-          to="/practice/history"
-          >刷题记录</UButton
+          :to="mode === 'practice' ? '/practice/history' : '/view/history'"
+          >{{ mode === 'practice' ? '刷题记录' : '背题记录' }}</UButton
         >
       </template>
     </StudySubjectPicker>
@@ -665,7 +684,7 @@ watch(studyRecordVersion, () => {
                 class="w-fit max-w-full"
               />
               <span
-                v-if="mode === 'view' && canResume"
+                v-if="favorites && favoriteActivity === 'view' && canResume"
                 class="text-sm text-(--color-base--subtle)"
                 >将继续上次的阅读位置</span
               >
@@ -730,6 +749,35 @@ watch(studyRecordVersion, () => {
                   <UButton
                     icon="i-lucide-play"
                     @click="openLast(lastSession, false)"
+                    >恢复进度</UButton
+                  >
+                </div>
+              </div>
+              <div
+                v-else-if="mode === 'view' && lastViewSession"
+                class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-(--border-color-base) p-4"
+              >
+                <div class="min-w-0 space-y-1">
+                  <h3 class="font-semibold">恢复上次记录</h3>
+                  <p class="text-sm wrap-anywhere text-(--color-base--subtle)">
+                    {{ summary(lastViewSession.config) }}
+                  </p>
+                  <p class="text-sm text-(--color-base--subtle)">
+                    开始于
+                    {{ new Date(lastViewSession.startedAt).toLocaleString() }}
+                    <template v-if="lastViewSession.totalQuestions">
+                      · 第 {{ lastViewSession.index }} /
+                      {{ lastViewSession.totalQuestions }} 题
+                    </template>
+                    <template v-else-if="lastViewSession.index">
+                      · 第 {{ lastViewSession.index }} 题
+                    </template>
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <UButton
+                    icon="i-lucide-play"
+                    @click="openLastView(lastViewSession)"
                     >恢复进度</UButton
                   >
                 </div>

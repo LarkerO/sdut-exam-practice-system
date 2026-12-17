@@ -49,7 +49,7 @@ const items: { key: LocalRecordKind; label: string; description: string }[] = [
   {
     key: 'reading',
     label: '阅读位置与筛选',
-    description: '各科目阅读位置、筛选和题序',
+    description: '各科目背题记录、阅读位置、筛选和题序',
   },
   {
     key: 'cache',
@@ -75,6 +75,10 @@ function show(value: 'local' | 'cloud') {
   target.value = value
   selected.value = []
   open.value = true
+}
+function showOj(value: 'drafts' | 'cloud') {
+  ojTarget.value = value
+  ojOpen.value = true
 }
 function toggle(key: LocalRecordKind, checked: boolean | string) {
   selected.value =
@@ -117,7 +121,9 @@ async function clearOj() {
       ojOpen.value = false
       notify.addMessage(
         'success',
-        removed > 0 ? `已清除 ${removed} 份本地代码草稿` : '当前没有本地代码草稿',
+        removed > 0
+          ? `已清除 ${removed} 份本地代码草稿`
+          : '当前没有本地代码草稿',
       )
     } else {
       const result = await clearOjSubmissions()
@@ -155,23 +161,14 @@ async function clearOj() {
         @click="show('cloud')"
         >清除云端记录</UButton
       >
-      <UButton
-        color="neutral"
-        variant="outline"
-        @click="
-          ojTarget = 'drafts';
-          ojOpen = true;
-        "
+      <UButton color="neutral" variant="outline" @click="showOj('drafts')"
         >清除本地代码草稿</UButton
       >
       <UButton
         v-if="user.login.isLogged"
         color="neutral"
         variant="outline"
-        @click="
-          ojTarget = 'cloud';
-          ojOpen = true;
-        "
+        @click="showOj('cloud')"
         >清除云端代码历史</UButton
       >
     </div>
@@ -227,7 +224,9 @@ async function clearOj() {
     <UModal
       v-model:open="ojOpen"
       :dismissible="!ojBusy"
-      :title="ojTarget === 'cloud' ? '清除云端代码提交历史' : '清除本地代码草稿'"
+      :title="
+        ojTarget === 'cloud' ? '清除云端代码提交历史' : '清除本地代码草稿'
+      "
       :description="
         ojTarget === 'cloud'
           ? '此操作仅删除在线判题的代码提交历史与判题明细，无法撤销。'

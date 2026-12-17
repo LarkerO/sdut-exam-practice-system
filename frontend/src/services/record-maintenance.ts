@@ -131,6 +131,7 @@ async function discardLocalRecordsUnlocked(
     annotationVersion.value++
   }
   if (selected.has('reading')) {
+    localStorage.setItem('reading_local_epoch:' + owner, createEventId())
     for (const key of Object.keys(localStorage))
       if (key.startsWith(`reading_session_v1:${owner}:`))
         localStorage.removeItem(key)

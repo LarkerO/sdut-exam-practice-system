@@ -33,8 +33,9 @@ async function load() {
 const entries = computed(() =>
   items.value.map((item) => ({
     item,
+    pendingMock: item.mode === 'mock' && !item.submittedAt,
     score:
-      item.mode === 'mock' && item.submittedAt
+      item.mode === 'instant' || item.submittedAt
         ? computeSessionScore(item)
         : null,
   })),
@@ -50,13 +51,15 @@ onMounted(load)
     <p v-if="error" role="alert">{{ error }}</p>
     <StudyEmpty v-else-if="!items.length">暂无刷题记录</StudyEmpty>
     <ul v-else class="space-y-3">
-      <li v-for="{ item, score } in entries" :key="item.id">
+      <li v-for="{ item, score, pendingMock } in entries" :key="item.id">
         <UCard
           :ui="{
             root: 'rounded-[10px] bg-(--color-surface-1) ring-(--border-color-base) shadow-none',
           }"
         >
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+          >
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-3">
                 <h2 class="font-semibold">
@@ -120,12 +123,11 @@ onMounted(load)
               </div>
             </div>
 
-            <div
-              v-if="score"
-              class="w-full shrink-0 sm:w-44"
-            >
+            <div v-if="score" class="w-full shrink-0 sm:w-44">
               <div class="flex items-baseline gap-1.5 leading-tight">
-                <span class="text-4xl font-semibold tabular-nums text-(--color-base--emphasized)">
+                <span
+                  class="text-4xl font-semibold tabular-nums text-(--color-base--emphasized)"
+                >
                   <AnimatedNumber
                     :value="score.weighted ? score.earned : score.percentage"
                     :decimals="score.weighted ? 0 : 1"
@@ -142,7 +144,13 @@ onMounted(load)
               <div
                 class="history-accuracy-track"
                 role="progressbar"
-                :aria-label="score.weighted ? '模拟测试得分占比' : '模拟测试正确率'"
+                :aria-label="
+                  score.weighted
+                    ? '模拟测试得分占比'
+                    : item.mode === 'mock'
+                      ? '模拟测试正确率'
+                      : '刷题正确率'
+                "
                 :aria-valuenow="Math.round(score.percentage)"
                 aria-valuemin="0"
                 aria-valuemax="100"
@@ -153,16 +161,48 @@ onMounted(load)
                   ),
                 }"
               >
-                <div :style="{ width: `${Math.min(100, Math.max(0, score.percentage))}%` }" />
+                <div
+                  :style="{
+                    width: `${Math.min(100, Math.max(0, score.percentage))}%`,
+                  }"
+                />
               </div>
               <div class="text-xs text-(--color-base--subtle)">
                 <template v-if="score.weighted">
                   得分率 {{ score.percentage.toFixed(1) }}% · 对
                   {{ score.correctCount }}/{{ score.totalQuestions }} 题
                 </template>
-                <template v-else>
-                  正确率 · 对 {{ score.correctCount }}/{{ score.gradedCount }} 题
+                <template v-else-if="score.gradedCount > 0">
+                  正确率 · 对 {{ score.correctCount }}/{{
+                    score.gradedCount
+                  }}
+                  题
                 </template>
+                <template v-else>正确率</template>
+              </div>
+            </div>
+
+            <div v-else-if="pendingMock" class="w-full shrink-0 sm:w-44">
+              <div class="flex items-baseline gap-1.5 leading-tight">
+                <span
+                  class="text-4xl font-semibold tabular-nums text-(--color-base--subtle)"
+                >
+                  —
+                </span>
+              </div>
+              <div
+                class="history-accuracy-track"
+                role="progressbar"
+                aria-label="模拟测试正确率（待交卷）"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :style="{ '--accuracy-color': 'var(--color-surface-3)' }"
+              >
+                <div style="width: 0%" />
+              </div>
+              <div class="text-xs text-(--color-base--subtle)">
+                正确率 · 交卷后统计
               </div>
             </div>
           </div>
