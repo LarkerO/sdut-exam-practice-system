@@ -20,8 +20,10 @@ const katex = require("katex");
 const source = resolve(process.argv[2] || "D:/exam_practise_list");
 const banks = [
   {
-    directory: "计算思维与人工智能导论 (PTA) V2611",
-    name: "计算思维与人工智能导论 (PTA)_V2611",
+    directory: existsSync(resolve(source, "计算思维与人工智能导论 A (PTA) V2611"))
+      ? "计算思维与人工智能导论 A (PTA) V2611"
+      : "计算思维与人工智能导论 (PTA) V2611",
+    name: "计算思维与人工智能导论 A (PTA)_V2611",
     key: "pta_V2611",
     subject: 1005,
   },

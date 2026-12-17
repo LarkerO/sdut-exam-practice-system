@@ -33,7 +33,7 @@ export interface ExamBlueprint {
   sections: ExamBlueprintSection[]
 }
 export const PTA_V2611_MOCK_BLUEPRINT: ExamBlueprint = {
-  name: '计算思维与人工智能导论（PTA）_V2611 标准模拟卷',
+  name: '计算思维与人工智能导论 A (PTA)_V2611 标准模拟卷',
   course: 1,
   subject: 1005,
   totalPoints: 100,
