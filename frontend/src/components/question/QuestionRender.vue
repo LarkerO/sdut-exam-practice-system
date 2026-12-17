@@ -21,6 +21,7 @@ import {
   practiceWriteVersion,
   newPracticeSession,
   createPracticeWriter,
+  computeSessionScore,
   type PracticeSession,
 } from '@/services/practice-sessions'
 import { getAttempts, type PracticeAttempt } from '@/services/learning'
@@ -217,11 +218,21 @@ useSessionStatistics(
               value: gradedCount
                 ? (100 * sessionCorrect.value) / gradedCount
                 : 0,
-              accuracyAttempts: examMode ? undefined : gradedCount,
+              accuracyAttempts: examMode ? gradedCount : gradedCount,
               suffix: '%',
               decimals: gradedCount || examMode ? 1 : 0,
             },
           ]
+    if (examMode && examSubmitted.value && examRecord.value?.examBlueprint) {
+      const score = computeSessionScore(examRecord.value)
+      metrics.unshift({
+        label: `模拟得分（满分 ${score.total}）`,
+        value: score.earned,
+        accuracyAttempts: score.totalQuestions,
+        suffix: ' 分',
+        decimals: 0,
+      })
+    }
     if (examMode) {
       const seconds = Math.floor((examRecord.value?.elapsed || 0) / 1000)
       metrics.push({

@@ -8,6 +8,7 @@ import { studyScope } from '@/idb/idb'
 import {
   getPracticeSessions,
   newPracticeSession,
+  PTA_V2611_MOCK_BLUEPRINT,
   type PracticeSession,
 } from '@/services/practice-sessions'
 import { createEventId } from '@/utils/uuid'
@@ -141,6 +142,14 @@ const orders = [
   { label: '降序', value: 'desc' },
   { label: '乱序', value: 'random' },
 ]
+const isFixedPtaMock = computed(
+  () =>
+    props.mode === 'practice' &&
+    practiceMode.value === 'mock' &&
+    !props.favorites &&
+    selected.value?.course === PTA_V2611_MOCK_BLUEPRINT.course &&
+    selected.value?.subject === PTA_V2611_MOCK_BLUEPRINT.subject,
+)
 const subjectName = computed(
   () =>
     groups.value
@@ -279,12 +288,33 @@ async function start() {
     !props.favorites
   ) {
     resumed.value = null
-    mock.value = newPracticeSession('mock', {
-      ...nextActive,
-      seed: createEventId(),
-      pid: undefined,
-      index: 1,
-    })
+    const mockConfig: ReadingSession = isFixedPtaMock.value
+      ? {
+          ...nextActive,
+          type: -1,
+          sort_column: 'pid',
+          order: 'random',
+          categories: [],
+          knowledge: [],
+          wrong_only: false,
+          favorite_only: false,
+          auto_remove_wrong: false,
+          seed: createEventId(),
+          pid: undefined,
+          index: 1,
+        }
+      : {
+          ...nextActive,
+          seed: createEventId(),
+          pid: undefined,
+          index: 1,
+        }
+    const created = newPracticeSession('mock', mockConfig)
+    if (isFixedPtaMock.value) {
+      created.examBlueprint = PTA_V2611_MOCK_BLUEPRINT
+      created.questionPoints = {}
+    }
+    mock.value = created
     active.value = null
     return
   }
@@ -493,13 +523,23 @@ watch(studyRecordVersion, () => {
         <div class="flex flex-wrap items-center gap-x-4 gap-y-3 lg:flex-nowrap">
           <div class="min-w-0 lg:max-w-48">
             <div class="truncate font-semibold">{{ subjectName }}</div>
-            <div v-if="canResume" class="text-xs text-(--color-base--subtle)">
+            <div v-if="isFixedPtaMock" class="text-xs text-(--color-base--subtle)">
+              固定组卷：48 题 / 满分 100 分
+            </div>
+            <div v-else-if="canResume" class="text-xs text-(--color-base--subtle)">
               将继续上次的阅读位置
             </div>
           </div>
           <div
             class="ml-auto flex flex-wrap items-center justify-end gap-2 lg:flex-nowrap"
           >
+            <p
+              v-if="isFixedPtaMock"
+              class="text-xs text-(--color-base--subtle)"
+            >
+              单选 10×1 · 多选 9×2（全对得分）· 判断 18×1 · Python 3×10 · SQL 8×3
+            </p>
+            <template v-else>
             <UCheckbox
               v-if="!favorites"
               :model-value="selected.wrong_only"
@@ -556,6 +596,7 @@ watch(studyRecordVersion, () => {
               :items="orders"
               aria-label="题目顺序"
             />
+            </template>
             <UButton
               icon="i-lucide-book-open"
               size="sm"
@@ -566,14 +607,20 @@ watch(studyRecordVersion, () => {
               >{{
                 favorites
                   ? '查看收藏题'
-                  : mode === 'practice'
-                    ? '开始刷题'
-                    : '开始背题'
+                  : isFixedPtaMock
+                    ? '开始模拟测试'
+                    : mode === 'practice'
+                      ? '开始刷题'
+                      : '开始背题'
               }}</UButton
             >
           </div>
         </div>
-        <div v-show="showFilters" class="mt-2 max-h-[25vh] overflow-y-auto">
+        <div
+          v-if="!isFixedPtaMock"
+          v-show="showFilters"
+          class="mt-2 max-h-[25vh] overflow-y-auto"
+        >
           <QuestionTags
             :key="`${selected.course}:${selected.subject}`"
             v-model:categories="selected.categories"

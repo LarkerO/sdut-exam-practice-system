@@ -20,12 +20,88 @@ export interface SessionQuestion extends Omit<MemoryQuestion, 'answer'> {
     list?: { id: number; txt: string; xx?: string }[]
   }[]
 }
+export interface ExamBlueprintSection {
+  type: number
+  count: number
+  points: number
+}
+export interface ExamBlueprint {
+  name: string
+  course: number
+  subject: number
+  totalPoints: number
+  sections: ExamBlueprintSection[]
+}
+export const PTA_V2611_MOCK_BLUEPRINT: ExamBlueprint = {
+  name: '计算思维与人工智能导论（PTA）_V2611 标准模拟卷',
+  course: 1,
+  subject: 1005,
+  totalPoints: 100,
+  sections: [
+    { type: 0, count: 10, points: 1 },
+    { type: 1, count: 9, points: 2 },
+    { type: 2, count: 18, points: 1 },
+    { type: 10, count: 3, points: 10 },
+    { type: 11, count: 8, points: 3 },
+  ],
+}
+export interface SessionScore {
+  weighted: boolean
+  earned: number
+  total: number
+  correctCount: number
+  gradedCount: number
+  totalQuestions: number
+  percentage: number
+}
+export function computeSessionScore(session: PracticeSession): SessionScore {
+  const totalQuestions = session.questions.length
+  const pointsMap = session.questionPoints
+  const weighted = Boolean(
+    session.examBlueprint && pointsMap && Object.keys(pointsMap).length,
+  )
+  let earned = 0
+  let correctCount = 0
+  let gradedCount = 0
+  for (const q of session.questions) {
+    const result = session.results[q.pid]
+    if (typeof result === 'boolean') {
+      gradedCount += 1
+      if (result) {
+        correctCount += 1
+        if (weighted) earned += pointsMap?.[q.pid] ?? 0
+      }
+    }
+  }
+  const total = weighted
+    ? session.examBlueprint!.totalPoints
+    : gradedCount
+  const percentage = total > 0 ? ((weighted ? earned : correctCount) / total) * 100 : 0
+  return {
+    weighted,
+    earned: weighted ? earned : correctCount,
+    total,
+    correctCount,
+    gradedCount,
+    totalQuestions,
+    percentage,
+  }
+}
+export function accuracyColorFor(percentage: number, hasGraded = true): string {
+  if (!hasGraded) return 'var(--color-surface-3)'
+  if (percentage >= 75) return 'var(--color-green-700)'
+  if (percentage >= 60) return 'var(--color-green-500)'
+  if (percentage >= 40) return 'var(--color-orange-500)'
+  return 'var(--color-red-500)'
+}
 export interface PracticeSession {
   owner: string
   revision: string
   id: string
   mode: 'instant' | 'mock'
   config: ReadingSession
+  examBlueprint?: ExamBlueprint
+  questionPoints?: Record<string, number>
   // Optional for records created before question order and write versions were saved.
   sequence?: string[]
   writeVersion?: number
