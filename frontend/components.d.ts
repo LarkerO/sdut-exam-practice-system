@@ -83,6 +83,7 @@ declare module 'vue' {
     UTabs: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Tabs.vue')['default']
     UTextarea: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Textarea.vue')['default']
     UTree: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Tree.vue')['default']
+    ViewHistory: typeof import('./src/components/question/ViewHistory.vue')['default']
     WrittenAnswer: typeof import('./src/components/question/WrittenAnswer.vue')['default']
     WrongQuestionSources: typeof import('./src/components/question/WrongQuestionSources.vue')['default']
   }
@@ -161,6 +162,7 @@ declare global {
   const UTabs: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Tabs.vue')['default']
   const UTextarea: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Textarea.vue')['default']
   const UTree: typeof import('./../node_modules/.pnpm/@nuxt+ui@4.11.1_ca07f04b6269f7b88b64708efa822bfd/node_modules/@nuxt/ui/dist/runtime/components/Tree.vue')['default']
+  const ViewHistory: typeof import('./src/components/question/ViewHistory.vue')['default']
   const WrittenAnswer: typeof import('./src/components/question/WrittenAnswer.vue')['default']
   const WrongQuestionSources: typeof import('./src/components/question/WrongQuestionSources.vue')['default']
 }
