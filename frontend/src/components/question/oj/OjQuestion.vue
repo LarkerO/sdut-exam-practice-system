@@ -453,21 +453,19 @@ onBeforeUnmount(() => {
     <!-- 主体双栏 -->
     <div
       ref="splitContainer"
-      class="flex min-h-0 flex-1 flex-col lg:flex-row"
+      class="oj-split flex min-h-0 flex-1 flex-col"
       :class="{ 'select-none': draggingAxis !== null }"
+      :style="{
+        '--prompt-size': !showPrompt ? '0%' : showEditor ? leftPct + '%' : '100%',
+        '--editor-size': showConsole ? editorPct + '%' : '100%',
+        '--column-handle': showPrompt && showEditor ? '6px' : '0px',
+        '--row-handle': showConsole ? '6px' : '0px',
+      }"
     >
       <!-- 左侧题面 -->
       <section
-        class="min-h-0 min-w-0 overflow-y-auto px-4 py-4 lg:px-5"
-        :class="[
-          mobilePane === 'prompt' ? 'flex-1 lg:flex-initial' : 'hidden',
-          showPrompt
-            ? showEditor
-              ? 'lg:block lg:shrink-0'
-              : 'lg:block lg:flex-1'
-            : 'lg:hidden',
-        ]"
-        :style="showPrompt && showEditor ? { flexBasis: `${leftPct}%` } : undefined"
+        class="oj-pane min-h-0 min-w-0 flex-1 overflow-y-auto px-4 py-4 lg:block lg:px-5"
+        :class="{ hidden: mobilePane !== 'prompt', 'oj-closed': !showPrompt }"
       >
         <div class="mb-2 flex flex-wrap items-center gap-2">
           <span
@@ -571,8 +569,8 @@ onBeforeUnmount(() => {
 
       <!-- 垂直拖动分割线 -->
       <div
-        v-if="showPrompt && showEditor"
-        class="group relative hidden w-1.5 shrink-0 cursor-col-resize items-center justify-center bg-transparent lg:flex"
+        :class="{ invisible: !showPrompt || !showEditor }"
+        class="group relative hidden overflow-hidden cursor-col-resize items-center justify-center bg-transparent lg:flex"
         role="separator"
         aria-orientation="vertical"
         title="拖动调整左右比例（双击重置）"
@@ -591,11 +589,8 @@ onBeforeUnmount(() => {
 
       <!-- 右侧编辑器 + 控制台 -->
       <section
-        class="min-h-0 min-w-0 flex-1 flex-col"
-        :class="[
-          mobilePane === 'prompt' ? 'hidden' : 'flex',
-          showEditor ? 'lg:flex' : 'lg:hidden',
-        ]"
+        class="oj-pane min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex"
+        :class="[mobilePane === 'prompt' ? 'hidden' : 'flex', { 'oj-closed': !showEditor }]"
       >
         <!-- 操作栏 -->
         <div
@@ -669,14 +664,10 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 编辑器与控制台可调分栏 -->
-        <div ref="rightSplitContainer" class="flex min-h-0 flex-1 flex-col">
+        <div ref="rightSplitContainer" class="oj-rows flex min-h-0 flex-1 flex-col">
           <div
-            class="min-h-0 flex-col"
-            :class="[
-              mobilePane === 'editor' ? 'flex flex-1 lg:flex-initial' : 'hidden',
-              showConsole ? 'lg:flex lg:shrink-0' : 'lg:flex lg:flex-1',
-            ]"
-            :style="showConsole ? { flexBasis: `${editorPct}%` } : undefined"
+            class="min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex"
+            :class="mobilePane === 'editor' ? 'flex' : 'hidden'"
           >
             <OjCodeEditor
               :model-value="code"
@@ -691,8 +682,8 @@ onBeforeUnmount(() => {
 
           <!-- 水平拖动分割线 -->
           <div
-            v-if="showConsole"
-            class="group relative hidden h-1.5 shrink-0 cursor-row-resize items-center justify-center bg-transparent lg:flex"
+            :class="{ invisible: !showConsole }"
+            class="group relative hidden overflow-hidden cursor-row-resize items-center justify-center bg-transparent lg:flex"
             role="separator"
             aria-orientation="horizontal"
             title="拖动调整代码区与排查区高度（双击重置）"
@@ -711,11 +702,8 @@ onBeforeUnmount(() => {
 
           <!-- 控制台 -->
           <OjConsole
-            class="min-h-0 flex-1"
-            :class="[
-              mobilePane === 'console' ? 'flex' : 'hidden',
-              showConsole ? 'lg:flex' : 'lg:hidden',
-            ]"
+            class="oj-pane min-h-0 min-w-0 flex-1 overflow-hidden lg:flex"
+            :class="[mobilePane === 'console' ? 'flex' : 'hidden', { 'oj-closed': !showConsole }]"
             :problem="problem"
             :current="submission.current.value"
             :history="submission.history.value"
@@ -739,6 +727,38 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* Keep the editor mounted so toggling panes preserves selection and undo. */
+@media (min-width: 64rem) {
+  .oj-split {
+    display: grid;
+    grid-template-columns: var(--prompt-size) var(--column-handle) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .oj-rows {
+    display: grid;
+    grid-template-rows: var(--editor-size) var(--row-handle) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oj-closed {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .oj-split:not(.select-none) {
+      transition: grid-template-columns 240ms ease-out;
+    }
+    .oj-split:not(.select-none) .oj-rows {
+      transition: grid-template-rows 240ms ease-out;
+    }
+    .oj-pane {
+      transition: opacity 160ms ease-out, visibility 160ms;
+    }
+  }
+}
+
 .oj-prompt-content :deep(table) {
   display: block;
   width: max-content;
