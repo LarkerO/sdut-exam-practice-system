@@ -262,6 +262,7 @@ const getQuestions = async (
       const page = await getWrongQuestionPage<Question>(
         {
           ...userSetting.value,
+          types: props.session?.types,
           categories: categories.value,
           knowledge: knowledge.value,
           wrong_only: wrongOnly,
@@ -307,7 +308,10 @@ const getQuestions = async (
   }
 
   try {
-    const response: any = await get('/question/practice', sendParams)
+    const response: any = await get('/question/practice', {
+      ...sendParams,
+      type: props.session?.types?.join(',') || sendParams.type,
+    })
     if (disposed || sessionOwner !== studyScope()) return
     if (
       sendParams.course !== userSetting.value.course ||

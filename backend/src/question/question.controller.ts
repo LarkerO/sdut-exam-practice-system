@@ -54,7 +54,10 @@ export class QuestionController {
   ) {
     const courseNumber = parseInt(course, 10);
     const subjectNumber = parseInt(subject, 10);
-    const typeNumber = parseInt(type, 10);
+    if (typeof type !== 'string' || !/^(?:-1|\d{1,3}(?:,\d{1,3}){0,31})$/.test(type)) {
+      return ApiResponseUtil.error(400, 'invalid_params', 'Invalid question types.');
+    }
+    const types = type.split(',').map(Number);
     const startIndex = index ? parseInt(index, 10) : 0;
     const indexNumber = startIndex - 1 > 0 ? startIndex - 1 : 0;
 
@@ -79,7 +82,7 @@ export class QuestionController {
       await this.questionService.getPracticeQuestions(
         courseNumber,
         subjectNumber,
-        typeNumber,
+        types.length === 1 ? types[0] : types,
         sortColumn,
         sortOrder,
         queryNextPid,

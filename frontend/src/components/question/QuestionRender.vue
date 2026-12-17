@@ -446,6 +446,7 @@ let prevPrefetchRequest = 0
 async function fetchPage(index: number) {
   const config = {
     ...userSetting.value,
+    types: props.session?.types,
     categories: categories.value,
     knowledge: knowledge.value,
   }
@@ -463,6 +464,8 @@ async function fetchPage(index: number) {
     '/question/practice',
     {
       ...config,
+      types: undefined,
+      type: config.types?.join(',') || config.type,
       random_seed: randomSeed,
       categories: config.categories.join('|'),
       knowledge: config.knowledge.join('|'),

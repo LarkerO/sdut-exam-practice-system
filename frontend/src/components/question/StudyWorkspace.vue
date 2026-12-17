@@ -48,6 +48,7 @@ function closeActive() {
 function closeMock() {
   startVersion++
   mock.value = null
+  reviewing.value = false
 }
 const props = defineProps<{ mode: 'practice' | 'view'; favorites?: boolean }>()
 const storageMode = computed(() => (props.favorites ? 'favorites' : props.mode))
@@ -87,7 +88,54 @@ function onFolderCleared(item: { course: number; subject: number }) {
   }
 }
 const active = ref<ReadingSession | null>(null)
-const showFilters = ref(true)
+const expanded = ref(false)
+const reviewing = ref(false)
+const lastSession = ref<PracticeSession | null>(null)
+watch(
+  [expanded, practiceMode, selected, active, mock, studyRecordVersion],
+  async (_, __, onCleanup) => {
+    lastSession.value = null
+    if (
+      !expanded.value ||
+      props.favorites ||
+      props.mode !== 'practice' ||
+      !selected.value ||
+      active.value ||
+      mock.value
+    )
+      return
+    let cancelled = false
+    onCleanup(() => {
+      cancelled = true
+    })
+    const scope = studyScope()
+    const sessions = await getPracticeSessions().catch(() => [])
+    if (cancelled || scope !== studyScope()) return
+    lastSession.value =
+      sessions.find(
+        (item) =>
+          item.mode === practiceMode.value &&
+          !item.submittedAt &&
+          !item.config.favorite_only &&
+          item.config.course === selected.value?.course &&
+          item.config.subject === selected.value?.subject,
+      ) ?? null
+  },
+)
+function openLast(session: PracticeSession, review: boolean) {
+  startVersion++
+  reviewing.value = review
+  if (review || session.mode === 'mock') mock.value = session
+  else {
+    resumed.value = session
+    active.value = session.config
+    saveReadingSession(storageMode.value, session.config)
+  }
+}
+function collapse() {
+  startVersion++
+  expanded.value = false
+}
 const favoriteActivity = ref<'practice' | 'view'>('view')
 const owner = ref(studyScope())
 const direct = computed(
@@ -148,8 +196,8 @@ const sorts = computed(() => [
       : { label: '出现概率', value: 'crawl_count' },
 ])
 const orders = [
-  { label: '升序', value: 'asc' },
-  { label: '降序', value: 'desc' },
+  { label: '正序', value: 'asc' },
+  { label: '倒序', value: 'desc' },
   { label: '乱序', value: 'random' },
 ]
 const isFixedPtaMock = computed(
@@ -246,6 +294,13 @@ async function select(course: number, subject: number, linkedType?: number) {
 }
 function normalizeSelection() {
   if (!selected.value) return
+  if (selected.value.types?.length) {
+    setTypes(
+      selected.value.types.filter((type) =>
+        types.value.some((item) => item.value === type),
+      ),
+    )
+  }
   if (!types.value.some((item) => item.value === selected.value?.type)) {
     selected.value.type = -1
     selected.value.categories = []
@@ -268,6 +323,7 @@ function changeAutoRemoveWrong(value: boolean | string) {
   selected.value.auto_remove_wrong = value === true
 }
 async function start() {
+  reviewing.value = false
   if (!selected.value) return
   const version = ++startVersion
   const currentOwner = studyScope()
@@ -282,7 +338,11 @@ async function start() {
     selection.subject,
   )
   const configKey = readingConfigKey(selection)
-  const resume = Boolean(saved && readingConfigKey(saved) === configKey)
+  const resume = Boolean(
+    (props.mode === 'view' || props.favorites) &&
+    saved &&
+    readingConfigKey(saved) === configKey,
+  )
   const nextActive: ReadingSession = {
     ...selection,
     auto_remove_wrong: selection.wrong_only
@@ -302,6 +362,7 @@ async function start() {
       ? {
           ...nextActive,
           type: -1,
+          types: undefined,
           sort_column: 'pid',
           order: 'random',
           categories: [],
@@ -375,16 +436,58 @@ function position(value: { pid: string; index: number }) {
   active.value = { ...active.value, ...value }
   saveReadingSession(storageMode.value, active.value)
 }
-function changeType(type: number) {
+function chosenTypes(config: ReadingConfig) {
+  return config.types?.length
+    ? config.types
+    : config.type === -1
+      ? []
+      : [config.type]
+}
+function setTypes(values: number[]) {
   if (!selected.value) return
-  selected.value.type = type
+  const sorted = [...values].sort((a, b) => a - b)
+  selected.value.type = sorted.length === 1 ? sorted[0] : -1
+  selected.value.types = sorted.length > 1 ? sorted : undefined
+}
+function toggleType(type: number) {
+  if (!selected.value) return
+  const current = chosenTypes(selected.value)
+  setTypes(
+    type === -1
+      ? []
+      : current.includes(type)
+        ? current.filter((item) => item !== type)
+        : [...current, type],
+  )
   selected.value.categories = []
   selected.value.knowledge = []
+}
+function summary(config: ReadingConfig) {
+  const values = chosenTypes(config)
+  return [
+    config.wrong_only && '只看错题',
+    config.wrong_only && config.auto_remove_wrong && '答对后自动移出错题',
+    values.length
+      ? values.map((value) => store.renderQuestionType(value)).join('、')
+      : '所有题型',
+    config.sort_column === 'wrong_time'
+      ? '做错时间'
+      : config.sort_column === 'pid'
+        ? '题目编号'
+        : '出现概率',
+    orders.find((item) => item.value === config.order)?.label,
+    ...config.knowledge,
+    ...config.categories,
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 watch(
   () => route.fullPath,
   () => {
     startVersion++
+    expanded.value = false
+    reviewing.value = false
     active.value = null
     resumed.value = null
     mock.value = null
@@ -408,7 +511,8 @@ watch(
         ))
     )
       return
-    const pid = typeof route.query.pid === 'string' ? route.query.pid.trim() : ''
+    const pid =
+      typeof route.query.pid === 'string' ? route.query.pid.trim() : ''
     return [course, subject, type, pid].join('|')
   },
   async (key) => {
@@ -417,7 +521,7 @@ watch(
     const course = Number(courseStr)
     const subject = Number(subjectStr)
     const type = Number(typeStr)
-    showFilters.value = true
+    expanded.value = false
     await select(course, subject, type)
     if (pid && props.mode === 'practice' && selected.value) {
       resumed.value = null
@@ -444,6 +548,7 @@ watch(studyRecordVersion, () => {
     startVersion++
     active.value = null
     resumed.value = null
+    expanded.value = false
     selected.value = null
     mock.value = null
     owner.value = studyScope()
@@ -457,6 +562,7 @@ watch(studyRecordVersion, () => {
     :key="mock.id"
     :session="mock.config"
     :practice-session="mock"
+    :review-only="reviewing"
     @back="closeMock"
   />
   <QuestionView
@@ -478,36 +584,11 @@ watch(studyRecordVersion, () => {
     @back="closeActive"
     @position="position"
   />
-  <div v-else class="flex h-full min-h-0 flex-col text-(--color-base)">
-    <div
-      v-if="mode === 'practice' && !favorites"
-      class="shrink-0 border-b border-(--border-color-base) p-3"
-    >
-      <div class="flex flex-wrap items-center gap-3">
-        <UFieldGroup role="group" aria-label="刷题模式">
-          <UButton
-            v-for="item in [
-              { label: '即时反馈', value: 'instant' as const },
-              { label: '模拟测试', value: 'mock' as const },
-            ]"
-            :key="item.value"
-            :color="practiceMode === item.value ? 'primary' : 'neutral'"
-            :variant="practiceMode === item.value ? 'solid' : 'outline'"
-            :aria-pressed="practiceMode === item.value"
-            @click="practiceMode = item.value"
-            >{{ item.label }}</UButton
-          >
-        </UFieldGroup>
-        <UButton
-          class="ml-auto"
-          color="neutral"
-          variant="ghost"
-          icon="i-lucide-history"
-          to="/practice/history"
-          >刷题记录</UButton
-        >
-      </div>
-    </div>
+  <div
+    v-else
+    class="relative flex h-full min-h-0 flex-col overflow-hidden text-(--color-base)"
+    @keydown.esc="expanded && ($event.stopPropagation(), collapse())"
+  >
     <StudySubjectPicker
       :clear-folder-kind="favorites ? 'favorite' : 'wrong'"
       @cleared="onFolderCleared"
@@ -518,54 +599,73 @@ watch(studyRecordVersion, () => {
       :count-label="favorites ? '道收藏' : '道题'"
       :activity="mode === 'practice' ? '练习' : '读题'"
       @select="select"
-    />
-    <Transition
-      mode="out-in"
-      enter-active-class="transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none"
-      enter-from-class="translate-y-3 opacity-0"
-      enter-to-class="translate-y-0 opacity-100"
-      leave-active-class="transition-[opacity,transform] duration-150 ease-in motion-reduce:transition-none"
-      leave-to-class="translate-y-2 opacity-0"
+      :inert="expanded"
     >
+      <template v-if="mode === 'practice' && !favorites" #actions>
+        <UButton
+          color="neutral"
+          variant="ghost"
+          icon="i-lucide-history"
+          to="/practice/history"
+          >刷题记录</UButton
+        >
+      </template>
+    </StudySubjectPicker>
+    <div v-if="selected" class="h-18 shrink-0">
       <div
-        v-if="selected"
-        :key="`${selected.course}:${selected.subject}`"
-        class="shrink-0 border-t border-(--border-color-base) bg-(--color-surface-1) p-4 shadow-(--box-shadow-diverge) sm:px-6"
+        v-if="expanded"
+        class="absolute inset-0 z-10 bg-black/10 backdrop-blur-sm"
+        @click="collapse"
+      />
+      <section
+        class="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-(--border-color-base) bg-(--color-surface-1) shadow-(--box-shadow-diverge) transition-[height] duration-300 ease-out motion-reduce:transition-none"
+        :class="expanded ? 'h-[85%]' : 'h-18'"
       >
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-3 lg:flex-nowrap">
-          <div class="min-w-0 lg:max-w-48">
-            <div class="truncate font-semibold">{{ subjectName }}</div>
-            <div v-if="isFixedPtaMock" class="text-xs text-(--color-base--subtle)">
-              固定组卷：48 题 / 满分 100 分
-            </div>
-            <div v-else-if="canResume" class="text-xs text-(--color-base--subtle)">
-              将继续上次的阅读位置
-            </div>
-          </div>
-          <div
-            class="ml-auto flex flex-wrap items-center justify-end gap-2 lg:flex-nowrap"
+        <div
+          v-if="!expanded"
+          class="flex h-full items-center justify-between gap-4 px-5 sm:px-8"
+        >
+          <strong class="truncate">{{ subjectName }}</strong>
+          <UButton
+            icon="i-lucide-arrow-right"
+            class="shrink-0"
+            @click="expanded = true"
+            >继续</UButton
           >
-            <p
-              v-if="isFixedPtaMock"
-              class="text-xs text-(--color-base--subtle)"
+        </div>
+        <div
+          v-else
+          class="h-full space-y-6 overflow-y-auto overscroll-contain p-5 sm:p-8"
+        >
+          <header class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <UButton
+                aria-label="返回选择科目"
+                icon="i-lucide-arrow-left"
+                color="neutral"
+                variant="ghost"
+                @click="collapse"
+              />
+              <h2 class="text-xl font-semibold">还差一步</h2>
+            </div>
+            <UFieldGroup
+              v-if="mode === 'practice' && !favorites"
+              role="group"
+              aria-label="刷题模式"
             >
-              单选 10×1 · 多选 9×2（全对得分）· 判断 18×1 · Python 3×10 · SQL 8×3
-            </p>
-            <template v-else>
-            <UCheckbox
-              v-if="!favorites"
-              :model-value="selected.wrong_only"
-              label="只看错题"
-              class="shrink-0"
-              @update:model-value="changeWrongOnly"
-            />
-            <UCheckbox
-              v-if="mode === 'practice' && !favorites && selected.wrong_only"
-              :model-value="Boolean(selected.auto_remove_wrong)"
-              label="答对后自动移出错题集"
-              class="shrink-0"
-              @update:model-value="changeAutoRemoveWrong"
-            />
+              <UButton
+                v-for="item in [
+                  { label: '即时反馈', value: 'instant' as const },
+                  { label: '模拟测试', value: 'mock' as const },
+                ]"
+                :key="item.value"
+                :color="practiceMode === item.value ? 'primary' : 'neutral'"
+                :variant="practiceMode === item.value ? 'solid' : 'outline'"
+                :aria-pressed="practiceMode === item.value"
+                @click="practiceMode = item.value"
+                >{{ item.label }}</UButton
+              >
+            </UFieldGroup>
             <USelect
               v-if="favorites"
               v-model="favoriteActivity"
@@ -573,76 +673,120 @@ watch(studyRecordVersion, () => {
                 { label: '背题', value: 'view' },
                 { label: '刷题', value: 'practice' },
               ]"
-              size="sm"
               aria-label="收藏学习方式"
             />
-            <UButton
-              icon="i-lucide-list-filter"
-              size="sm"
-              class="h-8 min-h-8 shrink-0"
-              color="neutral"
-              :variant="showFilters ? 'soft' : 'ghost'"
-              :aria-expanded="showFilters"
-              @click="showFilters = !showFilters"
-              >筛选</UButton
+          </header>
+          <div
+            v-if="lastSession"
+            class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-(--border-color-base) p-4"
+          >
+            <div class="min-w-0 space-y-1">
+              <h3 class="font-semibold">恢复上次记录</h3>
+              <p class="text-sm wrap-anywhere text-(--color-base--subtle)">
+                {{
+                  lastSession.examBlueprint
+                    ? '标准卷'
+                    : summary(lastSession.config)
+                }}
+              </p>
+              <p class="text-sm text-(--color-base--subtle)">
+                开始于 {{ new Date(lastSession.startedAt).toLocaleString() }} ·
+                {{
+                  lastSession.sequence?.length || lastSession.questions.length
+                }}
+                题
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <UButton
+                color="neutral"
+                variant="outline"
+                icon="i-lucide-chart-no-axes-combined"
+                :disabled="!lastSession.questions.length"
+                @click="openLast(lastSession, true)"
+                >查看分析</UButton
+              >
+              <UButton
+                icon="i-lucide-play"
+                @click="openLast(lastSession, false)"
+                >恢复进度</UButton
+              >
+            </div>
+          </div>
+          <p v-if="isFixedPtaMock">
+            固定组卷 · 48 题 / 满分 100 分 · 单选 10×1 · 多选 9×2（全对得分）·
+            判断 18×1 · Python 3×10 · SQL 8×3
+          </p>
+          <template v-else>
+            <div v-if="!favorites" class="flex flex-wrap gap-5">
+              <UCheckbox
+                :model-value="selected.wrong_only"
+                label="只看错题"
+                @update:model-value="changeWrongOnly"
+              />
+              <UCheckbox
+                v-if="mode === 'practice'"
+                :disabled="!selected.wrong_only"
+                :model-value="
+                  selected.wrong_only && Boolean(selected.auto_remove_wrong)
+                "
+                label="答对后自动移出错题"
+                @update:model-value="changeAutoRemoveWrong"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-5">
+              <div class="flex flex-wrap gap-4" role="group" aria-label="题型">
+                <UCheckbox
+                  v-for="item in types"
+                  :key="item.value"
+                  :label="item.label"
+                  :model-value="
+                    item.value === -1
+                      ? !chosenTypes(selected).length
+                      : chosenTypes(selected).includes(item.value)
+                  "
+                  @update:model-value="toggleType(item.value)"
+                />
+              </div>
+              <USelect
+                v-model="selected.sort_column"
+                :items="sorts"
+                aria-label="排序依据"
+              />
+              <URadioGroup
+                v-model="selected.order"
+                orientation="horizontal"
+                :items="orders"
+                aria-label="题目顺序"
+              />
+            </div>
+            <QuestionTags
+              v-model:categories="selected.categories"
+              v-model:knowledge="selected.knowledge"
+              :course="selected.course"
+              :subject="selected.subject"
+              :type="selected.type"
+              :types="selected.types"
+            />
+          </template>
+          <div class="flex flex-wrap items-center justify-end gap-3">
+            <span
+              v-if="mode === 'view' && canResume"
+              class="text-sm text-(--color-base--subtle)"
+              >将继续上次的阅读位置</span
             >
-            <USelect
-              size="sm"
-              class="h-8 min-h-8 shrink-0"
-              :model-value="selected.type"
-              :items="types"
-              aria-label="题型"
-              @update:model-value="changeType"
-            />
-            <USelect
-              v-model="selected.sort_column"
-              size="sm"
-              class="h-8 min-h-8 shrink-0"
-              :items="sorts"
-              aria-label="排序依据"
-            />
-            <USelect
-              v-model="selected.order"
-              size="sm"
-              class="h-8 min-h-8 shrink-0"
-              :items="orders"
-              aria-label="题目顺序"
-            />
-            </template>
-            <UButton
-              icon="i-lucide-book-open"
-              size="sm"
-              class="h-8 min-h-8 shrink-0"
-              color="primary"
-              variant="solid"
-              @click="start"
-              >{{
-                favorites
-                  ? '查看收藏题'
-                  : isFixedPtaMock
-                    ? '开始模拟测试'
-                    : mode === 'practice'
-                      ? '开始刷题'
-                      : '开始背题'
-              }}</UButton
-            >
+            <UButton icon="i-lucide-book-open" @click="start">{{
+              favorites
+                ? '查看收藏题'
+                : mode === 'view'
+                  ? '进入背题'
+                  : practiceMode === 'mock'
+                    ? '进入模拟测试'
+                    : '进入刷题'
+            }}</UButton>
           </div>
         </div>
-        <div
-          v-if="!isFixedPtaMock"
-          v-show="showFilters"
-          class="mt-2 max-h-[25vh] overflow-y-auto"
-        >
-          <QuestionTags
-            :key="`${selected.course}:${selected.subject}`"
-            v-model:categories="selected.categories"
-            v-model:knowledge="selected.knowledge"
-            :course="selected.course"
-            :subject="selected.subject"
-            :type="selected.type"
-          />
-        </div>
-      </div>
-    </Transition>
+      </section>
+    </div>
   </div>
 </template>

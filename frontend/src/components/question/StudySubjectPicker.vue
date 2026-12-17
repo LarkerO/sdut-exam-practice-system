@@ -130,7 +130,10 @@ async function clearFolder() {
 </script>
 <template>
   <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8">
-    <h1 class="mb-2 text-2xl font-semibold">选择科目</h1>
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-semibold">选择科目</h1>
+      <slot name="actions" />
+    </div>
     <p class="mb-8 text-sm text-(--color-base--subtle)">
       {{ description || `选一本书，按自己的节奏${activity}。` }}
     </p>

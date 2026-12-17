@@ -270,6 +270,7 @@ onBeforeUnmount(() => {
     class="page-container"
     :class="{
       'focus-mode': cardStore.questionFocusMode,
+      'show-focus-info': focusInfoVisible,
       'sidebar-hidden': sidebarHidden,
     }"
   >
@@ -754,12 +755,33 @@ onBeforeUnmount(() => {
   }
 }
 
+:global(html:has(.page-container.focus-mode)),
+:global(body:has(.page-container.focus-mode)) {
+  overflow: clip;
+}
+
 .page-container.focus-mode {
   width: 100%;
   min-height: 0;
   padding: 0 0.75rem;
-  margin: 2.25rem 0 0.5rem;
-  padding-bottom: 1.25rem;
+  margin: 2.25rem 0 0.75rem;
+  row-gap: 0;
+
+  &.show-focus-info {
+    padding-bottom: 1.75rem;
+  }
+
+  .page-container-main-tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .page-focus-mode-tools {
+    bottom: 0.75rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
 
   .sidebar-toggle {
     display: none;

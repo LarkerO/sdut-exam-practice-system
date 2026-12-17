@@ -35,7 +35,9 @@ export async function getWrongQuestionPage<T extends ScopedQuestion>(
     (item) =>
       item.course === config.course &&
       item.subject === config.subject &&
-      (config.type === -1 || item.type === config.type),
+      (config.types?.length
+        ? config.types.includes(item.type)
+        : config.type === -1 || item.type === config.type),
   )
   if (config.categories.length || config.knowledge.length) {
     const allowed = new Set(

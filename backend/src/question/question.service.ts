@@ -349,7 +349,7 @@ export class QuestionService {
   async getPracticeQuestions(
     course: number,
     subject: number,
-    type: number = -1,
+    type: number | number[] = -1,
     sortColumn: string = 'pid',
     order: 'ASC' | 'DESC' | 'RANDOM' = 'ASC',
     nextPagePid?: string,
@@ -378,7 +378,7 @@ export class QuestionService {
 
     const disabledTypes = disabledOjQuestionTypes();
     if (disabledTypes.length) {
-      if (type !== -1 && disabledTypes.includes(type)) {
+      if (typeof type === 'number' && type !== -1 && disabledTypes.includes(type)) {
         return {
           sequence: [],
           questions: [],
@@ -399,7 +399,9 @@ export class QuestionService {
       });
     }
 
-    if (type !== -1) {
+    if (Array.isArray(type)) {
+      baseQueryBuilder.andWhere('question.type IN (:...types)', { types: type });
+    } else if (type !== -1) {
       baseQueryBuilder.andWhere('question.type = :type', { type });
     }
 

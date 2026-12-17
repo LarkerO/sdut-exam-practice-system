@@ -2,7 +2,12 @@
 import { computed, onMounted, ref } from 'vue'
 import { getCatalog, type CatalogQuestion } from '@/services/learning'
 import { questionLabels } from '@/utils/question-labels'
-const props = defineProps<{ course: number; subject: number; type: number }>()
+const props = defineProps<{
+  course: number
+  subject: number
+  type: number
+  types?: number[]
+}>()
 const categories = defineModel<string[]>('categories', { default: () => [] })
 const knowledge = defineModel<string[]>('knowledge', { default: () => [] })
 const catalog = ref<CatalogQuestion[]>([])
@@ -11,7 +16,9 @@ const available = computed(() =>
     (q) =>
       (props.course === 3 || q.course === props.course) &&
       (props.subject === -1 || q.subject === props.subject) &&
-      (props.type === -1 || q.type === props.type),
+      (props.types?.length
+        ? props.types.includes(q.type)
+        : props.type === -1 || q.type === props.type),
   ),
 )
 const duplicateLabels = computed(
@@ -53,59 +60,51 @@ onMounted(async () => {
 <template>
   <div
     v-if="groups.some((group) => group.values.length)"
-    class="question-tags flex w-full min-w-0 shrink-0 flex-col gap-1 border-b border-(--border-color-base) px-3 py-1.5 sm:px-5"
+    class="question-tags flex w-full min-w-0 shrink-0 flex-col gap-1 border-b border-(--border-color-base)"
   >
-    <UScrollArea
+    <div
       v-for="group in groups.filter((item) => item.values.length)"
       :key="group.key"
-      orientation="horizontal"
-      class="w-full min-w-0"
-      :ui="{
-        viewport: 'flex min-w-max items-center gap-1.5 whitespace-nowrap',
-      }"
+      class="flex min-w-0 flex-wrap items-center gap-2 py-2"
     >
-      <template v-if="group.values.length">
-        <span class="mr-1 shrink-0 text-xs text-(--color-base--subtle)">{{
-          group.label
-        }}</span>
-        <UButton
-          class="shrink-0 whitespace-nowrap"
-          size="xs"
-          color="neutral"
-          :variant="
-            !(group.key === 'knowledge' ? knowledge : categories).length
-              ? 'soft'
-              : 'ghost'
-          "
-          @click="
-            group.key === 'knowledge'
-              ? ((knowledge = []), duplicateLabels && (categories = []))
-              : (categories = [])
-          "
-          >全部</UButton
-        >
-        <UButton
-          v-for="value in group.values"
-          :key="value"
-          class="shrink-0 whitespace-nowrap"
-          size="xs"
-          :color="
-            (group.key === 'knowledge' ? knowledge : categories).includes(value)
-              ? 'primary'
-              : 'neutral'
-          "
-          :variant="
-            (group.key === 'knowledge' ? knowledge : categories).includes(value)
-              ? 'soft'
-              : 'ghost'
-          "
-          :aria-pressed="
-            (group.key === 'knowledge' ? knowledge : categories).includes(value)
-          "
-          @click="toggle(group.key, value)"
-          >{{ value }}</UButton
-        >
-      </template>
-    </UScrollArea>
+      <span class="mr-1 text-sm text-(--color-base--subtle)">{{
+        group.label
+      }}</span>
+      <UButton
+        class="max-w-full whitespace-normal wrap-anywhere text-left"
+        color="neutral"
+        :variant="
+          !(group.key === 'knowledge' ? knowledge : categories).length
+            ? 'soft'
+            : 'ghost'
+        "
+        @click="
+          group.key === 'knowledge'
+            ? ((knowledge = []), duplicateLabels && (categories = []))
+            : (categories = [])
+        "
+        >全部</UButton
+      >
+      <UButton
+        v-for="value in group.values"
+        :key="value"
+        class="max-w-full whitespace-normal wrap-anywhere text-left"
+        :color="
+          (group.key === 'knowledge' ? knowledge : categories).includes(value)
+            ? 'primary'
+            : 'neutral'
+        "
+        :variant="
+          (group.key === 'knowledge' ? knowledge : categories).includes(value)
+            ? 'soft'
+            : 'ghost'
+        "
+        :aria-pressed="
+          (group.key === 'knowledge' ? knowledge : categories).includes(value)
+        "
+        @click="toggle(group.key, value)"
+        >{{ value }}</UButton
+      >
+    </div>
   </div>
 </template>

@@ -290,6 +290,8 @@ export function usePracticeSession(
                       }>
                     >('/question/practice', {
                       ...config,
+                      types: undefined,
+                      type: config.types?.join(',') || config.type,
                       random_seed: config.seed,
                       categories: config.categories.join('|'),
                       knowledge: config.knowledge.join('|'),

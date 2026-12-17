@@ -6,6 +6,7 @@ export interface ReadingConfig {
   course: number
   subject: number
   type: number
+  types?: number[]
   sort_column: string
   order: string
   categories: string[]
@@ -24,7 +25,7 @@ export function readingConfigKey(config: ReadingConfig): string {
   return JSON.stringify([
     config.course,
     config.subject,
-    config.type,
+    config.types?.length ? config.types : config.type,
     config.sort_column,
     config.order,
     [...config.categories].sort(),
@@ -51,6 +52,11 @@ export function readReadingSession(
       !value ||
       value.course !== course ||
       value.subject !== subject ||
+      (value.types !== undefined &&
+        (!Array.isArray(value.types) ||
+          !value.types.every((type: number) =>
+            [0, 1, 2, 3, 4, 8, 10, 11].includes(type),
+          ))) ||
       !Array.isArray(value.categories) ||
       !value.categories.every((item: unknown) => typeof item === 'string') ||
       !Array.isArray(value.knowledge) ||
