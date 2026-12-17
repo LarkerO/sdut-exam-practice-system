@@ -1549,6 +1549,7 @@ onBeforeUnmount(() => {
         </div>
         <QuestionShareButton
           :question="currentQuestion"
+          :choice="graded ? userChoice : undefined"
           :oj="ojPanel"
           :hide-answer="examMode && !examSubmitted"
         />

@@ -1316,6 +1316,7 @@ onBeforeUnmount(() => {
         <QuestionShareButton
           v-if="renderMode === 'single' || isDirectQuestionMode"
           :question="currentQuestion"
+          :choice="showAnswer ? userChoice : undefined"
         />
         <div
           class="question-render-tools__button non-clickable material-icons"

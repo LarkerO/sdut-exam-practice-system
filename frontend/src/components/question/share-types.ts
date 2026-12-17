@@ -28,5 +28,6 @@ export interface ShareSheet {
   question: ShareQuestion
   url: string
   oj?: OjSnapshot
+  choice?: string[] | string[][]
   hideAnswer?: boolean
 }

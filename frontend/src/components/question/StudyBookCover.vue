@@ -8,7 +8,7 @@ const props = withDefaults(
     index?: number
     selected?: boolean
     compact?: boolean
-    illustrationOnly?: boolean
+    banner?: boolean
   }>(),
   { index: 0, selected: false, compact: false },
 )
@@ -61,12 +61,15 @@ const tile = computed(() => patterns[subject.value])
 </script>
 <template>
   <span
-    class="relative flex aspect-[3/4] flex-col overflow-hidden rounded-r-md border border-(--border-color-base--darker) shadow-md transition group-hover:-translate-y-1"
-    :class="
+    class="flex flex-col overflow-hidden"
+    :class="[
+      banner
+        ? 'absolute inset-0 -z-10 w-full'
+        : 'relative aspect-[3/4] rounded-r-md border border-(--border-color-base--darker) shadow-md transition group-hover:-translate-y-1',
       selected
         ? 'ring-2 ring-(--color-primary) ring-offset-4 ring-offset-(--color-surface-0)'
-        : ''
-    "
+        : '',
+    ]"
     :style="{
       '--book-accent': `hsl(calc(var(--color-primary__h) + ${(index % 5) * 27 - 50}) 32% 46%)`,
       background:
@@ -107,7 +110,7 @@ const tile = computed(() => patterns[subject.value])
       class="absolute inset-y-0 left-0 w-2 border-r border-(--border-color-base--darker) bg-(--border-color-base)"
     />
     <span
-      v-if="!illustrationOnly"
+      v-if="!banner"
       class="relative bg-(--background-color-overlay--lighter) leading-5 font-semibold"
       :class="
         compact
@@ -116,7 +119,13 @@ const tile = computed(() => patterns[subject.value])
       "
       >{{ title }}</span
     >
-    <span class="relative ml-2 min-h-0 flex-1">
+    <span
+      :class="
+        banner
+          ? 'absolute inset-y-5 left-10 w-36'
+          : 'relative ml-2 min-h-0 flex-1'
+      "
+    >
       <SubjectIllustration
         :subject="subject"
         class="absolute inset-0 size-full"

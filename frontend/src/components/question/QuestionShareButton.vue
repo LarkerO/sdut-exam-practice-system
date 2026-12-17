@@ -6,6 +6,7 @@ import type { OjSnapshot, ShareQuestion, ShareSheet } from './share-types'
 const props = defineProps<{
   question?: ShareQuestion | null
   oj?: { shareSnapshot: () => OjSnapshot }
+  choice?: string[] | string[][] | null
   hideAnswer?: boolean
 }>()
 const router = useRouter()
@@ -84,6 +85,9 @@ async function share() {
   ).href
   const image = generate({
     question: props.question,
+    choice: props.choice?.map((item) =>
+      Array.isArray(item) ? [...item] : item,
+    ) as ShareSheet['choice'],
     url,
     oj: props.oj?.shareSnapshot(),
     hideAnswer: props.hideAnswer,

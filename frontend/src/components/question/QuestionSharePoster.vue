@@ -4,6 +4,8 @@ import qrcode from 'qrcode-generator'
 import { toBlob } from 'html-to-image'
 import { useQuestionStore } from '@/stores/question'
 import QuestionContent from './QuestionContent.vue'
+import QuestionOptions from './QuestionOptions.vue'
+import { renderOptionAnswer } from '@/services/question-options'
 import QuestionExplanation from './QuestionExplanation.vue'
 import StudyBookCover from './StudyBookCover.vue'
 import OjCodeEditor from './oj/OjCodeEditor.vue'
@@ -23,9 +25,12 @@ qr.make()
 const qrImage = qr.createDataURL(5, 20)
 const groups =
   q.type === 8 ? (q.sub_options ?? []) : [{ list: q.options ?? [], tg: '' }]
-const answers = (index: number) => {
-  const ids = q.type === 8 ? q.answer?.[index] : q.answer
-  return (Array.isArray(ids) ? ids : [ids]).map(String)
+function groupIds(
+  values: ShareSheet['choice'] | null | undefined,
+  index: number,
+) {
+  const ids = q.type === 8 ? values?.[index] : values
+  return ids == null ? [] : [ids].flat(2).map(String)
 }
 const result = computed(() => {
   const item = props.oj?.result
@@ -80,7 +85,8 @@ async function capture() {
     const blob = await toBlob(node, {
       pixelRatio: Math.min(2, 16000 / h, Math.sqrt(15_000_000 / (w * h))),
       preferredFontFormat: 'woff2',
-      filter: (el) => el.tagName !== 'BUTTON',
+      filter: (el) =>
+        el.tagName !== 'BUTTON' || el.hasAttribute('data-question-option'),
     })
     if (!blob) throw new Error('PNG')
     emit('done', blob)
@@ -101,7 +107,6 @@ onMounted(() => {
     <header
       class="mb-6 flex items-center gap-5 border-b border-(--border-color-base) pb-5"
     >
-      <StudyBookCover class="w-20 shrink-0" :title="title" :index="0" illustration-only />
       <div>
         <div class="text-sm font-semibold text-(--color-primary)">
           刷题 · {{ store.renderQuestionType(q.type) }}
@@ -143,33 +148,21 @@ onMounted(() => {
     <template v-else>
       <div v-for="(group, index) in groups" :key="index" class="mt-4 space-y-2">
         <QuestionContent v-if="group.tg" :html="group.tg" :copy-code="false" />
-        <div
-          v-for="(option, i) in group.list"
-          :key="option.id"
-          class="flex gap-3 rounded-lg bg-(--color-surface-1) px-4 py-2"
-        >
-          <b class="text-(--color-primary)">{{
-            option.xx || String.fromCharCode(65 + i)
-          }}</b>
-          <QuestionContent
-            class="min-w-0 flex-1"
-            :html="option.txt"
-            :copy-code="false"
-          />
-        </div>
+        <QuestionOptions
+          v-if="group.list?.length"
+          :options="group.list"
+          :type="q.type"
+          :answer="groupIds(q.answer, index)"
+          :choice="groupIds(choice, index)"
+          :show-answer="!hideAnswer && groupIds(choice, index).length > 0"
+          disabled
+        />
         <div
           v-if="!hideAnswer && group.list?.length"
           class="pt-1 text-sm font-semibold text-(--color-primary)"
         >
           参考答案　{{
-            group.list
-              .map((o, i) =>
-                answers(index).includes(String(o.id))
-                  ? o.xx || String.fromCharCode(65 + i)
-                  : '',
-              )
-              .filter(Boolean)
-              .join('、') || '待核对'
+            renderOptionAnswer(group.list, groupIds(q.answer, index), q.type)
           }}
         </div>
       </div>
@@ -187,8 +180,9 @@ onMounted(() => {
       />
     </template>
     <footer
-      class="mt-7 flex flex-col items-center gap-2 border-t border-(--border-color-base) pt-5"
+      class="relative isolate -mx-9 mt-7 -mb-9 flex flex-col items-center gap-2 py-6"
     >
+      <StudyBookCover :title="title" :index="0" banner />
       <img class="size-32" :src="qrImage" alt="题目二维码" />
       <small class="text-sm tracking-wider text-(--color-base--subtle)"
         >扫码看题 | 刷题</small
@@ -218,7 +212,32 @@ onMounted(() => {
   max-width: 100%;
   table-layout: fixed;
 }
-.poster :deep(button) {
+.poster :deep(.question-options) {
+  display: grid;
+  gap: 8px;
+}
+.poster :deep(.question-option) {
+  display: flex;
+  align-items: baseline;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+}
+.poster :deep(.question-option-number) {
+  font-weight: 600;
+  padding: 0 6px;
+  margin-right: 6px;
+}
+.poster :deep(.question-option.answer),
+.poster :deep(.question-option.error) {
+  background: var(--success-color);
+  color: var(--color-surface-0);
+  font-weight: 600;
+}
+.poster :deep(.question-option.error) {
+  background: var(--failed-color);
+}
+.poster :deep(button:not([data-question-option])) {
   display: none;
 }
 </style>

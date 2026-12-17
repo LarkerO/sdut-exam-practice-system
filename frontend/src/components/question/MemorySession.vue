@@ -516,7 +516,10 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
-        <QuestionShareButton :question="current" />
+        <QuestionShareButton
+          :question="current"
+          :choice="phase === 'answering' ? undefined : submittedChoice"
+        />
         <UButton
           v-if="current"
           :icon="marked ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"
