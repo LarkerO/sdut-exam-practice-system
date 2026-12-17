@@ -114,7 +114,7 @@ const types = computed(() => {
     ?.lessons.find((item) => item.subject === selected.value?.subject)
   return [
     { label: '所有题型', value: -1 },
-    ...[0, 1, 2, 3, 4, 8]
+    ...[0, 1, 2, 3, 4, 8, 10, 11]
       .filter(
         (type) =>
           !lesson ||
@@ -368,13 +368,33 @@ watch(
         ))
     )
       return
-    return [course, subject, type].join('/')
+    const pid = typeof route.query.pid === 'string' ? route.query.pid.trim() : ''
+    return [course, subject, type, pid].join('|')
   },
-  (key) => {
+  async (key) => {
     if (!key) return
-    const [course, subject, type] = key.split('/').map(Number)
+    const [courseStr, subjectStr, typeStr, pid] = key.split('|')
+    const course = Number(courseStr)
+    const subject = Number(subjectStr)
+    const type = Number(typeStr)
     showFilters.value = true
-    void select(course, subject, type)
+    await select(course, subject, type)
+    if (pid && props.mode === 'practice' && selected.value) {
+      resumed.value = null
+      mock.value = null
+      active.value = {
+        ...selected.value,
+        categories: [],
+        knowledge: [],
+        wrong_only: false,
+        favorite_only: false,
+        auto_remove_wrong: false,
+        seed: createEventId(),
+        pid,
+        index: 1,
+      }
+      saveReadingSession(storageMode.value, active.value)
+    }
   },
   { immediate: true },
 )

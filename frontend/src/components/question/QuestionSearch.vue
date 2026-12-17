@@ -25,6 +25,8 @@ const typeItems = [
   { label: '填空题', value: 3 },
   { label: '主观题', value: 4 },
   { label: '阅读题', value: 8 },
+  { label: 'Python 编程题', value: 10 },
+  { label: 'MySQL 数据库题', value: 11 },
 ]
 const getCourseLabel = (id: number) =>
   courseItems.find((item) => item.value === id)?.label ?? '未知'

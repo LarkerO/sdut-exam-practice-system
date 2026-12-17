@@ -31,7 +31,7 @@ const hasAccountRecords = computed(() => {
   return studyScope() !== 'guest'
 })
 const typeItems = [
-  ...[0, 1, 2, 3, 4, 8].map((value) => ({
+  ...[0, 1, 2, 3, 4, 8, 10, 11].map((value) => ({
     value,
     label: questions.renderQuestionType(value)!,
   })),

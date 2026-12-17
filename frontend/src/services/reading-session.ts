@@ -55,7 +55,7 @@ export function readReadingSession(
       !value.categories.every((item: unknown) => typeof item === 'string') ||
       !Array.isArray(value.knowledge) ||
       !value.knowledge.every((item: unknown) => typeof item === 'string') ||
-      ![-1, 0, 1, 2, 3, 4, 8].includes(value.type) ||
+      ![-1, 0, 1, 2, 3, 4, 8, 10, 11].includes(value.type) ||
       !['pid', 'crawl_count', 'wrong_time'].includes(value.sort_column) ||
       !['asc', 'desc', 'random'].includes(value.order) ||
       typeof value.seed !== 'string'

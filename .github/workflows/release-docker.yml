@@ -18,6 +18,11 @@ on:
         required: false
         default: "linux/amd64"
         type: string
+      include_judge:
+        description: "同时构建并推送 OJ 评测节点镜像（judge-mysql 与 judge-python）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -69,22 +74,32 @@ jobs:
 
           GHCR_BACKEND="ghcr.io/${REPO_LOWER}-backend"
           GHCR_FRONTEND="ghcr.io/${REPO_LOWER}-frontend"
+          GHCR_JUDGE_MYSQL="ghcr.io/${REPO_LOWER}-judge-mysql"
+          GHCR_JUDGE_PYTHON="ghcr.io/${REPO_LOWER}-judge-python"
 
           BACKEND_TAGS="${GHCR_BACKEND}:${TAG}"
           FRONTEND_TAGS="${GHCR_FRONTEND}:${TAG}"
+          JUDGE_MYSQL_TAGS="${GHCR_JUDGE_MYSQL}:${TAG}"
+          JUDGE_PYTHON_TAGS="${GHCR_JUDGE_PYTHON}:${TAG}"
 
           if [ "${{ inputs.push_latest }}" = "true" ]; then
             BACKEND_TAGS="${BACKEND_TAGS},${GHCR_BACKEND}:latest"
             FRONTEND_TAGS="${FRONTEND_TAGS},${GHCR_FRONTEND}:latest"
+            JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${GHCR_JUDGE_MYSQL}:latest"
+            JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${GHCR_JUDGE_PYTHON}:latest"
           fi
 
           if [ -n "${MIRROR_REGISTRY}" ] && [ -n "${MIRROR_NAMESPACE}" ] && [ -n "${MIRROR_USERNAME}" ] && [ -n "${MIRROR_PASSWORD}" ]; then
             MIRROR_PREFIX="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE}"
             BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:${TAG}"
             FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:${TAG}"
+            JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:${TAG}"
+            JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:${TAG}"
             if [ "${{ inputs.push_latest }}" = "true" ]; then
               BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:latest"
               FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:latest"
+              JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:latest"
+              JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:latest"
             fi
           fi
 
@@ -92,6 +107,8 @@ jobs:
           echo "build_id=${BUILD_ID}" >> "$GITHUB_OUTPUT"
           echo "backend_tags=${BACKEND_TAGS}" >> "$GITHUB_OUTPUT"
           echo "frontend_tags=${FRONTEND_TAGS}" >> "$GITHUB_OUTPUT"
+          echo "judge_mysql_tags=${JUDGE_MYSQL_TAGS}" >> "$GITHUB_OUTPUT"
+          echo "judge_python_tags=${JUDGE_PYTHON_TAGS}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push Backend image
         uses: docker/build-push-action@v6
@@ -123,6 +140,30 @@ jobs:
           cache-from: type=gha,scope=teps-docker
           cache-to: type=gha,mode=max,scope=teps-docker
 
+      - name: Build and push MySQL Judge image
+        if: ${{ inputs.include_judge }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/judge/Dockerfile
+          platforms: ${{ inputs.platforms }}
+          push: true
+          tags: ${{ steps.meta.outputs.judge_mysql_tags }}
+          cache-from: type=gha,scope=teps-judge-mysql
+          cache-to: type=gha,mode=max,scope=teps-judge-mysql
+
+      - name: Build and push Python Judge image
+        if: ${{ inputs.include_judge }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/judge/Dockerfile.python
+          platforms: ${{ inputs.platforms }}
+          push: true
+          tags: ${{ steps.meta.outputs.judge_python_tags }}
+          cache-from: type=gha,scope=teps-judge-python
+          cache-to: type=gha,mode=max,scope=teps-judge-python
+
       - name: Summary
         shell: bash
         run: |
@@ -131,3 +172,7 @@ jobs:
           echo "- **Build ID**: \`${{ steps.meta.outputs.build_id }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Backend Tags**: \`${{ steps.meta.outputs.backend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Frontend Tags**: \`${{ steps.meta.outputs.frontend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.include_judge }}" = "true" ]; then
+            echo "- **Judge MySQL Tags**: \`${{ steps.meta.outputs.judge_mysql_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- **Judge Python Tags**: \`${{ steps.meta.outputs.judge_python_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
