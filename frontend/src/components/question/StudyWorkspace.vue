@@ -172,7 +172,7 @@ const types = computed(() => {
     .find((group) => group.course === selected.value?.course)
     ?.lessons.find((item) => item.subject === selected.value?.subject)
   return [
-    { label: '所有题型', value: -1 },
+    { label: '全部题型', value: -1 },
     ...[0, 1, 2, 3, 4, 8, 10, 11]
       .filter(
         (type) =>
@@ -187,14 +187,10 @@ const types = computed(() => {
       })),
   ]
 })
-const sorts = computed(() => [
-  { label: '题目编号', value: 'pid' },
-  selected.value?.favorite_only
-    ? { label: '收藏时间', value: 'wrong_time' }
-    : selected.value?.wrong_only
-      ? { label: '做错时间', value: 'wrong_time' }
-      : { label: '出现概率', value: 'crawl_count' },
-])
+const modes = [
+  { label: '即时反馈', value: 'instant' },
+  { label: '模拟测试', value: 'mock' },
+]
 const orders = [
   { label: '正序', value: 'asc' },
   { label: '倒序', value: 'desc' },
@@ -306,17 +302,11 @@ function normalizeSelection() {
     selected.value.categories = []
     selected.value.knowledge = []
   }
-  if (!sorts.value.some((item) => item.value === selected.value?.sort_column))
-    selected.value.sort_column = 'pid'
+  selected.value.sort_column = 'pid'
 }
 function changeWrongOnly(value: boolean | string) {
   if (!selected.value) return
   selected.value.wrong_only = value === true
-  if (
-    selected.value.sort_column === 'wrong_time' ||
-    selected.value.sort_column === 'crawl_count'
-  )
-    selected.value.sort_column = 'pid'
 }
 function changeAutoRemoveWrong(value: boolean | string) {
   if (!selected.value) return
@@ -449,16 +439,16 @@ function setTypes(values: number[]) {
   selected.value.type = sorted.length === 1 ? sorted[0] : -1
   selected.value.types = sorted.length > 1 ? sorted : undefined
 }
-function toggleType(type: number) {
+const typeSelection = computed(() => {
+  const values = selected.value ? chosenTypes(selected.value) : []
+  return values.length ? values : [-1]
+})
+function changeTypes(values: number[]) {
   if (!selected.value) return
-  const current = chosenTypes(selected.value)
-  setTypes(
-    type === -1
-      ? []
-      : current.includes(type)
-        ? current.filter((item) => item !== type)
-        : [...current, type],
-  )
+  const selectAll = values.includes(-1) && !typeSelection.value.includes(-1)
+  const next = selectAll ? [] : values.filter((value) => value !== -1)
+  if (!next.length && typeSelection.value.includes(-1)) return
+  setTypes(next)
   selected.value.categories = []
   selected.value.knowledge = []
 }
@@ -469,12 +459,7 @@ function summary(config: ReadingConfig) {
     config.wrong_only && config.auto_remove_wrong && '答对后自动移出错题',
     values.length
       ? values.map((value) => store.renderQuestionType(value)).join('、')
-      : '所有题型',
-    config.sort_column === 'wrong_time'
-      ? '做错时间'
-      : config.sort_column === 'pid'
-        ? '题目编号'
-        : '出现概率',
+      : '全部题型',
     orders.find((item) => item.value === config.order)?.label,
     ...config.knowledge,
     ...config.categories,
@@ -628,7 +613,9 @@ watch(studyRecordVersion, () => {
           <strong class="truncate">{{ subjectName }}</strong>
           <UButton
             icon="i-lucide-arrow-right"
-            class="shrink-0"
+            color="primary"
+            variant="solid"
+            class="shrink-0 text-white"
             @click="expanded = true"
             >继续</UButton
           >
@@ -648,24 +635,6 @@ watch(studyRecordVersion, () => {
               />
               <h2 class="text-xl font-semibold">还差一步</h2>
             </div>
-            <UFieldGroup
-              v-if="mode === 'practice' && !favorites"
-              role="group"
-              aria-label="刷题模式"
-            >
-              <UButton
-                v-for="item in [
-                  { label: '即时反馈', value: 'instant' as const },
-                  { label: '模拟测试', value: 'mock' as const },
-                ]"
-                :key="item.value"
-                :color="practiceMode === item.value ? 'primary' : 'neutral'"
-                :variant="practiceMode === item.value ? 'solid' : 'outline'"
-                :aria-pressed="practiceMode === item.value"
-                @click="practiceMode = item.value"
-                >{{ item.label }}</UButton
-              >
-            </UFieldGroup>
             <USelect
               v-if="favorites"
               v-model="favoriteActivity"
@@ -675,6 +644,40 @@ watch(studyRecordVersion, () => {
               ]"
               aria-label="收藏学习方式"
             />
+            <div
+              class="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3"
+            >
+              <UTabs
+                v-if="mode === 'practice' && !favorites"
+                v-model="practiceMode"
+                size="xl"
+                :items="modes"
+                :content="false"
+                aria-label="刷题模式"
+                class="w-fit max-w-full"
+              />
+              <span
+                v-if="mode === 'view' && canResume"
+                class="text-sm text-(--color-base--subtle)"
+                >将继续上次的阅读位置</span
+              >
+              <UButton
+                icon="i-lucide-book-open"
+                color="primary"
+                variant="solid"
+                class="shrink-0 text-white"
+                @click="start"
+                >{{
+                  favorites
+                    ? '查看收藏题'
+                    : mode === 'view'
+                      ? '进入背题'
+                      : practiceMode === 'mock'
+                        ? '进入模拟测试'
+                        : '进入刷题'
+                }}</UButton
+              >
+            </div>
           </header>
           <div
             v-if="lastSession"
@@ -735,29 +738,21 @@ watch(studyRecordVersion, () => {
               />
             </div>
             <div class="flex flex-wrap items-center gap-5">
-              <div class="flex flex-wrap gap-4" role="group" aria-label="题型">
-                <UCheckbox
-                  v-for="item in types"
-                  :key="item.value"
-                  :label="item.label"
-                  :model-value="
-                    item.value === -1
-                      ? !chosenTypes(selected).length
-                      : chosenTypes(selected).includes(item.value)
-                  "
-                  @update:model-value="toggleType(item.value)"
-                />
-              </div>
               <USelect
-                v-model="selected.sort_column"
-                :items="sorts"
-                aria-label="排序依据"
+                multiple
+                :model-value="typeSelection"
+                :items="types"
+                aria-label="题型"
+                class="w-56 max-w-full"
+                @update:model-value="changeTypes"
               />
-              <URadioGroup
+              <UTabs
                 v-model="selected.order"
-                orientation="horizontal"
+                size="xl"
+                :content="false"
                 :items="orders"
                 aria-label="题目顺序"
+                class="w-fit max-w-full"
               />
             </div>
             <QuestionTags
@@ -769,22 +764,6 @@ watch(studyRecordVersion, () => {
               :types="selected.types"
             />
           </template>
-          <div class="flex flex-wrap items-center justify-end gap-3">
-            <span
-              v-if="mode === 'view' && canResume"
-              class="text-sm text-(--color-base--subtle)"
-              >将继续上次的阅读位置</span
-            >
-            <UButton icon="i-lucide-book-open" @click="start">{{
-              favorites
-                ? '查看收藏题'
-                : mode === 'view'
-                  ? '进入背题'
-                  : practiceMode === 'mock'
-                    ? '进入模拟测试'
-                    : '进入刷题'
-            }}</UButton>
-          </div>
         </div>
       </section>
     </div>
