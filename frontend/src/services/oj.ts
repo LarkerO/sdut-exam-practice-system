@@ -1,12 +1,14 @@
 import axios from 'axios'
 import type {
+  OjClearResult,
   OjStatus,
+  OjSummary,
   PublicProblem,
   Submission,
   SubmissionDetail,
   SubmissionInput,
 } from '@sdut/oj-contracts'
-import { get, post, type ApiEnvelope } from '@/api/api'
+import { del, get, post, type ApiEnvelope } from '@/api/api'
 import { recordHeaders } from './record-maintenance'
 
 export function extractOjError(error: unknown, fallback = '请求失败，请稍后重试'): string {
@@ -92,5 +94,28 @@ export async function fetchOjProblemHistory(
     undefined,
     { signal },
   )
+  return response.data.data
+}
+
+export async function fetchOjSummary(signal?: AbortSignal): Promise<OjSummary> {
+  const response = await get<ApiEnvelope<OjSummary>>(
+    '/oj/submissions/summary',
+    undefined,
+    { signal },
+  )
+  return response.data.data
+}
+
+export async function deleteOjSubmission(
+  id: string,
+): Promise<{ deleted: boolean }> {
+  const response = await del<ApiEnvelope<{ deleted: boolean }>>(
+    `/oj/submissions/${encodeURIComponent(id)}`,
+  )
+  return response.data.data
+}
+
+export async function clearOjSubmissions(): Promise<OjClearResult> {
+  const response = await del<ApiEnvelope<OjClearResult>>('/oj/submissions')
   return response.data.data
 }

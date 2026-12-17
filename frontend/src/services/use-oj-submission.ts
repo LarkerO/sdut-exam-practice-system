@@ -3,6 +3,7 @@ import type { Submission, SubmissionDetail } from '@sdut/oj-contracts'
 import { createEventId } from '@/utils/uuid'
 import {
   createOjSubmission,
+  deleteOjSubmission,
   extractOjError,
   fetchOjProblemHistory,
   fetchOjSubmission,
@@ -225,6 +226,26 @@ export function useOjSubmission(options: UseOjSubmissionOptions = {}) {
     }
   }
 
+  async function remove(submissionId: string): Promise<boolean> {
+    const token = epoch
+    try {
+      await deleteOjSubmission(submissionId)
+      if (token !== epoch) return false
+      history.value = history.value.filter(
+        (item) => item.submissionId !== submissionId,
+      )
+      if (current.value?.submissionId === submissionId) {
+        current.value = null
+      }
+      error.value = ''
+      return true
+    } catch (cause) {
+      if (token !== epoch || isCanceledError(cause)) return false
+      error.value = extractOjError(cause, '删除提交记录失败')
+      return false
+    }
+  }
+
   onBeforeUnmount(() => {
     reset()
   })
@@ -241,6 +262,7 @@ export function useOjSubmission(options: UseOjSubmissionOptions = {}) {
     execute,
     resume,
     inspect,
+    remove,
     loadHistory,
   }
 }

@@ -207,6 +207,9 @@ onBeforeUnmount(() => {
     <div class="page-container-title flex items-center gap-2">
       导出题目 <UBadge color="neutral" variant="soft" size="sm">Beta</UBadge>
     </div>
+    <p class="mb-3 text-xs text-(--color-base--subtle)">
+      注：Python 编程题与 MySQL 数据库题暂不支持纸质导出，请前往刷题页在线练习。
+    </p>
 
     <div
       v-if="!loadingConfig && !config.courses.length"

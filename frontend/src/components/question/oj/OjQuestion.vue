@@ -497,6 +497,7 @@ onBeforeUnmount(() => {
           :active-tab="consoleTab"
           @update:active-tab="consoleTab = $event"
           @inspect="submission.inspect"
+          @remove="submission.remove"
           @load-code="handleLoadCode"
           @refresh-history="
             isAuthenticated && submission.loadHistory(question.unique_code)

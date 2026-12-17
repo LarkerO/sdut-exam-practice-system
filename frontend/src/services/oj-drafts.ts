@@ -106,3 +106,28 @@ export async function clearOjDraft(scope: OjDraftScope): Promise<void> {
     await db.delete('oj_drafts', key)
   })
 }
+
+export async function countOjDrafts(owner = studyScope()): Promise<number> {
+  try {
+    const db = await dbPromise
+    return await db.countFromIndex('oj_drafts', 'owner', owner)
+  } catch {
+    return 0
+  }
+}
+
+export async function clearAllOjDrafts(owner = studyScope()): Promise<number> {
+  let removed = 0
+  await trackLocalWrite(async () => {
+    const db = await dbPromise
+    const tx = db.transaction('oj_drafts', 'readwrite')
+    let cursor = await tx.store.index('owner').openCursor(owner)
+    while (cursor) {
+      await cursor.delete()
+      removed += 1
+      cursor = await cursor.continue()
+    }
+    await tx.done
+  })
+  return removed
+}

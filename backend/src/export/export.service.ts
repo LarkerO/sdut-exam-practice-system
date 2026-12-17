@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { culturalSubjects } from '../common/question-subjects';
+import { OJ_QUESTION_TYPES } from '../common/oj-languages';
 import type { ExportConfig, ExportAvailability } from './export.types';
 import { Question } from '../database/entities/question.entity';
 import { RequestInfo } from '../database/entities/request_info.entity';
@@ -43,7 +44,10 @@ export class ExportService {
       .createQueryBuilder('question')
       .where('question.status = :status', { status: true })
       .andWhere('question.course = :course', { course: courseType })
-      .andWhere('question.subject = :subject', { subject: subjectType });
+      .andWhere('question.subject = :subject', { subject: subjectType })
+      .andWhere('question.type NOT IN (:...ojTypes)', {
+        ojTypes: [...OJ_QUESTION_TYPES],
+      });
 
     // 根据题目类型筛选
     if (questionType >= 0) {
@@ -81,6 +85,9 @@ export class ExportService {
         .where('question.status = true')
         .andWhere('question.course IN (1, 2)')
         .andWhere('question.subject > 0')
+        .andWhere('question.type NOT IN (:...ojTypes)', {
+          ojTypes: [...OJ_QUESTION_TYPES],
+        })
         .groupBy('question.course')
         .addGroupBy('question.subject')
         .addGroupBy('question.type')

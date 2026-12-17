@@ -87,3 +87,11 @@ export interface OjStatus {
   enabled: boolean;
   languages: Record<Language, LanguageStatus>;
 }
+export interface OjSummary {
+  total: number;
+  latestAt: string | null;
+}
+export interface OjClearResult {
+  deleted: number;
+  skippedActive: number;
+}

@@ -3,6 +3,7 @@ import {
   Body,
   Catch,
   Controller,
+  Delete,
   ExceptionFilter,
   Get,
   HttpException,
@@ -66,11 +67,23 @@ export class OjController {
       await this.oj.submit(user(req), input, req.get('X-Study-Revision')),
     );
   }
+  @Get('submissions/summary') async summary(@Req() req: Request) {
+    return ok(await this.oj.summary(user(req)));
+  }
   @Get('submissions/:id') async detail(
     @Req() req: Request,
     @Param('id') id: string,
   ) {
     return ok(await this.oj.detail(user(req), id));
+  }
+  @Delete('submissions') async removeAll(@Req() req: Request) {
+    return ok(await this.oj.removeAll(user(req)));
+  }
+  @Delete('submissions/:id') async removeOne(
+    @Req() req: Request,
+    @Param('id') id: string,
+  ) {
+    return ok(await this.oj.removeOne(user(req), id));
   }
   @Get('submissions') async history(@Req() req: Request) {
     return ok(await this.oj.history(user(req)));

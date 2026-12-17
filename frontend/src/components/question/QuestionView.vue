@@ -936,8 +936,40 @@ onBeforeUnmount(() => {
             :html="currentQuestion?.content"
           />
           <div
+            v-if="
+              currentQuestion &&
+              (currentQuestion.type === 10 || currentQuestion.type === 11)
+            "
+            class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
+          >
+            <span>
+              该题为在线{{
+                currentQuestion.type === 10 ? ' Python 编程题' : ' MySQL 数据库题'
+              }}，参考答案与隐藏测试点暂不公开，请前往练习页编写代码并运行样例。
+            </span>
+            <UButton
+              size="sm"
+              color="primary"
+              variant="solid"
+              icon="i-lucide-code"
+              @click="
+                router.push({
+                  path: '/practice',
+                  query: {
+                    course: String(currentQuestion.course),
+                    subject: String(currentQuestion.subject),
+                    type: String(currentQuestion.type),
+                    pid: currentQuestion.pid,
+                  },
+                })
+              "
+            >
+              前往在线练习
+            </UButton>
+          </div>
+          <div
             class="question-options"
-            v-if="currentQuestion && currentQuestion.options"
+            v-else-if="currentQuestion && currentQuestion.options"
           >
             <div
               class="question-option"
@@ -1086,7 +1118,36 @@ onBeforeUnmount(() => {
           </p>
           <WrongQuestionSources v-if="wrongOnly" :pid="question.pid" />
           <QuestionContent class="question-content" :html="question.content" />
-          <div class="question-options" v-if="question.options">
+          <div
+            v-if="question.type === 10 || question.type === 11"
+            class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
+          >
+            <span>
+              该题为在线{{
+                question.type === 10 ? ' Python 编程题' : ' MySQL 数据库题'
+              }}，参考答案与隐藏测试点暂不公开。
+            </span>
+            <UButton
+              size="sm"
+              color="primary"
+              variant="solid"
+              icon="i-lucide-code"
+              @click="
+                router.push({
+                  path: '/practice',
+                  query: {
+                    course: String(question.course),
+                    subject: String(question.subject),
+                    type: String(question.type),
+                    pid: question.pid,
+                  },
+                })
+              "
+            >
+              前往在线练习
+            </UButton>
+          </div>
+          <div class="question-options" v-else-if="question.options">
             <div
               class="question-option"
               v-for="option in question.options"

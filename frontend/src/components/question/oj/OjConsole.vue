@@ -24,6 +24,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:activeTab': [tab: 'examples' | 'result' | 'history']
   inspect: [submissionId: string]
+  remove: [submissionId: string]
   loadCode: [code: string]
   refreshHistory: []
 }>()
@@ -405,21 +406,23 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
         >
           本题暂无提交记录
         </div>
-        <button
+        <div
           v-for="item in history"
           :key="item.submissionId"
-          type="button"
-          class="flex w-full items-center justify-between gap-2 rounded-[8px] border border-(--border-color-base) px-2.5 py-2 text-left transition-colors hover:bg-(--color-surface-1)"
+          class="flex w-full items-center justify-between gap-2 rounded-[8px] border border-(--border-color-base) px-2.5 py-2 transition-colors hover:bg-(--color-surface-1)"
           :class="{
             'border-(--color-primary)/50 bg-(--background-color-primary--hover)':
               current?.submissionId === item.submissionId,
           }"
-          @click="
-            emit('inspect', item.submissionId);
-            emit('update:activeTab', 'result');
-          "
         >
-          <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            class="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-left"
+            @click="
+              emit('inspect', item.submissionId);
+              emit('update:activeTab', 'result');
+            "
+          >
             <UBadge
               :color="verdictMeta(item.status, item.verdict).color"
               variant="subtle"
@@ -436,11 +439,22 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
             >
               {{ item.score }}/{{ item.maxScore }} 分
             </span>
+          </button>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <span class="text-[11px] text-(--color-base--subtle)">
+              {{ formatTime(item.createdAt) }}
+            </span>
+            <UButton
+              v-if="item.status !== 'pending' && item.status !== 'running'"
+              size="xs"
+              color="neutral"
+              variant="ghost"
+              icon="i-lucide-trash-2"
+              aria-label="删除该条提交"
+              @click.stop="emit('remove', item.submissionId)"
+            />
           </div>
-          <span class="shrink-0 text-[11px] text-(--color-base--subtle)">
-            {{ formatTime(item.createdAt) }}
-          </span>
-        </button>
+        </div>
       </div>
     </div>
   </div>

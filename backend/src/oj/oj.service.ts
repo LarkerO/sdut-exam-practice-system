@@ -9,6 +9,8 @@ import {
 import { DataSource } from 'typeorm';
 import type {
   CaseResult,
+  OjClearResult,
+  OjSummary,
   PublicProblem,
   SubmissionInput,
   Submission,
@@ -144,5 +146,45 @@ export class OjService {
       ...row,
       results: sanitizeResults(row.results, row.mode, true),
     }));
+  }
+  async summary(user: string): Promise<OjSummary> {
+    const [row] = await this.db.query(
+      `SELECT count(*)::int AS total, max(created_at) AS "latestAt" FROM oj_submissions WHERE user_id=$1`,
+      [user],
+    );
+    return {
+      total: Number(row?.total || 0),
+      latestAt: row?.latestAt ? new Date(row.latestAt).toISOString() : null,
+    };
+  }
+  async removeOne(user: string, id: string): Promise<{ deleted: boolean }> {
+    if (!uuid(id)) throw new BadRequestException('提交编号无效');
+    const [existing] = await this.db.query(
+      `SELECT status FROM oj_submissions WHERE user_id=$1 AND id=$2`,
+      [user, id],
+    );
+    if (!existing) throw new NotFoundException('提交不存在');
+    if (existing.status === 'pending' || existing.status === 'running') {
+      throw new ConflictException('正在判题的提交暂无法删除');
+    }
+    await this.db.query(
+      `DELETE FROM oj_submissions WHERE user_id=$1 AND id=$2 AND status NOT IN ('pending','running')`,
+      [user, id],
+    );
+    return { deleted: true };
+  }
+  async removeAll(user: string): Promise<OjClearResult> {
+    const [active] = await this.db.query(
+      `SELECT count(*)::int AS n FROM oj_submissions WHERE user_id=$1 AND status IN ('pending','running')`,
+      [user],
+    );
+    const removed: { id: string }[] = await this.db.query(
+      `DELETE FROM oj_submissions WHERE user_id=$1 AND status NOT IN ('pending','running') RETURNING id`,
+      [user],
+    );
+    return {
+      deleted: removed.length,
+      skippedActive: Number(active?.n || 0),
+    };
   }
 }
