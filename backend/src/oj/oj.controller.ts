@@ -54,8 +54,8 @@ export class OjController {
     private oj: OjService,
     private dispatch: OjDispatchService,
   ) {}
-  @Get('status') status() {
-    return ok(this.dispatch.status());
+  @Get('status') async status() {
+    return ok(await this.dispatch.status());
   }
   @Get('problems/:code') async problem(@Param('code') code: string) {
     return ok(await this.oj.problem(code));

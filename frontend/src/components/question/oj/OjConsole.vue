@@ -19,6 +19,7 @@ const props = defineProps<{
   historyLoading: boolean
   error: string
   activeTab: 'examples' | 'result' | 'history'
+  collapsible?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -27,6 +28,7 @@ const emit = defineEmits<{
   remove: [submissionId: string]
   loadCode: [code: string]
   refreshHistory: []
+  collapse: []
 }>()
 
 const selectedCaseIndex = ref<number | null>(null)
@@ -107,26 +109,27 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
 
 <template>
   <div
-    class="flex min-h-0 flex-col border-t border-(--border-color-base) bg-(--color-surface-1)"
+    class="flex min-h-0 flex-col bg-(--color-surface-1)"
   >
     <div
-      class="flex items-center justify-between gap-2 border-b border-(--border-color-base) px-2 py-1"
+      class="flex items-center justify-between gap-2 border-b border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1.5"
     >
-      <div class="flex items-center gap-1" role="tablist">
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist">
         <button
           type="button"
           role="tab"
           :aria-selected="activeTab === 'examples'"
-          class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors"
           :class="
             activeTab === 'examples'
-              ? 'bg-(--color-surface-0) text-(--color-base--emphasized) shadow-xs'
-              : 'text-(--color-base--subtle) hover:text-(--color-base)'
+              ? 'border-(--color-primary)/40 bg-(--color-surface-0) font-semibold text-(--color-primary) shadow-xs'
+              : 'border-(--border-color-base) bg-(--color-surface-2)/60 font-medium text-(--color-base) hover:bg-(--color-surface-0)'
           "
           @click="switchTab('examples')"
         >
-          公开样例
-          <span v-if="problem" class="ml-0.5 opacity-75">
+          <UIcon name="i-lucide-flask-conical" class="h-3.5 w-3.5 shrink-0" />
+          <span>公开样例</span>
+          <span v-if="problem" class="opacity-80">
             ({{ problem.examples.length }})
           </span>
         </button>
@@ -134,14 +137,15 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
           type="button"
           role="tab"
           :aria-selected="activeTab === 'result'"
-          class="flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors"
           :class="
             activeTab === 'result'
-              ? 'bg-(--color-surface-0) text-(--color-base--emphasized) shadow-xs'
-              : 'text-(--color-base--subtle) hover:text-(--color-base)'
+              ? 'border-(--color-primary)/40 bg-(--color-surface-0) font-semibold text-(--color-primary) shadow-xs'
+              : 'border-(--border-color-base) bg-(--color-surface-2)/60 font-medium text-(--color-base) hover:bg-(--color-surface-0)'
           "
           @click="switchTab('result')"
         >
+          <UIcon name="i-lucide-terminal" class="h-3.5 w-3.5 shrink-0" />
           <span>判题结果</span>
           <span
             v-if="currentMeta"
@@ -160,17 +164,29 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
           type="button"
           role="tab"
           :aria-selected="activeTab === 'history'"
-          class="rounded-md px-2.5 py-1 text-xs font-medium transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs transition-colors"
           :class="
             activeTab === 'history'
-              ? 'bg-(--color-surface-0) text-(--color-base--emphasized) shadow-xs'
-              : 'text-(--color-base--subtle) hover:text-(--color-base)'
+              ? 'border-(--color-primary)/40 bg-(--color-surface-0) font-semibold text-(--color-primary) shadow-xs'
+              : 'border-(--border-color-base) bg-(--color-surface-2)/60 font-medium text-(--color-base) hover:bg-(--color-surface-0)'
           "
           @click="switchTab('history')"
         >
-          提交历史
+          <UIcon name="i-lucide-history" class="h-3.5 w-3.5 shrink-0" />
+          <span>提交历史</span>
         </button>
       </div>
+      <UButton
+        v-if="collapsible"
+        size="xs"
+        color="neutral"
+        variant="ghost"
+        icon="i-lucide-chevron-down"
+        class="hidden lg:inline-flex"
+        aria-label="收起排查区"
+        title="收起排查区"
+        @click="emit('collapse')"
+      />
     </div>
 
     <div class="min-h-0 flex-1 overflow-y-auto bg-(--color-surface-0) p-3 text-xs">
@@ -337,7 +353,10 @@ function caseTileClass(verdict: CaseResult['verdict'], selected: boolean) {
               </div>
               <div
                 v-if="isSqlTable(selectedCase.actual)"
-                class="grid grid-cols-1 gap-2.5 xl:grid-cols-2"
+                class="grid grid-cols-1 gap-2.5"
+                :class="{
+                  'xl:grid-cols-2': selectedCase.actual.columns.length <= 4,
+                }"
               >
                 <OjResultTable
                   :table="selectedCase.actual"

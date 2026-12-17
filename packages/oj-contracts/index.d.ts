@@ -87,6 +87,7 @@ export interface LanguageStatus {
 }
 export interface OjStatus {
   enabled: boolean;
+  paused?: boolean;
   languages: Record<Language, LanguageStatus>;
 }
 export interface OjSummary {
@@ -125,4 +126,50 @@ export interface ExamSessionSummary {
   maxScore: number;
   pendingCount: number;
   failedSystemCount: number;
+}
+export interface OjAdminWorker {
+  workerId: string;
+  language: Language;
+  lastSeenAt: string;
+  online: boolean;
+}
+export interface OjAdminQueueMetrics {
+  pending: number;
+  running: number;
+  syncPending: number;
+  finished24h: number;
+  failed24h: number;
+  se24h: number;
+  avgQueueMs24h: number | null;
+  avgExecMs24h: number | null;
+}
+export interface OjAdminOverview {
+  enabled: boolean;
+  paused: boolean;
+  languages: Record<Language, LanguageStatus>;
+  queue: OjAdminQueueMetrics;
+  workers: OjAdminWorker[];
+}
+export interface OjAdminSubmission {
+  submissionId: string;
+  questionCode: string;
+  pid: string;
+  language: Language;
+  mode: SubmissionInput['mode'];
+  status: Status;
+  verdict: Verdict | 'SE' | null;
+  score: number | null;
+  maxScore: number;
+  retryCount: number;
+  isExam: boolean;
+  createdAt: string;
+  finishedAt: string | null;
+}
+export interface OjAdminAuditLog {
+  id: string;
+  adminId: string;
+  action: string;
+  target: string | null;
+  detail: Record<string, unknown> | null;
+  createdAt: string;
 }

@@ -551,6 +551,25 @@ const isOjQuestion = computed(
 const ojSessionId = computed(
   () => practiceRecord?.id || examRecord.value?.id || randomSeed,
 )
+const ojShowPrompt = ref(true)
+const ojShowEditor = ref(true)
+const ojShowConsole = ref(true)
+function toggleOjPrompt() {
+  if (ojShowPrompt.value && !ojShowEditor.value) {
+    ojShowEditor.value = true
+  }
+  ojShowPrompt.value = !ojShowPrompt.value
+}
+function toggleOjEditor() {
+  if (ojShowEditor.value && !ojShowPrompt.value) {
+    ojShowPrompt.value = true
+  }
+  ojShowEditor.value = !ojShowEditor.value
+}
+function toggleOjConsole() {
+  if (!ojShowEditor.value) ojShowEditor.value = true
+  ojShowConsole.value = !ojShowConsole.value
+}
 
 function handleOjGraded(submission: SubmissionDetail) {
   if (
@@ -1263,6 +1282,9 @@ onBeforeUnmount(() => {
         <OjQuestion
           v-if="isOjQuestion"
           :key="`${currentQuestion.unique_code}:${examSubmitted}`"
+          v-model:show-prompt="ojShowPrompt"
+          v-model:show-editor="ojShowEditor"
+          v-model:show-console="ojShowConsole"
           :question="currentQuestion"
           :type-label="renderQuestionType(currentQuestion.type)"
           :session-id="ojSessionId"
@@ -1472,6 +1494,46 @@ onBeforeUnmount(() => {
         :class="{ 'w-full': examMode && !examSubmitted }"
       >
         <FontSizeControl />
+        <div
+          v-if="isOjQuestion"
+          class="hidden items-center gap-0.5 lg:flex"
+          role="group"
+          aria-label="OJ 面板开关"
+        >
+          <UButton
+            size="xs"
+            :color="ojShowPrompt ? 'primary' : 'neutral'"
+            :variant="ojShowPrompt ? 'soft' : 'ghost'"
+            icon="i-lucide-panel-left"
+            :aria-pressed="ojShowPrompt"
+            aria-label="显示或隐藏题目区域"
+            content="显示/隐藏题目区域"
+            v-tippy="{ appendTo: 'parent' }"
+            @click="toggleOjPrompt"
+          />
+          <UButton
+            size="xs"
+            :color="ojShowEditor ? 'primary' : 'neutral'"
+            :variant="ojShowEditor ? 'soft' : 'ghost'"
+            icon="i-lucide-panel-right"
+            :aria-pressed="ojShowEditor"
+            aria-label="显示或隐藏代码区域"
+            content="显示/隐藏代码区域"
+            v-tippy="{ appendTo: 'parent' }"
+            @click="toggleOjEditor"
+          />
+          <UButton
+            size="xs"
+            :color="ojShowConsole && ojShowEditor ? 'primary' : 'neutral'"
+            :variant="ojShowConsole && ojShowEditor ? 'soft' : 'ghost'"
+            icon="i-lucide-panel-bottom"
+            :aria-pressed="ojShowConsole && ojShowEditor"
+            aria-label="显示或隐藏排查区"
+            content="显示/隐藏排查区"
+            v-tippy="{ appendTo: 'parent' }"
+            @click="toggleOjConsole"
+          />
+        </div>
         <QuestionShareButton :pid="currentQuestion?.pid" />
         <div
           class="question-render-tools__button material-icons"

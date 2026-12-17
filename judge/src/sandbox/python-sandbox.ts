@@ -127,7 +127,7 @@ function buildCommand(
         '--ro-bind-try',
         '/etc/alternatives',
         '/etc/alternatives',
-        '--proc',
+        '--dir',
         '/proc',
         '--dev',
         '/dev',

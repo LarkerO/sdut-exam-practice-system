@@ -23,6 +23,14 @@ node scripts/import-oj-banks.mjs reference/pta-v2611-oj --apply 1 --only=mysql
 
 末尾数字为正整数版本。再次导入需递增，整批事务执行。题目 PID 沿用 sdut:pta_V2611:题号，每次提交绑定独立的判题版本。历史测试点仍用于在途任务。参考代码和解析留在私有包，不写入公开 questions 字段。回滚前须处理已导入数据。
 
+### 通过 `db:migrate` / Docker `migrate.mjs` 增量导入私有 SQL
+
+如需在 `pnpm db:migrate` 或 Docker 容器启动（`RUN_MIGRATIONS=true` → `node /app/migrate.mjs`）时自动增量导入私有题库：
+
+1. 将私有 SQL 文件（如 `01-import-oj-v1-python.sql`、`02-import-oj-v1-mysql.sql`）放入宿主机私有目录并只读挂载到后端容器（例如 `/opt/sdut/oj-seeds:/app/oj-seeds:ro`）。**切勿**将私有 SQL 放入 Git 仓库或前端公开目录。
+2. 在后端 `.env` 设置 `OJ_SEED_DIR=/app/oj-seeds`。
+3. 迁移脚本会在 PostgreSQL advisory lock 保护下按文件名顺序执行尚未记录在 `oj_seed_history` 中的 `.sql` 文件，已执行过的文件自动跳过。
+
 ## 比较协议
 
 以 packages/oj-contracts 为准。SQL 列名、列序、行内容和重复次数都要匹配。NULL 与空字符串不同。行序由 sourceConfig.ignoreResultSetOrder 和本地并列约定共同决定，结果快照给出预期次序。

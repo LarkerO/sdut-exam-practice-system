@@ -121,6 +121,11 @@ const router = createRouter({
       component: () => import('../views/AdminView.vue'),
     },
     {
+      path: '/admin/oj',
+      name: 'adminOj',
+      component: () => import('../views/AdminView.vue'),
+    },
+    {
       path: '/about',
       name: 'adout',
       component: () => import('../views/AboutView.vue'),

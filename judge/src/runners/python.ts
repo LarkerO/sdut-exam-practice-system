@@ -98,6 +98,13 @@ export async function judgePython(
     } else if (run.memoryExceeded) {
       verdict = 'MLE';
       message = `内存使用超过上限（${memoryMb} MiB）。`;
+    } else if (
+      run.exitCode !== 0 &&
+      sandbox.mode === 'bwrap' &&
+      run.stderr.trimStart().startsWith('bwrap:')
+    ) {
+      // Treat sandbox bootstrap failures as infrastructure errors (SE), never student RE.
+      throw new Error('Python sandbox initialization failed');
     } else if (run.exitCode !== 0) {
       verdict = isSyntaxFailure(run.stderr) ? 'CE' : 'RE';
       message = sanitizePythonStderr(run.stderr);

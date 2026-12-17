@@ -151,39 +151,91 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
   private stopping = false;
   private logger = new Logger(OjDispatchService.name);
   private seenWorkers = new Map<string, { language: Language; at: number }>();
+  private persistedWorkers = new Map<string, number>();
+  private pauseCache: { value: boolean; expires: number } | null = null;
   constructor(
     private db: DataSource,
     private events: EventBus,
   ) {}
+  invalidatePauseCache() {
+    this.pauseCache = null;
+  }
+  async isSubmissionsPaused(): Promise<boolean> {
+    if (this.pauseCache && Date.now() < this.pauseCache.expires) {
+      return this.pauseCache.value;
+    }
+    try {
+      const [row] = await this.db.query(
+        `SELECT value FROM oj_runtime_settings WHERE key='submissions_paused'`,
+      );
+      const value = row?.value === true;
+      this.pauseCache = { value, expires: Date.now() + 5_000 };
+      return value;
+    } catch {
+      return false;
+    }
+  }
   private touchWorker(workerId: string, language?: Language) {
     const now = Date.now();
     const prev = this.seenWorkers.get(workerId);
     const lang = language ?? prev?.language;
-    if (lang) this.seenWorkers.set(workerId, { language: lang, at: now });
+    if (!lang) return;
+    this.seenWorkers.set(workerId, { language: lang, at: now });
+    const lastSaved = this.persistedWorkers.get(workerId) ?? 0;
+    if (now - lastSaved >= 8_000) {
+      this.persistedWorkers.set(workerId, now);
+      void this.db
+        .query(
+          `INSERT INTO oj_workers(worker_id, language, last_seen_at)
+           VALUES ($1, $2, now())
+           ON CONFLICT (worker_id) DO UPDATE SET language = excluded.language, last_seen_at = now()`,
+          [workerId, lang],
+        )
+        .catch(() => {});
+    }
   }
-  status(): OjStatus {
+  async status(): Promise<OjStatus> {
     const active = enabled();
     const activeLanguages = enabledOjLanguages();
     const cutoff = Date.now() - workerOnlineMs;
-    const counts: Record<Language, number> = { mysql: 0, python: 0 };
+    const onlineIds: Record<Language, Set<string>> = {
+      mysql: new Set(),
+      python: new Set(),
+    };
     for (const [id, info] of this.seenWorkers) {
       if (info.at < cutoff) {
         this.seenWorkers.delete(id);
         continue;
       }
-      counts[info.language] += 1;
+      onlineIds[info.language].add(id);
     }
+    if (active) {
+      try {
+        const rows: { worker_id: string; language: Language }[] =
+          await this.db.query(
+            `SELECT worker_id, language FROM oj_workers WHERE last_seen_at > now() - interval '45 seconds'`,
+          );
+        for (const row of rows) {
+          if (row.language === 'mysql' || row.language === 'python') {
+            onlineIds[row.language].add(row.worker_id);
+          }
+        }
+      } catch {
+        /* Fall back to in-memory heartbeat map if table is unavailable. */
+      }
+    }
+    const paused = active ? await this.isSubmissionsPaused() : false;
     const languages = {} as Record<Language, LanguageStatus>;
     for (const lang of OJ_LANGUAGES) {
       const langEnabled = active && activeLanguages.has(lang);
-      const workers = langEnabled ? counts[lang] : 0;
+      const workers = langEnabled ? onlineIds[lang].size : 0;
       languages[lang] = {
         enabled: langEnabled,
         online: workers > 0,
         workers,
       };
     }
-    return { enabled: active, languages };
+    return { enabled: active, paused, languages };
   }
   onModuleInit() {
     if (enabled()) this.timer = setInterval(() => void this.maintain(), 5000);

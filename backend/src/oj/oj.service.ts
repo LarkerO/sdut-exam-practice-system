@@ -65,6 +65,18 @@ export class OjService {
     private db: DataSource,
     private events: EventBus,
   ) {}
+  private async assertNotPaused() {
+    try {
+      const [row] = await this.db.query(
+        `SELECT value FROM oj_runtime_settings WHERE key='submissions_paused'`,
+      );
+      if (row?.value === true) {
+        throw new ServiceUnavailableException('在线判题已临时暂停，请稍后再试');
+      }
+    } catch (err) {
+      if (err instanceof ServiceUnavailableException) throw err;
+    }
+  }
   async problem(code: string): Promise<PublicProblem> {
     const [p] = await this.db.query(
       `SELECT p.question_code AS "questionCode",p.revision,p.config,p.max_score AS "maxScore",
@@ -79,6 +91,7 @@ export class OjService {
   }
   async submit(user: string, b: SubmissionInput, revision = '0') {
     if (!enabled()) throw new ServiceUnavailableException('判题服务未启用');
+    await this.assertNotPaused();
     const isExam = b?.examSessionId !== undefined && b.examSessionId !== null;
     if (
       !uuid(b?.requestId) ||
@@ -204,6 +217,7 @@ export class OjService {
     revision = '0',
   ): Promise<ExamSessionSummary> {
     if (!enabled()) throw new ServiceUnavailableException('判题服务未启用');
+    await this.assertNotPaused();
     if (
       !uuid(sessionId) ||
       !Array.isArray(body?.items) ||
@@ -327,6 +341,7 @@ export class OjService {
     sessionId: string,
   ): Promise<ExamSessionSummary> {
     if (!enabled()) throw new ServiceUnavailableException('判题服务未启用');
+    await this.assertNotPaused();
     if (!uuid(sessionId)) throw new BadRequestException('考试编号无效');
     const updated: { id: string }[] = await this.db.query(
       `UPDATE oj_submissions

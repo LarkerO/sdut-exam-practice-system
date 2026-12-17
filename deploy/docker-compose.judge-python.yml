@@ -21,6 +21,8 @@ services:
     # For gVisor-backed hosts, prefer a dedicated runtime (e.g. runsc).
     security_opt:
       - no-new-privileges:true
+      - seccomp:unconfined
+      - apparmor:unconfined
     mem_limit: 512m
     cpus: 1
     pids_limit: 64

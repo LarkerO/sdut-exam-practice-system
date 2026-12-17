@@ -44,20 +44,33 @@ export interface OjQuestionItem {
   subject: number
 }
 
-const props = defineProps<{
-  question: OjQuestionItem
-  typeLabel?: string
-  sessionId: string
-  examMode?: boolean
-  examSubmitted?: boolean
-  examBestPassed?: boolean
-  examAttempts?: number
-  initialCode?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    question: OjQuestionItem
+    typeLabel?: string
+    sessionId: string
+    examMode?: boolean
+    examSubmitted?: boolean
+    examBestPassed?: boolean
+    examAttempts?: number
+    initialCode?: string
+    showPrompt?: boolean
+    showEditor?: boolean
+    showConsole?: boolean
+  }>(),
+  {
+    showPrompt: true,
+    showEditor: true,
+    showConsole: true,
+  },
+)
 
 const emit = defineEmits<{
   graded: [submission: SubmissionDetail]
   'code-change': [code: string]
+  'update:showPrompt': [value: boolean]
+  'update:showEditor': [value: boolean]
+  'update:showConsole': [value: boolean]
 }>()
 
 const authStore = useAuthStore()
@@ -76,6 +89,93 @@ const code = ref('')
 const online = ref(typeof navigator === 'undefined' ? true : navigator.onLine)
 const mobilePane = ref<'prompt' | 'editor' | 'console'>('prompt')
 const consoleTab = ref<'examples' | 'result' | 'history'>('examples')
+
+const LAYOUT_KEY = 'oj_layout_v1'
+function readLayout(): { leftPct: number; editorPct: number } {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LAYOUT_KEY) || '{}')
+    const leftPct = Number(raw.leftPct)
+    const editorPct = Number(raw.editorPct)
+    return {
+      leftPct: leftPct >= 20 && leftPct <= 80 ? leftPct : 42,
+      editorPct: editorPct >= 20 && editorPct <= 85 ? editorPct : 55,
+    }
+  } catch {
+    return { leftPct: 42, editorPct: 55 }
+  }
+}
+function saveLayout(leftPct: number, editorPct: number) {
+  try {
+    localStorage.setItem(
+      LAYOUT_KEY,
+      JSON.stringify({
+        leftPct: Math.round(leftPct * 10) / 10,
+        editorPct: Math.round(editorPct * 10) / 10,
+      }),
+    )
+  } catch {
+    /* Ignore storage errors. */
+  }
+}
+
+const initialLayout = readLayout()
+const leftPct = ref(initialLayout.leftPct)
+const editorPct = ref(initialLayout.editorPct)
+const draggingAxis = ref<'x' | 'y' | null>(null)
+const splitContainer = ref<HTMLElement | null>(null)
+const rightSplitContainer = ref<HTMLElement | null>(null)
+
+function startResizeX(event: PointerEvent) {
+  const el = splitContainer.value
+  if (!el) return
+  event.preventDefault()
+  const rect = el.getBoundingClientRect()
+  if (rect.width <= 0) return
+  draggingAxis.value = 'x'
+  const onMove = (e: PointerEvent) => {
+    const pct = ((e.clientX - rect.left) / rect.width) * 100
+    leftPct.value = Math.min(80, Math.max(20, pct))
+  }
+  const onUp = () => {
+    draggingAxis.value = null
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    saveLayout(leftPct.value, editorPct.value)
+  }
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+}
+
+function startResizeY(event: PointerEvent) {
+  const el = rightSplitContainer.value
+  if (!el) return
+  event.preventDefault()
+  const rect = el.getBoundingClientRect()
+  if (rect.height <= 0) return
+  draggingAxis.value = 'y'
+  const onMove = (e: PointerEvent) => {
+    const pct = ((e.clientY - rect.top) / rect.height) * 100
+    editorPct.value = Math.min(85, Math.max(20, pct))
+  }
+  const onUp = () => {
+    draggingAxis.value = null
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    saveLayout(leftPct.value, editorPct.value)
+  }
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+}
+
+function resetResizeX() {
+  leftPct.value = 42
+  saveLayout(leftPct.value, editorPct.value)
+}
+
+function resetResizeY() {
+  editorPct.value = 55
+  saveLayout(leftPct.value, editorPct.value)
+}
 
 let loadEpoch = 0
 let loadController: AbortController | null = null
@@ -124,6 +224,7 @@ const canExecute = computed(
     isAuthenticated.value &&
     online.value &&
     Boolean(problem.value) &&
+    !ojStatus.value?.paused &&
     !submission.busy.value &&
     code.value.trim().length > 0 &&
     (langStatus.value ? langStatus.value.enabled : true),
@@ -143,6 +244,9 @@ const statusNotice = computed(() => {
   }
   if (ojStatus.value && !ojStatus.value.enabled) {
     return '在线判题服务暂未启用。'
+  }
+  if (ojStatus.value?.paused) {
+    return '在线判题已临时暂停接收新提交，请稍后再试（代码草稿会继续保存在本地）。'
   }
   if (langStatus.value && !langStatus.value.enabled) {
     return language.value === 'python'
@@ -170,6 +274,7 @@ async function runCode(mode: 'run' | 'submit') {
   }
   consoleTab.value = 'result'
   mobilePane.value = 'console'
+  if (!props.showConsole) emit('update:showConsole', true)
   await submission.execute(
     props.question.unique_code,
     mode,
@@ -290,22 +395,23 @@ onBeforeUnmount(() => {
     >
       <button
         v-for="pane in [
-          { id: 'prompt', label: '题目' },
-          { id: 'editor', label: '代码' },
-          { id: 'console', label: '结果' },
+          { id: 'prompt', label: '题目', icon: 'i-lucide-file-text' },
+          { id: 'editor', label: '代码', icon: 'i-lucide-code' },
+          { id: 'console', label: '结果', icon: 'i-lucide-terminal' },
         ] as const"
         :key="pane.id"
         type="button"
         role="tab"
         :aria-selected="mobilePane === pane.id"
-        class="flex-1 rounded-md py-1 text-xs font-medium transition-colors"
+        class="inline-flex flex-1 items-center justify-center gap-1 rounded-md py-1 text-xs font-medium transition-colors"
         :class="
           mobilePane === pane.id
-            ? 'bg-(--color-surface-0) text-(--color-base--emphasized) shadow-xs'
+            ? 'bg-(--color-surface-0) text-(--color-primary) shadow-xs'
             : 'text-(--color-base--subtle)'
         "
         @click="mobilePane = pane.id"
       >
+        <UIcon :name="pane.icon" class="h-3.5 w-3.5" />
         {{ pane.label }}
       </button>
     </div>
@@ -335,11 +441,23 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- 主体双栏 -->
-    <div class="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
+    <div
+      ref="splitContainer"
+      class="flex min-h-0 flex-1 flex-col lg:flex-row"
+      :class="{ 'select-none': draggingAxis !== null }"
+    >
       <!-- 左侧题面 -->
       <section
-        class="min-h-0 overflow-y-auto border-(--border-color-base) px-4 py-4 lg:col-span-5 lg:block lg:border-r lg:px-5"
-        :class="mobilePane === 'prompt' ? 'block' : 'hidden'"
+        class="min-h-0 min-w-0 overflow-y-auto px-4 py-4 lg:px-5"
+        :class="[
+          mobilePane === 'prompt' ? 'flex-1 lg:flex-initial' : 'hidden',
+          showPrompt
+            ? showEditor
+              ? 'lg:block lg:shrink-0'
+              : 'lg:block lg:flex-1'
+            : 'lg:hidden',
+        ]"
+        :style="showPrompt && showEditor ? { flexBasis: `${leftPct}%` } : undefined"
       >
         <div class="mb-2 flex flex-wrap items-center gap-2">
           <span
@@ -373,7 +491,7 @@ onBeforeUnmount(() => {
           {{ question.category }}
         </p>
 
-        <QuestionContent class="question-content" :html="question.content" />
+        <QuestionContent class="question-content oj-prompt-content" :html="question.content" />
 
         <div
           v-if="problem?.config.language === 'mysql'"
@@ -441,10 +559,33 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
+      <!-- 垂直拖动分割线 -->
+      <div
+        v-if="showPrompt && showEditor"
+        class="group relative hidden w-1.5 shrink-0 cursor-col-resize items-center justify-center bg-transparent lg:flex"
+        role="separator"
+        aria-orientation="vertical"
+        title="拖动调整左右比例（双击重置）"
+        @pointerdown="startResizeX"
+        @dblclick="resetResizeX"
+      >
+        <span
+          class="h-full w-px transition-colors"
+          :class="
+            draggingAxis === 'x'
+              ? 'w-0.5 bg-(--color-primary)'
+              : 'bg-(--border-color-base) group-hover:w-0.5 group-hover:bg-(--color-primary)/70'
+          "
+        />
+      </div>
+
       <!-- 右侧编辑器 + 控制台 -->
       <section
-        class="min-h-0 flex-col lg:col-span-7 lg:flex"
-        :class="mobilePane === 'prompt' ? 'hidden' : 'flex'"
+        class="min-h-0 min-w-0 flex-1 flex-col"
+        :class="[
+          mobilePane === 'prompt' ? 'hidden' : 'flex',
+          showEditor ? 'lg:flex' : 'lg:hidden',
+        ]"
       >
         <!-- 操作栏 -->
         <div
@@ -477,6 +618,20 @@ onBeforeUnmount(() => {
             <UButton
               size="sm"
               color="neutral"
+              :variant="showConsole ? 'soft' : 'ghost'"
+              :icon="
+                showConsole
+                  ? 'i-lucide-panel-bottom-close'
+                  : 'i-lucide-panel-bottom-open'
+              "
+              class="hidden lg:inline-flex"
+              :aria-label="showConsole ? '收起排查区' : '展开排查区'"
+              :title="showConsole ? '收起排查区' : '展开排查区'"
+              @click="emit('update:showConsole', !showConsole)"
+            />
+            <UButton
+              size="sm"
+              color="neutral"
               variant="outline"
               icon="i-lucide-play"
               :loading="
@@ -503,41 +658,98 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- 编辑器 -->
-        <div
-          class="min-h-0 flex-1 flex-col lg:flex lg:basis-[55%]"
-          :class="mobilePane === 'editor' ? 'flex' : 'hidden'"
-        >
-          <OjCodeEditor
-            :model-value="code"
-            :language="language"
-            :sql-schema="sqlSchema"
-            :readonly="isReadOnly"
-            @update:model-value="handleCodeChange"
-            @run="runCode('run')"
-            @submit="runCode('submit')"
+        <!-- 编辑器与控制台可调分栏 -->
+        <div ref="rightSplitContainer" class="flex min-h-0 flex-1 flex-col">
+          <div
+            class="min-h-0 flex-col"
+            :class="[
+              mobilePane === 'editor' ? 'flex flex-1 lg:flex-initial' : 'hidden',
+              showConsole ? 'lg:flex lg:shrink-0' : 'lg:flex lg:flex-1',
+            ]"
+            :style="showConsole ? { flexBasis: `${editorPct}%` } : undefined"
+          >
+            <OjCodeEditor
+              :model-value="code"
+              :language="language"
+              :sql-schema="sqlSchema"
+              :readonly="isReadOnly"
+              @update:model-value="handleCodeChange"
+              @run="runCode('run')"
+              @submit="runCode('submit')"
+            />
+          </div>
+
+          <!-- 水平拖动分割线 -->
+          <div
+            v-if="showConsole"
+            class="group relative hidden h-1.5 shrink-0 cursor-row-resize items-center justify-center bg-transparent lg:flex"
+            role="separator"
+            aria-orientation="horizontal"
+            title="拖动调整代码区与排查区高度（双击重置）"
+            @pointerdown="startResizeY"
+            @dblclick="resetResizeY"
+          >
+            <span
+              class="h-px w-full transition-colors"
+              :class="
+                draggingAxis === 'y'
+                  ? 'h-0.5 bg-(--color-primary)'
+                  : 'bg-(--border-color-base) group-hover:h-0.5 group-hover:bg-(--color-primary)/70'
+              "
+            />
+          </div>
+
+          <!-- 控制台 -->
+          <OjConsole
+            class="min-h-0 flex-1"
+            :class="[
+              mobilePane === 'console' ? 'flex' : 'hidden',
+              showConsole ? 'lg:flex' : 'lg:hidden',
+            ]"
+            :problem="problem"
+            :current="submission.current.value"
+            :history="submission.history.value"
+            :history-loading="submission.historyLoading.value"
+            :error="submission.error.value"
+            :active-tab="consoleTab"
+            :collapsible="true"
+            @update:active-tab="consoleTab = $event"
+            @inspect="submission.inspect"
+            @remove="submission.remove"
+            @load-code="handleLoadCode"
+            @collapse="emit('update:showConsole', false)"
+            @refresh-history="
+              isAuthenticated && submission.loadHistory(question.unique_code)
+            "
           />
         </div>
-
-        <!-- 控制台 -->
-        <OjConsole
-          class="min-h-0 flex-1 lg:flex lg:basis-[45%]"
-          :class="mobilePane === 'console' ? 'flex' : 'hidden'"
-          :problem="problem"
-          :current="submission.current.value"
-          :history="submission.history.value"
-          :history-loading="submission.historyLoading.value"
-          :error="submission.error.value"
-          :active-tab="consoleTab"
-          @update:active-tab="consoleTab = $event"
-          @inspect="submission.inspect"
-          @remove="submission.remove"
-          @load-code="handleLoadCode"
-          @refresh-history="
-            isAuthenticated && submission.loadHistory(question.unique_code)
-          "
-        />
       </section>
     </div>
   </div>
 </template>
+
+<style scoped>
+.oj-prompt-content :deep(table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85em;
+}
+
+.oj-prompt-content :deep(th),
+.oj-prompt-content :deep(td) {
+  white-space: nowrap;
+  padding: 5px 10px;
+  border: 1px solid var(--border-color-base--darker);
+  text-align: left;
+}
+
+.oj-prompt-content :deep(th) {
+  background: var(--color-surface-1);
+  font-weight: 600;
+  color: var(--color-base--emphasized);
+}
+</style>

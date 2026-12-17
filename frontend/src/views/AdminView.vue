@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { del, get, post, put } from '@/api/api'
 import AdminTable from '@/components/admin/AdminTable.vue'
+import OjAdminPanel from '@/components/admin/OjAdminPanel.vue'
 import type {
   AdminTableColumn,
   AdminTableRow,
@@ -348,7 +349,11 @@ onUnmounted(() => {
             用户首次通过磨磨号登录后自动创建，账号在 Authing 中管理。
           </p>
         </template>
-        <UButton v-else icon="i-lucide-play" @click="crawlModalOpen = true">
+        <UButton
+          v-else-if="section === 'crawl'"
+          icon="i-lucide-play"
+          @click="crawlModalOpen = true"
+        >
           开始爬取
         </UButton>
       </div>
@@ -366,6 +371,7 @@ onUnmounted(() => {
             { label: '专业课', value: 'subjects' },
             { label: '用户', value: 'users' },
             { label: '爬题', value: 'crawl' },
+            { label: '在线判题', value: 'oj' },
           ]"
           :key="tab.value"
           :to="`/admin/${tab.value}`"
@@ -435,12 +441,16 @@ onUnmounted(() => {
         </AdminTable>
       </section>
 
-      <section v-else class="admin-panel">
+      <section v-else-if="section === 'crawl'" class="admin-panel">
         <AdminTable
           :columns="jobColumns"
           :rows="jobRows"
           empty="暂无爬取任务"
         />
+      </section>
+
+      <section v-else class="admin-panel">
+        <OjAdminPanel />
       </section>
     </template>
 
