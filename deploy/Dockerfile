@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:22-bookworm-slim AS builder
+FROM node:22-bookworm-slim AS deps
 
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
@@ -23,17 +23,19 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 
 COPY . .
 
+FROM deps AS backend-builder
+RUN pnpm backend:build
+RUN pnpm --filter fjcpc-teps-backend --prod --legacy deploy /artifact/server
+RUN cp -a backend/dist /artifact/server/dist
+RUN printf "import './server/dist/main.js'\n" > /artifact/index.mjs
+RUN printf "import { runMigrations } from './server/dist/database/migrate.js'\nawait runMigrations().catch((err) => { console.error('Database migration failed; uncommitted changes rolled back.', err); process.exitCode = 1 })\n" > /artifact/migrate.mjs
+
+FROM deps AS frontend-builder
 ARG APP_COMMIT_ID=unknown
 ARG APP_BUILD_ID=
 ENV APP_COMMIT_ID=${APP_COMMIT_ID}
 ENV APP_BUILD_ID=${APP_BUILD_ID}
-
-RUN pnpm build
-RUN pnpm --filter fjcpc-teps-backend --prod --legacy deploy /artifact/server
-RUN cp -a backend/dist /artifact/server/dist
-RUN cp -a frontend/dist /artifact/public
-RUN printf "import './server/dist/main.js'\n" > /artifact/index.mjs
-RUN printf "import { runMigrations } from './server/dist/database/migrate.js'\nawait runMigrations().catch((err) => { console.error('Database migration failed; uncommitted changes rolled back.', err); process.exitCode = 1 })\n" > /artifact/migrate.mjs
+RUN pnpm frontend:build
 
 # -----------------------------------------------------------------------------
 # Target 1: Backend Runtime (Node 22 + Production deps + Auto migration)
@@ -45,9 +47,9 @@ ENV PORT=3000
 ENV RUN_MIGRATIONS=true
 WORKDIR /app
 
-COPY --from=builder /artifact/server ./server
-COPY --from=builder /artifact/index.mjs ./index.mjs
-COPY --from=builder /artifact/migrate.mjs ./migrate.mjs
+COPY --from=backend-builder /artifact/server ./server
+COPY --from=backend-builder /artifact/index.mjs ./index.mjs
+COPY --from=backend-builder /artifact/migrate.mjs ./migrate.mjs
 COPY deploy/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
@@ -62,7 +64,7 @@ CMD ["node", "/app/index.mjs"]
 FROM nginx:1.27-alpine AS frontend
 
 ENV BACKEND_UPSTREAM=http://backend:3000
-COPY --from=builder /artifact/public /usr/share/nginx/html
+COPY --from=frontend-builder /workspace/frontend/dist /usr/share/nginx/html
 COPY deploy/nginx.docker.conf.template /etc/nginx/templates/default.conf.template
 
 EXPOSE 80

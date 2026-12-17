@@ -27,5 +27,5 @@ USER node
 ENV OJ_WORKER_LANGUAGE=python
 ENV OJ_PYTHON_SANDBOX=bwrap
 ENV OJ_PYTHON_BIN=/usr/bin/python3
-ENV OJ_PYTHON_WORKDIR=/tmp/oj-work
+ENV OJ_PYTHON_WORKDIR=/tmp
 CMD ["node", "dist/main.js"]

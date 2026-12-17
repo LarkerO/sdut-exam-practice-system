@@ -13,54 +13,46 @@ on:
         required: false
         default: true
         type: boolean
-      platforms:
-        description: "目标平台（默认 linux/amd64，如需 ARM 可填 linux/amd64,linux/arm64）"
+      push_mirror:
+        description: "同时推送到国内镜像源（需已配置 MIRROR_*，海外直推可能较慢）"
         required: false
-        default: "linux/amd64"
-        type: string
+        default: false
+        type: boolean
       include_judge:
         description: "同时构建并推送 OJ 评测节点镜像（judge-mysql 与 judge-python）"
         required: false
         default: false
         type: boolean
+      platforms:
+        description: "目标平台（默认 linux/amd64；多架构 ARM64 会显著变慢）"
+        required: false
+        default: "linux/amd64"
+        type: string
 
 permissions:
   contents: read
   packages: write
 
 jobs:
-  build-and-push:
+  prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      build_id: ${{ steps.meta.outputs.build_id }}
+      mirror_enabled: ${{ steps.meta.outputs.mirror_enabled }}
+      backend_tags: ${{ steps.meta.outputs.backend_tags }}
+      frontend_tags: ${{ steps.meta.outputs.frontend_tags }}
+      judge_mysql_tags: ${{ steps.meta.outputs.judge_mysql_tags }}
+      judge_python_tags: ${{ steps.meta.outputs.judge_python_tags }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up QEMU
-        if: contains(inputs.platforms, 'arm64')
-        uses: docker/setup-qemu-action@v3
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Login to Mirror Registry (Optional CN ACR/TCR)
-        if: ${{ vars.MIRROR_REGISTRY != '' }}
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ vars.MIRROR_REGISTRY }}
-          username: ${{ secrets.MIRROR_USERNAME }}
-          password: ${{ secrets.MIRROR_PASSWORD }}
-
       - name: Compute image tags and build metadata
         id: meta
         shell: bash
         env:
+          PUSH_MIRROR: ${{ inputs.push_mirror }}
+          PUSH_LATEST: ${{ inputs.push_latest }}
+          RAW_TAG: ${{ inputs.tag }}
           MIRROR_REGISTRY: ${{ vars.MIRROR_REGISTRY }}
           MIRROR_NAMESPACE: ${{ vars.MIRROR_NAMESPACE }}
           MIRROR_USERNAME: ${{ secrets.MIRROR_USERNAME }}
@@ -68,7 +60,6 @@ jobs:
         run: |
           REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           SHORT_SHA="${GITHUB_SHA::7}"
-          RAW_TAG="${{ inputs.tag }}"
           TAG="${RAW_TAG:-sha-${SHORT_SHA}}"
           BUILD_ID="${TAG}-${SHORT_SHA}"
 
@@ -82,34 +73,61 @@ jobs:
           JUDGE_MYSQL_TAGS="${GHCR_JUDGE_MYSQL}:${TAG}"
           JUDGE_PYTHON_TAGS="${GHCR_JUDGE_PYTHON}:${TAG}"
 
-          if [ "${{ inputs.push_latest }}" = "true" ]; then
+          if [ "${PUSH_LATEST}" = "true" ]; then
             BACKEND_TAGS="${BACKEND_TAGS},${GHCR_BACKEND}:latest"
             FRONTEND_TAGS="${FRONTEND_TAGS},${GHCR_FRONTEND}:latest"
             JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${GHCR_JUDGE_MYSQL}:latest"
             JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${GHCR_JUDGE_PYTHON}:latest"
           fi
 
-          if [ -n "${MIRROR_REGISTRY}" ] && [ -n "${MIRROR_NAMESPACE}" ] && [ -n "${MIRROR_USERNAME}" ] && [ -n "${MIRROR_PASSWORD}" ]; then
-            MIRROR_PREFIX="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE}"
-            BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:${TAG}"
-            FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:${TAG}"
-            JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:${TAG}"
-            JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:${TAG}"
-            if [ "${{ inputs.push_latest }}" = "true" ]; then
-              BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:latest"
-              FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:latest"
-              JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:latest"
-              JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:latest"
+          MIRROR_ENABLED="false"
+          if [ "${PUSH_MIRROR}" = "true" ]; then
+            if [ -n "${MIRROR_REGISTRY}" ] && [ -n "${MIRROR_NAMESPACE}" ] && [ -n "${MIRROR_USERNAME}" ] && [ -n "${MIRROR_PASSWORD}" ]; then
+              MIRROR_ENABLED="true"
+              MIRROR_PREFIX="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE}"
+              BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:${TAG}"
+              FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:${TAG}"
+              JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:${TAG}"
+              JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:${TAG}"
+              if [ "${PUSH_LATEST}" = "true" ]; then
+                BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:latest"
+                FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:latest"
+                JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:latest"
+                JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:latest"
+              fi
+            else
+              echo "::warning::已勾选推送国内镜像源，但 MIRROR_* 变量或密钥未配置完整，本次仅推送 GHCR。"
             fi
           fi
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "build_id=${BUILD_ID}" >> "$GITHUB_OUTPUT"
+          echo "mirror_enabled=${MIRROR_ENABLED}" >> "$GITHUB_OUTPUT"
           echo "backend_tags=${BACKEND_TAGS}" >> "$GITHUB_OUTPUT"
           echo "frontend_tags=${FRONTEND_TAGS}" >> "$GITHUB_OUTPUT"
           echo "judge_mysql_tags=${JUDGE_MYSQL_TAGS}" >> "$GITHUB_OUTPUT"
           echo "judge_python_tags=${JUDGE_PYTHON_TAGS}" >> "$GITHUB_OUTPUT"
 
+  build-backend:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
       - name: Build and push Backend image
         uses: docker/build-push-action@v6
         with:
@@ -118,13 +136,33 @@ jobs:
           target: backend
           platforms: ${{ inputs.platforms }}
           push: true
-          tags: ${{ steps.meta.outputs.backend_tags }}
+          tags: ${{ needs.prepare.outputs.backend_tags }}
           build-args: |
             APP_COMMIT_ID=${{ github.sha }}
-            APP_BUILD_ID=${{ steps.meta.outputs.build_id }}
-          cache-from: type=gha,scope=teps-docker
-          cache-to: type=gha,mode=max,scope=teps-docker
+            APP_BUILD_ID=${{ needs.prepare.outputs.build_id }}
+          cache-from: type=gha,scope=teps-backend
+          cache-to: type=gha,mode=min,scope=teps-backend
 
+  build-frontend:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
       - name: Build and push Frontend image
         uses: docker/build-push-action@v6
         with:
@@ -133,46 +171,110 @@ jobs:
           target: frontend
           platforms: ${{ inputs.platforms }}
           push: true
-          tags: ${{ steps.meta.outputs.frontend_tags }}
+          tags: ${{ needs.prepare.outputs.frontend_tags }}
           build-args: |
             APP_COMMIT_ID=${{ github.sha }}
-            APP_BUILD_ID=${{ steps.meta.outputs.build_id }}
-          cache-from: type=gha,scope=teps-docker
-          cache-to: type=gha,mode=max,scope=teps-docker
+            APP_BUILD_ID=${{ needs.prepare.outputs.build_id }}
+          cache-from: type=gha,scope=teps-frontend
+          cache-to: type=gha,mode=min,scope=teps-frontend
 
+  build-judge-mysql:
+    needs: prepare
+    if: ${{ inputs.include_judge }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
       - name: Build and push MySQL Judge image
-        if: ${{ inputs.include_judge }}
         uses: docker/build-push-action@v6
         with:
           context: .
           file: deploy/judge/Dockerfile
           platforms: ${{ inputs.platforms }}
           push: true
-          tags: ${{ steps.meta.outputs.judge_mysql_tags }}
+          tags: ${{ needs.prepare.outputs.judge_mysql_tags }}
           cache-from: type=gha,scope=teps-judge-mysql
-          cache-to: type=gha,mode=max,scope=teps-judge-mysql
+          cache-to: type=gha,mode=min,scope=teps-judge-mysql
 
+  build-judge-python:
+    needs: prepare
+    if: ${{ inputs.include_judge }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
       - name: Build and push Python Judge image
-        if: ${{ inputs.include_judge }}
         uses: docker/build-push-action@v6
         with:
           context: .
           file: deploy/judge/Dockerfile.python
           platforms: ${{ inputs.platforms }}
           push: true
-          tags: ${{ steps.meta.outputs.judge_python_tags }}
+          tags: ${{ needs.prepare.outputs.judge_python_tags }}
           cache-from: type=gha,scope=teps-judge-python
-          cache-to: type=gha,mode=max,scope=teps-judge-python
+          cache-to: type=gha,mode=min,scope=teps-judge-python
 
-      - name: Summary
+  summary:
+    needs:
+      - prepare
+      - build-backend
+      - build-frontend
+      - build-judge-mysql
+      - build-judge-python
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Write release summary
         shell: bash
+        env:
+          INCLUDE_JUDGE: ${{ inputs.include_judge }}
+          BACKEND_RESULT: ${{ needs.build-backend.result }}
+          FRONTEND_RESULT: ${{ needs.build-frontend.result }}
+          JUDGE_MYSQL_RESULT: ${{ needs.build-judge-mysql.result }}
+          JUDGE_PYTHON_RESULT: ${{ needs.build-judge-python.result }}
         run: |
-          echo "### Docker 镜像发布完成" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Docker 镜像发布汇总" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Commit**: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Build ID**: \`${{ steps.meta.outputs.build_id }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Backend Tags**: \`${{ steps.meta.outputs.backend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Frontend Tags**: \`${{ steps.meta.outputs.frontend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
-          if [ "${{ inputs.include_judge }}" = "true" ]; then
-            echo "- **Judge MySQL Tags**: \`${{ steps.meta.outputs.judge_mysql_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
-            echo "- **Judge Python Tags**: \`${{ steps.meta.outputs.judge_python_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Build ID**: \`${{ needs.prepare.outputs.build_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **国内镜像源**: \`${{ needs.prepare.outputs.mirror_enabled }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Backend (${BACKEND_RESULT})**: \`${{ needs.prepare.outputs.backend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Frontend (${FRONTEND_RESULT})**: \`${{ needs.prepare.outputs.frontend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${INCLUDE_JUDGE}" = "true" ]; then
+            echo "- **Judge MySQL (${JUDGE_MYSQL_RESULT})**: \`${{ needs.prepare.outputs.judge_mysql_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- **Judge Python (${JUDGE_PYTHON_RESULT})**: \`${{ needs.prepare.outputs.judge_python_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "${BACKEND_RESULT}" != "success" ] || [ "${FRONTEND_RESULT}" != "success" ]; then
+            exit 1
+          fi
+          if [ "${INCLUDE_JUDGE}" = "true" ] && { [ "${JUDGE_MYSQL_RESULT}" != "success" ] || [ "${JUDGE_PYTHON_RESULT}" != "success" ]; }; then
+            exit 1
           fi

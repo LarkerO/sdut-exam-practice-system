@@ -37,6 +37,7 @@ services:
       retries: 12
       start_period: 60s
   judge:
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-mysql:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: deploy/judge/Dockerfile

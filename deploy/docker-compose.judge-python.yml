@@ -1,5 +1,6 @@
 services:
   python-judge:
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-python:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: deploy/judge/Dockerfile.python
