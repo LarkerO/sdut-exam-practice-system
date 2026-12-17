@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import StudyEmpty from './StudyEmpty.vue'
+import ReadingLayout from './ReadingLayout.vue'
 import QuestionShareButton from './QuestionShareButton.vue'
 import RemoveWrongButton from './RemoveWrongButton.vue'
 import {
@@ -1323,7 +1324,7 @@ onBeforeUnmount(() => {
           "
           @graded="handleOjGraded"
         />
-        <template v-else>
+        <ReadingLayout v-else :pid="currentQuestion.pid" :content="currentQuestion.content" v-slot="{ stem }">
         <div class="question-type">
           {{ renderQuestionType(currentQuestion?.type ?? 0) }}
         </div>
@@ -1339,7 +1340,7 @@ onBeforeUnmount(() => {
         />
         <QuestionContent
           class="question-content"
-          :html="currentQuestion?.content"
+          :html="stem"
         />
         <WrittenAnswer
           v-if="currentQuestion.type === 3 || currentQuestion.type === 4"
@@ -1434,7 +1435,7 @@ onBeforeUnmount(() => {
           "
           :question="currentQuestion"
         />
-        </template>
+        </ReadingLayout>
       </div>
       <div class="question-render-loading" v-else>
         <span class="material-icons">autorenew</span>

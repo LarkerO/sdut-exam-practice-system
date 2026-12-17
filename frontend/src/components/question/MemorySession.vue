@@ -2,6 +2,7 @@
 import StudySpinner from './StudySpinner.vue'
 import QuestionShareButton from './QuestionShareButton.vue'
 import QuestionContent from './QuestionContent.vue'
+import ReadingLayout from './ReadingLayout.vue'
 import {
   computed,
   nextTick,
@@ -236,7 +237,10 @@ async function next() {
         continue
       }
       current.value = question
-      options.value = shuffleQuestionOptions(question.options, question.type)
+      // 英语段落编号和册中解析均引用原选项标签。
+      options.value = question.subject === 1010
+        ? question.options
+        : shuffleQuestionOptions(question.options, question.type)
       expectedState = states.value.find((s) => s.pid === question.pid)
       expectedRevision = memoryWriteVersion(owner)
       eventId = createEventId()
@@ -411,7 +415,7 @@ onBeforeUnmount(() => {
           应用或账号已更新，请刷新页面后继续。本机记录已保留。
         </p>
         <StudySpinner v-if="busy && !current" />
-        <template v-else-if="current">
+        <ReadingLayout v-else-if="current" :pid="current.pid" :content="current.content" v-slot="{ stem }">
           <div class="question-type">
             {{ questions.renderQuestionType(current.type) }}
           </div>
@@ -421,7 +425,7 @@ onBeforeUnmount(() => {
           >
             {{ knowledgeLabel }}
           </p>
-          <QuestionContent class="question-content" :html="current.content" />
+          <QuestionContent class="question-content" :html="stem" />
           <QuestionOptions
             :options="options"
             :type="current.type"
@@ -443,7 +447,7 @@ onBeforeUnmount(() => {
             </p>
             <QuestionExplanation :question="current" />
           </div>
-        </template>
+        </ReadingLayout>
         <div v-else-if="!busy" class="space-y-4 py-10">
           <h2 class="text-xl font-semibold">
             {{ error ? '暂时无法继续' : '本轮记忆任务已完成' }}

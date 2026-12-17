@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import StudyEmpty from './StudyEmpty.vue'
+import ReadingLayout from './ReadingLayout.vue'
 import { latestAttemptResults } from '@/services/answer-sheet'
 import QuestionShareButton from './QuestionShareButton.vue'
 import RemoveWrongButton from './RemoveWrongButton.vue'
@@ -918,6 +919,7 @@ onBeforeUnmount(() => {
             {{ minIndex }} ~ {{ maxIndex
             }}<span class="material-icons">autorenew</span>
           </div>
+          <ReadingLayout :pid="currentQuestion.pid" :content="currentQuestion.content" v-slot="{ stem }">
           <div class="question-type">
             {{ renderQuestionType(currentQuestion?.type ?? 0) }}
           </div>
@@ -933,7 +935,7 @@ onBeforeUnmount(() => {
           />
           <QuestionContent
             class="question-content"
-            :html="currentQuestion?.content"
+            :html="stem"
           />
           <div
             v-if="
@@ -1052,6 +1054,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <QuestionExplanation v-if="showAnswer" :question="currentQuestion" />
+          </ReadingLayout>
         </div>
         <div class="question-render-loading" v-else>
           <span class="material-icons">autorenew</span>
@@ -1117,7 +1120,8 @@ onBeforeUnmount(() => {
             {{ question.category }}
           </p>
           <WrongQuestionSources v-if="wrongOnly" :pid="question.pid" />
-          <QuestionContent class="question-content" :html="question.content" />
+          <ReadingLayout inline :pid="question.pid" :content="question.content" v-slot="{ stem }">
+          <QuestionContent class="question-content" :html="stem" />
           <div
             v-if="question.type === 10 || question.type === 11"
             class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-4 py-3 text-sm text-(--color-base--subtle)"
@@ -1225,6 +1229,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <QuestionExplanation v-if="showAnswer" :question="question" />
+          </ReadingLayout>
         </div>
       </div>
       <div class="question-render-loading" v-else>
