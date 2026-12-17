@@ -8,7 +8,7 @@ import { randomBytes } from 'node:crypto';
 import type { CaseResult, SqlTable, Verdict } from '@sdut/oj-contracts';
 import type { JudgeTask } from '@sdut/oj-contracts/worker';
 import { matches, type MysqlConfig } from './checker';
-import { accepts, operation } from './policy';
+import { checkPolicy, operation } from './policy';
 
 export interface Server {
   socketPath: string;
@@ -161,14 +161,78 @@ function execute(c: Connection, sql: string): Promise<SqlTable> {
   });
 }
 
+const maxPreviewRows = 50;
+const maxPreviewColumns = 50;
+const maxPreviewCellChars = 300;
+const maxPreviewBytes = 32_768;
+
+function previewTable(table: SqlTable): {
+  actual: SqlTable;
+  truncated: boolean;
+} {
+  let truncated =
+    table.columns.length > maxPreviewColumns ||
+    table.rows.length > maxPreviewRows;
+  const columns = table.columns
+    .slice(0, maxPreviewColumns)
+    .map((col) => (col.length > 120 ? ((truncated = true), col.slice(0, 120) + '…') : col));
+  const rows: (string | null)[][] = [];
+  let bytes = Buffer.byteLength(JSON.stringify(columns));
+  for (const row of table.rows.slice(0, maxPreviewRows)) {
+    const cells = row.slice(0, maxPreviewColumns).map((cell) => {
+      if (cell === null) return null;
+      if (cell.length > maxPreviewCellChars) {
+        truncated = true;
+        return cell.slice(0, maxPreviewCellChars) + '…';
+      }
+      return cell;
+    });
+    const rowBytes = Buffer.byteLength(JSON.stringify(cells));
+    if (bytes + rowBytes > maxPreviewBytes) {
+      truncated = true;
+      break;
+    }
+    bytes += rowBytes;
+    rows.push(cells);
+  }
+  return { actual: { columns, rows }, truncated };
+}
+
+function sanitizeSqlError(err: {
+  errno?: number;
+  sqlMessage?: string;
+  message?: string;
+}): string {
+  const raw = (err.sqlMessage || err.message || '').trim();
+  if (!raw) return 'SQL 执行失败，请检查语句。';
+  const cleaned = raw
+    .replaceAll('ojcase.', '')
+    .replaceAll('`ojcase`.', '')
+    .replace(/'oj_(?:sql|init)'@'[^']*'/g, '当前账号')
+    .replace(/\bfor user '[^']*'/gi, 'for current user')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')
+    .trim();
+  const prefix = err.errno ? `MySQL ${err.errno}: ` : '';
+  const text = prefix + cleaned;
+  return text.length > 360 ? text.slice(0, 360) + '…' : text;
+}
+
+interface Evaluation {
+  verdict: Verdict;
+  actual?: SqlTable;
+  truncated?: boolean;
+  message?: string;
+}
+
 async function evaluate(
   admin: Connection,
   c: Connection,
   config: MysqlConfig,
   sql: string,
   expected: SqlTable,
+  includeFeedback: boolean,
   signal: AbortSignal,
-): Promise<Verdict> {
+): Promise<Evaluation> {
   const ms = config.timeMs;
   if (!Number.isInteger(ms) || ms < 1 || ms > 10000)
     throw new Error('Invalid time limit');
@@ -191,18 +255,48 @@ async function evaluate(
         stop,
       ]);
     }
-    return matches(config, expected, actual) ? 'AC' : 'WA';
+    const verdict: Verdict = matches(config, expected, actual) ? 'AC' : 'WA';
+    if (!includeFeedback) return { verdict };
+    const preview = previewTable(actual);
+    return {
+      verdict,
+      actual: preview.actual,
+      ...(preview.truncated ? { truncated: true } : {}),
+    };
   } catch (e) {
     if (e instanceof Judgement) {
       await kill(admin, c.threadId);
       signal.throwIfAborted();
-      return e.verdict;
+      if (!includeFeedback) return { verdict: e.verdict };
+      return {
+        verdict: e.verdict,
+        message:
+          e.verdict === 'OLE'
+            ? '输出结果超过 1000 行或 1 MiB 上限，已中止执行。'
+            : `执行超时（上限 ${ms} ms），请检查查询条件。`,
+      };
     }
-    const err = e as { code?: string; errno?: number; fatal?: boolean };
+    const err = e as {
+      code?: string;
+      errno?: number;
+      fatal?: boolean;
+      sqlMessage?: string;
+      message?: string;
+    };
     if (err.fatal || !err.errno) throw e;
-    if (err.errno === 3024 || err.errno === 1205) return 'TLE';
-    if (err.errno === 1064) return 'CE';
-    return 'RE';
+    if (err.errno === 3024 || err.errno === 1205) {
+      return {
+        verdict: 'TLE',
+        ...(includeFeedback
+          ? { message: `执行超时（上限 ${ms} ms），请检查查询条件。` }
+          : {}),
+      };
+    }
+    const verdict: Verdict = err.errno === 1064 ? 'CE' : 'RE';
+    return {
+      verdict,
+      ...(includeFeedback ? { message: sanitizeSqlError(err) } : {}),
+    };
   } finally {
     deadline.removeEventListener('abort', abort!);
   }
@@ -215,8 +309,16 @@ export async function judge(
 ): Promise<CaseResult[]> {
   const config = task.config;
   if (config.language !== 'mysql') throw new Error('Wrong language');
-  if (!accepts(task.sourceCode, config))
-    return task.cases.map(({ index }) => ({ index, verdict: 'CE', timeMs: 0 }));
+  const includeFeedback = task.mode === 'run';
+  const policyReason = checkPolicy(task.sourceCode, config);
+  if (policyReason) {
+    return task.cases.map(({ index }) => ({
+      index,
+      verdict: 'CE',
+      timeMs: 0,
+      ...(includeFeedback ? { message: policyReason } : {}),
+    }));
+  }
   const admin = await connect(server, 'root', server.password);
   try {
     const [check] = await command(
@@ -244,18 +346,26 @@ export async function judge(
       try {
         c = await initialize(admin, server, config, input);
         const start = performance.now();
-        const verdict = await evaluate(
+        const evaluation = await evaluate(
           admin,
           c,
           config,
           task.sourceCode,
           expected,
+          includeFeedback,
           signal,
         );
         results.push({
           index,
-          verdict,
+          verdict: evaluation.verdict,
           timeMs: Math.ceil(performance.now() - start),
+          ...(evaluation.actual !== undefined
+            ? { actual: evaluation.actual }
+            : {}),
+          ...(evaluation.truncated ? { truncated: true } : {}),
+          ...(evaluation.message !== undefined
+            ? { message: evaluation.message }
+            : {}),
         });
       } finally {
         c?.dispose();

@@ -221,6 +221,11 @@
       padding-bottom: calc(var(--page-container-practice-answer-height) + 10px);
       overflow-y: auto;
 
+      &.is-oj {
+        padding: 0;
+        overflow: hidden;
+      }
+
       .question-type {
         color: var(--color-surface-0);
         font-size: 12px;

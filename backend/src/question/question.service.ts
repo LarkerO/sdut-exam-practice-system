@@ -3,7 +3,8 @@
 import { culturalSubjects } from '../common/question-subjects';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, In } from 'typeorm';
+import { Repository, In, Not } from 'typeorm';
+import { disabledOjQuestionTypes } from '../common/oj-languages';
 import { indexQuestion, searchBank, SearchDocument } from './question-search';
 import { isEqual } from 'lodash';
 
@@ -27,9 +28,14 @@ export class QuestionService {
     private updatedQuestionRepository: Repository<UpdatedQuestion>,
   ) {}
 
+  private allowedTypeWhere() {
+    const disabled = disabledOjQuestionTypes();
+    return disabled.length ? { type: Not(In(disabled)) } : {};
+  }
+
   getCatalog() {
     return this.questionsRepository.find({
-      where: { status: true },
+      where: { status: true, ...this.allowedTypeWhere() },
       select: [
         'pid',
         'course',
@@ -43,7 +49,11 @@ export class QuestionService {
 
   // 获取单个题目
   async getQuestionByPid(pid: string): Promise<Question> {
-    return await this.questionsRepository.findOne({ where: { pid } });
+    const question = await this.questionsRepository.findOne({ where: { pid } });
+    if (question && disabledOjQuestionTypes().includes(question.type)) {
+      return null;
+    }
+    return question;
   }
 
   // 根据课程和科目获取题目
@@ -52,7 +62,7 @@ export class QuestionService {
     subject: number = 1,
   ): Promise<Question[]> {
     return await this.questionsRepository.find({
-      where: { course, subject },
+      where: { course, subject, ...this.allowedTypeWhere() },
     });
   }
 
@@ -254,14 +264,22 @@ export class QuestionService {
 
   // 统计信息
   async getStat() {
+    const disabledTypes = disabledOjQuestionTypes();
+    const typeFilter = disabledTypes.length
+      ? { type: Not(In(disabledTypes)) }
+      : {};
     const getQuestionTypes = async (course: number, subject: number) => {
-      const types = await this.questionsRepository
+      const qb = this.questionsRepository
         .createQueryBuilder('question')
         .select('question.type')
         .where('question.course = :course', { course })
-        .andWhere('question.subject = :subject', { subject })
-        .groupBy('question.type')
-        .getRawMany();
+        .andWhere('question.subject = :subject', { subject });
+      if (disabledTypes.length) {
+        qb.andWhere('question.type NOT IN (:...disabledTypes)', {
+          disabledTypes,
+        });
+      }
+      const types = await qb.groupBy('question.type').getRawMany();
 
       const questionTypes = await Promise.all(
         types.map(async (typeData) => {
@@ -281,7 +299,7 @@ export class QuestionService {
         culturalSubjects.map(async (lesson) => ({
           ...lesson,
           count: await this.questionsRepository.count({
-            where: { course: 1, subject: lesson.subject },
+            where: { course: 1, subject: lesson.subject, ...typeFilter },
           }),
           question_types: await getQuestionTypes(1, lesson.subject),
         })),
@@ -300,7 +318,7 @@ export class QuestionService {
       const subjectId = profession.subject;
 
       const count = await this.questionsRepository.count({
-        where: { course: 2, subject: subjectId },
+        where: { course: 2, subject: subjectId, ...typeFilter },
       });
 
       const questionTypes = await getQuestionTypes(2, subjectId);
@@ -356,6 +374,29 @@ export class QuestionService {
 
     if (subject !== -1) {
       baseQueryBuilder.andWhere('question.subject = :subject', { subject });
+    }
+
+    const disabledTypes = disabledOjQuestionTypes();
+    if (disabledTypes.length) {
+      if (type !== -1 && disabledTypes.includes(type)) {
+        return {
+          sequence: [],
+          questions: [],
+          nextPid: null,
+          prevPid: null,
+          stat: {
+            course,
+            subject,
+            type,
+            order,
+            sort_column: sortColumn,
+            total_questions: 0,
+          },
+        };
+      }
+      baseQueryBuilder.andWhere('question.type NOT IN (:...disabledTypes)', {
+        disabledTypes,
+      });
     }
 
     if (type !== -1) {
@@ -483,13 +524,20 @@ export class QuestionService {
   // Share cold loads across concurrent requests. Local writes invalidate immediately;
   // periodically refresh for imports and updates from other instances.
   private searchIndex?: {
+    key: string;
     expires: number;
     documents: Promise<SearchDocument[]>;
   };
 
   private async getSearchIndex() {
-    if (!this.searchIndex || Date.now() >= this.searchIndex.expires) {
-      const documents = this.questionsRepository
+    const disabledTypes = disabledOjQuestionTypes();
+    const key = disabledTypes.join(',');
+    if (
+      !this.searchIndex ||
+      this.searchIndex.key !== key ||
+      Date.now() >= this.searchIndex.expires
+    ) {
+      const qb = this.questionsRepository
         .createQueryBuilder('question')
         .select([
           'question.pid',
@@ -500,12 +548,18 @@ export class QuestionService {
           'question.subject',
           'question.type',
         ])
-        .where('question.status = true')
+        .where('question.status = true');
+      if (disabledTypes.length) {
+        qb.andWhere('question.type NOT IN (:...disabledTypes)', {
+          disabledTypes,
+        });
+      }
+      const documents = qb
         .orderBy('question.pid', 'ASC')
         .addOrderBy('question.unique_code', 'ASC')
         .getMany()
         .then((rows) => rows.map(indexQuestion));
-      this.searchIndex = { expires: Date.now() + 60_000, documents };
+      this.searchIndex = { key, expires: Date.now() + 60_000, documents };
       documents.catch(() => {
         if (this.searchIndex?.documents === documents)
           this.searchIndex = undefined;

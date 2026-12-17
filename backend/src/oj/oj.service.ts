@@ -8,24 +8,49 @@ import {
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import type {
+  CaseResult,
   PublicProblem,
   SubmissionInput,
   Submission,
+  SubmissionDetail,
 } from '@sdut/oj-contracts';
 import { EventBus } from '../common/events';
+import {
+  isOjLanguageEnabled,
+  ojEnabled as enabled,
+} from '../common/oj-languages';
 import {
   lockStudyRecords,
   assertStudyRevision,
 } from '../common/study-revision';
 
+export { enabled };
+
 export const uuid = (s: unknown): s is string =>
   typeof s === 'string' &&
   /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s);
-export function enabled() {
-  return (
-    process.env.OJ_ENABLED === 'true' &&
-    (process.env.OJ_WORKER_TOKEN?.length || 0) >= 32
-  );
+
+function sanitizeResults(
+  results: CaseResult[] | null,
+  mode: SubmissionInput['mode'],
+  compact = false,
+): CaseResult[] | null {
+  if (!Array.isArray(results)) return results;
+  return results.map((item) => {
+    const base: CaseResult = {
+      index: item.index,
+      verdict: item.verdict,
+      timeMs: item.timeMs,
+      ...(item.memoryKb !== undefined ? { memoryKb: item.memoryKb } : {}),
+    };
+    if (mode !== 'run') return base;
+    if (item.message !== undefined) base.message = item.message;
+    if (!compact) {
+      if (item.actual !== undefined) base.actual = item.actual;
+      if (item.truncated) base.truncated = true;
+    }
+    return base;
+  });
 }
 const fields = `s.id AS "submissionId",p.question_code AS "questionCode",p.revision,s.mode,s.status,s.verdict,s.score,p.max_score AS "maxScore",s.created_at AS "createdAt",s.finished_at AS "finishedAt",s.results`;
 
@@ -43,7 +68,8 @@ export class OjService {
  WHERE p.active AND q.status AND p.question_code=$1 AND c.is_public GROUP BY p.id`,
       [code],
     );
-    if (!p) throw new NotFoundException('题目尚未开放');
+    if (!p || !isOjLanguageEnabled(p.config?.language))
+      throw new NotFoundException('题目尚未开放');
     return p;
   }
   async submit(user: string, b: SubmissionInput, revision = '0') {
@@ -80,6 +106,8 @@ export class OjService {
         [b.questionCode],
       );
       if (!p) throw new NotFoundException('题目尚未开放');
+      if (!isOjLanguageEnabled(p.config?.language))
+        throw new ServiceUnavailableException('该语言判题尚未开放');
       if (Buffer.byteLength(b.sourceCode) > p.config.codeBytes)
         throw new BadRequestException('代码长度超过限制');
       const [limit] = await m.query(
@@ -98,22 +126,23 @@ export class OjService {
       await this.events.publish('oj.submitted', { submissionId: created.id });
     return this.detail(user, created.id);
   }
-  async detail(
-    user: string,
-    id: string,
-  ): Promise<Submission & { sourceCode: string }> {
+  async detail(user: string, id: string): Promise<SubmissionDetail> {
     if (!uuid(id)) throw new BadRequestException('提交编号无效');
     const [row] = await this.db.query(
       `SELECT ${fields},s.source_code AS "sourceCode" FROM oj_submissions s JOIN oj_problems p ON p.id=s.problem_id WHERE s.user_id=$1 AND s.id=$2`,
       [user, id],
     );
     if (!row) throw new NotFoundException('提交不存在');
-    return row;
+    return { ...row, results: sanitizeResults(row.results, row.mode) };
   }
-  history(user: string, code?: string): Promise<Submission[]> {
-    return this.db.query(
+  async history(user: string, code?: string): Promise<Submission[]> {
+    const rows: Submission[] = await this.db.query(
       `SELECT ${fields} FROM oj_submissions s JOIN oj_problems p ON p.id=s.problem_id WHERE s.user_id=$1 AND ($2::varchar IS NULL OR p.question_code=$2) ORDER BY s.created_at DESC LIMIT 50`,
       [user, code ?? null],
     );
+    return rows.map((row) => ({
+      ...row,
+      results: sanitizeResults(row.results, row.mode, true),
+    }));
   }
 }

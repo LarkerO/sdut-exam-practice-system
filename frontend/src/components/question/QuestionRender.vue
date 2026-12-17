@@ -2,7 +2,16 @@
 import StudyEmpty from './StudyEmpty.vue'
 import QuestionShareButton from './QuestionShareButton.vue'
 import RemoveWrongButton from './RemoveWrongButton.vue'
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import {
+  ref,
+  computed,
+  watch,
+  nextTick,
+  onMounted,
+  onBeforeUnmount,
+  defineAsyncComponent,
+} from 'vue'
+import type { SubmissionDetail } from '@sdut/oj-contracts'
 import dayjs from 'dayjs'
 import {
   useSessionStatistics,
@@ -39,6 +48,7 @@ import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
 import WrittenAnswer from './WrittenAnswer.vue'
+const OjQuestion = defineAsyncComponent(() => import('./oj/OjQuestion.vue'))
 import * as _ from 'lodash-es'
 
 import { get, type ApiEnvelope } from '@/api/api'
@@ -534,6 +544,68 @@ const currentQuestion = computed(() => {
     null
   )
 })
+const isOjQuestion = computed(
+  () =>
+    currentQuestion.value?.type === 10 || currentQuestion.value?.type === 11,
+)
+const ojSessionId = computed(
+  () => practiceRecord?.id || examRecord.value?.id || randomSeed,
+)
+
+function handleOjGraded(submission: SubmissionDetail) {
+  if (
+    examMode ||
+    disposed ||
+    sessionOwner !== studyScope() ||
+    submission.mode !== 'submit' ||
+    submission.status !== 'finished' ||
+    !submission.verdict ||
+    submission.verdict === 'SE'
+  )
+    return
+  const question =
+    currentQuestion.value?.unique_code === submission.questionCode
+      ? currentQuestion.value
+      : questions.value.find((q) => q.unique_code === submission.questionCode)
+  if (!question) return
+  const correct = submission.verdict === 'AC'
+  localResults.value[question.pid] = correct
+  if (currentQuestion.value?.pid === question.pid) {
+    isAnswerCorrect.value = correct
+    graded.value = true
+  }
+  if (practiceRecord) {
+    if (!practiceRecord.questions.some((item) => item.pid === question.pid))
+      practiceRecord.questions.push(JSON.parse(JSON.stringify(question)))
+    practiceRecord.results[question.pid] = correct
+    answeredPids.value.add(question.pid)
+    saveRecord()
+  }
+  // Backend persists practice_attempts idempotently via EventBus; do not call recordAttempt here.
+  if (
+    currentQuestion.value?.pid === question.pid &&
+    !isDone.value &&
+    userStore.setting.auto_save_progress
+  ) {
+    void updateDone()
+  }
+  if (correct && autoRemoveWrong) {
+    void userStore.deleteWrong(question.pid).catch(() => {
+      notifyStore.addMessage('failed', '本机错题未能移除，请重试')
+    })
+  } else if (!correct && userStore.setting.auto_star_question) {
+    void userStore
+      .addWrong(
+        question.pid,
+        question.course,
+        question.subject,
+        question.type,
+      )
+      .catch(() => {
+        notifyStore.addMessage('failed', '本机错题未能保存，请重试')
+      })
+  }
+}
 
 const resetQuestionComplete = () => {
   const pid = currentQuestion.value?.pid
@@ -894,6 +966,7 @@ useQuestionKeyboard({
     ),
   choose: addChoice,
   enter: () => {
+    if (isOjQuestion.value) return
     if (examMode) {
       if (!isArrayEmpty(userChoice.value)) nextQuestion()
       return
@@ -1146,6 +1219,7 @@ onBeforeUnmount(() => {
     >
       <div
         class="question-render-question"
+        :class="{ 'is-oj': isOjQuestion }"
         v-if="(!isLoadQuestion || questions.length > 0) && currentQuestion"
       >
         <div
@@ -1155,6 +1229,16 @@ onBeforeUnmount(() => {
           {{ minIndex }} ~ {{ maxIndex
           }}<span class="material-icons">autorenew</span>
         </div>
+        <OjQuestion
+          v-if="isOjQuestion"
+          :key="currentQuestion.unique_code"
+          :question="currentQuestion"
+          :type-label="renderQuestionType(currentQuestion.type)"
+          :session-id="ojSessionId"
+          :exam-mode="examMode"
+          @graded="handleOjGraded"
+        />
+        <template v-else>
         <div class="question-type">
           {{ renderQuestionType(currentQuestion?.type ?? 0) }}
         </div>
@@ -1265,6 +1349,7 @@ onBeforeUnmount(() => {
           "
           :question="currentQuestion"
         />
+        </template>
       </div>
       <div class="question-render-loading" v-else>
         <span class="material-icons">autorenew</span>
@@ -1275,6 +1360,7 @@ onBeforeUnmount(() => {
         class="question-answer"
         v-if="
           currentQuestion &&
+          !isOjQuestion &&
           (examMode || ![3, 4].includes(currentQuestion.type)) &&
           !isArrayEmpty(userChoice)
         "
@@ -1357,7 +1443,7 @@ onBeforeUnmount(() => {
         <RemoveWrongButton v-if="wrongOnly" :pid="currentQuestion?.pid" />
         <div
           class="question-render-tools__button material-icons"
-          v-if="!examMode && !graded"
+          v-if="!examMode && !graded && !isOjQuestion"
           @click="showQuestionAnswer"
           content="显示答案"
           v-tippy="{ appendTo: 'parent', touch: false }"

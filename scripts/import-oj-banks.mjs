@@ -106,9 +106,13 @@ export function readBank(root) {
 }
 
 // Import a new immutable revision. Never overwrite data belonging to a submission.
-export async function importBank(manager, bank, revision) {
+export async function importBank(manager, bank, revision, options = {}) {
   assert(Number.isSafeInteger(revision) && revision > 0);
-  for (const p of bank) {
+  const only = options.only ? new Set(options.only) : null;
+  const targets = only
+    ? bank.filter((p) => only.has(p.config.language))
+    : bank;
+  for (const p of targets) {
     const [q] = await manager.query(
       `INSERT INTO questions(unique_code,pid,content,type,category,answer,subject,course,created_time,updated_time,crawl_time)
   VALUES(md5('versioned-bank:' || $1::text),$1,$2,$3,$4,'[]',1005,1,$5,$5,$5)
@@ -148,23 +152,46 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const bank = readBank(resolve(process.argv[2] || "reference/pta-v2611-oj"));
+  const args = process.argv.slice(2);
+  const onlyArg = args.find((a) => a.startsWith("--only="));
+  const only = onlyArg
+    ? onlyArg
+        .slice("--only=".length)
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean)
+    : null;
+  if (only) {
+    assert(
+      only.length > 0 && only.every((l) => l === "mysql" || l === "python"),
+      "--only 仅支持 mysql 或 python",
+    );
+  }
+  const positional = args.filter((a) => !a.startsWith("--only="));
+  const bank = readBank(resolve(positional[0] || "reference/pta-v2611-oj"));
+  const selected = only
+    ? bank.filter((p) => only.includes(p.config.language))
+    : bank;
   const counts = {};
-  for (const p of bank) {
+  for (const p of selected) {
     const mode = p.config.order?.mode ?? "standard_io";
     counts[mode] = (counts[mode] || 0) + 1;
   }
   console.log({
-    problems: bank.length,
-    cases: bank.flatMap((p) => p.cases).length,
+    problems: selected.length,
+    totalInBank: bank.length,
+    ...(only ? { only } : {}),
+    cases: selected.flatMap((p) => p.cases).length,
     counts,
   });
-  if (process.argv[3] === "--apply") {
+  if (positional[1] === "--apply") {
     const db = require("../backend/dist/database/data-source.js").default;
     try {
       await db.initialize();
-      await db.transaction((m) => importBank(m, bank, Number(process.argv[4])));
-      console.log("OJ 题库已导入");
+      await db.transaction((m) =>
+        importBank(m, bank, Number(positional[2]), { only }),
+      );
+      console.log(`OJ 题库已导入（${selected.length} 题）`);
     } catch {
       console.error("导入失败，请检查迁移状态、题库路径与版本号。");
       process.exitCode = 1;

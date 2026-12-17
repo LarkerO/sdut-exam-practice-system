@@ -17,6 +17,8 @@ node scripts/import-oj-banks.mjs reference/pta-v2611-oj
 ~~~sh
 pnpm db:migrate
 node scripts/import-oj-banks.mjs reference/pta-v2611-oj --apply 1
+# 仅导入并激活单语言（例如 P3 先行开放 MySQL）
+node scripts/import-oj-banks.mjs reference/pta-v2611-oj --apply 1 --only=mysql
 ~~~
 
 末尾数字为正整数版本。再次导入需递增，整批事务执行。题目 PID 沿用 sdut:pta_V2611:题号，每次提交绑定独立的判题版本。历史测试点仍用于在途任务。参考代码和解析留在私有包，不写入公开 questions 字段。回滚前须处理已导入数据。
@@ -44,7 +46,7 @@ grouped 必须先比较每一行的排序键序列，仅允许连续同键组内
 
 ## 内部节点
 
-后端配置 OJ_ENABLED=true 和独立的 OJ_WORKER_TOKEN（至少 32 字符的随机密钥）。仅在隔离网络内使用，跨主机时另配 TLS 与节点认证。不要对外代理 /internal/oj，也不要向用户程序传递节点凭证、期望值或其他测试数据。
+后端配置 OJ_ENABLED=true 和独立的 OJ_WORKER_TOKEN（至少 32 字符的随机密钥）。可选配置 OJ_ENABLED_LANGUAGES（逗号分隔，如 mysql 或 mysql,python；未设置且 OJ_ENABLED=true 时默认仅开放 mysql）。未启用语言的题型会在题库目录、统计、组题、搜索及 OJ 提交接口中被自动过滤和拦截。仅在隔离网络内使用，跨主机时另配 TLS 与节点认证。不要对外代理 /internal/oj，也不要向用户程序传递节点凭证、期望值或其他测试数据。
 
 所有内部端点均为 POST，使用 Authorization Bearer 节点凭证。领取任务的 workerId 只允许字母、数字、点、下划线和短横线，最长 64 字符。
 

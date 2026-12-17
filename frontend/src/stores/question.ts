@@ -151,6 +151,10 @@ export const useQuestionStore = defineStore('question', {
           return '主观题'
         case 8:
           return '阅读题'
+        case 10:
+          return 'Python 编程题'
+        case 11:
+          return 'MySQL 数据库题'
       }
     },
   },

@@ -13,11 +13,26 @@ import type {
   Lease,
   JudgeTask,
 } from '@sdut/oj-contracts/worker';
-import type { CaseResult } from '@sdut/oj-contracts';
+import type {
+  CaseResult,
+  Language,
+  LanguageStatus,
+  OjStatus,
+  SqlTable,
+} from '@sdut/oj-contracts';
 import { EventBus, OjFinishedEvent } from '../common/events';
+import { enabledOjLanguages, OJ_LANGUAGES } from '../common/oj-languages';
 import { enabled, uuid } from './oj.service';
 
 const leaseSeconds = 30;
+const workerOnlineMs = 45_000;
+const maxMessageChars = 400;
+const maxTextBytes = 8192;
+const maxTableColumns = 50;
+const maxTableRows = 50;
+const maxColumnChars = 120;
+const maxCellChars = 300;
+const maxTableBytes = 32_768;
 const current = `id=$1 AND worker_id=$2 AND lease_token=$3 AND status='running' AND lease_expires_at>clock_timestamp()`;
 const release = `lease_token=NULL,worker_id=NULL,lease_expires_at=NULL`;
 const retry = `${release},status=CASE WHEN retry_count<2 THEN 'pending' ELSE 'failed' END,
@@ -31,7 +46,66 @@ function params(b: Lease) {
     throw new BadRequestException('任务凭证格式无效');
   return [b.submissionId, b.workerId, b.leaseToken];
 }
-function clean(result: CaseResult, index: number): CaseResult {
+function truncateChars(value: string, max: number): [string, boolean] {
+  if (value.length <= max) return [value, false];
+  return [value.slice(0, max) + '…', true];
+}
+function truncateBytes(value: string, max: number): [string, boolean] {
+  if (Buffer.byteLength(value) <= max) return [value, false];
+  let end = Math.min(value.length, max);
+  while (end > 0 && Buffer.byteLength(value.slice(0, end)) > max) {
+    end -= Math.max(1, Math.floor((Buffer.byteLength(value.slice(0, end)) - max) / 2));
+  }
+  return [value.slice(0, end), true];
+}
+function cleanTable(
+  raw: unknown,
+): { table: SqlTable; truncated: boolean } | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const candidate = raw as { columns?: unknown; rows?: unknown };
+  if (!Array.isArray(candidate.columns) || !Array.isArray(candidate.rows))
+    return null;
+  let truncated = candidate.columns.length > maxTableColumns;
+  const columns: string[] = [];
+  for (const col of candidate.columns.slice(0, maxTableColumns)) {
+    if (typeof col !== 'string') return null;
+    const [text, cut] = truncateChars(col, maxColumnChars);
+    if (cut) truncated = true;
+    columns.push(text);
+  }
+  const rows: (string | null)[][] = [];
+  let bytes = Buffer.byteLength(JSON.stringify(columns));
+  if (candidate.rows.length > maxTableRows) truncated = true;
+  for (const row of candidate.rows.slice(0, maxTableRows)) {
+    if (!Array.isArray(row)) return null;
+    if (row.length > maxTableColumns) truncated = true;
+    const cells: (string | null)[] = [];
+    for (const cell of row.slice(0, maxTableColumns)) {
+      if (cell === null) {
+        cells.push(null);
+      } else if (typeof cell === 'string') {
+        const [text, cut] = truncateChars(cell, maxCellChars);
+        if (cut) truncated = true;
+        cells.push(text);
+      } else {
+        return null;
+      }
+    }
+    const rowBytes = Buffer.byteLength(JSON.stringify(cells));
+    if (bytes + rowBytes > maxTableBytes) {
+      truncated = true;
+      break;
+    }
+    bytes += rowBytes;
+    rows.push(cells);
+  }
+  return { table: { columns, rows }, truncated };
+}
+function clean(
+  result: CaseResult,
+  index: number,
+  allowFeedback: boolean,
+): CaseResult {
   if (
     result?.index !== index ||
     !['AC', 'WA', 'CE', 'PE', 'RE', 'TLE', 'MLE', 'OLE'].includes(
@@ -43,12 +117,32 @@ function clean(result: CaseResult, index: number): CaseResult {
       (!Number.isSafeInteger(result.memoryKb) || result.memoryKb < 0))
   )
     throw new BadRequestException('测试点结果无效');
-  return {
+  const cleaned: CaseResult = {
     index,
     verdict: result.verdict,
     timeMs: result.timeMs,
-    memoryKb: result.memoryKb,
+    ...(result.memoryKb !== undefined ? { memoryKb: result.memoryKb } : {}),
   };
+  if (!allowFeedback) return cleaned;
+  if (typeof result.message === 'string' && result.message.trim()) {
+    const normalized = result.message.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').trim();
+    const [text] = truncateChars(normalized, maxMessageChars);
+    if (text) cleaned.message = text;
+  }
+  let truncated = Boolean(result.truncated);
+  if (typeof result.actual === 'string') {
+    const [text, cut] = truncateBytes(result.actual, maxTextBytes);
+    cleaned.actual = text;
+    if (cut) truncated = true;
+  } else if (result.actual !== undefined) {
+    const parsed = cleanTable(result.actual);
+    if (parsed) {
+      cleaned.actual = parsed.table;
+      if (parsed.truncated) truncated = true;
+    }
+  }
+  if (truncated) cleaned.truncated = true;
+  return cleaned;
 }
 @Injectable()
 export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
@@ -56,10 +150,41 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
   private busy = false;
   private stopping = false;
   private logger = new Logger(OjDispatchService.name);
+  private seenWorkers = new Map<string, { language: Language; at: number }>();
   constructor(
     private db: DataSource,
     private events: EventBus,
   ) {}
+  private touchWorker(workerId: string, language?: Language) {
+    const now = Date.now();
+    const prev = this.seenWorkers.get(workerId);
+    const lang = language ?? prev?.language;
+    if (lang) this.seenWorkers.set(workerId, { language: lang, at: now });
+  }
+  status(): OjStatus {
+    const active = enabled();
+    const activeLanguages = enabledOjLanguages();
+    const cutoff = Date.now() - workerOnlineMs;
+    const counts: Record<Language, number> = { mysql: 0, python: 0 };
+    for (const [id, info] of this.seenWorkers) {
+      if (info.at < cutoff) {
+        this.seenWorkers.delete(id);
+        continue;
+      }
+      counts[info.language] += 1;
+    }
+    const languages = {} as Record<Language, LanguageStatus>;
+    for (const lang of OJ_LANGUAGES) {
+      const langEnabled = active && activeLanguages.has(lang);
+      const workers = langEnabled ? counts[lang] : 0;
+      languages[lang] = {
+        enabled: langEnabled,
+        online: workers > 0,
+        workers,
+      };
+    }
+    return { enabled: active, languages };
+  }
   onModuleInit() {
     if (enabled()) this.timer = setInterval(() => void this.maintain(), 5000);
   }
@@ -89,8 +214,10 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
     if (!Number.isInteger(wait) || wait < 0 || wait > 15)
       throw new BadRequestException('等待时间无效');
     const deadline = Date.now() + wait * 1000;
+    this.touchWorker(b.workerId, b.language);
     while (!this.stopping && !disconnected()) {
       const job = await this.take(b);
+      this.touchWorker(b.workerId, b.language);
       if (job || Date.now() >= deadline) return job;
       // No locks or pool connections are held while waiting on other API instances.
       await new Promise((resolve) =>
@@ -131,6 +258,7 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
       params(b),
     );
     if (!rows.length) throw new ConflictException('租约已失效');
+    this.touchWorker(b.workerId);
     return { leaseSeconds };
   }
   fail(b: Lease) {
@@ -166,7 +294,10 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
         b.results.length !== cases.length
       )
         throw new BadRequestException('测试点数量不符');
-      const results = cases.map((c, i) => clean(b.results[i], c.index));
+      const allowFeedback = s.mode === 'run';
+      const results = cases.map((c, i) =>
+        clean(b.results[i], c.index, allowFeedback),
+      );
       const verdict = results.find((x) => x.verdict !== 'AC')?.verdict ?? 'AC';
       const [saved] = await m.query(
         `WITH done AS (UPDATE oj_submissions SET ${release},status='finished',finished_at=now(),results=$4::jsonb,verdict=$5,

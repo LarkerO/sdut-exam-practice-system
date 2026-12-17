@@ -4,7 +4,7 @@ import { databaseReloadRequired } from '@/services/local-writes'
 export const studyScope = () => localStorage.getItem('study_user') || 'guest'
 export const scopedKey = (key: string, owner = studyScope()) =>
   owner === 'guest' ? key : owner + ':' + key
-export const dbPromise = openDB('user-info', 6, {
+export const dbPromise = openDB('user-info', 7, {
   upgrade(db, _oldVersion, _newVersion, transaction) {
     if (!db.objectStoreNames.contains('practice_sessions')) {
       const store = db.createObjectStore('practice_sessions', {
@@ -43,6 +43,10 @@ export const dbPromise = openDB('user-info', 6, {
       db.createObjectStore('study_sync')
     if (!db.objectStoreNames.contains('browser_locks'))
       db.createObjectStore('browser_locks')
+    if (!db.objectStoreNames.contains('oj_drafts')) {
+      const store = db.createObjectStore('oj_drafts', { keyPath: 'key' })
+      store.createIndex('owner', 'owner')
+    }
   },
   blocking(_currentVersion, _blockedVersion, event) {
     // Let another tab upgrade without leaving its database open request blocked.

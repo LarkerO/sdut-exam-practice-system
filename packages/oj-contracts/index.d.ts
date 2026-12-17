@@ -56,6 +56,11 @@ export interface CaseResult {
   verdict: Verdict;
   timeMs: number;
   memoryKb?: number;
+  /** Returned only for run mode public examples, truncated to safe limits. */
+  actual?: string | SqlTable;
+  truncated?: boolean;
+  /** Returned only for run mode, sanitized diagnostic or policy reason. */
+  message?: string;
 }
 export interface Submission {
   submissionId: string;
@@ -69,4 +74,16 @@ export interface Submission {
   createdAt: string;
   finishedAt: string | null;
   results: CaseResult[] | null;
+}
+export interface SubmissionDetail extends Submission {
+  sourceCode: string;
+}
+export interface LanguageStatus {
+  enabled: boolean;
+  online: boolean;
+  workers: number;
+}
+export interface OjStatus {
+  enabled: boolean;
+  languages: Record<Language, LanguageStatus>;
 }

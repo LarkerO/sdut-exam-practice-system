@@ -49,9 +49,12 @@ const user = (req: Request) => (req.user as AuthenticatedUser).uuid;
 @UseFilters(OjErrors)
 @Controller('oj')
 export class OjController {
-  constructor(private oj: OjService) {}
+  constructor(
+    private oj: OjService,
+    private dispatch: OjDispatchService,
+  ) {}
   @Get('status') status() {
-    return ok({ enabled: enabled() });
+    return ok(this.dispatch.status());
   }
   @Get('problems/:code') async problem(@Param('code') code: string) {
     return ok(await this.oj.problem(code));
