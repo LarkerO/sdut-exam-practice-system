@@ -8,6 +8,7 @@ const props = withDefaults(
     index?: number
     selected?: boolean
     compact?: boolean
+    illustrationOnly?: boolean
   }>(),
   { index: 0, selected: false, compact: false },
 )
@@ -106,6 +107,7 @@ const tile = computed(() => patterns[subject.value])
       class="absolute inset-y-0 left-0 w-2 border-r border-(--border-color-base--darker) bg-(--border-color-base)"
     />
     <span
+      v-if="!illustrationOnly"
       class="relative bg-(--background-color-overlay--lighter) leading-5 font-semibold"
       :class="
         compact

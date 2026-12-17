@@ -1315,7 +1315,7 @@ onBeforeUnmount(() => {
         <FontSizeControl />
         <QuestionShareButton
           v-if="renderMode === 'single' || isDirectQuestionMode"
-          :pid="currentQuestion?.pid"
+          :question="currentQuestion"
         />
         <div
           class="question-render-tools__button non-clickable material-icons"

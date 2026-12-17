@@ -12,6 +12,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
+  ready: []
   run: []
   submit: []
 }>()
@@ -272,7 +273,10 @@ onMounted(async () => {
   } catch {
     if (!disposed) loadError.value = '代码编辑器加载失败，已切换为纯文本输入。'
   } finally {
-    if (!disposed) loading.value = false
+    if (!disposed) {
+      loading.value = false
+      emit('ready')
+    }
   }
 })
 

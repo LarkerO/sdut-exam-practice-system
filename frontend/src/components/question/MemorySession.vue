@@ -516,7 +516,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="question-render-tools__buttons">
         <FontSizeControl />
-        <QuestionShareButton :pid="current?.pid" />
+        <QuestionShareButton :question="current" />
         <UButton
           v-if="current"
           :icon="marked ? 'i-lucide-bookmark-check' : 'i-lucide-bookmark'"

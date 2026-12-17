@@ -49,6 +49,7 @@ import { studyRecordVersion } from '@/services/study-changes'
 import { studyScope } from '@/idb/idb'
 import QuestionExplanation from './QuestionExplanation.vue'
 import WrittenAnswer from './WrittenAnswer.vue'
+const ojPanel = ref<InstanceType<typeof OjQuestion>>()
 const OjQuestion = defineAsyncComponent(() => import('./oj/OjQuestion.vue'))
 import * as _ from 'lodash-es'
 
@@ -1291,6 +1292,7 @@ onBeforeUnmount(() => {
           }}<span class="material-icons">autorenew</span>
         </div>
         <OjQuestion
+          ref="ojPanel"
           v-if="isOjQuestion"
           :key="`${currentQuestion.unique_code}:${examSubmitted}`"
           v-model:show-prompt="ojShowPrompt"
@@ -1545,7 +1547,11 @@ onBeforeUnmount(() => {
             @click="toggleOjConsole"
           />
         </div>
-        <QuestionShareButton :pid="currentQuestion?.pid" />
+        <QuestionShareButton
+          :question="currentQuestion"
+          :oj="ojPanel"
+          :hide-answer="examMode && !examSubmitted"
+        />
         <div
           class="question-render-tools__button material-icons"
           @click="updateDone"

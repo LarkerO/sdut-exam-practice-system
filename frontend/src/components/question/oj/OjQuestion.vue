@@ -208,6 +208,16 @@ const submission = useOjSubmission({
   },
 })
 
+defineExpose({
+  shareSnapshot() {
+    return {
+      code: code.value,
+      result: submission.current.value,
+      error: submission.error.value,
+    }
+  },
+})
+
 const sqlSchema = computed(() => {
   const cfg = problem.value?.config
   if (!cfg || cfg.language !== 'mysql') return undefined
