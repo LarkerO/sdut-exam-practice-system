@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { Worker } from './worker';
+import type { Language } from '@sdut/oj-contracts';
+import { Worker, type Settings } from './worker';
+import type { PythonSandboxMode } from './sandbox/python-sandbox';
 
 function secret(name: string) {
   const path = process.env[name + '_FILE'];
@@ -7,9 +9,27 @@ function secret(name: string) {
   if (!value || value.length < 32) throw new Error('Invalid secret');
   return value;
 }
+
+function parseLanguage(): Language {
+  const raw = (process.env.OJ_WORKER_LANGUAGE || 'mysql').trim().toLowerCase();
+  if (raw !== 'mysql' && raw !== 'python') throw new Error('Invalid language');
+  return raw;
+}
+
+function parsePythonSandbox(): PythonSandboxMode {
+  const raw = (process.env.OJ_PYTHON_SANDBOX || 'bwrap').trim().toLowerCase();
+  if (raw !== 'bwrap' && raw !== 'docker' && raw !== 'local-unsafe') {
+    throw new Error('Invalid Python sandbox mode');
+  }
+  return raw;
+}
+
 async function main() {
+  const language = parseLanguage();
   const backend = new URL(process.env.OJ_BACKEND_URL || '');
-  const workerId = process.env.OJ_WORKER_ID || 'mysql-01';
+  const workerId =
+    process.env.OJ_WORKER_ID ||
+    (language === 'python' ? 'python-01' : 'mysql-01');
   if (
     !['http:', 'https:'].includes(backend.protocol) ||
     backend.username ||
@@ -17,18 +37,33 @@ async function main() {
     !/^[a-z0-9_.-]{1,64}$/i.test(workerId)
   )
     throw new Error('Invalid settings');
-  const worker = new Worker({
+
+  const settings: Settings = {
     backend,
     workerId,
+    language,
     token: secret('OJ_WORKER_TOKEN'),
-    mysql: {
+  };
+  if (language === 'mysql') {
+    settings.mysql = {
       publicKey: process.env.OJ_MYSQL_PUBLIC_KEY_FILE
         ? readFileSync(process.env.OJ_MYSQL_PUBLIC_KEY_FILE)
         : undefined,
       socketPath: process.env.OJ_MYSQL_SOCKET || '/run/mysqld/mysqld.sock',
       password: secret('OJ_MYSQL_PASSWORD'),
-    },
-  });
+    };
+  } else {
+    settings.python = {
+      mode: parsePythonSandbox(),
+      pythonBin: process.env.OJ_PYTHON_BIN || 'python3',
+      workRoot: process.env.OJ_PYTHON_WORKDIR || undefined,
+      bwrapBin: process.env.OJ_BWRAP_BIN || 'bwrap',
+      dockerImage: process.env.OJ_PYTHON_DOCKER_IMAGE || 'python:3.11-slim',
+      dockerRuntime: process.env.OJ_PYTHON_DOCKER_RUNTIME || undefined,
+    };
+  }
+
+  const worker = new Worker(settings);
   const shutdown = new AbortController();
   for (const s of ['SIGINT', 'SIGTERM'])
     process.once(s, () => shutdown.abort());

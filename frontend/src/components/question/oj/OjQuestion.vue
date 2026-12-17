@@ -373,6 +373,18 @@ onBeforeUnmount(() => {
         </div>
 
         <div
+          v-else-if="problem?.config.language === 'python'"
+          class="mt-4 space-y-1.5 border-t border-(--border-color-base) pt-3 text-xs text-(--color-base--subtle)"
+        >
+          <div>
+            运行模式：标准输入输出（<code class="font-mono text-(--color-base)">stdin / stdout</code>）· 内存上限 {{ problem.config.memoryMb }} MiB
+          </div>
+          <p class="text-[11px] leading-relaxed">
+            提示：统一换行符，允许单个末尾换行差异，严格保留空格与标点。请在隔离环境中运行，禁止网络访问。
+          </p>
+        </div>
+
+        <div
           v-else-if="loadingProblem"
           class="mt-4 text-xs text-(--color-base--subtle)"
         >

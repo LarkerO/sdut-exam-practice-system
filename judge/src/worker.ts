@@ -1,4 +1,5 @@
 import { setTimeout as sleep } from 'node:timers/promises';
+import type { Language } from '@sdut/oj-contracts';
 import type {
   JudgeTask,
   Lease,
@@ -6,12 +7,16 @@ import type {
   Completion,
 } from '@sdut/oj-contracts/worker';
 import { judge, type Server } from './mysql';
+import { judgePython } from './runners/python';
+import type { PythonSandboxConfig } from './sandbox/python-sandbox';
 
 export interface Settings {
   backend: URL;
   token: string;
   workerId: string;
-  mysql: Server;
+  language?: Language;
+  mysql?: Server;
+  python?: PythonSandboxConfig;
 }
 
 export class Worker {
@@ -47,9 +52,10 @@ export class Worker {
   }
 
   async once(signal: AbortSignal, waitSeconds = 15) {
+    const language: Language = this.settings.language ?? 'mysql';
     const task = await this.post<JudgeTask | null>(
       'claim',
-      { workerId: this.settings.workerId, language: 'mysql', waitSeconds },
+      { workerId: this.settings.workerId, language, waitSeconds },
       signal,
     );
     if (!task) return false;
@@ -61,7 +67,10 @@ export class Worker {
       void this.post('heartbeat', lease, running).catch(() => lost.abort());
     }, 10000);
     try {
-      const results = await judge(this.settings.mysql, task, running);
+      const results =
+        task.config.language === 'python'
+          ? await judgePython(this.requirePython(), task, running)
+          : await judge(this.requireMysql(), task, running);
       running.throwIfAborted();
       await this.post('complete', { ...lease, results }, running);
       return true;
@@ -76,6 +85,14 @@ export class Worker {
       clearInterval(heartbeat);
       lost.abort();
     }
+  }
+  private requireMysql(): Server {
+    if (!this.settings.mysql) throw new Error('MySQL runner not configured');
+    return this.settings.mysql;
+  }
+  private requirePython(): PythonSandboxConfig {
+    if (!this.settings.python) throw new Error('Python runner not configured');
+    return this.settings.python;
   }
   async run(signal: AbortSignal) {
     let delay = 1000;

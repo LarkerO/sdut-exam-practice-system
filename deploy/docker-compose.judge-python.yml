@@ -1,0 +1,30 @@
+services:
+  python-judge:
+    build:
+      context: ..
+      dockerfile: deploy/judge/Dockerfile.python
+    restart: unless-stopped
+    environment:
+      OJ_BACKEND_URL: ${OJ_BACKEND_URL:?Specify the private backend origin}
+      OJ_WORKER_ID: ${OJ_WORKER_ID:-python-01}
+      OJ_WORKER_LANGUAGE: python
+      OJ_WORKER_TOKEN_FILE: /run/secrets/worker_token
+      OJ_PYTHON_SANDBOX: ${OJ_PYTHON_SANDBOX:-bwrap}
+      OJ_PYTHON_BIN: /usr/bin/python3
+      OJ_PYTHON_WORKDIR: /tmp
+    secrets: [worker_token]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    read_only: true
+    # bubblewrap requires user namespaces on Linux; do not mount docker.sock.
+    # For gVisor-backed hosts, prefer a dedicated runtime (e.g. runsc).
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 64
+    stop_grace_period: 20s
+
+secrets:
+  worker_token:
+    environment: OJ_WORKER_TOKEN

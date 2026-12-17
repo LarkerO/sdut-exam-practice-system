@@ -32,6 +32,7 @@ let cmModules: {
   syntaxHighlighting: typeof import('@codemirror/language').syntaxHighlighting
   MySQL: typeof import('@codemirror/lang-sql').MySQL
   sql: typeof import('@codemirror/lang-sql').sql
+  python: typeof import('@codemirror/lang-python').python | null
 } | null = null
 
 let themeObserver: MutationObserver | null = null
@@ -144,6 +145,9 @@ function buildLanguageExtension() {
       defaultTable: tables.length === 1 ? tables[0] : undefined,
     })
   }
+  if (props.language === 'python' && cmModules.python) {
+    return cmModules.python()
+  }
   return []
 }
 
@@ -180,6 +184,10 @@ onMounted(async () => {
       import('@codemirror/lang-sql'),
       import('@codemirror/theme-one-dark'),
     ])
+    const pythonMod =
+      props.language === 'python'
+        ? await import('@codemirror/lang-python')
+        : null
     if (disposed || !host.value) return
 
     cmModules = {
@@ -190,6 +198,7 @@ onMounted(async () => {
       syntaxHighlighting: langMod.syntaxHighlighting,
       MySQL: sqlMod.MySQL,
       sql: sqlMod.sql,
+      python: pythonMod?.python ?? null,
     }
     themeCompartment = new stateMod.Compartment()
     langCompartment = new stateMod.Compartment()
@@ -283,8 +292,13 @@ watch(
 
 watch(
   [() => props.language, () => props.sqlSchema],
-  () => {
-    if (!view || !langCompartment) return
+  async () => {
+    if (!view || !langCompartment || !cmModules) return
+    if (props.language === 'python' && !cmModules.python) {
+      const mod = await import('@codemirror/lang-python')
+      if (disposed || !view || !langCompartment || !cmModules) return
+      cmModules.python = mod.python
+    }
     view.dispatch({
       effects: langCompartment.reconfigure(buildLanguageExtension()),
     })
