@@ -76,6 +76,16 @@ const favoriteSubjectItems = (course: number, subject: number) =>
     (item) => item.course === course && item.subject === subject,
   )
 const selected = ref<ReadingConfig | null>(null)
+function onFolderCleared(item: { course: number; subject: number }) {
+  if (
+    props.favorites &&
+    selected.value?.course === item.course &&
+    selected.value.subject === item.subject
+  ) {
+    selectionVersion++
+    selected.value = null
+  }
+}
 const active = ref<ReadingSession | null>(null)
 const showFilters = ref(true)
 const favoriteActivity = ref<'practice' | 'view'>('view')
@@ -499,7 +509,8 @@ watch(studyRecordVersion, () => {
       </div>
     </div>
     <StudySubjectPicker
-      :allow-clear="!favorites"
+      :clear-folder-kind="favorites ? 'favorite' : 'wrong'"
+      @cleared="onFolderCleared"
       :groups="groups"
       :selected="selected"
       :loading="store.isGetQuestionInfo"

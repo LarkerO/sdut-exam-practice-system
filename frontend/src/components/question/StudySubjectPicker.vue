@@ -6,6 +6,7 @@ import { useNotifyStore } from '@/stores/notify'
 import {
   clearSubjectFolder,
   type SubjectTarget,
+  type SubjectFolder,
 } from '@/services/subject-folder'
 import StudySpinner from './StudySpinner.vue'
 import StudyBookCover from './StudyBookCover.vue'
@@ -26,14 +27,17 @@ const props = withDefaults(
     selected: { course: number; subject: number } | null
     loading?: boolean
     disabled?: boolean
-    allowClear?: boolean
+    clearFolderKind?: SubjectFolder
     activity?: string
     description?: string
     countLabel?: string
   }>(),
   { activity: '练习', countLabel: '道题' },
 )
-const emit = defineEmits<{ select: [course: number, subject: number] }>()
+const emit = defineEmits<{
+  select: [course: number, subject: number]
+  cleared: [target: SubjectTarget]
+}>()
 const user = useUserStore()
 const notify = useNotifyStore()
 const target = ref<SubjectTarget>()
@@ -49,7 +53,7 @@ onBeforeUnmount(cancelHold)
 function beginHold(e: PointerEvent, course: number, lesson: SubjectLesson) {
   cancelHold()
   suppressClick = false
-  if (!props.allowClear || !e.isPrimary || e.button !== 0) return
+  if (!props.clearFolderKind || !e.isPrimary || e.button !== 0) return
   touchUntil = e.pointerType === 'mouse' ? 0 : Date.now() + 6500
   const owner = studyScope()
   hold = {
@@ -78,7 +82,7 @@ function move(e: PointerEvent) {
     cancelHold()
 }
 function menu(e: MouseEvent, course: number, lesson: SubjectLesson) {
-  if (!props.allowClear) return
+  if (!props.clearFolderKind) return
   e.preventDefault()
   // Touch browsers send a synthetic contextmenu well before the long press ends.
   if (
@@ -101,15 +105,20 @@ function choose(e: MouseEvent, course: number, subject: number) {
 }
 async function clearFolder() {
   const item = target.value
-  if (!item || busy.value) return
+  const folder = props.clearFolderKind
+  if (!item || !folder || busy.value) return
   busy.value = true
   try {
-    const count = await clearSubjectFolder(item)
+    const count = await clearSubjectFolder(item, folder)
     if (item.owner !== studyScope()) return
     if (count) user.scheduleSync()
+    emit('cleared', item)
+    const label = folder === 'favorite' ? '收藏' : '错题'
     notify.addMessage(
       'success',
-      count ? '已清空该科目错题集，共 ' + count + ' 题' : '该科目暂无错题',
+      count
+        ? '已清空该科目' + label + '，共 ' + count + ' 题'
+        : '该科目暂无' + label,
     )
     target.value = undefined
   } catch {
@@ -145,7 +154,9 @@ async function clearFolder() {
           "
           :aria-label="lesson.name"
           :disabled="disabled || lesson.disabled"
-          :class="{ 'select-none [-webkit-touch-callout:none]': allowClear }"
+          :class="{
+            'select-none [-webkit-touch-callout:none]': clearFolderKind,
+          }"
           @contextmenu="menu($event, group.course, lesson)"
           @pointerdown="beginHold($event, group.course, lesson)"
           @pointermove="move"
@@ -176,11 +187,15 @@ async function clearFolder() {
     </section>
     <UModal
       :open="!!target"
-      title="清空错题集？"
+      :title="clearFolderKind === 'favorite' ? '清空收藏夹？' : '清空错题集？'"
       :description="
-        '将移除「' +
-        (target?.name ?? '') +
-        '」的全部错题，保留作答历史和复习计划。此操作无法撤销。'
+        clearFolderKind === 'favorite'
+          ? '将取消「' +
+            (target?.name ?? '') +
+            '」的全部收藏，保留错题和学习记录。此操作无法撤销。'
+          : '将移除「' +
+            (target?.name ?? '') +
+            '」的全部错题，保留作答历史和复习计划。此操作无法撤销。'
       "
       :dismissible="!busy"
       @update:open="!$event && !busy && (target = undefined)"

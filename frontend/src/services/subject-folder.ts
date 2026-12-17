@@ -18,7 +18,12 @@ export interface SubjectTarget {
   name: string
 }
 
-export function clearSubjectFolder(target: SubjectTarget) {
+export type SubjectFolder = 'wrong' | 'favorite'
+
+export function clearSubjectFolder(
+  target: SubjectTarget,
+  folder: SubjectFolder,
+) {
   const { owner, course, subject } = target
   const matches = (item: Pick<StarItem, 'course' | 'subject'>) =>
     item.course === course && item.subject === subject
@@ -32,7 +37,8 @@ export function clearSubjectFolder(target: SubjectTarget) {
         ['star_questions', 'study_sync', 'memory_states', 'memory_attempts'],
         'readwrite',
       )
-      const folderName = scopedKey('wrong', owner)
+      const folderName = scopedKey(folder, owner)
+      const kind = folder === 'favorite' ? 'favorite' : 'star'
       const folders = tx.objectStore('star_questions')
       const items: StarItem[] = (await folders.get(folderName))?.items ?? []
       const removed = new Set(items.filter(matches).map((item) => item.pid))
@@ -40,38 +46,39 @@ export function clearSubjectFolder(target: SubjectTarget) {
         const sync = tx.objectStore('study_sync')
         const state = await sync.get(owner)
         const pending: PendingChange[] = state.pending.filter(
-          (item: PendingChange) =>
-            item.kind !== 'star' || !removed.has(item.pid),
+          (item: PendingChange) => item.kind !== kind || !removed.has(item.pid),
         )
         for (const pid of removed)
-          pending.push({ id: createEventId(), kind: 'star', pid, remove: true })
+          pending.push({ id: createEventId(), kind, pid, remove: true })
         await sync.put({ ...state, pending }, owner)
         await folders.put({
           folderName,
           items: items.filter((item) => !matches(item)),
         })
       }
-      const states = tx.objectStore('memory_states')
-      const memory: MemoryState[] = await states.index('owner').getAll(owner)
-      for (const state of memory) {
-        if (!matches(state) || !state.wrong || !state.last_event_id) continue
-        const event: LocalMemoryAttempt = {
-          event_id: createEventId(),
-          owner,
-          synced: false,
-          pid: state.pid,
-          course,
-          subject,
-          type: state.type,
-          answer: [],
-          correct: false,
-          answered_at: Math.max(Date.now(), state.answered_at),
-          kind: 'dismiss',
-          correction_of: state.last_event_id,
+      if (folder === 'wrong') {
+        const states = tx.objectStore('memory_states')
+        const memory: MemoryState[] = await states.index('owner').getAll(owner)
+        for (const state of memory) {
+          if (!matches(state) || !state.wrong || !state.last_event_id) continue
+          const event: LocalMemoryAttempt = {
+            event_id: createEventId(),
+            owner,
+            synced: false,
+            pid: state.pid,
+            course,
+            subject,
+            type: state.type,
+            answer: [],
+            correct: false,
+            answered_at: Math.max(Date.now(), state.answered_at),
+            kind: 'dismiss',
+            correction_of: state.last_event_id,
+          }
+          await tx.objectStore('memory_attempts').put(event)
+          await states.put({ ...state, owner, wrong: false })
+          removed.add(state.pid)
         }
-        await tx.objectStore('memory_attempts').put(event)
-        await states.put({ ...state, owner, wrong: false })
-        removed.add(state.pid)
       }
       await tx.done
       if (removed.size) recordsChanged()
