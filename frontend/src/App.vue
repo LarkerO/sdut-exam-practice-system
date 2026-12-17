@@ -14,6 +14,8 @@ import { useQuestionStore } from '@/stores/question'
 import { studyRecordVersion } from '@/services/study-changes'
 
 const authStore = useAuthStore()
+const embeddedCallback =
+  window.self !== window.top && location.pathname === '/auth/callback'
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
 watch(studyRecordVersion, () => {
@@ -29,6 +31,7 @@ const handleStorage = (event: StorageEvent) => {
 let syncTimer: number | undefined
 let stopPwa: (() => void) | undefined
 onMounted(() => {
+  if (embeddedCallback) return
   stopPwa = startPwa()
   // Show persisted local records immediately; network recovery runs separately.
   void questionStore
@@ -53,11 +56,14 @@ onBeforeUnmount(() => {
 
 <template>
   <UApp :toaster="{ position: 'top-right' }">
-    <PageHeader />
-    <PageContainer />
-    <PrivacyNotices />
-    <NotifyContainer />
-    <PwaStatus />
+    <RouterView v-if="embeddedCallback" />
+    <template v-else>
+      <PageHeader />
+      <PageContainer />
+      <PrivacyNotices />
+      <NotifyContainer />
+      <PwaStatus />
+    </template>
   </UApp>
 </template>
 

@@ -10,6 +10,8 @@ const configured = ref(false)
 const loading = ref(true)
 const frameLoading = ref(true)
 const frameKey = ref(0)
+const frame = ref<HTMLIFrameElement | null>(null)
+const finishing = ref(false)
 const error = ref('')
 
 const loginUrl = computed(() => {
@@ -20,17 +22,32 @@ const loginUrl = computed(() => {
 })
 
 function reloadFrame() {
+  error.value = ''
   frameLoading.value = true
   frameKey.value += 1
 }
 
 async function handleMessage(event: MessageEvent) {
-  if (event.origin !== location.origin) return
-  if (event.data?.type !== 'sdut-auth-complete') return
+  if (
+    event.origin !== location.origin ||
+    !frame.value ||
+    event.source !== frame.value.contentWindow ||
+    finishing.value
+  )
+    return
+  if (event.data?.type === 'sdut-auth-redirect') {
+    auth.startLogin()
+    return
+  }
+  if (event.data?.type !== 'sdut-auth-ready') return
+  finishing.value = true
   try {
-    await auth.initialize()
-  } finally {
+    await auth.finishLogin()
     cards.closeAllCard()
+  } catch {
+    error.value = '未能完成登录，请点击右上角「直接跳转」重新登录。'
+  } finally {
+    finishing.value = false
   }
 }
 
@@ -74,6 +91,7 @@ onBeforeUnmount(() => {
           variant="ghost"
           icon="i-lucide-refresh-cw"
           aria-label="刷新登录页"
+          :disabled="finishing"
           @click="reloadFrame"
         />
         <UButton
@@ -82,6 +100,7 @@ onBeforeUnmount(() => {
           color="neutral"
           variant="outline"
           icon="i-lucide-external-link"
+          :disabled="finishing"
           @click="auth.startLogin()"
         >
           直接跳转
@@ -99,7 +118,7 @@ onBeforeUnmount(() => {
 
     <div class="relative min-h-0 flex-1 bg-(--color-surface-0)">
       <div
-        v-if="loading || (configured && frameLoading)"
+        v-if="loading || (configured && frameLoading && !error)"
         class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-(--color-surface-0) text-xs text-(--color-base--subtle)"
       >
         <span class="login-spinner material-icons">autorenew</span>
@@ -107,7 +126,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div
-        v-if="!loading && !configured"
+        v-if="!loading && (!configured || error)"
         class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center"
       >
         <p class="max-w-sm text-sm text-(--color-base--subtle)">
@@ -124,6 +143,7 @@ onBeforeUnmount(() => {
 
       <iframe
         v-else-if="configured"
+        ref="frame"
         :key="frameKey"
         :src="loginUrl"
         title="磨磨号登录"
@@ -137,7 +157,10 @@ onBeforeUnmount(() => {
       v-if="configured"
       class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-(--border-color-base) bg-(--color-surface-1) px-4 py-1.5 text-xs text-(--color-base--subtle)"
     >
-      <span>如页面无法内嵌显示或受浏览器 Cookie 限制，请点击右上角「直接跳转」。</span>
+      <span
+        >如页面无法内嵌显示或受浏览器 Cookie
+        限制，请点击右上角「直接跳转」。</span
+      >
       <button
         type="button"
         class="text-(--color-primary) hover:underline"

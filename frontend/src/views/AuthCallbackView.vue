@@ -6,6 +6,10 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const error = ref('')
+const embedded = window.self !== window.top
+function redirectLogin() {
+  window.parent.postMessage({ type: 'sdut-auth-redirect' }, location.origin)
+}
 onMounted(async () => {
   if (route.query.error) {
     const messages: Record<string, string> = {
@@ -40,7 +44,7 @@ onMounted(async () => {
       state_expired:
         '本次登录已过期或已处理，请从本站重新登录，不要刷新旧回调链接。',
       browser_mismatch:
-        '登录浏览器信息不匹配。请统一使用 localhost 或 127.0.0.1，并从本站重新登录。',
+        '无法确认本次登录。请允许本站使用 Cookie，关闭其他登录页面后重试。',
       token_exchange:
         '登录授权码换取失败，请检查 Authing 的换码认证方式、应用配置和回调白名单。',
       id_token_invalid:
@@ -53,12 +57,12 @@ onMounted(async () => {
       messages[String(route.query.error)] || '登录未完成或已过期，请重新登录。'
     return
   }
+  if (embedded) {
+    window.parent.postMessage({ type: 'sdut-auth-ready' }, location.origin)
+    return
+  }
   try {
     await auth.finishLogin()
-    if (window.self !== window.top && window.parent) {
-      window.parent.postMessage({ type: 'sdut-auth-complete' }, location.origin)
-      return
-    }
     const target =
       typeof route.query.return_to === 'string' ? route.query.return_to : '/'
     await router.replace(
@@ -75,7 +79,15 @@ onMounted(async () => {
 })
 </script>
 <template>
-  <div class="page-container-slide space-y-5 text-(--color-base)">
+  <div
+    v-if="embedded"
+    class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center text-sm text-(--color-base--subtle)"
+    role="status"
+  >
+    {{ error || '正在完成登录并同步学习记录…' }}
+    <UButton v-if="error" @click="redirectLogin">在当前页面重新登录</UButton>
+  </div>
+  <div v-else class="page-container-slide space-y-5 text-(--color-base)">
     <div class="page-container-title">账号登录</div>
     <p role="status" class="text-sm text-(--color-base--subtle)">
       {{ error || '正在完成登录并同步学习记录…' }}

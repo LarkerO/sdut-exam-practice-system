@@ -112,6 +112,35 @@ export class AuthController {
     response.setHeader('Referrer-Policy', 'no-referrer');
     let failure = 'invalid_callback';
     const binding = cookie(request, 'oidc_binding');
+    // A cross-site iframe navigation can omit the Lax binding. Start a
+    // same-site navigation before clearing the cookie or consuming state.
+    if (
+      !binding &&
+      !request.query.error &&
+      typeof request.query.code === 'string' &&
+      request.query.code &&
+      typeof request.query.state === 'string' &&
+      request.query.state &&
+      request.query.retry === undefined
+    ) {
+      const query = new URLSearchParams({
+        code: request.query.code,
+        state: request.query.state,
+        retry: '1',
+      });
+      response.setHeader(
+        'Content-Security-Policy',
+        "default-src 'none'; base-uri 'none'; frame-ancestors 'self'",
+      );
+      return response
+        .type('html')
+        .send(
+          '<!doctype html><meta charset="utf-8">' +
+            '<meta http-equiv="refresh" content="0;url=?' +
+            query.toString().replace(/&/g, '&amp;') +
+            '"><title>正在确认登录</title>正在确认登录…',
+        );
+    }
     response.clearCookie('oidc_binding', { path: '/api/auth' });
     try {
       if (typeof request.query.error === 'string') {
