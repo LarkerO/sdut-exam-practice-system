@@ -623,14 +623,21 @@ watch(studyRecordVersion, () => {
       </template>
     </StudySubjectPicker>
     <div v-if="selected" class="h-18 shrink-0">
-      <div
-        v-if="expanded"
-        class="absolute inset-0 z-10 bg-black/10 backdrop-blur-sm"
-        @click="collapse"
-      />
+      <Transition
+        enter-active-class="transition-opacity duration-300 ease-out motion-reduce:transition-none"
+        enter-from-class="opacity-0"
+        leave-active-class="transition-opacity duration-200 ease-in motion-reduce:transition-none"
+        leave-to-class="opacity-0"
+      >
+        <div
+          v-if="expanded"
+          class="absolute inset-0 z-10 bg-black/10 backdrop-blur-sm"
+          @click="collapse"
+        />
+      </Transition>
       <section
-        class="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-(--border-color-base) bg-(--color-surface-1) shadow-(--box-shadow-diverge) transition-[height] duration-300 ease-out motion-reduce:transition-none"
-        :class="expanded ? 'h-[85%]' : 'h-18'"
+        class="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-(--border-color-base) bg-(--color-surface-1) shadow-(--box-shadow-diverge) transition-[height,border-radius] duration-300 ease-out motion-reduce:transition-none"
+        :class="expanded ? 'h-[85%] rounded-t-[20px]' : 'h-18 rounded-t-none'"
       >
         <div
           v-if="!expanded"

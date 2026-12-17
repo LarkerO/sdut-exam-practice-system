@@ -104,11 +104,13 @@ const days = computed(() =>
     const records = selectedAttempts.value.filter(
       (attempt) => localDay(new Date(attempt.answered_at)) === key,
     )
+    const correct = records.filter((attempt) => attempt.correct).length
     return {
       key,
       label: `${date.getMonth() + 1}/${date.getDate()}`,
       count: records.length,
-      correct: records.filter((attempt) => attempt.correct).length,
+      correct,
+      incorrect: records.length - correct,
     }
   }),
 )
@@ -298,11 +300,21 @@ onMounted(refresh)
     <section
       class="rounded-[10px] border border-(--border-color-base) bg-(--color-surface-0) p-4"
     >
-      <div class="mb-5 flex items-center justify-between gap-3">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h2 class="text-base font-semibold">近 14 天作答趋势</h2>
-        <span class="text-xs text-(--color-base--subtle)"
-          >按当前设备时区统计</span
+        <div
+          class="flex flex-wrap items-center gap-3 text-xs text-(--color-base--subtle)"
         >
+          <span class="inline-flex items-center gap-1.5">
+            <span class="size-2 rounded-xs bg-success/85" aria-hidden="true" />
+            答对
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="size-2 rounded-xs bg-error/85" aria-hidden="true" />
+            答错
+          </span>
+          <span>按当前设备时区统计</span>
+        </div>
       </div>
       <div v-if="selectedAttempts.length" class="overflow-x-auto">
         <div
@@ -312,7 +324,7 @@ onMounted(refresh)
             days
               .map(
                 (day) =>
-                  `${day.key} 作答 ${day.count} 次，答对 ${day.correct} 次`,
+                  `${day.key} 作答 ${day.count} 次，答对 ${day.correct} 次，答错 ${day.incorrect} 次`,
               )
               .join('；')
           "
@@ -321,18 +333,33 @@ onMounted(refresh)
             v-for="day in days"
             :key="day.key"
             class="flex min-w-0 flex-1 flex-col items-center gap-2"
-            :title="`${day.key}：作答 ${day.count} 次，答对 ${day.correct} 次`"
+            :title="`${day.key}：作答 ${day.count} 次，答对 ${day.correct} 次，答错 ${day.incorrect} 次`"
           >
             <span class="text-xs text-(--color-base--subtle)">{{
               day.count
             }}</span>
             <div class="flex h-28 w-full items-end justify-center">
               <div
-                class="w-full max-w-7 rounded-t bg-(--color-primary)"
+                v-if="day.count"
+                class="flex w-full max-w-7 flex-col overflow-hidden rounded-t"
                 :style="{
-                  height: `${Math.max(2, (100 * day.count) / maxDay)}%`,
-                  opacity: day.count ? 0.85 : 0.15,
+                  height: `${Math.max(4, (100 * day.count) / maxDay)}%`,
                 }"
+              >
+                <div
+                  v-if="day.incorrect"
+                  class="w-full bg-error/85"
+                  :style="{ flex: `${day.incorrect} 0 0%` }"
+                />
+                <div
+                  v-if="day.correct"
+                  class="w-full bg-success/85"
+                  :style="{ flex: `${day.correct} 0 0%` }"
+                />
+              </div>
+              <div
+                v-else
+                class="h-[2%] w-full max-w-7 rounded-t bg-(--color-primary)/15"
               />
             </div>
             <span class="text-[10px] text-(--color-base--subtle)">{{
