@@ -1,6 +1,8 @@
 # Compiled
 /dist
 /node_modules
+/judge/node_modules
+/judge/dist
 /build
 src/migrate/*
 !src/migrate/migrate.service.ts

@@ -84,6 +84,7 @@ export async function getWrongQuestionPage<T extends ScopedQuestion>(
       )
       const question = response.data.data
       if (
+        !question ||
         question.course !== config.course ||
         question.subject !== config.subject
       )

@@ -1,6 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-export class StudyRooms1798243200000 implements MigrationInterface {
+export class StudyRooms1798416000000 implements MigrationInterface {
   async up(runner: QueryRunner): Promise<void> {
     await runner.query(`CREATE TABLE peer_profiles (
       "user" varchar(36) PRIMARY KEY,

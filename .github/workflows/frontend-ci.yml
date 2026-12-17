@@ -7,21 +7,25 @@ on:
       - "**"
     paths:
       - "frontend/**"
+      - "packages/oj-contracts/**"
       - "scripts/prepare-fonts.mjs"
       - "scripts/prepare-pwa-icons.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - ".github/workflows/frontend-ci.yml"
   pull_request:
     branches:
       - "**"
     paths:
       - "frontend/**"
+      - "packages/oj-contracts/**"
       - "scripts/prepare-fonts.mjs"
       - "scripts/prepare-pwa-icons.mjs"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - ".github/workflows/frontend-ci.yml"
 
 permissions:
   contents: read

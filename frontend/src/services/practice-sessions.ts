@@ -11,6 +11,7 @@ import type { PracticeAttempt } from './learning'
 
 export interface SessionQuestion extends Omit<MemoryQuestion, 'answer'> {
   index: number
+  unique_code?: string
   answer: string[] | string[][]
   sub_options?: {
     id: number
@@ -38,6 +39,8 @@ export interface PracticeSession {
   draft?: { pid: string; choice: string[] | string[][] }
   drafts?: Record<string, string[] | string[][]>
   results: Record<string, boolean | null>
+  /** Persisted idempotent request IDs for mock-exam OJ batch submission. */
+  ojBatchRequestIds?: Record<string, string>
 }
 export function newPracticeSession(
   mode: PracticeSession['mode'],
@@ -210,6 +213,7 @@ export async function submitPracticeSession(session: PracticeSession) {
         .index('owner')
         .count(snapshot.owner)) > 0
     for (const q of snapshot.questions) {
+      if (q.type === 10 || q.type === 11) continue
       const correct = snapshot.results[q.pid]
       if (typeof correct !== 'boolean') continue
       const attempt: PracticeAttempt = {

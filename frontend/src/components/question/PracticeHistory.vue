@@ -67,7 +67,13 @@ onMounted(load)
           </div>
           <p class="mt-3 text-sm text-(--color-base--subtle)">
             {{ formatDuration(item.elapsed) }} · 已答
-            {{ Object.keys(item.answers).length }} 题 ·
+            {{
+              new Set([
+                ...Object.keys(item.answers),
+                ...Object.keys(item.results),
+              ]).size
+            }}
+            题 ·
             {{
               item.submittedAt
                 ? `交卷：${new Date(item.submittedAt).toLocaleString()}`

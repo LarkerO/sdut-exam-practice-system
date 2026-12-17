@@ -3,6 +3,7 @@
 import { Module } from '@nestjs/common';
 import { EventsModule } from './common/events';
 import { LearningModule } from './learning/learning.module';
+import { OjModule } from './oj/oj.module';
 
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -26,6 +27,7 @@ import { AppMetaController } from './app-meta.controller';
   imports: [
     EventsModule,
     LearningModule,
+    OjModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: [

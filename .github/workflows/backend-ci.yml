@@ -7,6 +7,13 @@ on:
       - "**"
     paths:
       - "backend/**"
+      - "judge/**"
+      - "deploy/judge/**"
+      - "deploy/docker-compose.judge.yml"
+      - "deploy/docker-compose.judge-python.yml"
+      - "packages/oj-contracts/**"
+      - "scripts/import-oj-banks.mjs"
+      - ".github/workflows/backend-ci.yml"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -15,6 +22,13 @@ on:
       - "**"
     paths:
       - "backend/**"
+      - "judge/**"
+      - "deploy/judge/**"
+      - "deploy/docker-compose.judge.yml"
+      - "deploy/docker-compose.judge-python.yml"
+      - "packages/oj-contracts/**"
+      - "scripts/import-oj-banks.mjs"
+      - ".github/workflows/backend-ci.yml"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -44,3 +58,6 @@ jobs:
 
       - name: Build backend
         run: pnpm --filter ./backend build
+
+      - name: Build judge (@larkero/sdut-eps-judge)
+        run: pnpm --filter ./judge build

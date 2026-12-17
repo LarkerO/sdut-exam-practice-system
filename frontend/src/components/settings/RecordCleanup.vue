@@ -7,12 +7,18 @@ import {
   type LocalRecordKind,
   type CloudRecordKind,
 } from '@/services/record-maintenance'
+import { clearAllOjDrafts } from '@/services/oj-drafts'
+import { clearOjSubmissions, extractOjError } from '@/services/oj'
+import { studyScope } from '@/idb/idb'
 const user = useUserStore()
 const notify = useNotifyStore()
 const open = ref(false)
 const target = ref<'local' | 'cloud'>('local')
 const selected = ref<LocalRecordKind[]>([])
 const busy = ref(false)
+const ojOpen = ref(false)
+const ojTarget = ref<'drafts' | 'cloud'>('drafts')
+const ojBusy = ref(false)
 const items: { key: LocalRecordKind; label: string; description: string }[] = [
   { key: 'progress', label: '刷题完成进度', description: '刷题已完成标记' },
   {
@@ -81,6 +87,7 @@ watch(
   () => {
     open.value = false
     selected.value = []
+    ojOpen.value = false
   },
 )
 async function clear() {
@@ -101,6 +108,35 @@ async function clear() {
     busy.value = false
   }
 }
+async function clearOj() {
+  if (ojBusy.value) return
+  ojBusy.value = true
+  try {
+    if (ojTarget.value === 'drafts') {
+      const removed = await clearAllOjDrafts(studyScope())
+      ojOpen.value = false
+      notify.addMessage(
+        'success',
+        removed > 0 ? `已清除 ${removed} 份本地代码草稿` : '当前没有本地代码草稿',
+      )
+    } else {
+      const result = await clearOjSubmissions()
+      ojOpen.value = false
+      const suffix =
+        result.skippedActive > 0
+          ? `（另有 ${result.skippedActive} 条正在判题中，已保留）`
+          : ''
+      notify.addMessage(
+        'success',
+        `已清除 ${result.deleted} 条云端代码提交历史${suffix}`,
+      )
+    }
+  } catch (cause) {
+    notify.addMessage('failed', extractOjError(cause, '清理未完成，请稍后重试'))
+  } finally {
+    ojBusy.value = false
+  }
+}
 </script>
 <template>
   <section class="mb-6 space-y-3">
@@ -118,6 +154,25 @@ async function clear() {
         variant="outline"
         @click="show('cloud')"
         >清除云端记录</UButton
+      >
+      <UButton
+        color="neutral"
+        variant="outline"
+        @click="
+          ojTarget = 'drafts';
+          ojOpen = true;
+        "
+        >清除本地代码草稿</UButton
+      >
+      <UButton
+        v-if="user.login.isLogged"
+        color="neutral"
+        variant="outline"
+        @click="
+          ojTarget = 'cloud';
+          ojOpen = true;
+        "
+        >清除云端代码历史</UButton
       >
     </div>
     <UModal
@@ -166,6 +221,41 @@ async function clear() {
             @click="clear"
             >清除所选 {{ selected.length }} 项</UButton
           >
+        </div>
+      </template>
+    </UModal>
+    <UModal
+      v-model:open="ojOpen"
+      :dismissible="!ojBusy"
+      :title="ojTarget === 'cloud' ? '清除云端代码提交历史' : '清除本地代码草稿'"
+      :description="
+        ojTarget === 'cloud'
+          ? '此操作仅删除在线判题的代码提交历史与判题明细，无法撤销。'
+          : '此操作仅删除当前账号在本机浏览器保存的代码草稿与在途恢复状态。'
+      "
+      :ui="{ content: 'max-w-lg' }"
+    >
+      <template #body>
+        <p class="text-sm text-(--color-base--subtle)">
+          {{
+            ojTarget === 'cloud'
+              ? '代码提交历史与普通刷题作答记录分开管理。清除后不会影响已同步的刷题作答记录与个人统计；正在排队或判题中的任务将被跳过保留。'
+              : '清除后不会影响云端已提交的代码历史，也不会影响其他学习记录。'
+          }}
+        </p>
+      </template>
+      <template #footer>
+        <div class="flex w-full justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="ghost"
+            :disabled="ojBusy"
+            @click="ojOpen = false"
+            >取消</UButton
+          >
+          <UButton color="error" :loading="ojBusy" @click="clearOj">{{
+            ojTarget === 'cloud' ? '确认清除云端代码历史' : '确认清除本地草稿'
+          }}</UButton>
         </div>
       </template>
     </UModal>

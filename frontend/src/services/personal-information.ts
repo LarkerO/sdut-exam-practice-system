@@ -174,13 +174,15 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
     }
   }
   const db = await dbPromise
-  const [progress, wrong, favorites, attempts, memory] = await Promise.all([
-    db.get('user_progress', scopedKey('progress', owner)),
-    db.get('star_questions', scopedKey('wrong', owner)),
-    db.get('star_questions', scopedKey('favorite', owner)),
-    db.countFromIndex('practice_attempts', 'owner', owner),
-    db.countFromIndex('memory_attempts', 'owner', owner),
-  ])
+  const [progress, wrong, favorites, attempts, memory, ojDrafts] =
+    await Promise.all([
+      db.get('user_progress', scopedKey('progress', owner)),
+      db.get('star_questions', scopedKey('wrong', owner)),
+      db.get('star_questions', scopedKey('favorite', owner)),
+      db.countFromIndex('practice_attempts', 'owner', owner),
+      db.countFromIndex('memory_attempts', 'owner', owner),
+      db.countFromIndex('oj_drafts', 'owner', owner),
+    ])
   let annotationCount = 0
   try {
     annotationCount = JSON.parse(
@@ -221,6 +223,19 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
       href,
       ...collectionDetails(mark, exists),
     })
+  }
+  let ojSummary: { total: number; latestAt: string | null } | null = null
+  if (cloud && owner !== 'guest') {
+    try {
+      const ojResp = await get<
+        ApiEnvelope<{ total: number; latestAt: string | null }>
+      >('/oj/submissions/summary', undefined, {
+        headers: { 'X-Study-User': owner },
+      })
+      if (ojResp.data.code === 200) ojSummary = ojResp.data.data
+    } catch {
+      /* OJ summary is optional when the endpoint is temporarily unreachable. */
+    }
   }
   if (cloud) {
     add(
@@ -298,6 +313,22 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
         cloudMark(item.category),
         item.href,
       )
+    items.push({
+      module: '云端学习记录',
+      category: 'oj_submissions',
+      name: '在线判题代码提交',
+      purpose: '保存编程/数据库题代码、判题状态与历史记录',
+      scenario: '在在线判题页面运行样例或提交判题时',
+      content:
+        '题目编号、提交模式、源代码、判题结果与得分；与普通刷题作答记录分开管理，可在“设置”中独立清除，注销账号时自动级联删除',
+      count: ojSummary ? `${ojSummary.total} 条` : '暂未获取',
+      lastCollected: ojSummary?.latestAt
+        ? calendarDay(ojSummary.latestAt)
+        : ojSummary
+          ? '未收集'
+          : '暂未获取',
+      href: '/advanced',
+    })
   }
   for (const item of learningDefinitions)
     add(
@@ -311,6 +342,18 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
       readCollection(item.category, owner),
       item.href,
     )
+  items.push({
+    module: '本机学习记录',
+    category: 'oj_drafts',
+    name: '本机代码草稿',
+    purpose: '防止刷新或切题丢失尚未提交的代码，并恢复在途判题轮询',
+    scenario: '在在线判题编辑器中输入代码时（仅存本机浏览器）',
+    content:
+      '按用户、科目、题目、版本与会话隔离的代码草稿与在途提交编号；可在“设置”中独立清除',
+    count: `${ojDrafts} 份`,
+    lastCollected: ojDrafts > 0 ? '已保存' : '未保存',
+    href: '/advanced',
+  })
   const hasReading = Object.keys(localStorage).some((key) =>
     key.startsWith(`reading_session_v1:${owner}:`),
   )

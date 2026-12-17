@@ -1,0 +1,71 @@
+services:
+  mysql-judge:
+    image: mysql:8.4.11
+    restart: unless-stopped
+    network_mode: none
+    environment:
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_password
+      MYSQL_INITDB_SKIP_TZINFO: "1"
+    secrets: [mysql_password]
+    command:
+      - --skip-networking
+      - --mysqlx=OFF
+      - --socket=/var/run/mysqld/mysql.sock
+      - --secure-file-priv=NULL
+      - --local-infile=OFF
+      - --skip-log-bin
+      - --max-connections=12
+      - --max-allowed-packet=1M
+      - --innodb-buffer-pool-size=64M
+      - --innodb-redo-log-capacity=32M
+      - --temptable-max-ram=16M
+      - --tmp-table-size=8M
+    volumes:
+      - socket:/var/run/mysqld
+    tmpfs:
+      - /var/lib/mysql:size=512m,noexec,nosuid,nodev
+      - /tmp:size=64m,noexec,nosuid,nodev
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 128
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "grep -q mysqld /proc/1/comm && mysqladmin --protocol=socket --socket=/var/run/mysqld/mysql.sock ping --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+  judge:
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-mysql:${IMAGE_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: deploy/judge/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql-judge:
+        condition: service_healthy
+    environment:
+      OJ_BACKEND_URL: ${OJ_BACKEND_URL:?Specify the private backend origin}
+      OJ_WORKER_ID: ${OJ_WORKER_ID:-mysql-01}
+      OJ_WORKER_TOKEN_FILE: /run/secrets/worker_token
+      OJ_MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
+      OJ_MYSQL_SOCKET: /run/mysqld/mysql.sock
+    secrets: [mysql_password, worker_token]
+    volumes:
+      - socket:/run/mysqld:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 64
+    stop_grace_period: 20s
+
+volumes:
+  socket:
+secrets:
+  mysql_password:
+    environment: OJ_MYSQL_PASSWORD
+  worker_token:
+    environment: OJ_WORKER_TOKEN

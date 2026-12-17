@@ -7,6 +7,7 @@ import { Question } from '../database/entities/question.entity';
 import { LearningController } from './learning.controller';
 import { LearningService } from './learning.service';
 import { LearningListener } from './learning.listener';
+import { OjLearningListener } from './oj.listener';
 import { MemoryController } from './memory.controller';
 import { MemoryService } from './memory.service';
 
@@ -16,6 +17,7 @@ import { MemoryService } from './memory.service';
   providers: [
     LearningService,
     LearningListener,
+    OjLearningListener,
     AnnotationsService,
     MemoryService,
   ],
