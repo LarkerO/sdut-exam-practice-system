@@ -1,5 +1,5 @@
 {
-  "name": "@sdut/judge",
+  "name": "@larkero/sdut-eps-judge",
   "version": "0.1.0",
   "private": true,
   "scripts": {

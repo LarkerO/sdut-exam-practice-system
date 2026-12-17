@@ -1,6 +1,6 @@
 # V2611 Python 判题节点（P4）
 
-P4 在 `@sdut/judge` 中新增标准输入输出比较器、Python 运行器与可插拔沙箱，复用 P1 的内部任务协议（`/internal/oj/*`），与 MySQL 节点按语言独立部署和扩容。
+P4 在 `@larkero/sdut-eps-judge` 中新增标准输入输出比较器、Python 运行器与可插拔沙箱，复用 P1 的内部任务协议（`/internal/oj/*`），与 MySQL 节点按语言独立部署和扩容。
 
 ## 沙箱模式
 
