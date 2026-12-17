@@ -13,7 +13,7 @@ export interface MemoryAttempt {
   answer: string[]
   correct: boolean
   answered_at: number
-  kind: 'attempt' | 'correction'
+  kind: 'attempt' | 'correction' | 'dismiss'
   correction_of?: string
 }
 export interface MemoryState {
@@ -30,6 +30,12 @@ export interface MemoryState {
   answered_at: number
 }
 export function memoryStates(events: MemoryAttempt[]): MemoryState[] {
+  // A removal applies to one failed attempt. A subsequent mistake is visible again.
+  const dismissed = new Set(
+    events
+      .filter((event) => event.kind === 'dismiss')
+      .map((event) => event.correction_of),
+  )
   const states = new Map<string, MemoryState>()
   for (const event of [...events].sort(
     (a, b) =>
@@ -51,7 +57,7 @@ export function memoryStates(events: MemoryAttempt[]): MemoryState[] {
       interval,
       due_at: event.answered_at + interval * 1000,
       errors: (previous?.errors || 0) + (event.correct ? 0 : 1),
-      wrong: !event.correct,
+      wrong: !event.correct && !dismissed.has(event.event_id),
       answered_at: event.answered_at,
     })
   }

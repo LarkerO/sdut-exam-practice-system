@@ -171,7 +171,7 @@ function unresolved() {
   const allowed = new Set(range.value.map((q) => q.pid))
   const corrected = new Set(
     events.value
-      .filter((e) => e.kind === 'correction')
+      .filter((e) => e.kind === 'correction' || e.kind === 'dismiss')
       .map((e) => e.correction_of),
   )
   const latest = new Map<string, MemoryAttempt>()

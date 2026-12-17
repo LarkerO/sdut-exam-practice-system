@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
+import { studyScope } from '@/idb/idb'
+import { useUserStore } from '@/stores/user'
+import { useNotifyStore } from '@/stores/notify'
+import {
+  clearSubjectFolder,
+  type SubjectTarget,
+} from '@/services/subject-folder'
 import StudySpinner from './StudySpinner.vue'
 import StudyBookCover from './StudyBookCover.vue'
 interface SubjectLesson {
@@ -12,12 +20,13 @@ interface SubjectGroup {
   course: number
   lessons: SubjectLesson[]
 }
-withDefaults(
+const props = withDefaults(
   defineProps<{
     groups: SubjectGroup[]
     selected: { course: number; subject: number } | null
     loading?: boolean
     disabled?: boolean
+    allowClear?: boolean
     activity?: string
     description?: string
     countLabel?: string
@@ -25,6 +34,90 @@ withDefaults(
   { activity: '练习', countLabel: '道题' },
 )
 const emit = defineEmits<{ select: [course: number, subject: number] }>()
+const user = useUserStore()
+const notify = useNotifyStore()
+const target = ref<SubjectTarget>()
+const busy = ref(false)
+let hold: { timer: number; x: number; y: number; id: number } | undefined
+let suppressClick = false
+let touchUntil = 0
+function cancelHold() {
+  if (hold) window.clearTimeout(hold.timer)
+  hold = undefined
+}
+onBeforeUnmount(cancelHold)
+function beginHold(e: PointerEvent, course: number, lesson: SubjectLesson) {
+  cancelHold()
+  suppressClick = false
+  if (!props.allowClear || !e.isPrimary || e.button !== 0) return
+  touchUntil = e.pointerType === 'mouse' ? 0 : Date.now() + 6500
+  const owner = studyScope()
+  hold = {
+    id: e.pointerId,
+    x: e.clientX,
+    y: e.clientY,
+    timer: window.setTimeout(() => {
+      cancelHold()
+      suppressClick = true
+      if (owner === studyScope() && document.visibilityState === 'visible')
+        target.value = {
+          owner,
+          course,
+          subject: lesson.subject,
+          name: lesson.name,
+        }
+    }, 5200),
+  }
+}
+function move(e: PointerEvent) {
+  if (
+    hold &&
+    (e.pointerId !== hold.id ||
+      Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10)
+  )
+    cancelHold()
+}
+function menu(e: MouseEvent, course: number, lesson: SubjectLesson) {
+  if (!props.allowClear) return
+  e.preventDefault()
+  // Touch browsers send a synthetic contextmenu well before the long press ends.
+  if (
+    Date.now() < touchUntil ||
+    ('pointerType' in e && e.pointerType === 'touch')
+  )
+    return
+  cancelHold()
+  target.value = {
+    owner: studyScope(),
+    course,
+    subject: lesson.subject,
+    name: lesson.name,
+  }
+}
+function choose(e: MouseEvent, course: number, subject: number) {
+  if (!target.value && (!suppressClick || e.detail === 0))
+    emit('select', course, subject)
+  suppressClick = false
+}
+async function clearFolder() {
+  const item = target.value
+  if (!item || busy.value) return
+  busy.value = true
+  try {
+    const count = await clearSubjectFolder(item)
+    if (item.owner !== studyScope()) return
+    if (count) user.scheduleSync()
+    notify.addMessage(
+      'success',
+      count ? '已清空该科目错题集，共 ' + count + ' 题' : '该科目暂无错题',
+    )
+    target.value = undefined
+  } catch {
+    notify.addMessage('failed', '清空失败，请检查当前账号和本机存储后重试')
+  } finally {
+    busy.value = false
+  }
+}
 </script>
 <template>
   <div class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8">
@@ -52,7 +145,14 @@ const emit = defineEmits<{ select: [course: number, subject: number] }>()
           "
           :aria-label="lesson.name"
           :disabled="disabled || lesson.disabled"
-          @click="emit('select', group.course, lesson.subject)"
+          :class="{ 'select-none [-webkit-touch-callout:none]': allowClear }"
+          @contextmenu="menu($event, group.course, lesson)"
+          @pointerdown="beginHold($event, group.course, lesson)"
+          @pointermove="move"
+          @pointercancel="cancelHold"
+          @pointerleave="cancelHold"
+          @pointerup="cancelHold"
+          @click="choose($event, group.course, lesson.subject)"
         >
           <StudyBookCover
             :title="lesson.name"
@@ -74,5 +174,31 @@ const emit = defineEmits<{ select: [course: number, subject: number] }>()
         暂无科目
       </p>
     </section>
+    <UModal
+      :open="!!target"
+      title="清空错题集？"
+      :description="
+        '将移除「' +
+        (target?.name ?? '') +
+        '」的全部错题，保留作答历史和复习计划。此操作无法撤销。'
+      "
+      :dismissible="!busy"
+      @update:open="!$event && !busy && (target = undefined)"
+    >
+      <template #footer>
+        <div class="flex w-full justify-end gap-2">
+          <UButton
+            color="neutral"
+            variant="outline"
+            :disabled="busy"
+            @click="target = undefined"
+            >取消</UButton
+          >
+          <UButton color="error" :loading="busy" @click="clearFolder"
+            >确定清空</UButton
+          >
+        </div>
+      </template>
+    </UModal>
   </div>
 </template>

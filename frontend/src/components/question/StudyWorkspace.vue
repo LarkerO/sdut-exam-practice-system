@@ -499,6 +499,7 @@ watch(studyRecordVersion, () => {
       </div>
     </div>
     <StudySubjectPicker
+      :allow-clear="!favorites"
       :groups="groups"
       :selected="selected"
       :loading="store.isGetQuestionInfo"

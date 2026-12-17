@@ -269,9 +269,8 @@ export async function syncMemory() {
         a.answered_at - b.answered_at ||
         (a.kind === b.kind
           ? a.event_id.localeCompare(b.event_id)
-          : a.kind === 'attempt'
-            ? -1
-            : 1),
+          : Number(b.kind === 'attempt') - Number(a.kind === 'attempt') ||
+            a.event_id.localeCompare(b.event_id)),
     )
   let changed = false
   try {

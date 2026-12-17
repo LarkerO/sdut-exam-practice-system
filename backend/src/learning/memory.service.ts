@@ -13,7 +13,7 @@ export interface MemoryInput {
   pid: string;
   answer: string[];
   answered_at: number;
-  kind: 'attempt' | 'correction';
+  kind: 'attempt' | 'correction' | 'dismiss';
   correction_of?: string;
 }
 const uuid = (value: unknown): value is string =>
@@ -53,13 +53,13 @@ export class MemoryService {
       !Number.isSafeInteger(input.answered_at) ||
       input.answered_at < 0 ||
       input.answered_at > Date.now() + 300000 ||
-      !['attempt', 'correction'].includes(input.kind) ||
+      !['attempt', 'correction', 'dismiss'].includes(input.kind) ||
       !Array.isArray(input.answer) ||
       input.answer.length > 100 ||
       input.answer.some(
         (value) => typeof value !== 'string' || value.length > 10000,
       ) ||
-      (input.kind === 'correction' && !uuid(input.correction_of))
+      (input.kind !== 'attempt' && !uuid(input.correction_of))
     )
       throw new BadRequestException('记忆作答格式不合法');
 
@@ -77,21 +77,23 @@ export class MemoryService {
       if (!question || ![0, 1, 2].includes(question.type))
         throw new BadRequestException('记忆模式仅支持单选、多选和判断题');
       const correct =
+        input.kind !== 'dismiss' &&
         normalized(input.answer) === normalized(question.answer as string[]);
-      if (input.kind === 'correction') {
+      if (input.kind !== 'attempt') {
         const [original]: { data: MemoryAttempt }[] = await manager.query(
           'SELECT data FROM memory_attempts WHERE "user"=$1 AND event_id=$2',
           [user, input.correction_of],
         );
         if (
-          !correct ||
+          (input.kind === 'correction' && !correct) ||
+          (input.kind === 'dismiss' && input.answer.length !== 0) ||
           !original ||
           original.data.kind !== 'attempt' ||
           original.data.correct ||
           original.data.pid !== input.pid ||
           input.answered_at < original.data.answered_at
         )
-          throw new BadRequestException('请完成正确的错题纠正');
+          throw new BadRequestException('请核对原错题记录和操作内容');
       }
       const event: MemoryAttempt = {
         event_id: input.event_id,
@@ -103,7 +105,7 @@ export class MemoryService {
         correct,
         answered_at: input.answered_at,
         kind: input.kind,
-        ...(input.kind === 'correction'
+        ...(input.kind !== 'attempt'
           ? { correction_of: input.correction_of }
           : {}),
       };

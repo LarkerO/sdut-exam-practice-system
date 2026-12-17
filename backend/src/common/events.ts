@@ -18,7 +18,7 @@ export interface MemoryRecordedEvent {
   attemptId: string;
   pid: string;
   correct: boolean;
-  kind: 'attempt' | 'correction';
+  kind: 'attempt' | 'correction' | 'dismiss';
 }
 export interface AccountAuthenticatedEvent {
   userUuid: string;
