@@ -90,11 +90,14 @@ function onFolderCleared(item: { course: number; subject: number }) {
 const active = ref<ReadingSession | null>(null)
 const expanded = ref(false)
 const reviewing = ref(false)
-const lastSession = ref<PracticeSession | null>(null)
+const recentSessions = ref<
+  Partial<Record<PracticeSession['mode'], PracticeSession>>
+>({})
+const lastSession = computed(() => recentSessions.value[practiceMode.value])
 watch(
-  [expanded, practiceMode, selected, active, mock, studyRecordVersion],
+  [expanded, selected, active, mock, studyRecordVersion],
   async (_, __, onCleanup) => {
-    lastSession.value = null
+    recentSessions.value = {}
     if (
       !expanded.value ||
       props.favorites ||
@@ -111,15 +114,19 @@ watch(
     const scope = studyScope()
     const sessions = await getPracticeSessions().catch(() => [])
     if (cancelled || scope !== studyScope()) return
-    lastSession.value =
-      sessions.find(
-        (item) =>
-          item.mode === practiceMode.value &&
-          !item.submittedAt &&
-          !item.config.favorite_only &&
-          item.config.course === selected.value?.course &&
-          item.config.subject === selected.value?.subject,
-      ) ?? null
+    const recent: Partial<Record<PracticeSession['mode'], PracticeSession>> = {}
+    for (const item of sessions) {
+      if (
+        !item.submittedAt &&
+        !item.config.favorite_only &&
+        item.config.course === selected.value.course &&
+        item.config.subject === selected.value.subject
+      ) {
+        recent[item.mode] ??= item
+        if (recent.instant && recent.mock) break
+      }
+    }
+    recentSessions.value = recent
   },
 )
 function openLast(session: PracticeSession, review: boolean) {
@@ -636,6 +643,7 @@ watch(studyRecordVersion, () => {
               <h2 class="text-xl font-semibold">还差一步</h2>
             </div>
             <USelect
+              :ui="{ content: 'z-[200]' }"
               v-if="favorites"
               v-model="favoriteActivity"
               :items="[
@@ -679,91 +687,104 @@ watch(studyRecordVersion, () => {
               >
             </div>
           </header>
-          <div
-            v-if="lastSession"
-            class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-(--border-color-base) p-4"
+          <Transition
+            mode="out-in"
+            enter-active-class="transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none"
+            enter-from-class="opacity-0 translate-y-2 motion-reduce:translate-y-0"
+            leave-active-class="transition-opacity duration-100 ease-in motion-reduce:transition-none"
+            leave-to-class="opacity-0"
           >
-            <div class="min-w-0 space-y-1">
-              <h3 class="font-semibold">恢复上次记录</h3>
-              <p class="text-sm wrap-anywhere text-(--color-base--subtle)">
-                {{
-                  lastSession.examBlueprint
-                    ? '标准卷'
-                    : summary(lastSession.config)
-                }}
-              </p>
-              <p class="text-sm text-(--color-base--subtle)">
-                开始于 {{ new Date(lastSession.startedAt).toLocaleString() }} ·
-                {{
-                  lastSession.sequence?.length || lastSession.questions.length
-                }}
-                题
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <UButton
-                color="neutral"
-                variant="outline"
-                icon="i-lucide-chart-no-axes-combined"
-                :disabled="!lastSession.questions.length"
-                @click="openLast(lastSession, true)"
-                >查看分析</UButton
+            <div :key="practiceMode" class="space-y-6">
+              <div
+                v-if="lastSession"
+                class="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-(--border-color-base) p-4"
               >
-              <UButton
-                icon="i-lucide-play"
-                @click="openLast(lastSession, false)"
-                >恢复进度</UButton
-              >
+                <div class="min-w-0 space-y-1">
+                  <h3 class="font-semibold">恢复上次记录</h3>
+                  <p class="text-sm wrap-anywhere text-(--color-base--subtle)">
+                    {{
+                      lastSession.examBlueprint
+                        ? '标准卷'
+                        : summary(lastSession.config)
+                    }}
+                  </p>
+                  <p class="text-sm text-(--color-base--subtle)">
+                    开始于
+                    {{ new Date(lastSession.startedAt).toLocaleString() }} ·
+                    {{
+                      lastSession.sequence?.length ||
+                      lastSession.questions.length
+                    }}
+                    题
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <UButton
+                    color="neutral"
+                    variant="outline"
+                    icon="i-lucide-chart-no-axes-combined"
+                    :disabled="!lastSession.questions.length"
+                    @click="openLast(lastSession, true)"
+                    >查看分析</UButton
+                  >
+                  <UButton
+                    icon="i-lucide-play"
+                    @click="openLast(lastSession, false)"
+                    >恢复进度</UButton
+                  >
+                </div>
+              </div>
+              <p v-if="isFixedPtaMock">
+                固定组卷 · 48 题 / 满分 100 分 · 单选 10×1 · 多选
+                9×2（全对得分）· 判断 18×1 · Python 3×10 · SQL 8×3
+              </p>
+              <template v-else>
+                <div v-if="!favorites" class="flex flex-wrap gap-5">
+                  <UCheckbox
+                    :model-value="selected.wrong_only"
+                    label="只看错题"
+                    @update:model-value="changeWrongOnly"
+                  />
+                  <UCheckbox
+                    v-if="mode === 'practice'"
+                    :disabled="!selected.wrong_only"
+                    :model-value="
+                      selected.wrong_only && Boolean(selected.auto_remove_wrong)
+                    "
+                    label="答对后自动移出错题"
+                    @update:model-value="changeAutoRemoveWrong"
+                  />
+                </div>
+                <div class="flex flex-wrap items-center gap-5">
+                  <USelect
+                    :ui="{ content: 'z-[200]' }"
+                    multiple
+                    :model-value="typeSelection"
+                    :items="types"
+                    aria-label="题型"
+                    class="w-56 max-w-full"
+                    @update:model-value="changeTypes"
+                  />
+                  <UTabs
+                    v-model="selected.order"
+                    size="xl"
+                    :content="false"
+                    :items="orders"
+                    aria-label="题目顺序"
+                    class="w-fit max-w-full"
+                  />
+                </div>
+                <QuestionTags
+                  v-model:categories="selected.categories"
+                  v-model:knowledge="selected.knowledge"
+                  :course="selected.course"
+                  :subject="selected.subject"
+                  :type="selected.type"
+                  :types="selected.types"
+                />
+              </template>
             </div>
-          </div>
-          <p v-if="isFixedPtaMock">
-            固定组卷 · 48 题 / 满分 100 分 · 单选 10×1 · 多选 9×2（全对得分）·
-            判断 18×1 · Python 3×10 · SQL 8×3
-          </p>
-          <template v-else>
-            <div v-if="!favorites" class="flex flex-wrap gap-5">
-              <UCheckbox
-                :model-value="selected.wrong_only"
-                label="只看错题"
-                @update:model-value="changeWrongOnly"
-              />
-              <UCheckbox
-                v-if="mode === 'practice'"
-                :disabled="!selected.wrong_only"
-                :model-value="
-                  selected.wrong_only && Boolean(selected.auto_remove_wrong)
-                "
-                label="答对后自动移出错题"
-                @update:model-value="changeAutoRemoveWrong"
-              />
-            </div>
-            <div class="flex flex-wrap items-center gap-5">
-              <USelect
-                multiple
-                :model-value="typeSelection"
-                :items="types"
-                aria-label="题型"
-                class="w-56 max-w-full"
-                @update:model-value="changeTypes"
-              />
-              <UTabs
-                v-model="selected.order"
-                size="xl"
-                :content="false"
-                :items="orders"
-                aria-label="题目顺序"
-                class="w-fit max-w-full"
-              />
-            </div>
-            <QuestionTags
-              v-model:categories="selected.categories"
-              v-model:knowledge="selected.knowledge"
-              :course="selected.course"
-              :subject="selected.subject"
-              :type="selected.type"
-              :types="selected.types"
-            />
-          </template>
+          </Transition>
         </div>
       </section>
     </div>
