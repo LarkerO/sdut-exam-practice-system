@@ -20,7 +20,7 @@ import {
 } from '@nestjs/common';
 import type { Request } from 'express';
 import { timingSafeEqual } from 'node:crypto';
-import type { SubmissionInput } from '@sdut/oj-contracts';
+import type { ExamBatchSubmitInput, SubmissionInput } from '@sdut/oj-contracts';
 import type { Claim, Completion, Lease } from '@sdut/oj-contracts/worker';
 import { ApiResponseUtil } from '../common/api.response';
 import { TokenGuard } from '../auth/token.guard';
@@ -93,6 +93,36 @@ export class OjController {
     @Param('code') code: string,
   ) {
     return ok(await this.oj.history(user(req), code));
+  }
+  @Post('exams/:sessionId/batch-submit')
+  @HttpCode(200)
+  async batchSubmitExam(
+    @Req() req: Request,
+    @Param('sessionId') sessionId: string,
+    @Body() body: ExamBatchSubmitInput,
+  ) {
+    return ok(
+      await this.oj.batchSubmitExam(
+        user(req),
+        sessionId,
+        body,
+        req.get('X-Study-Revision'),
+      ),
+    );
+  }
+  @Get('exams/:sessionId/summary') async examSummary(
+    @Req() req: Request,
+    @Param('sessionId') sessionId: string,
+  ) {
+    return ok(await this.oj.examSummary(user(req), sessionId));
+  }
+  @Post('exams/:sessionId/requeue-se')
+  @HttpCode(200)
+  async requeueExamSe(
+    @Req() req: Request,
+    @Param('sessionId') sessionId: string,
+  ) {
+    return ok(await this.oj.requeueExamSe(user(req), sessionId));
   }
 }
 

@@ -554,7 +554,6 @@ const ojSessionId = computed(
 
 function handleOjGraded(submission: SubmissionDetail) {
   if (
-    examMode ||
     disposed ||
     sessionOwner !== studyScope() ||
     submission.mode !== 'submit' ||
@@ -566,9 +565,22 @@ function handleOjGraded(submission: SubmissionDetail) {
   const question =
     currentQuestion.value?.unique_code === submission.questionCode
       ? currentQuestion.value
-      : questions.value.find((q) => q.unique_code === submission.questionCode)
+      : examMode
+        ? (examRecord.value?.questions.find(
+            (q) => q.unique_code === submission.questionCode,
+          ) as unknown as Question | undefined)
+        : questions.value.find((q) => q.unique_code === submission.questionCode)
   if (!question) return
   const correct = submission.verdict === 'AC'
+  if (examMode) {
+    // Mock exam keeps the highest score across repeated submissions.
+    exam.applyOjResult(question.pid, correct)
+    if (correct && currentQuestion.value?.pid === question.pid) {
+      isAnswerCorrect.value = true
+    }
+    void exam.refreshOjExamSummary(false)
+    return
+  }
   localResults.value[question.pid] = correct
   if (currentQuestion.value?.pid === question.pid) {
     isAnswerCorrect.value = correct
@@ -1163,6 +1175,25 @@ onBeforeUnmount(() => {
               : ''
             : `已答 ${examAnswered} / ${questionsInfo.total_questions}`
         }}</span>
+        <UBadge
+          v-if="exam.ojPendingCount.value > 0"
+          color="primary"
+          variant="subtle"
+          size="xs"
+        >
+          OJ 判题中（{{ exam.ojPendingCount.value }} 题）
+        </UBadge>
+        <UButton
+          v-if="exam.ojFailedSystemCount.value > 0"
+          size="xs"
+          color="warning"
+          variant="soft"
+          icon="i-lucide-refresh-cw"
+          :loading="exam.ojSummaryLoading.value"
+          @click="exam.requeueOjSe"
+        >
+          重新判题 (SE {{ exam.ojFailedSystemCount.value }})
+        </UButton>
       </div>
       <div
         class="question-render-info__id"
@@ -1231,11 +1262,30 @@ onBeforeUnmount(() => {
         </div>
         <OjQuestion
           v-if="isOjQuestion"
-          :key="currentQuestion.unique_code"
+          :key="`${currentQuestion.unique_code}:${examSubmitted}`"
           :question="currentQuestion"
           :type-label="renderQuestionType(currentQuestion.type)"
           :session-id="ojSessionId"
           :exam-mode="examMode"
+          :exam-submitted="examMode && examSubmitted"
+          :exam-best-passed="
+            examMode && examRecord?.results[currentQuestion.pid] === true
+          "
+          :exam-attempts="
+            examMode
+              ? exam.ojExamSummary.value?.questions.find(
+                  (q) => q.questionCode === currentQuestion?.unique_code,
+                )?.attempts
+              : undefined
+          "
+          :initial-code="
+            examMode
+              ? String(examRecord?.answers[currentQuestion.pid]?.[0] || '')
+              : undefined
+          "
+          @code-change="
+            examMode && exam.updateOjCode(currentQuestion.pid, $event)
+          "
           @graded="handleOjGraded"
         />
         <template v-else>

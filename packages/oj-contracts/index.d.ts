@@ -50,6 +50,8 @@ export interface SubmissionInput {
   questionCode: string;
   mode: 'run' | 'submit';
   sourceCode: string;
+  /** Optional mock exam session UUID for exam-scoped batching and best-score aggregation. */
+  examSessionId?: string;
 }
 export interface CaseResult {
   index: number;
@@ -94,4 +96,33 @@ export interface OjSummary {
 export interface OjClearResult {
   deleted: number;
   skippedActive: number;
+}
+export interface ExamBatchItem {
+  requestId: string;
+  questionCode: string;
+  sourceCode: string;
+}
+export interface ExamBatchSubmitInput {
+  items: ExamBatchItem[];
+}
+export interface ExamQuestionSummary {
+  questionCode: string;
+  attempts: number;
+  bestScore: number;
+  maxScore: number;
+  passed: boolean;
+  pending: number;
+  failedSystem: number;
+  latestSubmissionId: string | null;
+  latestStatus: Status | null;
+  latestVerdict: Verdict | 'SE' | null;
+  bestSubmissionId: string | null;
+}
+export interface ExamSessionSummary {
+  sessionId: string;
+  questions: ExamQuestionSummary[];
+  totalScore: number;
+  maxScore: number;
+  pendingCount: number;
+  failedSystemCount: number;
 }

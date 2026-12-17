@@ -1,7 +1,15 @@
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import type { ExamBatchItem, ExamSessionSummary } from '@sdut/oj-contracts'
 import { get, type ApiEnvelope } from '@/api/api'
 import { studyScope } from '@/idb/idb'
 import { studyRecordVersion } from '@/services/study-changes'
+import { createEventId } from '@/utils/uuid'
+import {
+  batchSubmitOjExam,
+  extractOjError,
+  fetchOjExamSummary,
+  requeueOjExamSe,
+} from '@/services/oj'
 import {
   practiceWriteVersion,
   submitPracticeSession,
@@ -28,6 +36,13 @@ export function usePracticeSession(
   const user = useUserStore()
   const busy = ref(Boolean(session))
   const error = ref('')
+  const ojExamSummary = ref<ExamSessionSummary | null>(null)
+  const ojSummaryLoading = ref(false)
+  const ojPendingCount = computed(() => ojExamSummary.value?.pendingCount ?? 0)
+  const ojFailedSystemCount = computed(
+    () => ojExamSummary.value?.failedSystemCount ?? 0,
+  )
+  let ojPollTimer: ReturnType<typeof setTimeout> | null = null
   const current = computed(() => record.value?.questions[record.value.index])
   const submitted = computed(
     () =>
@@ -71,7 +86,106 @@ export function usePracticeSession(
     record.value.answers[current.value.pid] = value
     void persist().catch(report)
   }
+  function isOj(q: SessionQuestion) {
+    return q.type === 10 || q.type === 11
+  }
+  function updateOjCode(pid: string, code: string) {
+    if (!record.value || submitted.value || invalid.value) return
+    const prev = record.value.answers[pid]?.[0]
+    if (prev === code) return
+    record.value.answers[pid] = code ? [code] : []
+    void persist().catch(report)
+  }
+  // Mock exams allow repeated OJ submissions and keep the highest score (AC > anything else).
+  function applyOjResult(pid: string, correct: boolean | null) {
+    if (!record.value || invalid.value) return
+    const prev = record.value.results[pid]
+    if (prev === true) return
+    if (correct === null && prev === false) return
+    if (prev === correct) return
+    record.value.results[pid] = correct
+    void persist().catch(() => {})
+  }
+  function stopOjPolling() {
+    if (ojPollTimer !== null) {
+      clearTimeout(ojPollTimer)
+      ojPollTimer = null
+    }
+  }
+  function syncSummaryToResults(summary: ExamSessionSummary) {
+    if (!record.value) return
+    const byCode = new Map(summary.questions.map((q) => [q.questionCode, q]))
+    let changed = false
+    for (const q of record.value.questions) {
+      if (!isOj(q) || !q.unique_code) continue
+      const info = byCode.get(q.unique_code)
+      if (!info) continue
+      const next: boolean | null = info.passed
+        ? true
+        : info.pending > 0 || info.failedSystem > 0
+          ? null
+          : false
+      const prev = record.value.results[q.pid]
+      if (prev === true && !info.passed) continue
+      if (prev !== next) {
+        record.value.results[q.pid] = next
+        changed = true
+      }
+    }
+    if (changed && !reviewOnly && !invalid.value) {
+      void persist().catch(() => {})
+    }
+  }
+  async function refreshOjExamSummary(schedule = true) {
+    if (
+      disposed ||
+      !record.value ||
+      record.value.mode !== 'mock' ||
+      studyScope() === 'guest' ||
+      !localStorage.getItem('token') ||
+      !record.value.questions.some(isOj)
+    )
+      return
+    stopOjPolling()
+    ojSummaryLoading.value = true
+    try {
+      const summary = await fetchOjExamSummary(record.value.id)
+      if (disposed) return
+      ojExamSummary.value = summary
+      syncSummaryToResults(summary)
+      if (schedule && summary.pendingCount > 0) {
+        ojPollTimer = setTimeout(() => void refreshOjExamSummary(true), 2000)
+      }
+    } catch {
+      /* Preserve current results when summary fetch fails transiently. */
+    } finally {
+      if (!disposed) ojSummaryLoading.value = false
+    }
+  }
+  async function requeueOjSe() {
+    if (!record.value || record.value.mode !== 'mock') return
+    ojSummaryLoading.value = true
+    try {
+      const summary = await requeueOjExamSe(record.value.id)
+      if (disposed) return
+      ojExamSummary.value = summary
+      syncSummaryToResults(summary)
+      notify.addMessage('success', '已将异常 (SE) 题目重新加入判题队列')
+      if (summary.pendingCount > 0) {
+        ojPollTimer = setTimeout(() => void refreshOjExamSummary(true), 2000)
+      }
+    } catch (cause) {
+      notify.addMessage('failed', extractOjError(cause, '重新判题失败，请重试'))
+    } finally {
+      if (!disposed) ojSummaryLoading.value = false
+    }
+  }
   function complete(q: SessionQuestion) {
+    if (isOj(q)) {
+      if (record.value.results[q.pid] === true) return true
+      const code = record.value.answers[q.pid]?.[0]
+      return typeof code === 'string' && code.trim().length > 0
+    }
     const value = record.value.answers[q.pid]
     if (!value?.length) return false
     if (q.type === 8)
@@ -165,6 +279,13 @@ export function usePracticeSession(
     )
   function gradeAnswers() {
     for (const q of record.value.questions) {
+      if (isOj(q)) {
+        // Keep highest already-recorded OJ result (AC stays true); otherwise null until judged.
+        if (record.value.results[q.pid] !== true && record.value.results[q.pid] !== false) {
+          record.value.results[q.pid] = null
+        }
+        continue
+      }
       if (!complete(q)) continue
       const answer = record.value.answers[q.pid]
       // Written questions require review against the reference; no guessed score.
@@ -196,11 +317,42 @@ export function usePracticeSession(
     tick()
     busy.value = true
     try {
+      const ojQuestions = record.value.questions.filter(isOj)
+      if (ojQuestions.length) {
+        if (studyScope() === 'guest' || !localStorage.getItem('token')) {
+          throw new Error('试卷包含在线编程题，请先登录后再交卷')
+        }
+        if (!navigator.onLine) {
+          throw new Error('当前处于离线状态，联网后方可提交包含编程题的试卷')
+        }
+        const batchIds = (record.value.ojBatchRequestIds ??= {})
+        const items: ExamBatchItem[] = []
+        for (const q of ojQuestions) {
+          if (record.value.results[q.pid] === true) continue
+          const code = record.value.answers[q.pid]?.[0]
+          if (typeof code !== 'string' || !code.trim() || !q.unique_code) continue
+          const reqId = (batchIds[q.pid] ??= createEventId())
+          items.push({
+            requestId: reqId,
+            questionCode: q.unique_code,
+            sourceCode: code,
+          })
+        }
+        await persist()
+        if (items.length) {
+          const summary = await batchSubmitOjExam(record.value.id, { items })
+          ojExamSummary.value = summary
+          syncSummaryToResults(summary)
+        }
+      }
       gradeAnswers()
       record.value.submittedAt = Date.now()
       record.value.index = 0
       await writes.catch(() => {})
       await submitPracticeSession(record.value)
+      if (ojQuestions.length) {
+        void refreshOjExamSummary(true)
+      }
       if (
         record.value.config.wrong_only &&
         record.value.config.auto_remove_wrong
@@ -252,6 +404,9 @@ export function usePracticeSession(
     if (!session) return
     await load()
     if (disposed) return
+    if (record.value?.mode === 'mock' && record.value.questions.some(isOj)) {
+      void refreshOjExamSummary(true)
+    }
     window.addEventListener('pagehide', saveOnHide)
     document.addEventListener('visibilitychange', visibilityChanged)
     timer = setInterval(() => {
@@ -275,6 +430,7 @@ export function usePracticeSession(
     lastTick = Date.now()
   }
   onBeforeUnmount(() => {
+    stopOjPolling()
     window.removeEventListener('pagehide', saveOnHide)
     document.removeEventListener('visibilitychange', visibilityChanged)
     disposed = true
@@ -296,5 +452,13 @@ export function usePracticeSession(
     submit,
     retry,
     back,
+    updateOjCode,
+    applyOjResult,
+    ojExamSummary,
+    ojPendingCount,
+    ojFailedSystemCount,
+    ojSummaryLoading,
+    refreshOjExamSummary,
+    requeueOjSe,
   }
 }

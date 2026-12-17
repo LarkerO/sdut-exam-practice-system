@@ -49,10 +49,15 @@ const props = defineProps<{
   typeLabel?: string
   sessionId: string
   examMode?: boolean
+  examSubmitted?: boolean
+  examBestPassed?: boolean
+  examAttempts?: number
+  initialCode?: string
 }>()
 
 const emit = defineEmits<{
   graded: [submission: SubmissionDetail]
+  'code-change': [code: string]
 }>()
 
 const authStore = useAuthStore()
@@ -111,9 +116,11 @@ const sqlSchema = computed(() => {
 
 const langStatus = computed(() => ojStatus.value?.languages[language.value])
 
+const isReadOnly = computed(() => Boolean(props.examMode && props.examSubmitted))
+
 const canExecute = computed(
   () =>
-    !props.examMode &&
+    !isReadOnly.value &&
     isAuthenticated.value &&
     online.value &&
     Boolean(problem.value) &&
@@ -123,8 +130,10 @@ const canExecute = computed(
 )
 
 const statusNotice = computed(() => {
-  if (props.examMode) {
-    return '模拟考试暂不支持在线判题作答，将在后续版本支持。'
+  if (props.examMode && props.examSubmitted) {
+    return props.examBestPassed
+      ? '模拟考试已交卷，本题已冻结且按最高成绩计入满分。'
+      : '模拟考试已交卷，本题代码已冻结（仅计全对满分，按最高成绩计入）。'
   }
   if (!isAuthenticated.value) {
     return '当前为访客模式，可查看题面并保存本地草稿；运行与提交请先登录。'
@@ -148,6 +157,7 @@ const statusNotice = computed(() => {
 
 function handleCodeChange(next: string) {
   code.value = next
+  emit('code-change', next)
   if (currentScope.value) {
     persistDraft(currentScope.value, next)
   }
@@ -160,7 +170,12 @@ async function runCode(mode: 'run' | 'submit') {
   }
   consoleTab.value = 'result'
   mobilePane.value = 'console'
-  await submission.execute(props.question.unique_code, mode, code.value)
+  await submission.execute(
+    props.question.unique_code,
+    mode,
+    code.value,
+    props.examMode ? props.sessionId : undefined,
+  )
 }
 
 function handleLoadCode(source: string) {
@@ -194,7 +209,7 @@ async function loadProblem() {
   if (!isAuthenticated.value) {
     const draft = await getOjDraft(fallbackScope)
     if (token !== loadEpoch) return
-    code.value = draft?.code ?? ''
+    code.value = draft?.code || props.initialCode || ''
     loadingProblem.value = false
     return
   }
@@ -212,7 +227,7 @@ async function loadProblem() {
       if (isCanceledError(problemResult.reason)) return
       problemError.value = extractOjError(problemResult.reason, '加载题目配置失败')
       const draft = await getOjDraft(fallbackScope)
-      if (token === loadEpoch) code.value = draft?.code ?? ''
+      if (token === loadEpoch) code.value = draft?.code || props.initialCode || ''
       return
     }
     const loaded = problemResult.value
@@ -226,7 +241,9 @@ async function loadProblem() {
     }
     const draft = await getOjDraft(scope)
     if (token !== loadEpoch) return
-    code.value = draft?.code ?? ''
+    code.value = props.examSubmitted
+      ? (props.initialCode || draft?.code || '')
+      : (draft?.code || props.initialCode || '')
     if (draft?.pendingSubmissionId) {
       consoleTab.value = 'result'
       void submission.resume(draft.pendingSubmissionId, questionCode)
@@ -291,6 +308,23 @@ onBeforeUnmount(() => {
       >
         {{ pane.label }}
       </button>
+    </div>
+
+    <div
+      v-if="examMode && !examSubmitted"
+      class="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-color-base) bg-(--background-color-primary--hover) px-4 py-1.5 text-xs text-(--color-base)"
+    >
+      <span>
+        模拟考试模式：允许反复运行与提交，仅计全对满分（按最高成绩计入），交卷时自动提交未通过题目的当前代码。
+      </span>
+      <div class="flex items-center gap-2">
+        <span v-if="examAttempts" class="text-(--color-base--subtle)">
+          已提交 {{ examAttempts }} 次
+        </span>
+        <UBadge v-if="examBestPassed" color="success" variant="subtle" size="xs">
+          已拿满分
+        </UBadge>
+      </div>
     </div>
 
     <div
@@ -478,7 +512,7 @@ onBeforeUnmount(() => {
             :model-value="code"
             :language="language"
             :sql-schema="sqlSchema"
-            :readonly="Boolean(examMode)"
+            :readonly="isReadOnly"
             @update:model-value="handleCodeChange"
             @run="runCode('run')"
             @submit="runCode('submit')"

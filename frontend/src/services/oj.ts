@@ -1,5 +1,7 @@
 import axios from 'axios'
 import type {
+  ExamBatchSubmitInput,
+  ExamSessionSummary,
   OjClearResult,
   OjStatus,
   OjSummary,
@@ -117,5 +119,45 @@ export async function deleteOjSubmission(
 
 export async function clearOjSubmissions(): Promise<OjClearResult> {
   const response = await del<ApiEnvelope<OjClearResult>>('/oj/submissions')
+  return response.data.data
+}
+
+export async function batchSubmitOjExam(
+  sessionId: string,
+  body: ExamBatchSubmitInput,
+  signal?: AbortSignal,
+): Promise<ExamSessionSummary> {
+  const response = await post<ApiEnvelope<ExamSessionSummary>>(
+    `/oj/exams/${encodeURIComponent(sessionId)}/batch-submit`,
+    body,
+    {
+      headers: recordHeaders('attempts'),
+      signal,
+    },
+  )
+  return response.data.data
+}
+
+export async function fetchOjExamSummary(
+  sessionId: string,
+  signal?: AbortSignal,
+): Promise<ExamSessionSummary> {
+  const response = await get<ApiEnvelope<ExamSessionSummary>>(
+    `/oj/exams/${encodeURIComponent(sessionId)}/summary`,
+    undefined,
+    { signal },
+  )
+  return response.data.data
+}
+
+export async function requeueOjExamSe(
+  sessionId: string,
+  signal?: AbortSignal,
+): Promise<ExamSessionSummary> {
+  const response = await post<ApiEnvelope<ExamSessionSummary>>(
+    `/oj/exams/${encodeURIComponent(sessionId)}/requeue-se`,
+    {},
+    { signal },
+  )
   return response.data.data
 }

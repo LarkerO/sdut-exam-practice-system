@@ -149,9 +149,10 @@ export function useOjSubmission(options: UseOjSubmissionOptions = {}) {
     questionCode: string,
     mode: 'run' | 'submit',
     sourceCode: string,
+    examSessionId?: string,
   ): Promise<boolean> {
     if (submitting.value || polling.value) return false
-    const payloadKey = `${questionCode}\0${mode}\0${sourceCode}`
+    const payloadKey = `${questionCode}\0${mode}\0${examSessionId || ''}\0${sourceCode}`
     const requestId =
       pendingRetry && pendingRetry.key === payloadKey
         ? pendingRetry.requestId
@@ -164,7 +165,13 @@ export function useOjSubmission(options: UseOjSubmissionOptions = {}) {
     error.value = ''
     try {
       const detail = await createOjSubmission(
-        { requestId, questionCode, mode, sourceCode },
+        {
+          requestId,
+          questionCode,
+          mode,
+          sourceCode,
+          ...(examSessionId ? { examSessionId } : {}),
+        },
         ctrl.signal,
       )
       if (token !== epoch) return false
