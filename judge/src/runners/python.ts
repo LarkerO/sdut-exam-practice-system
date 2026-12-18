@@ -3,8 +3,39 @@ import type { JudgeTask } from '@sdut/oj-contracts/worker';
 import { matchesStandardIo } from '../checkers/standard-io';
 import {
   runInPythonSandbox,
+  type PythonRunOptions,
+  type PythonRunResult,
   type PythonSandboxConfig,
 } from '../sandbox/python-sandbox';
+import { runGoJudge, type GoJudgeConfig } from '../sandbox/go-judge';
+
+export interface PythonEngine {
+  name: PythonSandboxConfig['mode'] | 'go-judge';
+  run(options: PythonRunOptions): Promise<PythonRunResult>;
+}
+
+export function pythonEngine(
+  config: PythonSandboxConfig,
+  go?: GoJudgeConfig,
+): PythonEngine {
+  if (go)
+    return { name: 'go-judge', run: (options) => runGoJudge(go, options) };
+  return {
+    name: config.mode,
+    async run(options) {
+      const result = await runInPythonSandbox(config, options);
+      if (
+        config.mode === 'bwrap' &&
+        result.exitCode !== 0 &&
+        !result.timedOut &&
+        !result.outputExceeded &&
+        result.stderr.trimStart().startsWith('bwrap:')
+      )
+        throw new SandboxFailure(result.stderr);
+      return result;
+    },
+  };
+}
 
 export type PythonConfig = Extract<ProblemConfig, { language: 'python' }>;
 
@@ -31,10 +62,10 @@ export class SandboxFailure extends Error {
 }
 
 export async function checkPythonSandbox(
-  sandbox: PythonSandboxConfig,
+  sandbox: PythonEngine,
   signal: AbortSignal,
 ) {
-  const result = await runInPythonSandbox(sandbox, {
+  const result = await sandbox.run({
     sourceCode: 'print(input())',
     stdin: 'ready\n',
     cpuSeconds: 1,
@@ -79,7 +110,7 @@ function isSyntaxFailure(stderr: string): boolean {
 }
 
 export async function judgePython(
-  sandbox: PythonSandboxConfig,
+  sandbox: PythonEngine,
   task: JudgeTask,
   signal: AbortSignal,
 ): Promise<CaseResult[]> {
@@ -112,7 +143,7 @@ export async function judgePython(
     if (typeof expected !== 'string') {
       throw new Error('Invalid Python expected output');
     }
-    const run = await runInPythonSandbox(sandbox, {
+    const run = await sandbox.run({
       sourceCode: task.sourceCode,
       stdin: input,
       cpuSeconds,
@@ -134,13 +165,6 @@ export async function judgePython(
     } else if (run.memoryExceeded) {
       verdict = 'MLE';
       message = `内存使用超过上限（${memoryMb} MiB）。`;
-    } else if (
-      run.exitCode !== 0 &&
-      sandbox.mode === 'bwrap' &&
-      run.stderr.trimStart().startsWith('bwrap:')
-    ) {
-      // Treat sandbox bootstrap failures as infrastructure errors (SE), never student RE.
-      throw new SandboxFailure(run.stderr);
     } else if (run.exitCode !== 0) {
       verdict = isSyntaxFailure(run.stderr) ? 'CE' : 'RE';
       message = sanitizePythonStderr(run.stderr);
@@ -154,11 +178,12 @@ export async function judgePython(
       index,
       verdict,
       timeMs: run.timeMs,
+      ...(run.memoryKb !== undefined ? { memoryKb: run.memoryKb } : {}),
     };
     if (includeFeedback) {
       if (verdict === 'AC' || verdict === 'WA') {
         const [preview, truncated] = truncateUtf8(
-          run.stdout.replace(/\r\n/g, '\n'),
+          run.stdout.replace(/\r\n/g, '\n').replaceAll('\0', '\uFFFD'),
           MAX_PREVIEW_BYTES,
         );
         item.actual = preview;

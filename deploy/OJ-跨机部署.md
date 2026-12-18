@@ -29,7 +29,21 @@
    - MySQL 节点另需 `OJ_MYSQL_PASSWORD=<独立 32+ 字符随机口令>`
 3. 按需启动：
    - MySQL：`docker compose -p oj-mysql -f deploy/docker-compose.judge.yml up -d --build`
-   - Python：`docker compose -p oj-python -f deploy/docker-compose.judge-python.yml up -d --build`
+   - Python：先按下方说明配置独立执行密钥，在专用评测机执行 `docker compose -p oj-python -f deploy/docker-compose.judge-python.yml up -d --build`
+
+## Python 公网部署
+
+业务机 A 运行后端，单独配置 HTTPS 域名和反代，见 [Nginx 示例](nginx-internal-oj.example.conf)。评测机 B 只需能出站访问 A。任务、源码、输入和预期答案均随 HTTPS 长轮询响应返回，不需要 A 主动连接 B。普通前端域名和后端裸端口都要阻止公网直接访问内部接口。使用受信任证书，禁止关闭证书验证。
+
+B 的 Compose 环境需提供以下变量：
+
+- `OJ_BACKEND_URL=https://oj-internal.example.com:8443`，只填写源地址，不带 /api。go-judge 模式除回环地址外要求 HTTPS。
+- `OJ_WORKER_TOKEN` 与 A 一致，`OJ_WORKER_ID` 每个 Worker 实例唯一。
+- `OJ_GO_JUDGE_TOKEN` 仅在 B 使用，用 `openssl rand -hex 32` 单独生成，不得复用后端密钥。限制 Docker 管理权限，避免分享包含环境变量的 inspect 或 compose config 输出。
+
+Compose 默认使用 go-judge v1.14.2 和 Debian 12 的 Python 3，只有 Worker 和执行容器连接内部 execution 网络，不发布 5050 端口。仅在专用、可信的 Linux 虚拟机运行，执行容器按上游要求使用 privileged，禁止与业务服务混部。开启 ES_NO_FALLBACK，cgroup 配置失败时检查启动日志，不能靠关闭隔离恢复。参考 [上游部署](https://docs.goj.ac/install) 和 [参数](https://docs.goj.ac/configuration)。
+
+如需手动退回旧引擎，在 B 设置 `OJ_PYTHON_ENGINE=sandbox` 后重建 python-judge，仍需保留 Compose 的两份密钥。直接启动旧 Worker 且未设置引擎时沿用原沙箱。MySQL 继续单独部署。
 
 ## 注意事项
 

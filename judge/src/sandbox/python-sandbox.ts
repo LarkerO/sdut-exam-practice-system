@@ -26,6 +26,7 @@ export interface PythonRunOptions {
 }
 
 export interface PythonRunResult {
+  memoryKb?: number;
   exitCode: number | null;
   exitSignal: NodeJS.Signals | null;
   stdout: string;

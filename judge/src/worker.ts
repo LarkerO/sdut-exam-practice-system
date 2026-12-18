@@ -12,7 +12,8 @@ import {
   judgePython,
   SandboxFailure,
 } from './runners/python';
-import type { PythonSandboxConfig } from './sandbox/python-sandbox';
+import type { PythonEngine } from './runners/python';
+import { EngineError } from './sandbox/go-judge';
 
 export interface Settings {
   backend: URL;
@@ -20,7 +21,7 @@ export interface Settings {
   workerId: string;
   language?: Language;
   mysql?: Server;
-  python?: PythonSandboxConfig;
+  python?: PythonEngine;
 }
 
 export class Worker {
@@ -30,7 +31,8 @@ export class Worker {
   private report(stage: string, error: unknown, submissionId?: string) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
     let reason = 'unknown';
-    if (error instanceof SandboxFailure) reason = error.message;
+    if (error instanceof SandboxFailure || error instanceof EngineError)
+      reason = error.message;
     else if (
       error instanceof Error &&
       /^(Judge API \d{3}|Invalid judge response|Probe timeout)$/.test(
@@ -140,7 +142,7 @@ export class Worker {
     if (!this.settings.mysql) throw new Error('MySQL runner not configured');
     return this.settings.mysql;
   }
-  private requirePython(): PythonSandboxConfig {
+  private requirePython(): PythonEngine {
     if (!this.settings.python) throw new Error('Python runner not configured');
     return this.settings.python;
   }

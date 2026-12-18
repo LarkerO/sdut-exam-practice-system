@@ -1,0 +1,8 @@
+FROM criyle/go-judge:v1.14.2 AS upstream
+FROM debian:bookworm-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt
+COPY --from=upstream /opt/go-judge /opt/mount.yaml /opt/
+ENTRYPOINT ["/opt/go-judge"]

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Language } from '@sdut/oj-contracts';
 import { Worker, type Settings } from './worker';
 import type { PythonSandboxMode } from './sandbox/python-sandbox';
+import { pythonEngine } from './runners/python';
 
 function secret(name: string) {
   const path = process.env[name + '_FILE'];
@@ -53,14 +54,45 @@ async function main() {
       password: secret('OJ_MYSQL_PASSWORD'),
     };
   } else {
-    settings.python = {
-      mode: parsePythonSandbox(),
-      pythonBin: process.env.OJ_PYTHON_BIN || 'python3',
-      workRoot: process.env.OJ_PYTHON_WORKDIR || undefined,
-      bwrapBin: process.env.OJ_BWRAP_BIN || 'bwrap',
-      dockerImage: process.env.OJ_PYTHON_DOCKER_IMAGE || 'python:3.11-slim',
-      dockerRuntime: process.env.OJ_PYTHON_DOCKER_RUNTIME || undefined,
-    };
+    const engine = process.env.OJ_PYTHON_ENGINE || 'sandbox';
+    if (!['sandbox', 'go-judge'].includes(engine))
+      throw new Error('Invalid engine');
+    const go =
+      engine === 'go-judge'
+        ? {
+            url: new URL(process.env.OJ_GO_JUDGE_URL || 'http://go-judge:5050'),
+            token: secret('OJ_GO_JUDGE_TOKEN'),
+            pythonBin: '/usr/bin/python3',
+          }
+        : undefined;
+    if (
+      go &&
+      backend.protocol !== 'https:' &&
+      !['localhost', '127.0.0.1', '[::1]'].includes(backend.hostname)
+    )
+      throw new Error('HTTPS required');
+    if (
+      go &&
+      go.url.protocol !== 'https:' &&
+      !(
+        go.url.protocol === 'http:' &&
+        ['go-judge', 'localhost', '127.0.0.1', '[::1]'].includes(
+          go.url.hostname,
+        )
+      )
+    )
+      throw new Error('Invalid engine URL');
+    settings.python = pythonEngine(
+      {
+        mode: parsePythonSandbox(),
+        pythonBin: process.env.OJ_PYTHON_BIN || 'python3',
+        workRoot: process.env.OJ_PYTHON_WORKDIR || undefined,
+        bwrapBin: process.env.OJ_BWRAP_BIN || 'bwrap',
+        dockerImage: process.env.OJ_PYTHON_DOCKER_IMAGE || 'python:3.11-slim',
+        dockerRuntime: process.env.OJ_PYTHON_DOCKER_RUNTIME || undefined,
+      },
+      go,
+    );
   }
 
   const worker = new Worker(settings);

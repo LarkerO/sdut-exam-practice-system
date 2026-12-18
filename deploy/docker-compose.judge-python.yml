@@ -1,5 +1,20 @@
 services:
+  go-judge:
+    build:
+      context: ..
+      dockerfile: deploy/judge/Dockerfile.go-judge
+    restart: unless-stopped
+    privileged: true
+    shm_size: 256m
+    networks: [execution]
+    environment:
+      ES_HTTP_ADDR: ":5050"
+      ES_AUTH_TOKEN: ${OJ_GO_JUDGE_TOKEN:?Set a separate execution token}
+      ES_NO_FALLBACK: "true"
+      ES_PARALLELISM: "1"
   python-judge:
+    networks: [default, execution]
+    depends_on: [go-judge]
     # Reap orphaned sandbox descendants after forced termination.
     init: true
     image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-python:${IMAGE_TAG:-latest}
@@ -8,14 +23,17 @@ services:
       dockerfile: deploy/judge/Dockerfile.python
     restart: unless-stopped
     environment:
-      OJ_BACKEND_URL: ${OJ_BACKEND_URL:?Specify the private backend origin}
+      OJ_BACKEND_URL: ${OJ_BACKEND_URL:?Specify the HTTPS backend origin}
       OJ_WORKER_ID: ${OJ_WORKER_ID:-python-01}
       OJ_WORKER_LANGUAGE: python
       OJ_WORKER_TOKEN_FILE: /run/secrets/worker_token
-      OJ_PYTHON_SANDBOX: ${OJ_PYTHON_SANDBOX:-bwrap}
+      OJ_PYTHON_ENGINE: ${OJ_PYTHON_ENGINE:-go-judge}
+      OJ_GO_JUDGE_URL: http://go-judge:5050
+      OJ_GO_JUDGE_TOKEN_FILE: /run/secrets/execution_token
+      OJ_PYTHON_SANDBOX: bwrap
       OJ_PYTHON_BIN: /usr/bin/python3
       OJ_PYTHON_WORKDIR: /tmp
-    secrets: [worker_token]
+    secrets: [worker_token, execution_token]
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=64m
     read_only: true
@@ -30,6 +48,12 @@ services:
     pids_limit: 64
     stop_grace_period: 20s
 
+networks:
+  execution:
+    internal: true
+
 secrets:
+  execution_token:
+    environment: OJ_GO_JUDGE_TOKEN
   worker_token:
     environment: OJ_WORKER_TOKEN
