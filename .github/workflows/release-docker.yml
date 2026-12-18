@@ -143,6 +143,8 @@ jobs:
           target: backend
           platforms: ${{ inputs.platforms }}
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ needs.prepare.outputs.backend_tags }}
           build-args: |
             APP_COMMIT_ID=${{ github.sha }}
@@ -178,6 +180,8 @@ jobs:
           target: frontend
           platforms: ${{ inputs.platforms }}
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ needs.prepare.outputs.frontend_tags }}
           build-args: |
             APP_COMMIT_ID=${{ github.sha }}
@@ -213,6 +217,8 @@ jobs:
           file: deploy/judge/Dockerfile
           platforms: ${{ inputs.platforms }}
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ needs.prepare.outputs.judge_mysql_tags }}
           cache-from: type=gha,scope=teps-judge-mysql
           cache-to: type=gha,mode=min,scope=teps-judge-mysql
@@ -245,6 +251,8 @@ jobs:
           file: deploy/judge/Dockerfile.python
           platforms: ${{ inputs.platforms }}
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ needs.prepare.outputs.judge_python_tags }}
           cache-from: type=gha,scope=teps-judge-python
           cache-to: type=gha,mode=min,scope=teps-judge-python
@@ -277,6 +285,8 @@ jobs:
           file: deploy/judge/Dockerfile.go-judge
           platforms: ${{ inputs.platforms }}
           push: true
+          provenance: false
+          sbom: false
           tags: ${{ needs.prepare.outputs.judge_go_judge_tags }}
           cache-from: type=gha,scope=teps-judge-go-judge
           cache-to: type=gha,mode=min,scope=teps-judge-go-judge
