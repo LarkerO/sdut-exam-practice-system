@@ -1,8 +1,12 @@
 import { readFileSync } from 'node:fs';
 import type { Language } from '@sdut/oj-contracts';
 import { Worker, type Settings } from './worker';
-import type { PythonSandboxMode } from './sandbox/python-sandbox';
+import type {
+  PythonSandboxMode,
+  PythonSandboxConfig,
+} from './sandbox/python-sandbox';
 import { pythonEngine } from './runners/python';
+import { PythonPool } from './runners/python-pool';
 
 function secret(name: string) {
   const path = process.env[name + '_FILE'];
@@ -66,7 +70,6 @@ async function main() {
           }
         : undefined;
     if (
-      go &&
       backend.protocol !== 'https:' &&
       !['localhost', '127.0.0.1', '[::1]'].includes(backend.hostname)
     )
@@ -82,16 +85,23 @@ async function main() {
       )
     )
       throw new Error('Invalid engine URL');
-    settings.python = pythonEngine(
-      {
-        mode: parsePythonSandbox(),
-        pythonBin: process.env.OJ_PYTHON_BIN || 'python3',
-        workRoot: process.env.OJ_PYTHON_WORKDIR || undefined,
-        bwrapBin: process.env.OJ_BWRAP_BIN || 'bwrap',
-        dockerImage: process.env.OJ_PYTHON_DOCKER_IMAGE || 'python:3.11-slim',
-        dockerRuntime: process.env.OJ_PYTHON_DOCKER_RUNTIME || undefined,
-      },
-      go,
+    const sandbox: PythonSandboxConfig = {
+      mode: parsePythonSandbox(),
+      pythonBin: process.env.OJ_PYTHON_BIN || 'python3',
+      workRoot: process.env.OJ_PYTHON_WORKDIR || undefined,
+      bwrapBin: process.env.OJ_BWRAP_BIN || 'bwrap',
+      dockerImage: process.env.OJ_PYTHON_DOCKER_IMAGE || 'python:3.11-slim',
+      dockerRuntime: process.env.OJ_PYTHON_DOCKER_RUNTIME || undefined,
+    };
+    if (go && go.token === settings.token)
+      throw new Error('Separate tokens required');
+    const concurrency = Number(process.env.OJ_PYTHON_CONCURRENCY ?? 1);
+    if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8)
+      throw new Error('Invalid concurrency');
+    settings.concurrency = go ? concurrency : 1;
+    settings.python = new PythonPool(
+      pythonEngine(sandbox, go),
+      go ? pythonEngine(sandbox) : undefined,
     );
   }
 
@@ -99,7 +109,11 @@ async function main() {
   const shutdown = new AbortController();
   for (const s of ['SIGINT', 'SIGTERM'])
     process.once(s, () => shutdown.abort());
-  await worker.run(shutdown.signal);
+  await Promise.all(
+    Array.from({ length: settings.concurrency ?? 1 }, () =>
+      worker.run(shutdown.signal),
+    ),
+  );
 }
 void main().catch(() => {
   console.error('判题节点启动失败，请检查连接地址和密钥配置。');

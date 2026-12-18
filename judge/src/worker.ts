@@ -7,12 +7,8 @@ import type {
   Completion,
 } from '@sdut/oj-contracts/worker';
 import { judge, type Server } from './mysql';
-import {
-  checkPythonSandbox,
-  judgePython,
-  SandboxFailure,
-} from './runners/python';
-import type { PythonEngine } from './runners/python';
+import { SandboxFailure } from './runners/python';
+import type { PythonPool } from './runners/python-pool';
 import { EngineError } from './sandbox/go-judge';
 
 export interface Settings {
@@ -21,12 +17,11 @@ export interface Settings {
   workerId: string;
   language?: Language;
   mysql?: Server;
-  python?: PythonEngine;
+  python?: PythonPool;
+  concurrency?: number;
 }
 
 export class Worker {
-  private nextProbe = 0;
-
   constructor(private settings: Settings) {}
   private report(stage: string, error: unknown, submissionId?: string) {
     const code = (error as NodeJS.ErrnoException | null)?.code;
@@ -86,10 +81,9 @@ export class Worker {
 
   async once(signal: AbortSignal, waitSeconds = 15) {
     const language: Language = this.settings.language ?? 'mysql';
-    if (language === 'python' && performance.now() >= this.nextProbe) {
+    if (language === 'python') {
       try {
-        await checkPythonSandbox(this.requirePython(), signal);
-        this.nextProbe = performance.now() + 30_000;
+        await this.requirePython().prepare(signal);
       } catch (error) {
         if (!signal.aborted) this.report('probe', error);
         throw error;
@@ -108,25 +102,42 @@ export class Worker {
     const lease = { workerId, submissionId, leaseToken };
     const lost = new AbortController();
     const running = AbortSignal.any([lost.signal, signal]);
+    let missed = false;
     const heartbeat = setInterval(() => {
-      void this.post('heartbeat', lease, running).catch((error) => {
-        if (!running.aborted) this.report('heartbeat', error, submissionId);
-        lost.abort();
-      });
+      void this.post('heartbeat', lease, running)
+        .then(() => {
+          missed = false;
+        })
+        .catch((error) => {
+          if (!running.aborted) this.report('heartbeat', error, submissionId);
+          // The second 10s heartbeat still fits a 30s lease, including the 6s HTTP deadline.
+          if (
+            language === 'python' &&
+            !missed &&
+            (error instanceof TypeError ||
+              error?.name === 'TimeoutError' ||
+              /^Judge API 5\d\d$/.test(error?.message))
+          ) {
+            missed = true;
+            return;
+          }
+          lost.abort();
+        });
     }, 10000);
     let stage = 'execute';
     try {
       const results =
         task.config.language === 'python'
-          ? await judgePython(this.requirePython(), task, running)
+          ? await this.requirePython().judge(task, running)
           : await judge(this.requireMysql(), task, running);
       running.throwIfAborted();
       stage = 'complete';
       await this.post('complete', { ...lease, results }, running);
       return true;
     } catch (error) {
-      if (stage === 'execute') this.nextProbe = 0;
       if (!running.aborted) this.report(stage, error, submissionId);
+      // Let the lease expire if the remote execution could still be running.
+      if (error instanceof EngineError && error.uncertain) throw error;
       // An already completed or superseded lease is rejected by the backend.
       if (!lost.signal.aborted)
         await this.post('fail', lease, AbortSignal.timeout(6000)).catch(
@@ -142,7 +153,7 @@ export class Worker {
     if (!this.settings.mysql) throw new Error('MySQL runner not configured');
     return this.settings.mysql;
   }
-  private requirePython(): PythonEngine {
+  private requirePython(): PythonPool {
     if (!this.settings.python) throw new Error('Python runner not configured');
     return this.settings.python;
   }

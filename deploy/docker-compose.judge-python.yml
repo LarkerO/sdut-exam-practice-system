@@ -11,7 +11,7 @@ services:
       ES_HTTP_ADDR: ":5050"
       ES_AUTH_TOKEN: ${OJ_GO_JUDGE_TOKEN:?Set a separate execution token}
       ES_NO_FALLBACK: "true"
-      ES_PARALLELISM: "1"
+      ES_PARALLELISM: ${OJ_PYTHON_CONCURRENCY:-2}
   python-judge:
     networks: [default, execution]
     depends_on: [go-judge]
@@ -28,6 +28,7 @@ services:
       OJ_WORKER_LANGUAGE: python
       OJ_WORKER_TOKEN_FILE: /run/secrets/worker_token
       OJ_PYTHON_ENGINE: ${OJ_PYTHON_ENGINE:-go-judge}
+      OJ_PYTHON_CONCURRENCY: ${OJ_PYTHON_CONCURRENCY:-2}
       OJ_GO_JUDGE_URL: http://go-judge:5050
       OJ_GO_JUDGE_TOKEN_FILE: /run/secrets/execution_token
       OJ_PYTHON_SANDBOX: bwrap

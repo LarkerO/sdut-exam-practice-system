@@ -43,7 +43,14 @@ B 的 Compose 环境需提供以下变量：
 
 Compose 默认使用 go-judge v1.14.2 和 Debian 12 的 Python 3，只有 Worker 和执行容器连接内部 execution 网络，不发布 5050 端口。仅在专用、可信的 Linux 虚拟机运行，执行容器按上游要求使用 privileged，禁止与业务服务混部。开启 ES_NO_FALLBACK，cgroup 配置失败时检查启动日志，不能靠关闭隔离恢复。参考 [上游部署](https://docs.goj.ac/install) 和 [参数](https://docs.goj.ac/configuration)。
 
-如需手动退回旧引擎，在 B 设置 `OJ_PYTHON_ENGINE=sandbox` 后重建 python-judge，仍需保留 Compose 的两份密钥。直接启动旧 Worker 且未设置引擎时沿用原沙箱。MySQL 继续单独部署。
+如需手动退回旧引擎，在 B 设置 `OJ_PYTHON_ENGINE=sandbox` 后重建 python-judge，仍需保留 Compose 的两份密钥。直接启动旧 Worker 且未设置引擎时沿用原沙箱。Python Worker 的后端地址除回环外始终要求 HTTPS。MySQL 继续单独部署。
+
+### 并发与自动降级
+
+- `OJ_PYTHON_CONCURRENCY` 一并控制 Worker 消费数与 go-judge 并行数，Compose 默认 2，可设 1 至 8。单核先设 1，再按压测调整。每份提交内测试点串行执行。备用 bwrap 串行执行，手动 sandbox 模式仅启动一个消费者。
+- 消费者共享自检。启动及健康期间每隔约 30 秒在下次领题前运行 Python。主引擎异常先暂停分配，前两次失败分别等待至少 1、2 秒，连续第三次起每次等至少 30 秒再探测。主引擎通过自检自动恢复，两个引擎都不可用时停止领题。已有长轮询可能仍返回任务。
+- 明确的引擎故障可在同一租约下将整份任务交给通过自检的 bwrap。学生程序判定不触发降级。执行请求超时或连接中断导致结果未知时停止续租，等待后端回收，避免立即重复运行。公网心跳短暂超时可容忍一次，租约被拒立即终止。
+- 两个引擎共用宿主机。若要应对整机中断，另部署独立节点并设置不同的 Worker ID。
 
 ## 注意事项
 
