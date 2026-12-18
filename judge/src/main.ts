@@ -107,6 +107,7 @@ async function main() {
 
   const worker = new Worker(settings);
   const shutdown = new AbortController();
+  void worker.monitor(shutdown.signal);
   for (const s of ['SIGINT', 'SIGTERM'])
     process.once(s, () => shutdown.abort());
   await Promise.all(

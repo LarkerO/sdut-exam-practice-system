@@ -5,6 +5,7 @@ import type {
   Lease,
   Claim,
   Completion,
+  EngineReport,
 } from '@sdut/oj-contracts/worker';
 import { judge, type Server } from './mysql';
 import { SandboxFailure } from './runners/python';
@@ -51,7 +52,7 @@ export class Worker {
   }
   private async post<T>(
     path: string,
-    payload: Claim | Lease | Completion,
+    payload: Claim | Lease | Completion | EngineReport,
     signal: AbortSignal,
   ) {
     const r = await fetch(
@@ -94,7 +95,10 @@ export class Worker {
       { workerId: this.settings.workerId, language, waitSeconds },
       signal,
     ).catch((error) => {
-      if (!signal.aborted) this.report('claim', error);
+      if (!signal.aborted) {
+        this.settings.python?.issue('claim');
+        this.report('claim', error);
+      }
       throw error;
     });
     if (!task) return false;
@@ -109,7 +113,10 @@ export class Worker {
           missed = false;
         })
         .catch((error) => {
-          if (!running.aborted) this.report('heartbeat', error, submissionId);
+          if (!running.aborted) {
+            this.settings.python?.issue('heartbeat');
+            this.report('heartbeat', error, submissionId);
+          }
           // The second 10s heartbeat still fits a 30s lease, including the 6s HTTP deadline.
           if (
             language === 'python' &&
@@ -135,13 +142,19 @@ export class Worker {
       await this.post('complete', { ...lease, results }, running);
       return true;
     } catch (error) {
-      if (!running.aborted) this.report(stage, error, submissionId);
+      if (!running.aborted) {
+        if (stage === 'complete') this.settings.python?.issue('complete');
+        this.report(stage, error, submissionId);
+      }
       // Let the lease expire if the remote execution could still be running.
       if (error instanceof EngineError && error.uncertain) throw error;
       // An already completed or superseded lease is rejected by the backend.
       if (!lost.signal.aborted)
         await this.post('fail', lease, AbortSignal.timeout(6000)).catch(
-          (failure) => this.report('fail', failure, submissionId),
+          (failure) => {
+            this.settings.python?.issue('fail');
+            this.report('fail', failure, submissionId);
+          },
         );
       throw error;
     } finally {
@@ -156,6 +169,21 @@ export class Worker {
   private requirePython(): PythonPool {
     if (!this.settings.python) throw new Error('Python runner not configured');
     return this.settings.python;
+  }
+  async monitor(signal: AbortSignal) {
+    const { python, workerId, concurrency } = this.settings;
+    if (!python) return;
+    while (!signal.aborted) {
+      await sleep(10_000, undefined, { signal }).catch(() => {});
+      if (signal.aborted) return;
+      await this.post(
+        'engine',
+        { workerId, metrics: python.snapshot(concurrency ?? 1) },
+        signal,
+      ).catch((error) => {
+        if (!signal.aborted) this.report('engine', error);
+      });
+    }
   }
   async run(signal: AbortSignal) {
     let delay = 1000;

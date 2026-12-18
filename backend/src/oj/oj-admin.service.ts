@@ -57,15 +57,21 @@ export class OjAdminService {
       worker_id: string;
       language: Language;
       last_seen_at: string;
+      engine_metrics: OjAdminWorker['engine'];
+      engine_reported_at: string | null;
       online: boolean;
     }[] = await this.db.query(`
       SELECT
         worker_id,
         language,
         last_seen_at,
-        (last_seen_at > now() - interval '45 seconds') AS online
+        CASE WHEN language='python' THEN engine_metrics END AS engine_metrics,
+        engine_reported_at,
+        (last_seen_at > now() - interval '45 seconds' AND
+          NOT COALESCE(language='python' AND engine_reported_at > now() - interval '45 seconds'
+            AND engine_metrics->>'active'='unavailable', false)) AS online
       FROM oj_workers
-      ORDER BY online DESC, last_seen_at DESC
+      ORDER BY online DESC, greatest(last_seen_at, engine_reported_at) DESC
       LIMIT 50
     `);
     const queue: OjAdminQueueMetrics = {
@@ -89,6 +95,12 @@ export class OjAdminService {
       language: w.language,
       lastSeenAt: new Date(w.last_seen_at).toISOString(),
       online: Boolean(w.online),
+      ...(w.engine_metrics && w.engine_reported_at
+        ? {
+            engine: w.engine_metrics,
+            reportedAt: new Date(w.engine_reported_at).toISOString(),
+          }
+        : {}),
     }));
     return {
       enabled: status.enabled,

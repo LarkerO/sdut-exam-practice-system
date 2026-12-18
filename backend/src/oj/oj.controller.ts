@@ -21,7 +21,12 @@ import {
 import type { Request } from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import type { ExamBatchSubmitInput, SubmissionInput } from '@sdut/oj-contracts';
-import type { Claim, Completion, Lease } from '@sdut/oj-contracts/worker';
+import type {
+  Claim,
+  Completion,
+  EngineReport,
+  Lease,
+} from '@sdut/oj-contracts/worker';
 import { ApiResponseUtil } from '../common/api.response';
 import { TokenGuard } from '../auth/token.guard';
 import type { AuthenticatedUser } from '../auth/token.service';
@@ -147,6 +152,11 @@ class WorkerGuard implements CanActivate {
 @Controller('internal/oj')
 export class WorkerController {
   constructor(private dispatch: OjDispatchService) {}
+  @Post('engine')
+  @HttpCode(200)
+  async engine(@Body() b: EngineReport) {
+    return ok(await this.dispatch.engine(b));
+  }
   @Post('claim')
   @HttpCode(200)
   async claim(@Body() b: Claim, @Req() req: Request) {

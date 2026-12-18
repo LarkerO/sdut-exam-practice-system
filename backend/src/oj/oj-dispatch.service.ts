@@ -9,6 +9,7 @@ import {
 import { DataSource } from 'typeorm';
 import type {
   Claim,
+  EngineReport,
   Completion,
   Lease,
   JudgeTask,
@@ -211,11 +212,21 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
     }
     if (active) {
       try {
-        const rows: { worker_id: string; language: Language }[] =
-          await this.db.query(
-            `SELECT worker_id, language FROM oj_workers WHERE last_seen_at > now() - interval '45 seconds'`,
-          );
+        const rows: {
+          worker_id: string;
+          language: Language;
+          unavailable: boolean;
+        }[] = await this.db.query(
+          `SELECT worker_id, language, (language='python' AND
+              engine_reported_at > now() - interval '45 seconds' AND
+              engine_metrics->>'active'='unavailable') AS unavailable
+             FROM oj_workers WHERE last_seen_at > now() - interval '45 seconds'`,
+        );
         for (const row of rows) {
+          if (row.unavailable) {
+            onlineIds.python.delete(row.worker_id);
+            continue;
+          }
           if (row.language === 'mysql' || row.language === 'python') {
             onlineIds[row.language].add(row.worker_id);
           }
@@ -258,6 +269,72 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
     } finally {
       this.busy = false;
     }
+  }
+  async engine(b: EngineReport) {
+    const m = b?.metrics;
+    const count = (v: number) => Number.isSafeInteger(v) && v >= 0;
+    if (
+      !validWorker(b?.workerId) ||
+      !m ||
+      !['go-judge', 'bwrap', 'docker', 'local-unsafe', 'unavailable'].includes(
+        m.active,
+      ) ||
+      typeof m.fallback !== 'boolean' ||
+      (m.fallback && m.active !== 'bwrap') ||
+      ![
+        m.concurrency,
+        m.running,
+        m.completed,
+        m.fallbackCount,
+        m.failures,
+      ].every(count) ||
+      m.concurrency < 1 ||
+      m.concurrency > 8 ||
+      m.running > m.concurrency ||
+      m.fallbackCount > m.completed ||
+      (m.lastMs !== null && !count(m.lastMs)) ||
+      (m.lastIssue !== null &&
+        ![
+          'http',
+          'internal',
+          'protocol',
+          'timeout',
+          'connection',
+          'sandbox',
+          'process-limit',
+          'no-space',
+          'memory',
+          'permission',
+          'claim',
+          'heartbeat',
+          'complete',
+          'fail',
+        ].includes(m.lastIssue)) ||
+      (m.lastIssueAt !== null &&
+        (!count(m.lastIssueAt) || m.lastIssueAt > 8640000000000000))
+    )
+      throw new BadRequestException('引擎指标无效');
+    const metrics: EngineReport['metrics'] = {
+      active: m.active,
+      fallback: m.fallback,
+      concurrency: m.concurrency,
+      running: m.running,
+      completed: m.completed,
+      fallbackCount: m.fallbackCount,
+      failures: m.failures,
+      lastMs: m.lastMs,
+      lastIssue: m.lastIssue,
+      lastIssueAt: m.lastIssueAt,
+    };
+    // Reporting alone must never make a worker eligible for submissions.
+    await this.db.query(
+      `INSERT INTO oj_workers(worker_id, language, last_seen_at, engine_metrics, engine_reported_at)
+       VALUES ($1, 'python', 'epoch', $2::jsonb, now())
+       ON CONFLICT (worker_id) DO UPDATE SET engine_metrics=excluded.engine_metrics,
+       engine_reported_at=now() WHERE oj_workers.language='python'`,
+      [b.workerId, JSON.stringify(metrics)],
+    );
+    return { accepted: true };
   }
   async claim(b: Claim, disconnected = () => false): Promise<JudgeTask | null> {
     if (!validWorker(b?.workerId) || !['python', 'mysql'].includes(b.language))

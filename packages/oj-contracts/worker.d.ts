@@ -2,9 +2,14 @@ import type {
   CaseResult,
   Example,
   Language,
+  PythonMetrics,
   ProblemConfig,
   SubmissionInput,
 } from './index';
+export interface EngineReport {
+  workerId: string;
+  metrics: PythonMetrics;
+}
 export interface Claim {
   workerId: string;
   language: Language;

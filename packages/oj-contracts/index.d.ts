@@ -127,7 +127,36 @@ export interface ExamSessionSummary {
   pendingCount: number;
   failedSystemCount: number;
 }
+export type EngineIssue =
+  | 'http'
+  | 'internal'
+  | 'protocol'
+  | 'timeout'
+  | 'connection'
+  | 'sandbox'
+  | 'process-limit'
+  | 'no-space'
+  | 'memory'
+  | 'permission'
+  | 'claim'
+  | 'heartbeat'
+  | 'complete'
+  | 'fail';
+export interface PythonMetrics {
+  active: 'go-judge' | 'bwrap' | 'docker' | 'local-unsafe' | 'unavailable';
+  fallback: boolean;
+  concurrency: number;
+  running: number;
+  completed: number;
+  fallbackCount: number;
+  failures: number;
+  lastMs: number | null;
+  lastIssue: EngineIssue | null;
+  lastIssueAt: number | null;
+}
 export interface OjAdminWorker {
+  engine?: PythonMetrics;
+  reportedAt?: string;
   workerId: string;
   language: Language;
   lastSeenAt: string;

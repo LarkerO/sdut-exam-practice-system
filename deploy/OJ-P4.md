@@ -1,5 +1,7 @@
 # V2611 Python 判题节点（P4）
 
+> 新版 Compose 默认使用 go-judge，旧 bwrap 为自动备用。部署前请先阅读[跨机部署与迁移步骤](OJ-跨机部署.md)。下文的沙箱选项针对旧执行器，自动备用仅接受 bwrap。
+
 P4 在 `@larkero/sdut-eps-judge` 中新增标准输入输出比较器、Python 运行器与可插拔沙箱，复用 P1 的内部任务协议（`/internal/oj/*`），与 MySQL 节点按语言独立部署和扩容。
 
 ## 沙箱模式

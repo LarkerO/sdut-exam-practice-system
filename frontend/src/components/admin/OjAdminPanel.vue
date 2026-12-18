@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import dayjs from 'dayjs'
 import type {
+  EngineIssue,
   OjAdminAuditLog,
   OjAdminOverview,
   OjAdminSubmission,
@@ -19,6 +20,23 @@ const submissions = ref<OjAdminSubmission[]>([])
 const auditLogs = ref<OjAdminAuditLog[]>([])
 const statusFilter = ref('')
 const languageFilter = ref('')
+
+const issueLabels: Record<EngineIssue, string> = {
+  http: '执行接口 HTTP 异常',
+  internal: '引擎内部错误',
+  protocol: '执行响应异常',
+  timeout: '引擎请求超时',
+  connection: '引擎连接失败',
+  sandbox: '沙箱启动异常',
+  'process-limit': '进程资源不足',
+  'no-space': '磁盘空间不足',
+  memory: '内存分配失败',
+  permission: '沙箱权限不足',
+  claim: '领取任务失败',
+  heartbeat: '续租失败',
+  complete: '结果回传失败',
+  fail: '失败状态回传异常',
+}
 
 const statusOptions = [
   { label: '全部状态', value: '' },
@@ -250,6 +268,13 @@ onMounted(() => {
     <!-- 节点列表 -->
     <section class="space-y-2">
       <h3 class="font-semibold text-(--color-base--emphasized)">判题节点</h3>
+      <p
+        v-if="overview?.workers.some((w) => w.engine)"
+        class="text-xs text-(--color-base--subtle)"
+      >
+        Python
+        指标自节点启动起累计。耗时为最近一次完成整份判题的用时，故障包含自检和通信异常。
+      </p>
       <div
         class="overflow-x-auto rounded-[10px] border border-(--border-color-base)"
       >
@@ -259,13 +284,16 @@ onMounted(() => {
               <th class="px-3 py-2 font-medium">节点 ID</th>
               <th class="px-3 py-2 font-medium">语言</th>
               <th class="px-3 py-2 font-medium">状态</th>
+              <th class="px-3 py-2 font-medium">引擎 / 执行中</th>
+              <th class="px-3 py-2 font-medium">最近耗时 / 完成数</th>
+              <th class="px-3 py-2 font-medium">故障 / 最近原因</th>
               <th class="px-3 py-2 font-medium">最近心跳</th>
             </tr>
           </thead>
           <tbody>
             <tr v-if="!overview?.workers.length">
               <td
-                colspan="4"
+                colspan="7"
                 class="px-3 py-4 text-center text-(--color-base--subtle)"
               >
                 暂无已上报心跳的判题节点
@@ -287,8 +315,66 @@ onMounted(() => {
                   {{ w.online ? '在线' : '离线' }}
                 </UBadge>
               </td>
+              <td class="px-3 py-2">
+                <template v-if="w.engine">
+                  <UBadge
+                    :color="
+                      !w.online
+                        ? 'neutral'
+                        : w.engine.fallback
+                          ? 'warning'
+                          : 'primary'
+                    "
+                    variant="subtle"
+                    size="xs"
+                  >
+                    {{
+                      w.engine.active === 'unavailable'
+                        ? '不可用'
+                        : w.engine.active
+                    }}
+                    {{ w.engine.fallback ? '备用' : '' }}
+                  </UBadge>
+                  <span v-if="w.online" class="ml-1"
+                    >{{ w.engine.running }} / {{ w.engine.concurrency }}</span
+                  >
+                  <div class="mt-1 text-(--color-base--subtle)">
+                    上报 {{ formatTime(w.reportedAt ?? null) }}
+                  </div>
+                </template>
+                <template v-else>—</template>
+              </td>
+              <td class="px-3 py-2">
+                <template v-if="w.engine">
+                  {{
+                    w.engine.lastMs === null ? '—' : w.engine.lastMs + ' ms'
+                  }}
+                  / {{ w.engine.completed }}
+                  <div class="mt-1 text-(--color-base--subtle)">
+                    备用完成 {{ w.engine.fallbackCount }}
+                  </div>
+                </template>
+                <template v-else>—</template>
+              </td>
+              <td class="px-3 py-2">
+                <template v-if="w.engine">
+                  {{ w.engine.failures }} /
+                  {{
+                    w.engine.lastIssue ? issueLabels[w.engine.lastIssue] : '—'
+                  }}
+                  <div
+                    v-if="w.engine.lastIssueAt"
+                    class="mt-1 text-(--color-base--subtle)"
+                  >
+                    {{ dayjs(w.engine.lastIssueAt).format('MM-DD HH:mm:ss') }}
+                  </div>
+                </template>
+                <template v-else>—</template>
+              </td>
               <td class="px-3 py-2 text-(--color-base--subtle)">
-                {{ formatTime(w.lastSeenAt) }}
+                {{
+                  Date.parse(w.lastSeenAt) > 0 ? formatTime(w.lastSeenAt) : '—'
+                }}
               </td>
             </tr>
           </tbody>

@@ -1,6 +1,12 @@
 import type { JudgeTask } from '@sdut/oj-contracts/worker';
+import type { EngineIssue, PythonMetrics } from '@sdut/oj-contracts';
 import { EngineError } from '../sandbox/go-judge';
-import { checkPythonSandbox, judgePython, type PythonEngine } from './python';
+import {
+  checkPythonSandbox,
+  judgePython,
+  SandboxFailure,
+  type PythonEngine,
+} from './python';
 
 class EngineHealth {
   private probe?: Promise<void>;
@@ -8,17 +14,29 @@ class EngineHealth {
   private failures = 0;
   ready = false;
 
-  constructor(readonly engine: PythonEngine) {}
+  constructor(
+    readonly engine: PythonEngine,
+    private onIssue: (reason: EngineIssue) => void,
+  ) {}
 
   fail(error: unknown) {
     this.ready = false;
     this.failures++;
+    const reason =
+      error instanceof EngineError
+        ? error.reason
+        : error instanceof SandboxFailure && error.message !== 'sandbox-start'
+          ? (error.message as EngineIssue)
+          : error instanceof Error && error.message === 'Probe timeout'
+            ? 'timeout'
+            : 'sandbox';
+    this.onIssue(reason);
     const delay = this.failures >= 3 ? 30_000 : this.failures * 1000;
     this.nextCheck = performance.now() + delay;
     console.warn(
       JSON.stringify({
         engine: this.engine.name,
-        reason: error instanceof EngineError ? error.reason : 'sandbox',
+        reason,
         retryMs: delay,
       }),
     );
@@ -51,12 +69,42 @@ export class PythonPool {
   private primary: EngineHealth;
   private backup?: EngineHealth;
   private backupQueue = Promise.resolve();
+  private counters: Omit<PythonMetrics, 'active' | 'fallback' | 'concurrency'> =
+    {
+      running: 0,
+      completed: 0,
+      failures: 0,
+      fallbackCount: 0,
+      lastMs: null,
+      lastIssue: null,
+      lastIssueAt: null,
+    };
+
+  issue = (reason: EngineIssue) => {
+    this.counters.failures++;
+    this.counters.lastIssue = reason;
+    this.counters.lastIssueAt = Date.now();
+  };
+
+  snapshot(concurrency: number): PythonMetrics {
+    const active = this.primary.ready
+      ? this.primary
+      : this.backup?.ready
+        ? this.backup
+        : undefined;
+    return {
+      ...this.counters,
+      active: active?.engine.name ?? 'unavailable',
+      fallback: !!active && active === this.backup,
+      concurrency,
+    };
+  }
 
   constructor(primary: PythonEngine, backup?: PythonEngine) {
-    this.primary = new EngineHealth(primary);
+    this.primary = new EngineHealth(primary, this.issue);
     if (backup) {
       if (backup.name !== 'bwrap') throw new Error('Invalid fallback');
-      this.backup = new EngineHealth(backup);
+      this.backup = new EngineHealth(backup, this.issue);
     }
   }
 
@@ -75,8 +123,14 @@ export class PythonPool {
   ) {
     signal.throwIfAborted();
     if (!health.ready) throw new Error('Python unavailable');
+    const started = performance.now();
+    this.counters.running++;
     try {
-      return await judgePython(health.engine, task, signal);
+      const results = await judgePython(health.engine, task, signal);
+      this.counters.completed++;
+      if (health === this.backup) this.counters.fallbackCount++;
+      this.counters.lastMs = Math.ceil(performance.now() - started);
+      return results;
     } catch (error) {
       if (
         !signal.aborted &&
@@ -86,6 +140,8 @@ export class PythonPool {
       )
         health.fail(error);
       throw error;
+    } finally {
+      this.counters.running--;
     }
   }
 
