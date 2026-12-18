@@ -36,10 +36,12 @@ class EngineHealth {
     readonly engine: PythonEngine,
     private onIssue: (reason: EngineIssue) => void,
     private lifecycle?: AbortSignal,
+    private onChange?: () => void,
   ) {}
 
   fail(error: unknown) {
     const now = performance.now();
+    const wasReady = this.ready;
     const alreadyDown = !this.ready && now < this.nextCheck;
     this.ready = false;
     if (!alreadyDown) this.failures++;
@@ -52,6 +54,7 @@ class EngineHealth {
             ? 'timeout'
             : 'sandbox';
     this.onIssue(reason);
+    if (wasReady) this.onChange?.();
     if (alreadyDown) return;
     const delay = this.failures >= 3 ? 30_000 : this.failures * 1000;
     this.nextCheck = now + delay;
@@ -72,9 +75,11 @@ class EngineHealth {
       this.probe = checkPythonSandbox(this.engine, probeSignal)
         .then(() => {
           if (this.failures !== previousFailures) return;
+          const wasReady = this.ready;
           this.ready = true;
           this.failures = 0;
           this.nextCheck = performance.now() + 30_000;
+          if (!wasReady) this.onChange?.();
         })
         .catch((error) => {
           if (!probeSignal.aborted) this.fail(error);
@@ -91,6 +96,8 @@ export class PythonPool {
   private primary: EngineHealth;
   private backup?: EngineHealth;
   private backupQueue = Promise.resolve();
+  private listeners = new Set<() => void>();
+  private lastActive: PythonMetrics['active'] = 'unavailable';
   private counters: Omit<PythonMetrics, 'active' | 'fallback' | 'concurrency'> =
     {
       running: 0,
@@ -108,12 +115,30 @@ export class PythonPool {
     this.counters.lastIssueAt = Date.now();
   };
 
-  snapshot(concurrency: number): PythonMetrics {
-    const active = this.primary.ready
+  private activeEngine() {
+    return this.primary.ready
       ? this.primary
       : this.backup?.ready
         ? this.backup
         : undefined;
+  }
+
+  private notify = () => {
+    const active = this.activeEngine()?.engine.name ?? 'unavailable';
+    if (active === this.lastActive) return;
+    this.lastActive = active;
+    for (const listener of this.listeners) listener();
+  };
+
+  onStateChange(listener: () => void) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  snapshot(concurrency: number): PythonMetrics {
+    const active = this.activeEngine();
     return {
       ...this.counters,
       active: active?.engine.name ?? 'unavailable',
@@ -127,10 +152,10 @@ export class PythonPool {
     backup?: PythonEngine,
     signal?: AbortSignal,
   ) {
-    this.primary = new EngineHealth(primary, this.issue, signal);
+    this.primary = new EngineHealth(primary, this.issue, signal, this.notify);
     if (backup) {
       if (backup.name !== 'bwrap') throw new Error('Invalid fallback');
-      this.backup = new EngineHealth(backup, this.issue, signal);
+      this.backup = new EngineHealth(backup, this.issue, signal, this.notify);
     }
   }
 

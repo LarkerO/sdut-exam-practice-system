@@ -220,7 +220,11 @@ export class OjDispatchService implements OnModuleInit, OnModuleDestroy {
           `SELECT worker_id, language, (language='python' AND
               engine_reported_at > now() - interval '45 seconds' AND
               engine_metrics->>'active'='unavailable') AS unavailable
-             FROM oj_workers WHERE last_seen_at > now() - interval '45 seconds'`,
+             FROM oj_workers
+            WHERE last_seen_at > now() - interval '45 seconds'
+               OR (language='python' AND
+                   engine_reported_at > now() - interval '45 seconds' AND
+                   engine_metrics->>'active'='unavailable')`,
         );
         for (const row of rows) {
           if (row.unavailable) {

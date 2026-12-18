@@ -173,16 +173,34 @@ export class Worker {
   async monitor(signal: AbortSignal) {
     const { python, workerId, concurrency } = this.settings;
     if (!python) return;
-    while (!signal.aborted) {
-      await sleep(10_000, undefined, { signal }).catch(() => {});
-      if (signal.aborted) return;
-      await this.post(
-        'engine',
-        { workerId, metrics: python.snapshot(concurrency ?? 1) },
-        signal,
-      ).catch((error) => {
-        if (!signal.aborted) this.report('engine', error);
-      });
+    let wake: (() => void) | undefined;
+    let dirty = false;
+    const off = python.onStateChange(() => {
+      dirty = true;
+      wake?.();
+    });
+    try {
+      while (!signal.aborted) {
+        if (!dirty) {
+          const timer = new AbortController();
+          wake = () => timer.abort();
+          await sleep(10_000, undefined, {
+            signal: AbortSignal.any([signal, timer.signal]),
+          }).catch(() => {});
+          wake = undefined;
+        }
+        if (signal.aborted) return;
+        dirty = false;
+        await this.post(
+          'engine',
+          { workerId, metrics: python.snapshot(concurrency ?? 1) },
+          signal,
+        ).catch((error) => {
+          if (!signal.aborted) this.report('engine', error);
+        });
+      }
+    } finally {
+      off();
     }
   }
   async run(signal: AbortSignal) {
