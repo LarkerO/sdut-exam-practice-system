@@ -96,7 +96,7 @@ async function main() {
     };
     if (go && go.token === settings.token)
       throw new Error('Separate tokens required');
-    const concurrency = Number(process.env.OJ_PYTHON_CONCURRENCY ?? 1);
+    const concurrency = Number(process.env.OJ_PYTHON_CONCURRENCY || 1);
     if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 8)
       throw new Error('Invalid concurrency');
     settings.concurrency = go ? concurrency : 1;
@@ -117,7 +117,14 @@ async function main() {
     ),
   );
 }
-void main().catch(() => {
-  console.error('判题节点启动失败，请检查连接地址和密钥配置。');
+void main().catch((error: unknown) => {
+  const known =
+    error instanceof Error &&
+    /^(Invalid secret|Invalid language|Invalid Python sandbox mode|Invalid settings|Invalid engine|HTTPS required|Invalid engine URL|Separate tokens required|Invalid concurrency|Invalid fallback)$/.test(
+      error.message,
+    )
+      ? ` (${error.message})`
+      : '';
+  console.error(`判题节点启动失败，请检查连接地址和密钥配置。${known}`);
   process.exitCode = 1;
 });
