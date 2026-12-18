@@ -42,7 +42,8 @@ const tasks = ojPythonBank.map(({ pid, config, cases }) => {
     sourceCode: readFileSync(file, 'utf8'),
   };
 });
-const signal = AbortSignal.timeout(600_000);
+const abort = new AbortController();
+const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(600_000)]);
 await checkPythonSandbox(engine, signal);
 const times = [];
 let cursor = 0,
@@ -58,11 +59,14 @@ async function consume() {
       const results = await judgePython(engine, task, signal);
       executed += results.length;
       passed += results.filter((r) => r.verdict === 'AC').length;
+      times.push(Math.round(performance.now() - start));
     } catch {
-      if (++errors >= concurrency * 3)
+      if (abort.signal.aborted) return;
+      if (++errors >= concurrency * 3) {
+        abort.abort();
         throw new Error('引擎累计异常达到上限，停止压测');
+      }
     }
-    times.push(Math.round(performance.now() - start));
   }
 }
 const start = performance.now();
@@ -76,6 +80,6 @@ console.log({
   passed,
   errors,
   elapsedMs: Math.round(performance.now() - start),
-  p95Ms: times[Math.ceil(times.length * 0.95) - 1],
+  p95Ms: times.length ? times[Math.ceil(times.length * 0.95) - 1] : null,
 });
 if (passed !== executed || errors) process.exitCode = 1;
