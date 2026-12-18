@@ -27,6 +27,7 @@ export interface PythonRunOptions {
 
 export interface PythonRunResult {
   memoryKb?: number;
+  sandboxStarted?: boolean;
   exitCode: number | null;
   exitSignal: NodeJS.Signals | null;
   stdout: string;
@@ -63,6 +64,17 @@ cap(resource.RLIMIT_FSIZE, max(1024, fsize))
 cap(resource.RLIMIT_NOFILE, 32)
 if hasattr(resource, 'RLIMIT_NPROC'):
     cap(resource.RLIMIT_NPROC, max(4, nproc))
+
+if len(sys.argv) > 6:
+    ready_fd = int(sys.argv[6])
+    try:
+        os.write(ready_fd, b'1')
+    except OSError:
+        pass
+    try:
+        os.close(ready_fd)
+    except OSError:
+        pass
 
 with open(target, 'r', encoding='utf-8') as fh:
     source = fh.read()
@@ -165,6 +177,7 @@ function buildCommand(
         LINUX_WRAPPER,
         ...limitArgs,
         '/work/main.py',
+        '3',
       ],
       env: { PATH: process.env.PATH || '/usr/bin:/bin' },
       detached: true,
@@ -276,6 +289,7 @@ export async function runInPythonSandbox(
     }
 
     const { cmd, args, env, detached } = buildCommand(config, workDir, options);
+    const useReadyFd = config.mode === 'bwrap';
     const start = performance.now();
 
     return await new Promise<PythonRunResult>((resolve, reject) => {
@@ -283,7 +297,9 @@ export async function runInPythonSandbox(
         cwd: workDir,
         env,
         detached,
-        stdio: ['pipe', 'pipe', 'pipe'],
+        stdio: useReadyFd
+          ? ['pipe', 'pipe', 'pipe', 'pipe']
+          : ['pipe', 'pipe', 'pipe'],
         windowsHide: true,
       });
 
@@ -292,7 +308,18 @@ export async function runInPythonSandbox(
       let totalBytes = 0;
       let timedOut = false;
       let outputExceeded = false;
+      let sandboxStarted = false;
       let settled = false;
+
+      if (useReadyFd) {
+        const ready = child.stdio[3];
+        if (ready && 'on' in ready) {
+          ready.on('data', () => {
+            sandboxStarted = true;
+          });
+          ready.on('error', () => {});
+        }
+      }
 
       const finish = (fn: () => void) => {
         if (settled) return;
@@ -346,6 +373,7 @@ export async function runInPythonSandbox(
           timedOut || exitSignal === 'SIGXCPU' || exitCode === 152;
         finish(() =>
           resolve({
+            ...(useReadyFd ? { sandboxStarted } : {}),
             exitCode,
             exitSignal,
             stdout,

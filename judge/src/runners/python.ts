@@ -29,6 +29,8 @@ export function pythonEngine(
         result.exitCode !== 0 &&
         !result.timedOut &&
         !result.outputExceeded &&
+        !result.memoryExceeded &&
+        !result.sandboxStarted &&
         result.stderr.trimStart().startsWith('bwrap:')
       )
         throw new SandboxFailure(result.stderr);
