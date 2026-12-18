@@ -1,8 +1,9 @@
 services:
   go-judge:
+    image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-go-judge:${IMAGE_TAG:-latest}
     build:
-      context: ..
-      dockerfile: deploy/judge/Dockerfile.go-judge
+      context: ./judge
+      dockerfile: Dockerfile.go-judge
     restart: unless-stopped
     privileged: true
     shm_size: 256m

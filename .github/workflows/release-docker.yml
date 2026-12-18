@@ -19,7 +19,7 @@ on:
         default: false
         type: boolean
       include_judge:
-        description: "同时构建并推送 OJ 评测节点镜像（judge-mysql 与 judge-python）"
+        description: "同时构建并推送 OJ 评测节点镜像（judge-mysql、judge-python 与 judge-go-judge）"
         required: false
         default: false
         type: boolean
@@ -45,6 +45,7 @@ jobs:
       frontend_tags: ${{ steps.meta.outputs.frontend_tags }}
       judge_mysql_tags: ${{ steps.meta.outputs.judge_mysql_tags }}
       judge_python_tags: ${{ steps.meta.outputs.judge_python_tags }}
+      judge_go_judge_tags: ${{ steps.meta.outputs.judge_go_judge_tags }}
     steps:
       - name: Compute image tags and build metadata
         id: meta
@@ -67,17 +68,20 @@ jobs:
           GHCR_FRONTEND="ghcr.io/${REPO_LOWER}-frontend"
           GHCR_JUDGE_MYSQL="ghcr.io/${REPO_LOWER}-judge-mysql"
           GHCR_JUDGE_PYTHON="ghcr.io/${REPO_LOWER}-judge-python"
+          GHCR_JUDGE_GO_JUDGE="ghcr.io/${REPO_LOWER}-judge-go-judge"
 
           BACKEND_TAGS="${GHCR_BACKEND}:${TAG}"
           FRONTEND_TAGS="${GHCR_FRONTEND}:${TAG}"
           JUDGE_MYSQL_TAGS="${GHCR_JUDGE_MYSQL}:${TAG}"
           JUDGE_PYTHON_TAGS="${GHCR_JUDGE_PYTHON}:${TAG}"
+          JUDGE_GO_JUDGE_TAGS="${GHCR_JUDGE_GO_JUDGE}:${TAG}"
 
           if [ "${PUSH_LATEST}" = "true" ]; then
             BACKEND_TAGS="${BACKEND_TAGS},${GHCR_BACKEND}:latest"
             FRONTEND_TAGS="${FRONTEND_TAGS},${GHCR_FRONTEND}:latest"
             JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${GHCR_JUDGE_MYSQL}:latest"
             JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${GHCR_JUDGE_PYTHON}:latest"
+            JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${GHCR_JUDGE_GO_JUDGE}:latest"
           fi
 
           MIRROR_ENABLED="false"
@@ -89,11 +93,13 @@ jobs:
               FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:${TAG}"
               JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:${TAG}"
               JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:${TAG}"
+              JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${MIRROR_PREFIX}-judge-go-judge:${TAG}"
               if [ "${PUSH_LATEST}" = "true" ]; then
                 BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:latest"
                 FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:latest"
                 JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:latest"
                 JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:latest"
+                JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${MIRROR_PREFIX}-judge-go-judge:latest"
               fi
             else
               echo "::warning::已勾选推送国内镜像源，但 MIRROR_* 变量或密钥未配置完整，本次仅推送 GHCR。"
@@ -107,6 +113,7 @@ jobs:
           echo "frontend_tags=${FRONTEND_TAGS}" >> "$GITHUB_OUTPUT"
           echo "judge_mysql_tags=${JUDGE_MYSQL_TAGS}" >> "$GITHUB_OUTPUT"
           echo "judge_python_tags=${JUDGE_PYTHON_TAGS}" >> "$GITHUB_OUTPUT"
+          echo "judge_go_judge_tags=${JUDGE_GO_JUDGE_TAGS}" >> "$GITHUB_OUTPUT"
 
   build-backend:
     needs: prepare
@@ -242,6 +249,38 @@ jobs:
           cache-from: type=gha,scope=teps-judge-python
           cache-to: type=gha,mode=min,scope=teps-judge-python
 
+  build-judge-go-judge:
+    needs: prepare
+    if: ${{ inputs.include_judge }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
+      - name: Build and push go-judge image
+        uses: docker/build-push-action@v6
+        with:
+          context: deploy/judge
+          file: deploy/judge/Dockerfile.go-judge
+          platforms: ${{ inputs.platforms }}
+          push: true
+          tags: ${{ needs.prepare.outputs.judge_go_judge_tags }}
+          cache-from: type=gha,scope=teps-judge-go-judge
+          cache-to: type=gha,mode=min,scope=teps-judge-go-judge
+
   summary:
     needs:
       - prepare
@@ -249,6 +288,7 @@ jobs:
       - build-frontend
       - build-judge-mysql
       - build-judge-python
+      - build-judge-go-judge
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -261,6 +301,7 @@ jobs:
           FRONTEND_RESULT: ${{ needs.build-frontend.result }}
           JUDGE_MYSQL_RESULT: ${{ needs.build-judge-mysql.result }}
           JUDGE_PYTHON_RESULT: ${{ needs.build-judge-python.result }}
+          JUDGE_GO_JUDGE_RESULT: ${{ needs.build-judge-go-judge.result }}
         run: |
           echo "### Docker 镜像发布汇总" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Commit**: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
@@ -271,10 +312,11 @@ jobs:
           if [ "${INCLUDE_JUDGE}" = "true" ]; then
             echo "- **Judge MySQL (${JUDGE_MYSQL_RESULT})**: \`${{ needs.prepare.outputs.judge_mysql_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
             echo "- **Judge Python (${JUDGE_PYTHON_RESULT})**: \`${{ needs.prepare.outputs.judge_python_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- **Judge go-judge (${JUDGE_GO_JUDGE_RESULT})**: \`${{ needs.prepare.outputs.judge_go_judge_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ "${BACKEND_RESULT}" != "success" ] || [ "${FRONTEND_RESULT}" != "success" ]; then
             exit 1
           fi
-          if [ "${INCLUDE_JUDGE}" = "true" ] && { [ "${JUDGE_MYSQL_RESULT}" != "success" ] || [ "${JUDGE_PYTHON_RESULT}" != "success" ]; }; then
+          if [ "${INCLUDE_JUDGE}" = "true" ] && { [ "${JUDGE_MYSQL_RESULT}" != "success" ] || [ "${JUDGE_PYTHON_RESULT}" != "success" ] || [ "${JUDGE_GO_JUDGE_RESULT}" != "success" ]; }; then
             exit 1
           fi
