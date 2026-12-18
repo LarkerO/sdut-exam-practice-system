@@ -31,7 +31,7 @@ export class Worker {
       reason = error.message;
     else if (
       error instanceof Error &&
-      /^(Judge API \d{3}|Invalid judge response|Probe timeout)$/.test(
+      /^(Judge API \d{3}|Invalid judge response|Probe timeout|Python unavailable)$/.test(
         error.message,
       )
     )

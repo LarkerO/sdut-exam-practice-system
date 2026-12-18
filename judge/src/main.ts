@@ -43,6 +43,7 @@ async function main() {
   )
     throw new Error('Invalid settings');
 
+  const shutdown = new AbortController();
   const settings: Settings = {
     backend,
     workerId,
@@ -102,11 +103,11 @@ async function main() {
     settings.python = new PythonPool(
       pythonEngine(sandbox, go),
       go ? pythonEngine(sandbox) : undefined,
+      shutdown.signal,
     );
   }
 
   const worker = new Worker(settings);
-  const shutdown = new AbortController();
   void worker.monitor(shutdown.signal);
   for (const s of ['SIGINT', 'SIGTERM'])
     process.once(s, () => shutdown.abort());

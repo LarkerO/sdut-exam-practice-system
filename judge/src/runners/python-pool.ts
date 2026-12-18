@@ -8,6 +8,24 @@ import {
   type PythonEngine,
 } from './python';
 
+function raceAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    signal.addEventListener('abort', onAbort, { once: true });
+    promise.then(
+      (value) => {
+        signal.removeEventListener('abort', onAbort);
+        resolve(value);
+      },
+      (error) => {
+        signal.removeEventListener('abort', onAbort);
+        reject(error);
+      },
+    );
+  });
+}
+
 class EngineHealth {
   private probe?: Promise<void>;
   private nextCheck = 0;
@@ -17,11 +35,14 @@ class EngineHealth {
   constructor(
     readonly engine: PythonEngine,
     private onIssue: (reason: EngineIssue) => void,
+    private lifecycle?: AbortSignal,
   ) {}
 
   fail(error: unknown) {
+    const now = performance.now();
+    const alreadyDown = !this.ready && now < this.nextCheck;
     this.ready = false;
-    this.failures++;
+    if (!alreadyDown) this.failures++;
     const reason =
       error instanceof EngineError
         ? error.reason
@@ -31,8 +52,9 @@ class EngineHealth {
             ? 'timeout'
             : 'sandbox';
     this.onIssue(reason);
+    if (alreadyDown) return;
     const delay = this.failures >= 3 ? 30_000 : this.failures * 1000;
-    this.nextCheck = performance.now() + delay;
+    this.nextCheck = now + delay;
     console.warn(
       JSON.stringify({
         engine: this.engine.name,
@@ -44,24 +66,24 @@ class EngineHealth {
 
   async check(signal: AbortSignal) {
     signal.throwIfAborted();
-    if (this.probe) return this.probe;
-    if (performance.now() < this.nextCheck) return;
-    const previousFailures = this.failures;
-    this.probe = checkPythonSandbox(this.engine, signal)
-      .then(() => {
-        if (this.failures !== previousFailures) return;
-        this.ready = true;
-        this.failures = 0;
-        this.nextCheck = performance.now() + 30_000;
-      })
-      .catch((error) => {
-        signal.throwIfAborted();
-        this.fail(error);
-      })
-      .finally(() => {
-        this.probe = undefined;
-      });
-    return this.probe;
+    if (!this.probe && performance.now() >= this.nextCheck) {
+      const probeSignal = this.lifecycle ?? new AbortController().signal;
+      const previousFailures = this.failures;
+      this.probe = checkPythonSandbox(this.engine, probeSignal)
+        .then(() => {
+          if (this.failures !== previousFailures) return;
+          this.ready = true;
+          this.failures = 0;
+          this.nextCheck = performance.now() + 30_000;
+        })
+        .catch((error) => {
+          if (!probeSignal.aborted) this.fail(error);
+        })
+        .finally(() => {
+          this.probe = undefined;
+        });
+    }
+    if (this.probe) await raceAbort(this.probe, signal);
   }
 }
 
@@ -100,11 +122,15 @@ export class PythonPool {
     };
   }
 
-  constructor(primary: PythonEngine, backup?: PythonEngine) {
-    this.primary = new EngineHealth(primary, this.issue);
+  constructor(
+    primary: PythonEngine,
+    backup?: PythonEngine,
+    signal?: AbortSignal,
+  ) {
+    this.primary = new EngineHealth(primary, this.issue, signal);
     if (backup) {
       if (backup.name !== 'bwrap') throw new Error('Invalid fallback');
-      this.backup = new EngineHealth(backup, this.issue);
+      this.backup = new EngineHealth(backup, this.issue, signal);
     }
   }
 
@@ -132,13 +158,12 @@ export class PythonPool {
       this.counters.lastMs = Math.ceil(performance.now() - started);
       return results;
     } catch (error) {
-      if (
-        !signal.aborted &&
-        (error instanceof EngineError ||
-          health === this.backup ||
-          health.engine.name !== 'go-judge')
-      )
-        health.fail(error);
+      const isEngineFailure =
+        error instanceof EngineError ||
+        error instanceof SandboxFailure ||
+        (typeof (error as NodeJS.ErrnoException | null)?.code === 'string' &&
+          health.engine.name !== 'go-judge');
+      if (!signal.aborted && isEngineFailure) health.fail(error);
       throw error;
     } finally {
       this.counters.running--;
@@ -159,14 +184,15 @@ export class PythonPool {
     if (!backup) throw new Error('Python unavailable');
     // Serialize fallback tasks under the legacy container's 1 CPU / 64 PID budget.
     // Re-run the full submission so its cases always use the same interpreter.
-    const result = this.backupQueue.then(async () => {
+    const queued = this.backupQueue.then(async () => {
+      signal.throwIfAborted();
       await backup.check(signal);
       return this.execute(backup, task, signal);
     });
-    this.backupQueue = result.then(
+    this.backupQueue = queued.then(
       () => {},
       () => {},
     );
-    return result;
+    return raceAbort(queued, signal);
   }
 }
