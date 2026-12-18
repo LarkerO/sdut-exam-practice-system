@@ -1,5 +1,7 @@
 services:
   python-judge:
+    # Reap orphaned sandbox descendants after forced termination.
+    init: true
     image: ${IMAGE_PREFIX:-ghcr.io/larkero/sdut-exam-practice-system}-judge-python:${IMAGE_TAG:-latest}
     build:
       context: ..

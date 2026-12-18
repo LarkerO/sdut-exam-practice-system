@@ -7,7 +7,11 @@ import type {
   Completion,
 } from '@sdut/oj-contracts/worker';
 import { judge, type Server } from './mysql';
-import { judgePython } from './runners/python';
+import {
+  checkPythonSandbox,
+  judgePython,
+  SandboxFailure,
+} from './runners/python';
 import type { PythonSandboxConfig } from './sandbox/python-sandbox';
 
 export interface Settings {
@@ -20,7 +24,34 @@ export interface Settings {
 }
 
 export class Worker {
+  private nextProbe = 0;
+
   constructor(private settings: Settings) {}
+  private report(stage: string, error: unknown, submissionId?: string) {
+    const code = (error as NodeJS.ErrnoException | null)?.code;
+    let reason = 'unknown';
+    if (error instanceof SandboxFailure) reason = error.message;
+    else if (
+      error instanceof Error &&
+      /^(Judge API \d{3}|Invalid judge response|Probe timeout)$/.test(
+        error.message,
+      )
+    )
+      reason = error.message;
+    else if (typeof code === 'string' && /^E[A-Z0-9_]{1,30}$/.test(code))
+      reason = code;
+    else if (error instanceof DOMException && error.name === 'TimeoutError')
+      reason = 'timeout';
+    else if (error instanceof TypeError) reason = 'type-or-network';
+    console.error(
+      JSON.stringify({
+        worker: this.settings.workerId,
+        stage,
+        submissionId,
+        reason,
+      }),
+    );
+  }
   private async post<T>(
     path: string,
     payload: Claim | Lease | Completion,
@@ -53,32 +84,51 @@ export class Worker {
 
   async once(signal: AbortSignal, waitSeconds = 15) {
     const language: Language = this.settings.language ?? 'mysql';
+    if (language === 'python' && performance.now() >= this.nextProbe) {
+      try {
+        await checkPythonSandbox(this.requirePython(), signal);
+        this.nextProbe = performance.now() + 30_000;
+      } catch (error) {
+        if (!signal.aborted) this.report('probe', error);
+        throw error;
+      }
+    }
     const task = await this.post<JudgeTask | null>(
       'claim',
       { workerId: this.settings.workerId, language, waitSeconds },
       signal,
-    );
+    ).catch((error) => {
+      if (!signal.aborted) this.report('claim', error);
+      throw error;
+    });
     if (!task) return false;
     const { workerId, submissionId, leaseToken } = task;
     const lease = { workerId, submissionId, leaseToken };
     const lost = new AbortController();
     const running = AbortSignal.any([lost.signal, signal]);
     const heartbeat = setInterval(() => {
-      void this.post('heartbeat', lease, running).catch(() => lost.abort());
+      void this.post('heartbeat', lease, running).catch((error) => {
+        if (!running.aborted) this.report('heartbeat', error, submissionId);
+        lost.abort();
+      });
     }, 10000);
+    let stage = 'execute';
     try {
       const results =
         task.config.language === 'python'
           ? await judgePython(this.requirePython(), task, running)
           : await judge(this.requireMysql(), task, running);
       running.throwIfAborted();
+      stage = 'complete';
       await this.post('complete', { ...lease, results }, running);
       return true;
     } catch (error) {
+      if (stage === 'execute') this.nextProbe = 0;
+      if (!running.aborted) this.report(stage, error, submissionId);
       // An already completed or superseded lease is rejected by the backend.
       if (!lost.signal.aborted)
         await this.post('fail', lease, AbortSignal.timeout(6000)).catch(
-          () => {},
+          (failure) => this.report('fail', failure, submissionId),
         );
       throw error;
     } finally {
@@ -102,7 +152,6 @@ export class Worker {
         delay = 1000;
       } catch {
         if (signal.aborted) break;
-        console.error('判题节点暂时不可用，将重试。');
         await sleep(delay, undefined, { signal }).catch(() => {});
         delay = Math.min(30000, 2 * delay);
       }

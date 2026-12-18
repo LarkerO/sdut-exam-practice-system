@@ -13,6 +13,42 @@ const MAX_PROCESSES = 16;
 const MAX_PREVIEW_BYTES = 8_192;
 const MAX_MESSAGE_CHARS = 360;
 
+export class SandboxFailure extends Error {
+  constructor(stderr: string) {
+    // Never forward raw stderr, which may contain student output.
+    super(
+      /resource temporarily unavailable|cannot fork/i.test(stderr)
+        ? 'process-limit'
+        : /no space left/i.test(stderr)
+          ? 'no-space'
+          : /cannot allocate memory/i.test(stderr)
+            ? 'memory'
+            : /permission denied|operation not permitted/i.test(stderr)
+              ? 'permission'
+              : 'sandbox-start',
+    );
+  }
+}
+
+export async function checkPythonSandbox(
+  sandbox: PythonSandboxConfig,
+  signal: AbortSignal,
+) {
+  const result = await runInPythonSandbox(sandbox, {
+    sourceCode: 'print(input())',
+    stdin: 'ready\n',
+    cpuSeconds: 1,
+    wallMs: 3000,
+    memoryMb: 128,
+    maxOutputBytes: MAX_OUTPUT_BYTES,
+    maxProcesses: MAX_PROCESSES,
+    signal,
+  });
+  if (result.timedOut) throw new Error('Probe timeout');
+  if (result.exitCode !== 0 || result.stdout.trim() !== 'ready')
+    throw new SandboxFailure(result.stderr);
+}
+
 function truncateUtf8(value: string, maxBytes: number): [string, boolean] {
   if (Buffer.byteLength(value) <= maxBytes) return [value, false];
   let end = Math.min(value.length, maxBytes);
@@ -104,7 +140,7 @@ export async function judgePython(
       run.stderr.trimStart().startsWith('bwrap:')
     ) {
       // Treat sandbox bootstrap failures as infrastructure errors (SE), never student RE.
-      throw new Error('Python sandbox initialization failed');
+      throw new SandboxFailure(run.stderr);
     } else if (run.exitCode !== 0) {
       verdict = isSyntaxFailure(run.stderr) ? 'CE' : 'RE';
       message = sanitizePythonStderr(run.stderr);
