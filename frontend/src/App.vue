@@ -44,8 +44,7 @@ watch(
         resolveCurrentSubjectLabel(),
       )
     } else {
-      peersStore.stopRealtime(false)
-      peersStore.startSummaryPolling()
+      peersStore.resetLoginState()
     }
   },
   { immediate: true },

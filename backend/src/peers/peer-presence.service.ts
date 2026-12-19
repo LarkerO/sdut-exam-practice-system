@@ -7,6 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { In, Repository } from 'typeorm';
 import { EventBus } from '../common/events';
 import { PeerProfile } from '../database/entities/peer_profile.entity';
+import { StudyRoom } from '../database/entities/study_room.entity';
 import { User } from '../database/entities/user.entity';
 import {
   computeMemberId,
@@ -97,6 +98,8 @@ export class PeerPresenceService {
     private readonly users: Repository<User>,
     @InjectRepository(PeerProfile)
     private readonly profiles: Repository<PeerProfile>,
+    @InjectRepository(StudyRoom)
+    private readonly rooms: Repository<StudyRoom>,
     @InjectRedis()
     private readonly redis: Redis,
     private readonly config: ConfigService,
@@ -191,6 +194,7 @@ export class PeerPresenceService {
       .exec();
     const failure = results?.find(([error]) => error);
     if (failure) throw failure[0];
+    return results?.[0]?.[1];
   }
 
   async onlineCount(): Promise<number> {
@@ -238,7 +242,10 @@ export class PeerPresenceService {
     };
   }
 
-  async getMyState(userUuid: string): Promise<MyStudyRoomStateDto> {
+  async getMyState(
+    userUuid: string,
+    clientId?: string,
+  ): Promise<MyStudyRoomStateDto> {
     const [user, profile, clients] = await Promise.all([
       this.users.findOne({ select: { nick: true }, where: { uuid: userUuid } }),
       this.profiles.findOneBy({ user: userUuid }),
@@ -249,7 +256,12 @@ export class PeerPresenceService {
     const agg = visible ? this.aggregateClients(clients) : null;
     const mood: PeerMoodId =
       profile && isValidMoodId(profile.mood) ? profile.mood : 'focus';
+    const tab =
+      visible && clientId
+        ? clients.find((c) => c.clientId === clientId)
+        : undefined;
     const roomId =
+      tab?.roomId ||
       agg?.roomId ||
       (profile && isValidRoomId(profile.current_room_id)
         ? profile.current_room_id
@@ -346,7 +358,7 @@ export class PeerPresenceService {
     userUuid: string,
     clientId: string,
     tokenHash: string,
-    input: { roomId?: string; activity?: unknown; subjectLabel?: unknown },
+    input: { activity?: unknown; subjectLabel?: unknown },
   ): Promise<MyStudyRoomStateDto> {
     const profile = await this.profiles.findOneBy({ user: userUuid });
     // Default opt-in invariant: hidden users NEVER write presence or broadcast.
@@ -355,12 +367,19 @@ export class PeerPresenceService {
     }
 
     const now = Date.now();
-    const activeClients = await this.readActiveClients(userUuid, now);
+    const key = userClientsKey(userUuid);
+    const raw = await this.redis.hgetall(key).catch(() => null);
+    if (!raw) return this.getMyState(userUuid, clientId);
+    const activeClients = this.activeClients(raw, now);
     const previousClient = activeClients.find((c) => c.clientId === clientId);
-    // A heartbeat may renew a joined room or fall back to the hall.
-    // Only an explicit join may move this tab to another custom room.
+    // A delayed heartbeat must not undo a more recent explicit room switch.
     const joinedRoom = previousClient?.roomId ?? profile.current_room_id;
-    const roomId = input.roomId === joinedRoom ? joinedRoom : DEFAULT_ROOM_ID;
+    const roomId =
+      joinedRoom !== DEFAULT_ROOM_ID &&
+      isValidRoomId(joinedRoom) &&
+      (await this.rooms.existsBy({ id: joinedRoom }))
+        ? joinedRoom
+        : DEFAULT_ROOM_ID;
     const activity = normalizeActivity(input.activity);
     const subjectLabel = this.sanitizeSubject(input.subjectLabel);
 
@@ -375,16 +394,28 @@ export class PeerPresenceService {
       expiresAt: now + PRESENCE_TTL_MS,
     };
 
+    const serialized = JSON.stringify(record);
     try {
-      await this.commitClients(
+      // Compare against the exact tab read above, including its token and room.
+      const written = await this.commitClients(
         userUuid,
-        this.redis
-          .multi()
-          .hset(userClientsKey(userUuid), clientId, JSON.stringify(record))
-          .expire(userClientsKey(userUuid), PRESENCE_REDIS_TTL_SECONDS),
+        this.redis.multi().eval(
+          `local old = redis.call('HGET', KEYS[1], ARGV[1]) or ''
+         if old ~= ARGV[2] then return 0 end
+         redis.call('HSET', KEYS[1], ARGV[1], ARGV[3])
+         redis.call('EXPIRE', KEYS[1], ARGV[4])
+         return 1`,
+          1,
+          key,
+          clientId,
+          raw[clientId] ?? '',
+          serialized,
+          PRESENCE_REDIS_TTL_SECONDS,
+        ),
       );
+      if (!written) return this.getMyState(userUuid, clientId);
     } catch {
-      // Ignore transient Redis error on heartbeat.
+      return this.getMyState(userUuid, clientId);
     }
 
     const changed =
@@ -407,16 +438,24 @@ export class PeerPresenceService {
       });
     }
 
-    const self = await this.getMyState(userUuid);
+    const self = await this.getMyState(userUuid, clientId);
     if (!self.visible) {
       // An opt-out can finish between the profile read and Redis renewal.
       await this.commitClients(
         userUuid,
-        this.redis.multi().hdel(userClientsKey(userUuid), clientId),
+        this.redis.multi().eval(
+          `if redis.call('HGET', KEYS[1], ARGV[1]) == ARGV[2] then
+             redis.call('HDEL', KEYS[1], ARGV[1])
+           end`,
+          1,
+          key,
+          clientId,
+          serialized,
+        ),
       ).catch(() => {});
       return self;
     }
-    return { ...self, roomId };
+    return self;
   }
 
   async updateProfile(

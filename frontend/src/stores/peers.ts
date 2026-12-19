@@ -46,6 +46,7 @@ let isPeersPageOpen = false
 let lifecycleBound = false
 let realtimeRunning = false
 let sessionVersion = 0
+let loginVersion = 0
 
 export const usePeersStore = defineStore('peers', {
   state: () => ({
@@ -84,6 +85,13 @@ export const usePeersStore = defineStore('peers', {
     },
   },
   actions: {
+    resetLoginState() {
+      loginVersion++
+      this.stopRealtime(false)
+      this.$reset()
+      this.startSummaryPolling()
+    },
+
     acceptEpoch(epoch: string) {
       if (epoch === this.epoch) return
       this.epoch = epoch
@@ -143,11 +151,7 @@ export const usePeersStore = defineStore('peers', {
       activeRouteActivity = activity
       activeRouteSubject = subjectLabel
       if (!useUserStore().readLogin()) {
-        this.stopRealtime(false)
-        this.self = null
-        this.members = []
-        this.cheers = []
-        this.startSummaryPolling()
+        this.resetLoginState()
         return
       }
       if (this.leaving) return
@@ -203,7 +207,9 @@ export const usePeersStore = defineStore('peers', {
     async refreshRooms() {
       if (!useUserStore().readLogin()) return
       try {
+        const login = loginVersion
         const data = await fetchStudyRooms()
+        if (login !== loginVersion) return
         this.onlineCount = data.onlineCount
         this.rooms = data.rooms
         this.roomCount = Math.max(1, data.rooms.length)
@@ -216,6 +222,7 @@ export const usePeersStore = defineStore('peers', {
     async joinRoom(roomId = DEFAULT_ROOM_ID): Promise<boolean> {
       if (!useUserStore().readLogin() || this.joining || this.leaving)
         return false
+      const login = loginVersion
       this.joining = true
       try {
         const data = await joinStudyRoom({
@@ -224,6 +231,11 @@ export const usePeersStore = defineStore('peers', {
           activity: activeRouteActivity,
           subjectLabel: activeRouteSubject,
         })
+        if (login !== loginVersion || !useUserStore().readLogin()) return false
+        if (!data.self.visible) {
+          this.clearPresence()
+          return false
+        }
         this.self = data.self
         this.visibilityUnknown = false
         sessionVersion++
@@ -239,10 +251,11 @@ export const usePeersStore = defineStore('peers', {
         this.ensureRealtimeTransport()
         return true
       } catch {
+        if (login !== loginVersion) return false
         useNotifyStore().addMessage('failed', '加入自习室失败，请稍后重试')
         return false
       } finally {
-        this.joining = false
+        if (login === loginVersion) this.joining = false
       }
     },
 
@@ -364,7 +377,9 @@ export const usePeersStore = defineStore('peers', {
       if (this.savingProfile) return false
       this.savingProfile = true
       try {
+        const login = loginVersion
         const data = await updatePeerProfile(patch)
+        if (login !== loginVersion) return false
         if (this.self) {
           this.self.avatar = data.self.avatar
           this.self.mood = data.self.mood
@@ -460,7 +475,6 @@ export const usePeersStore = defineStore('peers', {
         const roomId = this.activeRoomId
         const data = await sendPresenceHeartbeat({
           clientId: getTabClientId(),
-          roomId: this.activeRoomId,
           activity: activeRouteActivity,
           subjectLabel: activeRouteSubject,
         })

@@ -292,7 +292,6 @@ export class PeersController {
     @Body()
     body: {
       clientId?: unknown;
-      roomId?: unknown;
       activity?: unknown;
       subjectLabel?: unknown;
     },
@@ -304,12 +303,7 @@ export class PeersController {
       return ApiResponseUtil.error(400, 'invalid_client_id', '会话标识无效');
     }
     const tokenHash = hashAccessToken(this.extractToken(request));
-    const roomId =
-      isValidRoomId(body?.roomId) && (await this.rooms.roomExists(body.roomId))
-        ? body.roomId
-        : DEFAULT_ROOM_ID;
     const self = await this.presence.heartbeat(user.uuid, clientId, tokenHash, {
-      roomId,
       activity: body?.activity,
       subjectLabel: body?.subjectLabel,
     });

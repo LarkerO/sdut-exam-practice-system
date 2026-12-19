@@ -204,7 +204,6 @@ export async function joinStudyRoom(payload: {
 
 export async function sendPresenceHeartbeat(payload: {
   clientId: string
-  roomId: string
   activity: PeerActivityKey
   subjectLabel?: string
 }): Promise<{ self: MyStudyRoomState; onlineCount: number }> {
