@@ -78,3 +78,26 @@
     padding: 0.3em 0.6em;
   }
 }
+
+// Let the option surface show through inline and fenced code in every state.
+.question-option .bank-markdown {
+  pre,
+  code {
+    color: inherit;
+    background: transparent;
+    border-color: color-mix(in srgb, currentColor 20%, transparent);
+  }
+}
+
+.question-option:is(.answer, .error) .bank-markdown {
+  a,
+  blockquote {
+    color: inherit;
+  }
+
+  blockquote,
+  th,
+  td {
+    border-color: currentColor;
+  }
+}
