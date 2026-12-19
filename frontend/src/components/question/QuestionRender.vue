@@ -1305,6 +1305,12 @@ onBeforeUnmount(() => {
           :question="currentQuestion"
           :type-label="renderQuestionType(currentQuestion.type)"
           :session-id="ojSessionId"
+          :has-next="
+            nextIndex === undefined
+              ? currentId < questionsInfo.total_questions
+              : nextIndex > 0
+          "
+          @next="nextQuestion"
           :exam-mode="examMode"
           :exam-submitted="examMode && examSubmitted"
           :exam-best-passed="

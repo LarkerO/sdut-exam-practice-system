@@ -55,6 +55,7 @@ const props = withDefaults(
     question: OjQuestionItem
     typeLabel?: string
     sessionId: string
+    hasNext: boolean
     examMode?: boolean
     examSubmitted?: boolean
     examBestPassed?: boolean
@@ -72,6 +73,7 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
+  next: []
   graded: [submission: SubmissionDetail]
   'code-change': [code: string]
   'update:showPrompt': [value: boolean]
@@ -201,6 +203,7 @@ const persistDraft = debounce((scope: OjDraftScope, nextCode: string) => {
   void saveOjDraft(scope, nextCode).catch(() => {})
 }, 350)
 
+const acceptedCode = ref<string>()
 const submission = useOjSubmission({
   onPendingChange: (submissionId) => {
     if (currentScope.value) {
@@ -210,6 +213,7 @@ const submission = useOjSubmission({
     }
   },
   onGraded: (detail) => {
+    acceptedCode.value = detail.verdict === 'AC' ? detail.sourceCode : undefined
     emit('graded', detail)
   },
 })
@@ -311,6 +315,7 @@ async function loadProblem() {
   const signal = loadController.signal
 
   submission.reset()
+  acceptedCode.value = undefined
   problem.value = null
   problemError.value = ''
   code.value = ''
@@ -664,6 +669,15 @@ onBeforeUnmount(() => {
               运行样例
             </UButton>
             <UButton
+              v-if="hasNext && acceptedCode === code && !submission.busy.value"
+              size="sm"
+              icon="i-lucide-fast-forward"
+              @click="emit('next')"
+            >
+              下一题
+            </UButton>
+            <UButton
+              v-else
               size="sm"
               color="primary"
               variant="solid"
