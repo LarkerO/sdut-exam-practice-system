@@ -92,7 +92,7 @@ function handleSubmit() {
               v-for="preset in STUDY_ROOM_NAME_PRESETS"
               :key="preset"
               type="button"
-              class="rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-2.5 py-0.5 text-xs text-(--color-base--subtle) transition-colors hover:border-(--color-primary) hover:text-(--color-primary) cursor-pointer"
+              class="rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-3 py-1 text-sm text-(--color-base--subtle) transition-colors hover:border-(--color-primary) hover:text-(--color-primary) cursor-pointer"
               @click="name = preset"
             >
               {{ preset }}

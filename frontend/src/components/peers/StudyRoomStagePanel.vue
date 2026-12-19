@@ -88,7 +88,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
           class="lg:hidden"
           color="neutral"
           variant="ghost"
-          size="sm"
+          size="md"
           icon="i-lucide-arrow-left"
           aria-label="返回房间列表"
           @click="emit('back')"
@@ -101,13 +101,13 @@ function handlePickSticker(stickerId: PeerStickerId) {
               {{ room?.name || '综合自习大厅' }}
             </h2>
             <span
-              class="inline-flex items-center gap-1.5 rounded-full bg-(--color-surface-2) px-2 py-0.5 text-xs text-(--color-base) tabular-nums"
+              class="inline-flex items-center gap-1.5 rounded-full bg-(--color-surface-2) px-2 py-0.5 text-sm text-(--color-base) tabular-nums"
             >
               <span class="size-1.5 rounded-full bg-(--success-color)" />
               {{ members.length }} 人同房
             </span>
           </div>
-          <p class="mt-0.5 truncate text-xs text-(--color-base--subtle)">
+          <p class="mt-0.5 truncate text-sm text-(--color-base--subtle)">
             {{ room?.subjectLabel || '全科目公共自习' }}
             <template v-if="room && !room.isDefault">
               · 由 {{ room.creatorName }} 创建
@@ -120,7 +120,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
         <UButton
           color="neutral"
           variant="ghost"
-          size="xs"
+          size="md"
           icon="i-lucide-pencil"
           @click="emit('rename', room)"
         >
@@ -129,7 +129,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
         <UButton
           color="error"
           variant="ghost"
-          size="xs"
+          size="md"
           icon="i-lucide-trash-2"
           @click="emit('dissolve', room)"
         >
@@ -141,7 +141,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
     <div class="min-h-0 flex-1 overflow-y-auto py-4 pr-0.5">
       <div
         v-if="members.length"
-        class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        class="grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))]"
       >
         <article
           v-for="member in members"
@@ -158,30 +158,30 @@ function handlePickSticker(stickerId: PeerStickerId) {
               :avatar="member.avatar"
               :uuid="member.memberId"
               :alt="member.nick"
-              size="md"
+              size="lg"
               show-status
               online
             />
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <span
-                  class="truncate text-sm font-medium text-(--color-base--emphasized)"
+                  class="truncate text-base font-medium text-(--color-base--emphasized)"
                 >
                   {{ member.nick }}
                 </span>
                 <span
                   v-if="member.isSelf"
-                  class="shrink-0 rounded bg-(--color-primary)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--color-primary)"
+                  class="shrink-0 rounded bg-(--color-primary)/15 px-1.5 py-0.5 text-xs font-medium text-(--color-primary)"
                 >
                   我
                 </span>
               </div>
               <div
-                class="mt-0.5 inline-flex items-center gap-1 text-[11px] text-(--color-base--subtle)"
+                class="mt-0.5 inline-flex items-center gap-1 text-sm text-(--color-base--subtle)"
               >
                 <UIcon
                   :name="getPeerMood(member.mood).icon"
-                  class="size-3 text-(--color-primary)"
+                  class="size-4 text-(--color-primary)"
                 />
                 <span>{{ getPeerMood(member.mood).label }}</span>
               </div>
@@ -189,7 +189,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
           </div>
 
           <div
-            class="flex items-center justify-between gap-2 border-t border-(--border-color-base) pt-2 text-xs text-(--color-base--subtle)"
+            class="flex items-center justify-between gap-2 border-t border-(--border-color-base) pt-2 text-sm text-(--color-base--subtle)"
           >
             <span class="flex min-w-0 items-center gap-1 truncate">
               <UIcon
@@ -199,13 +199,13 @@ function handlePickSticker(stickerId: PeerStickerId) {
                     PEER_ACTIVITY_META.other
                   ).icon
                 "
-                class="size-3.5 shrink-0 text-(--color-primary)"
+                class="size-4 shrink-0 text-(--color-primary)"
               />
               <span class="truncate">
                 {{ formatActivityLabel(member.activity, member.subjectLabel) }}
               </span>
             </span>
-            <span class="shrink-0 text-[11px] opacity-80 tabular-nums">
+            <span class="shrink-0 text-sm opacity-80 tabular-nums">
               {{ formatDuration(member.joinedAt) }}
             </span>
           </div>
@@ -217,7 +217,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
         class="mt-6 flex flex-col items-center justify-center rounded-[10px] border border-(--border-color-base) bg-(--color-surface-1) px-6 py-6 text-center"
       >
         <PeerIllustration name="quiet" glow img-class="h-44 sm:h-52" />
-        <p class="mt-3 text-sm font-medium text-(--color-base--emphasized)">
+        <p class="mt-3 text-base font-medium text-(--color-base--emphasized)">
           {{
             members.length === 1
               ? '当前房间暂时只有你在安静自习'
@@ -225,7 +225,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
           }}
         </p>
         <p
-          class="mt-1 max-w-sm text-xs leading-relaxed text-(--color-base--subtle)"
+          class="mt-1 max-w-sm text-sm leading-relaxed text-(--color-base--subtle)"
         >
           你可以切去刷题、背诵或看题，页面会自动同步你的复习科目动态；也可以把房间名称告诉同学一起来打卡。
         </p>
@@ -240,7 +240,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
         <div
           v-for="item in recentCheers"
           :key="item.id"
-          class="inline-flex items-center gap-1.5 rounded-full border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-xs text-(--color-base)"
+          class="inline-flex items-center gap-1.5 rounded-full border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-sm text-(--color-base)"
         >
           <img
             v-if="getPeerSticker(item.sticker)"
@@ -250,7 +250,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
           />
           <span class="font-medium">{{ item.senderNick }}</span>
           <span class="text-(--color-base--subtle)">{{ item.caption }}</span>
-          <span class="text-[10px] text-(--color-base--subtle) opacity-75">
+          <span class="text-xs text-(--color-base--subtle) opacity-75">
             {{ formatCheerTime(item.createdAt) }}
           </span>
         </div>
@@ -271,9 +271,9 @@ function handlePickSticker(stickerId: PeerStickerId) {
           <img
             :src="sticker.src"
             :alt="sticker.label"
-            class="size-9 object-contain"
+            class="size-10 object-contain"
           />
-          <span class="text-[11px] text-(--color-base--subtle)">
+          <span class="text-sm text-(--color-base--subtle)">
             {{ sticker.label }}
           </span>
         </button>
@@ -281,7 +281,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <UButton
-          size="xs"
+          size="md"
           :color="showStickers ? 'primary' : 'neutral'"
           :variant="showStickers ? 'soft' : 'outline'"
           icon="i-lucide-sparkles"
@@ -290,7 +290,7 @@ function handlePickSticker(stickerId: PeerStickerId) {
         >
           发送加油贴纸
         </UButton>
-        <span class="text-[11px] text-(--color-base--subtle)">
+        <span class="text-sm text-(--color-base--subtle)">
           仅支持预设学习贴纸互动，无私信及自由聊天
         </span>
       </div>

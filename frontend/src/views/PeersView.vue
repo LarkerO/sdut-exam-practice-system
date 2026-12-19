@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
           class="order-2 flex flex-col items-center text-center md:order-1 md:items-start md:text-left"
         >
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-3 py-1 text-xs text-(--color-base--subtle)"
+            class="inline-flex items-center gap-2 rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-3 py-1 text-sm text-(--color-base--subtle)"
           >
             <span
               class="size-2 rounded-full"
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
             公共自习室
           </h1>
           <p
-            class="mt-2.5 max-w-md text-sm leading-7 text-(--color-base--subtle)"
+            class="mt-2.5 max-w-md text-base leading-7 text-(--color-base--subtle)"
           >
             <template v-if="!isLogged">
               登录后可按需主动加入综合大厅或创建可命名的公共自习室，与同学同步复习状态、互发预设加油贴纸；默认保持隐身，不公开信息也不建立实时连接。
@@ -165,29 +165,29 @@ onBeforeUnmount(() => {
             class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start"
           >
             <span
-              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-xs text-(--color-base--subtle)"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-sm text-(--color-base--subtle)"
             >
               <UIcon
                 name="i-lucide-door-open"
-                class="size-3.5 text-(--color-primary)"
+                class="size-4 text-(--color-primary)"
               />
               可命名公共自习室
             </span>
             <span
-              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-xs text-(--color-base--subtle)"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-sm text-(--color-base--subtle)"
             >
               <UIcon
                 name="i-lucide-sparkles"
-                class="size-3.5 text-(--color-primary)"
+                class="size-4 text-(--color-primary)"
               />
               预设加油贴纸
             </span>
             <span
-              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-xs text-(--color-base--subtle)"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-(--border-color-base) bg-(--color-surface-1) px-2.5 py-1 text-sm text-(--color-base--subtle)"
             >
               <UIcon
                 name="i-lucide-shield-check"
-                class="size-3.5 text-(--color-primary)"
+                class="size-4 text-(--color-primary)"
               />
               默认隐身 · 无私信打扰
             </span>
@@ -202,12 +202,12 @@ onBeforeUnmount(() => {
               :key="room.id"
               type="button"
               :disabled="peersStore.joining"
-              class="inline-flex items-center gap-1.5 rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-3 py-1 text-xs text-(--color-base) transition-colors hover:border-(--color-primary) hover:text-(--color-primary) cursor-pointer"
+              class="inline-flex items-center gap-1.5 rounded-full border border-(--border-color-base--darker) bg-(--color-surface-1) px-3 py-1 text-sm text-(--color-base) transition-colors hover:border-(--color-primary) hover:text-(--color-primary) cursor-pointer"
               @click="handleSelectRoom(room.id)"
             >
               <span>{{ room.name }}</span>
               <span
-                class="text-[11px] text-(--color-base--subtle) tabular-nums"
+                class="text-sm text-(--color-base--subtle) tabular-nums"
               >
                 {{ room.memberCount }}人
               </span>
@@ -281,13 +281,13 @@ onBeforeUnmount(() => {
               公共自习室
             </h1>
             <span
-              class="inline-flex items-center gap-1.5 rounded-full bg-(--color-surface-2) px-2.5 py-0.5 text-xs font-medium text-(--color-base) tabular-nums"
+              class="inline-flex items-center gap-1.5 rounded-full bg-(--color-surface-2) px-3 py-1 text-sm font-medium text-(--color-base) tabular-nums"
             >
               <span class="size-1.5 rounded-full bg-(--success-color)" />
               全站 {{ peersStore.onlineCount }} 人自习中
             </span>
           </div>
-          <p class="mt-0.5 text-xs text-(--color-base--subtle)">
+          <p class="mt-0.5 text-sm text-(--color-base--subtle)">
             可自由切换或命名公共自习室，同房同步复习动态与预设加油贴纸
           </p>
         </div>
@@ -302,30 +302,30 @@ onBeforeUnmount(() => {
               :avatar="peersStore.self?.avatar"
               :uuid="peersStore.self?.memberId || ''"
               :alt="userStore.profile.nick || '我的头像'"
-              size="sm"
+              size="md"
               show-status
               online
             />
             <div class="min-w-0 max-w-36">
               <div
-                class="truncate text-xs font-medium text-(--color-base--emphasized)"
+                class="truncate text-sm font-medium text-(--color-base--emphasized)"
               >
                 {{ userStore.profile.nick || peersStore.self?.nick || '我' }}
               </div>
-              <div class="truncate text-[11px] text-(--color-base--subtle)">
+              <div class="truncate text-sm text-(--color-base--subtle)">
                 {{ getPeerMood(peersStore.self?.mood).label }}
               </div>
             </div>
             <UIcon
               name="i-lucide-sliders-horizontal"
-              class="size-3.5 shrink-0 text-(--color-base--subtle)"
+              class="size-4 shrink-0 text-(--color-base--subtle)"
             />
           </button>
 
           <UButton
             color="neutral"
             variant="outline"
-            size="sm"
+            size="md"
             icon="i-lucide-eye-off"
             @click="peersStore.optOut()"
           >
@@ -337,14 +337,14 @@ onBeforeUnmount(() => {
       <p
         v-if="peersStore.error"
         role="alert"
-        class="mt-2 shrink-0 rounded-lg bg-(--color-surface-2) px-3 py-1.5 text-xs text-(--failed-color)"
+        class="mt-2 shrink-0 rounded-lg bg-(--color-surface-2) px-3 py-1.5 text-sm text-(--failed-color)"
       >
         {{ peersStore.error }}
       </p>
 
       <div class="flex min-h-0 flex-1 gap-4 overflow-hidden pt-3">
         <div
-          class="h-full min-h-0 w-full flex-col lg:flex lg:w-72 lg:shrink-0 lg:border-r lg:border-(--border-color-base) lg:pr-4 xl:w-76"
+          class="h-full min-h-0 w-full flex-col lg:flex lg:w-80 lg:shrink-0 lg:border-r lg:border-(--border-color-base) lg:pr-4 xl:w-84"
           :class="mobileShowStage ? 'hidden lg:flex' : 'flex'"
         >
           <StudyRoomListPanel
