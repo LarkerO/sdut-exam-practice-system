@@ -1,8 +1,19 @@
 <script lang="ts">
 import { computed, defineComponent, h, type VNodeChild } from 'vue'
+import HeadingIcon from './HeadingIcon.vue'
 import ProseBlockquote from '@nuxt/ui/components/prose/Blockquote.vue'
 import ProseCode from '@nuxt/ui/components/prose/Code.vue'
 import ProsePre from '@nuxt/ui/components/prose/Pre.vue'
+
+const headingIcons = new Map([
+  ['解析', 'i-lucide-book-open'],
+  ['做题方法', 'i-lucide-lightbulb'],
+  ['做题思路', 'i-lucide-lightbulb'],
+  ['易错点', 'i-lucide-triangle-alert'],
+  ['易错点分析', 'i-lucide-triangle-alert'],
+  ['参考代码', 'i-lucide-code'],
+  ['参考解答', 'i-lucide-code'],
+])
 
 // Build VNodes from importer HTML, never compile question content as a template.
 export default defineComponent({
@@ -28,6 +39,19 @@ export default defineComponent({
         ]),
       )
       const children = () => [...node.childNodes].map(renderNode)
+      if (/^h[1-6]$/.test(tag)) {
+        const title = node.textContent?.trim().replace(/[：:]$/, '').trim()
+        const name = title && headingIcons.get(title)
+        if (name)
+          return h(tag, attributes, [
+            h(HeadingIcon, {
+              name,
+              class: 'mr-2 size-4 align-middle text-(--color-base--subtle)',
+              'aria-hidden': true,
+            }),
+            ...children(),
+          ])
+      }
       if (tag === 'blockquote')
         return h(ProseBlockquote, attributes, { default: children })
       if (tag === 'pre') {

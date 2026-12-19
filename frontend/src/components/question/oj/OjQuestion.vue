@@ -13,6 +13,7 @@ import type {
   PublicProblem,
   SubmissionDetail,
 } from '@sdut/oj-contracts'
+import QuestionExplanation from '../QuestionExplanation.vue'
 import QuestionContent from '../QuestionContent.vue'
 import OjConsole from './OjConsole.vue'
 import { orderLabel, parseSqlSchema } from './oj-meta'
@@ -41,6 +42,11 @@ export interface OjQuestionItem {
   content: string
   type: number
   category?: string
+  answer: string[]
+  explanation?: string
+  method?: string
+  pitfall?: string
+  solution_code?: string
   subject: number
 }
 
@@ -565,6 +571,16 @@ onBeforeUnmount(() => {
             重试
           </UButton>
         </div>
+        <details
+          v-if="(!examMode || examSubmitted) && (question.explanation || question.solution_code)"
+          :key="question.unique_code"
+          class="mt-4 border-t border-(--border-color-base) pt-3"
+        >
+          <summary class="cursor-pointer text-sm font-medium text-(--color-primary)">
+            题目解析与参考代码
+          </summary>
+          <QuestionExplanation :question="question" />
+        </details>
       </section>
 
       <!-- 垂直拖动分割线 -->

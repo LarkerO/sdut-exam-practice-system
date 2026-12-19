@@ -13,6 +13,11 @@ on:
         required: false
         default: true
         type: boolean
+      push_ghcr:
+        description: "推送到 GitHub Container Registry (ghcr.io)"
+        required: false
+        default: true
+        type: boolean
       push_mirror:
         description: "同时推送到国内镜像源（需已配置 MIRROR_*，海外直推可能较慢）"
         required: false
@@ -20,6 +25,11 @@ on:
         type: boolean
       include_judge:
         description: "同时构建并推送 OJ 评测节点镜像（judge-mysql、judge-python 与 judge-go-judge）"
+        required: false
+        default: false
+        type: boolean
+      sync_mysql:
+        description: "同步 mysql:8.4.11 镜像（供 OJ MySQL 评测使用）"
         required: false
         default: false
         type: boolean
@@ -40,17 +50,20 @@ jobs:
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
       build_id: ${{ steps.meta.outputs.build_id }}
+      ghcr_enabled: ${{ steps.meta.outputs.ghcr_enabled }}
       mirror_enabled: ${{ steps.meta.outputs.mirror_enabled }}
       backend_tags: ${{ steps.meta.outputs.backend_tags }}
       frontend_tags: ${{ steps.meta.outputs.frontend_tags }}
       judge_mysql_tags: ${{ steps.meta.outputs.judge_mysql_tags }}
       judge_python_tags: ${{ steps.meta.outputs.judge_python_tags }}
       judge_go_judge_tags: ${{ steps.meta.outputs.judge_go_judge_tags }}
+      mysql_tags: ${{ steps.meta.outputs.mysql_tags }}
     steps:
       - name: Compute image tags and build metadata
         id: meta
         shell: bash
         env:
+          PUSH_GHCR: ${{ inputs.push_ghcr }}
           PUSH_MIRROR: ${{ inputs.push_mirror }}
           PUSH_LATEST: ${{ inputs.push_latest }}
           RAW_TAG: ${{ inputs.tag }}
@@ -63,25 +76,37 @@ jobs:
           SHORT_SHA="${GITHUB_SHA::7}"
           TAG="${RAW_TAG:-sha-${SHORT_SHA}}"
           BUILD_ID="${TAG}-${SHORT_SHA}"
+          MYSQL_VERSION="8.4.11"
 
-          GHCR_BACKEND="ghcr.io/${REPO_LOWER}-backend"
-          GHCR_FRONTEND="ghcr.io/${REPO_LOWER}-frontend"
-          GHCR_JUDGE_MYSQL="ghcr.io/${REPO_LOWER}-judge-mysql"
-          GHCR_JUDGE_PYTHON="ghcr.io/${REPO_LOWER}-judge-python"
-          GHCR_JUDGE_GO_JUDGE="ghcr.io/${REPO_LOWER}-judge-go-judge"
+          join_by_comma() {
+            local IFS=","
+            echo "$*"
+          }
 
-          BACKEND_TAGS="${GHCR_BACKEND}:${TAG}"
-          FRONTEND_TAGS="${GHCR_FRONTEND}:${TAG}"
-          JUDGE_MYSQL_TAGS="${GHCR_JUDGE_MYSQL}:${TAG}"
-          JUDGE_PYTHON_TAGS="${GHCR_JUDGE_PYTHON}:${TAG}"
-          JUDGE_GO_JUDGE_TAGS="${GHCR_JUDGE_GO_JUDGE}:${TAG}"
+          BACKEND_TAG_LIST=()
+          FRONTEND_TAG_LIST=()
+          JUDGE_MYSQL_TAG_LIST=()
+          JUDGE_PYTHON_TAG_LIST=()
+          JUDGE_GO_JUDGE_TAG_LIST=()
+          MYSQL_TAG_LIST=()
 
-          if [ "${PUSH_LATEST}" = "true" ]; then
-            BACKEND_TAGS="${BACKEND_TAGS},${GHCR_BACKEND}:latest"
-            FRONTEND_TAGS="${FRONTEND_TAGS},${GHCR_FRONTEND}:latest"
-            JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${GHCR_JUDGE_MYSQL}:latest"
-            JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${GHCR_JUDGE_PYTHON}:latest"
-            JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${GHCR_JUDGE_GO_JUDGE}:latest"
+          GHCR_ENABLED="false"
+          if [ "${PUSH_GHCR}" = "true" ]; then
+            GHCR_ENABLED="true"
+            GHCR_PREFIX="ghcr.io/${REPO_LOWER}"
+            BACKEND_TAG_LIST+=("${GHCR_PREFIX}-backend:${TAG}")
+            FRONTEND_TAG_LIST+=("${GHCR_PREFIX}-frontend:${TAG}")
+            JUDGE_MYSQL_TAG_LIST+=("${GHCR_PREFIX}-judge-mysql:${TAG}")
+            JUDGE_PYTHON_TAG_LIST+=("${GHCR_PREFIX}-judge-python:${TAG}")
+            JUDGE_GO_JUDGE_TAG_LIST+=("${GHCR_PREFIX}-judge-go-judge:${TAG}")
+            MYSQL_TAG_LIST+=("${GHCR_PREFIX}-mysql:${MYSQL_VERSION}")
+            if [ "${PUSH_LATEST}" = "true" ]; then
+              BACKEND_TAG_LIST+=("${GHCR_PREFIX}-backend:latest")
+              FRONTEND_TAG_LIST+=("${GHCR_PREFIX}-frontend:latest")
+              JUDGE_MYSQL_TAG_LIST+=("${GHCR_PREFIX}-judge-mysql:latest")
+              JUDGE_PYTHON_TAG_LIST+=("${GHCR_PREFIX}-judge-python:latest")
+              JUDGE_GO_JUDGE_TAG_LIST+=("${GHCR_PREFIX}-judge-go-judge:latest")
+            fi
           fi
 
           MIRROR_ENABLED="false"
@@ -89,31 +114,39 @@ jobs:
             if [ -n "${MIRROR_REGISTRY}" ] && [ -n "${MIRROR_NAMESPACE}" ] && [ -n "${MIRROR_USERNAME}" ] && [ -n "${MIRROR_PASSWORD}" ]; then
               MIRROR_ENABLED="true"
               MIRROR_PREFIX="${MIRROR_REGISTRY}/${MIRROR_NAMESPACE}"
-              BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:${TAG}"
-              FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:${TAG}"
-              JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:${TAG}"
-              JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:${TAG}"
-              JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${MIRROR_PREFIX}-judge-go-judge:${TAG}"
+              BACKEND_TAG_LIST+=("${MIRROR_PREFIX}-backend:${TAG}")
+              FRONTEND_TAG_LIST+=("${MIRROR_PREFIX}-frontend:${TAG}")
+              JUDGE_MYSQL_TAG_LIST+=("${MIRROR_PREFIX}-judge-mysql:${TAG}")
+              JUDGE_PYTHON_TAG_LIST+=("${MIRROR_PREFIX}-judge-python:${TAG}")
+              JUDGE_GO_JUDGE_TAG_LIST+=("${MIRROR_PREFIX}-judge-go-judge:${TAG}")
+              MYSQL_TAG_LIST+=("${MIRROR_PREFIX}-mysql:${MYSQL_VERSION}")
               if [ "${PUSH_LATEST}" = "true" ]; then
-                BACKEND_TAGS="${BACKEND_TAGS},${MIRROR_PREFIX}-backend:latest"
-                FRONTEND_TAGS="${FRONTEND_TAGS},${MIRROR_PREFIX}-frontend:latest"
-                JUDGE_MYSQL_TAGS="${JUDGE_MYSQL_TAGS},${MIRROR_PREFIX}-judge-mysql:latest"
-                JUDGE_PYTHON_TAGS="${JUDGE_PYTHON_TAGS},${MIRROR_PREFIX}-judge-python:latest"
-                JUDGE_GO_JUDGE_TAGS="${JUDGE_GO_JUDGE_TAGS},${MIRROR_PREFIX}-judge-go-judge:latest"
+                BACKEND_TAG_LIST+=("${MIRROR_PREFIX}-backend:latest")
+                FRONTEND_TAG_LIST+=("${MIRROR_PREFIX}-frontend:latest")
+                JUDGE_MYSQL_TAG_LIST+=("${MIRROR_PREFIX}-judge-mysql:latest")
+                JUDGE_PYTHON_TAG_LIST+=("${MIRROR_PREFIX}-judge-python:latest")
+                JUDGE_GO_JUDGE_TAG_LIST+=("${MIRROR_PREFIX}-judge-go-judge:latest")
               fi
             else
-              echo "::warning::已勾选推送国内镜像源，但 MIRROR_* 变量或密钥未配置完整，本次仅推送 GHCR。"
+              echo "::warning::已勾选推送国内镜像源，但 MIRROR_* 变量或密钥未配置完整，本次跳过国内镜像源推送。"
             fi
+          fi
+
+          if [ "${GHCR_ENABLED}" != "true" ] && [ "${MIRROR_ENABLED}" != "true" ]; then
+            echo "::error::至少需要启用一个镜像推送目标（ghcr.io 或国内镜像源）。"
+            exit 1
           fi
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "build_id=${BUILD_ID}" >> "$GITHUB_OUTPUT"
+          echo "ghcr_enabled=${GHCR_ENABLED}" >> "$GITHUB_OUTPUT"
           echo "mirror_enabled=${MIRROR_ENABLED}" >> "$GITHUB_OUTPUT"
-          echo "backend_tags=${BACKEND_TAGS}" >> "$GITHUB_OUTPUT"
-          echo "frontend_tags=${FRONTEND_TAGS}" >> "$GITHUB_OUTPUT"
-          echo "judge_mysql_tags=${JUDGE_MYSQL_TAGS}" >> "$GITHUB_OUTPUT"
-          echo "judge_python_tags=${JUDGE_PYTHON_TAGS}" >> "$GITHUB_OUTPUT"
-          echo "judge_go_judge_tags=${JUDGE_GO_JUDGE_TAGS}" >> "$GITHUB_OUTPUT"
+          echo "backend_tags=$(join_by_comma "${BACKEND_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
+          echo "frontend_tags=$(join_by_comma "${FRONTEND_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
+          echo "judge_mysql_tags=$(join_by_comma "${JUDGE_MYSQL_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
+          echo "judge_python_tags=$(join_by_comma "${JUDGE_PYTHON_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
+          echo "judge_go_judge_tags=$(join_by_comma "${JUDGE_GO_JUDGE_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
+          echo "mysql_tags=$(join_by_comma "${MYSQL_TAG_LIST[@]}")" >> "$GITHUB_OUTPUT"
 
   build-backend:
     needs: prepare
@@ -124,7 +157,8 @@ jobs:
       - if: contains(inputs.platforms, 'arm64')
         uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -161,7 +195,8 @@ jobs:
       - if: contains(inputs.platforms, 'arm64')
         uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -199,7 +234,8 @@ jobs:
       - if: contains(inputs.platforms, 'arm64')
         uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -233,7 +269,8 @@ jobs:
       - if: contains(inputs.platforms, 'arm64')
         uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -267,7 +304,8 @@ jobs:
       - if: contains(inputs.platforms, 'arm64')
         uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -291,6 +329,48 @@ jobs:
           cache-from: type=gha,scope=teps-judge-go-judge
           cache-to: type=gha,mode=min,scope=teps-judge-go-judge
 
+  sync-mysql:
+    needs: prepare
+    if: ${{ inputs.sync_mysql }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - if: contains(inputs.platforms, 'arm64')
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - if: needs.prepare.outputs.ghcr_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: needs.prepare.outputs.mirror_enabled == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.MIRROR_REGISTRY }}
+          username: ${{ secrets.MIRROR_USERNAME }}
+          password: ${{ secrets.MIRROR_PASSWORD }}
+      - name: Sync mysql:8.4.11 image
+        shell: bash
+        env:
+          PLATFORMS: ${{ inputs.platforms }}
+          MYSQL_TAGS: ${{ needs.prepare.outputs.mysql_tags }}
+        run: |
+          IFS=',' read -r -a TAGS <<< "${MYSQL_TAGS}"
+          TAG_ARGS=()
+          for tag in "${TAGS[@]}"; do
+            if [ -n "${tag}" ]; then
+              TAG_ARGS+=(-t "${tag}")
+            fi
+          done
+          printf 'FROM mysql:8.4.11\n' | docker buildx build \
+            --platform "${PLATFORMS}" \
+            --provenance=false \
+            --sbom=false \
+            --push \
+            "${TAG_ARGS[@]}" \
+            -
+
   summary:
     needs:
       - prepare
@@ -299,6 +379,7 @@ jobs:
       - build-judge-mysql
       - build-judge-python
       - build-judge-go-judge
+      - sync-mysql
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -307,15 +388,18 @@ jobs:
         shell: bash
         env:
           INCLUDE_JUDGE: ${{ inputs.include_judge }}
+          SYNC_MYSQL: ${{ inputs.sync_mysql }}
           BACKEND_RESULT: ${{ needs.build-backend.result }}
           FRONTEND_RESULT: ${{ needs.build-frontend.result }}
           JUDGE_MYSQL_RESULT: ${{ needs.build-judge-mysql.result }}
           JUDGE_PYTHON_RESULT: ${{ needs.build-judge-python.result }}
           JUDGE_GO_JUDGE_RESULT: ${{ needs.build-judge-go-judge.result }}
+          MYSQL_RESULT: ${{ needs.sync-mysql.result }}
         run: |
           echo "### Docker 镜像发布汇总" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Commit**: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Build ID**: \`${{ needs.prepare.outputs.build_id }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **GHCR**: \`${{ needs.prepare.outputs.ghcr_enabled }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **国内镜像源**: \`${{ needs.prepare.outputs.mirror_enabled }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Backend (${BACKEND_RESULT})**: \`${{ needs.prepare.outputs.backend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Frontend (${FRONTEND_RESULT})**: \`${{ needs.prepare.outputs.frontend_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
@@ -324,9 +408,15 @@ jobs:
             echo "- **Judge Python (${JUDGE_PYTHON_RESULT})**: \`${{ needs.prepare.outputs.judge_python_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
             echo "- **Judge go-judge (${JUDGE_GO_JUDGE_RESULT})**: \`${{ needs.prepare.outputs.judge_go_judge_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
           fi
+          if [ "${SYNC_MYSQL}" = "true" ]; then
+            echo "- **MySQL 8.4.11 (${MYSQL_RESULT})**: \`${{ needs.prepare.outputs.mysql_tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "${BACKEND_RESULT}" != "success" ] || [ "${FRONTEND_RESULT}" != "success" ]; then
             exit 1
           fi
           if [ "${INCLUDE_JUDGE}" = "true" ] && { [ "${JUDGE_MYSQL_RESULT}" != "success" ] || [ "${JUDGE_PYTHON_RESULT}" != "success" ] || [ "${JUDGE_GO_JUDGE_RESULT}" != "success" ]; }; then
+            exit 1
+          fi
+          if [ "${SYNC_MYSQL}" = "true" ] && [ "${MYSQL_RESULT}" != "success" ]; then
             exit 1
           fi
