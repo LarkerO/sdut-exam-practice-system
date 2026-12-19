@@ -4,7 +4,7 @@ import { createEventId } from '@/utils/uuid'
 import type { ReadingSession } from './reading-session'
 import type { MemoryQuestion } from './memory'
 import { trackLocalWrite } from './local-writes'
-import { recordsChanged } from './study-changes'
+import { recordsChanged, sessionWriteVersion } from './study-changes'
 import { recordCollection } from './collection-ledger'
 import { recordHeaders } from './record-maintenance'
 import type { PracticeAttempt } from './learning'
@@ -113,6 +113,7 @@ export interface PracticeSession {
   // Optional for records created before question order and write versions were saved.
   sequence?: string[]
   writeVersion?: number
+  cloud?: { version: string; local: number }
   conflictCopy?: boolean
   startedAt: number
   submittedAt?: number
@@ -175,7 +176,12 @@ function snapshotSession(session: PracticeSession): PracticeSession {
 }
 
 function workState(record: PracticeSession) {
-  return JSON.stringify([record.answers, record.drafts, record.draft])
+  return JSON.stringify([
+    record.answers,
+    record.drafts,
+    record.draft,
+    record.results,
+  ])
 }
 
 export function createPracticeWriter(
@@ -262,9 +268,24 @@ async function saveSnapshot(
       snapshot.writeVersion = 0
     }
   }
+  snapshot.cloud = existing?.id === snapshot.id ? existing.cloud : undefined
   snapshot.writeVersion = (snapshot.writeVersion ?? 0) + 1
+  const changed =
+    !existing ||
+    work !== baseline ||
+    existing.index !== snapshot.index ||
+    existing.config.pid !== snapshot.config.pid ||
+    Boolean(snapshot.submittedAt && !existing.submittedAt)
+  // A timer-only save must not compete with answers from another device.
+  if (
+    !changed &&
+    snapshot.cloud &&
+    snapshot.cloud.local === existing.writeVersion
+  )
+    snapshot.cloud.local = snapshot.writeVersion
   await tx.store.put(snapshot)
   await tx.done
+  if (changed) sessionWriteVersion.value++
   return true
 }
 export async function getPracticeSessions(): Promise<PracticeSession[]> {
@@ -291,6 +312,7 @@ export async function submitPracticeSession(session: PracticeSession) {
     if ((existing?.writeVersion ?? 0) !== (snapshot.writeVersion ?? 0))
       throw new Error('其他页面已更新这次测试，请返回刷题记录后重新打开')
     snapshot.writeVersion = (snapshot.writeVersion ?? 0) + 1
+    snapshot.cloud = existing?.cloud
     const hadPrevious =
       (await tx
         .objectStore('practice_attempts')

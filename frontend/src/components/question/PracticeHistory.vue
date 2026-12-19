@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import HistorySync from './HistorySync.vue'
 import StudyEmpty from './StudyEmpty.vue'
 import AnimatedNumber from '../statistics/AnimatedNumber.vue'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -45,9 +46,7 @@ onMounted(load)
 </script>
 <template>
   <section aria-label="刷题记录" class="space-y-3">
-    <p class="text-sm text-(--color-base--subtle)">
-      记录保存在当前浏览器，按账号隔离。旧版单题作答历史仍保留在统计和看题页。
-    </p>
+    <HistorySync />
     <p v-if="error" role="alert">{{ error }}</p>
     <StudyEmpty v-else-if="!items.length">暂无刷题记录</StudyEmpty>
     <ul v-else class="space-y-3">
@@ -82,7 +81,7 @@ onMounted(load)
                   标准卷
                 </UBadge>
                 <UBadge v-if="item.conflictCopy" color="warning" variant="soft">
-                  多页面保存的副本
+                  同步冲突副本
                 </UBadge>
                 <UBadge
                   :color="item.submittedAt ? 'success' : 'neutral'"

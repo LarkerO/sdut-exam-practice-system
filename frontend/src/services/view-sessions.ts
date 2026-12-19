@@ -1,3 +1,4 @@
+import { sessionWriteVersion } from './study-changes'
 import { ref } from 'vue'
 import { studyScope } from '@/idb/idb'
 import { createEventId } from '@/utils/uuid'
@@ -15,6 +16,7 @@ export interface ViewSession {
   config: ReadingSession
   startedAt: number
   updatedAt: number
+  cloud?: { version: string; local: number }
   elapsed: number
   index: number
   totalQuestions: number
@@ -103,7 +105,10 @@ function isValidConfig(config: unknown): config is ReadingSession {
   )
 }
 
-function normalizeViewSession(raw: unknown, owner: string): ViewSession | null {
+export function normalizeViewSession(
+  raw: unknown,
+  owner: string,
+): ViewSession | null {
   if (!raw || typeof raw !== 'object') return null
   const value = raw as Partial<ViewSession>
   if (
@@ -170,6 +175,7 @@ function normalizeViewSession(raw: unknown, owner: string): ViewSession | null {
     },
     startedAt,
     updatedAt,
+    cloud: value.cloud,
     elapsed,
     index,
     totalQuestions,
@@ -238,6 +244,15 @@ export function getViewSessions(owner = studyScope()): ViewSession[] {
   return readRawList(owner)
 }
 
+// Cloud imports must not replace the device's active reading preferences.
+export function storeViewHistory(owner: string, records: ViewSession[]) {
+  const recent = records
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .slice(0, MAX_VIEW_SESSIONS)
+  localStorage.setItem(historyStorageKey(owner), JSON.stringify(recent))
+  bumpViewSessionVersion()
+}
+
 export function newViewSession(config: ReadingSession): ViewSession {
   const owner = studyScope()
   const now = Date.now()
@@ -259,6 +274,8 @@ export function newViewSession(config: ReadingSession): ViewSession {
   }
 }
 
+const lastSavedPosition = new WeakMap<ViewSession, string | undefined>()
+
 export function saveViewSession(session: ViewSession): boolean {
   const owner = studyScope()
   if (
@@ -271,15 +288,38 @@ export function saveViewSession(session: ViewSession): boolean {
   const normalized = normalizeViewSession(session, owner)
   if (!normalized) return false
   try {
-    const existing = readRawList(owner).filter(
-      (item) => item.id !== normalized.id,
-    )
-    const next = [normalized, ...existing]
-      .sort((a, b) => b.updatedAt - a.updatedAt)
-      .slice(0, MAX_VIEW_SESSIONS)
-    localStorage.setItem(historyStorageKey(owner), JSON.stringify(next))
+    const records = readRawList(owner)
+    const previous = records.find((item) => item.id === normalized.id)
+    if (previous) {
+      // Ignore a stale timer tick after another device moved this session.
+      if (
+        lastSavedPosition.has(session) &&
+        lastSavedPosition.get(session) === normalized.config.pid &&
+        previous.config.pid !== normalized.config.pid
+      )
+        return false
+      normalized.cloud = previous.cloud
+      normalized.updatedAt = Math.max(
+        previous.updatedAt + 1,
+        normalized.updatedAt,
+      )
+      normalized.viewedPids = [
+        ...new Set([...previous.viewedPids, ...normalized.viewedPids]),
+      ]
+      normalized.elapsed = Math.max(previous.elapsed, normalized.elapsed)
+      if (
+        normalized.cloud?.local === previous.updatedAt &&
+        normalized.config.pid === previous.config.pid &&
+        normalized.viewedPids.length === previous.viewedPids.length
+      )
+        normalized.cloud.local = normalized.updatedAt
+    }
+    const existing = records.filter((item) => item.id !== normalized.id)
+    storeViewHistory(owner, [normalized, ...existing])
+    lastSavedPosition.set(session, normalized.config.pid)
     saveReadingSession('view', normalized.config)
-    viewSessionVersion.value++
+    if (previous?.config.pid !== normalized.config.pid || !previous)
+      sessionWriteVersion.value++
     return true
   } catch {
     return false

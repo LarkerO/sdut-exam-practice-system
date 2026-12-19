@@ -308,6 +308,12 @@ function handleLoadCode(source: string) {
   mobilePane.value = 'editor'
 }
 
+function restoredCode(draft?: string) {
+  // A resumed mock may have a newer answer from another device.
+  if (props.examMode && props.initialCode !== undefined) return props.initialCode
+  return draft || props.initialCode || ''
+}
+
 async function loadProblem() {
   const token = ++loadEpoch
   loadController?.abort()
@@ -335,7 +341,7 @@ async function loadProblem() {
   if (!isAuthenticated.value) {
     const draft = await getOjDraft(fallbackScope)
     if (token !== loadEpoch) return
-    code.value = draft?.code || props.initialCode || ''
+    code.value = restoredCode(draft?.code)
     loadingProblem.value = false
     return
   }
@@ -353,7 +359,7 @@ async function loadProblem() {
       if (isCanceledError(problemResult.reason)) return
       problemError.value = extractOjError(problemResult.reason, '加载题目配置失败')
       const draft = await getOjDraft(fallbackScope)
-      if (token === loadEpoch) code.value = draft?.code || props.initialCode || ''
+      if (token === loadEpoch) code.value = restoredCode(draft?.code)
       return
     }
     const loaded = problemResult.value
@@ -367,9 +373,7 @@ async function loadProblem() {
     }
     const draft = await getOjDraft(scope)
     if (token !== loadEpoch) return
-    code.value = props.examSubmitted
-      ? (props.initialCode || draft?.code || '')
-      : (draft?.code || props.initialCode || '')
+    code.value = restoredCode(draft?.code)
     if (draft?.pendingSubmissionId) {
       consoleTab.value = 'result'
       void submission.resume(draft.pendingSubmissionId, questionCode)

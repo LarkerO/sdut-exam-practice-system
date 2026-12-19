@@ -183,7 +183,7 @@ const saveNick = async () => {
       <UCheckbox
         :model-value="userStore.setting.auto_sync_data"
         label="自动对齐数据"
-        description="本地做题进度多于云端时，合并并同步两端的数据。"
+        description="跨设备同步学习进度、刷题和背题记录，包括答案、草稿及模拟测试代码。"
         @update:model-value="changeSetting(1, $event === true)"
       />
       <UCheckbox

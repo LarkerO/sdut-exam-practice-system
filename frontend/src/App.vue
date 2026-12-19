@@ -14,7 +14,7 @@ import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
 import { usePeersStore } from '@/stores/peers'
 import { routePathToActivity } from '@/services/peer-assets'
-import { studyRecordVersion } from '@/services/study-changes'
+import { sessionWriteVersion, studyRecordVersion } from '@/services/study-changes'
 
 const route = useRoute()
 const authStore = useAuthStore()
@@ -74,6 +74,14 @@ const sync = () => {
 const handleStorage = (event: StorageEvent) => {
   if (event.key === 'study_user') location.reload()
 }
+let sessionTimer: number | undefined
+watch(sessionWriteVersion, () => {
+  if (sessionTimer !== undefined || embeddedCallback) return
+  sessionTimer = window.setTimeout(() => {
+    sessionTimer = undefined
+    userStore.scheduleSync()
+  }, 2500)
+})
 let syncTimer: number | undefined
 let stopPwa: (() => void) | undefined
 onMounted(() => {
@@ -98,6 +106,7 @@ onBeforeUnmount(() => {
   peersStore.stopSummaryPolling()
   window.removeEventListener('online', sync)
   window.removeEventListener('storage', handleStorage)
+  window.clearTimeout(sessionTimer)
   window.clearInterval(syncTimer)
 })
 </script>

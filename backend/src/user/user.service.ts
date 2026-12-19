@@ -111,6 +111,7 @@ export class UserService {
         'done_questions',
         'star_questions',
         'practice_attempts',
+        'study_sessions',
         'recitation_annotations',
         'memory_attempts',
         'memory_states',

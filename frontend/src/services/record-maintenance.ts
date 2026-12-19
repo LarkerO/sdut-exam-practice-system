@@ -14,11 +14,12 @@ export const cloudRecordKinds = [
   'wrong',
   'favorite',
   'attempts',
+  'reading',
   'annotations',
   'memory',
 ] as const
 export type CloudRecordKind = (typeof cloudRecordKinds)[number]
-export type LocalRecordKind = CloudRecordKind | 'reading' | 'cache'
+export type LocalRecordKind = CloudRecordKind | 'cache'
 export interface RecordReset {
   revision: string
   cleared_at: number

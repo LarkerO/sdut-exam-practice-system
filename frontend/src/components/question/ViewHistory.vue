@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
+import HistorySync from './HistorySync.vue'
 import StudyEmpty from './StudyEmpty.vue'
 import { studyScope } from '@/idb/idb'
 import { studyRecordVersion } from '@/services/study-changes'
@@ -50,9 +51,7 @@ onMounted(load)
 
 <template>
   <section aria-label="背题记录" class="space-y-3">
-    <p class="text-sm text-(--color-base--subtle)">
-      记录保存在当前浏览器，按账号隔离。恢复进度后会回到上次阅读的筛选与题目位置。
-    </p>
+    <HistorySync />
     <p v-if="error" role="alert">{{ error }}</p>
     <StudyEmpty v-else-if="!items.length">暂无背题记录</StudyEmpty>
     <ul v-else class="space-y-3">

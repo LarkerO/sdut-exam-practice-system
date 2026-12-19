@@ -11,6 +11,7 @@ import {
   type RecordResets,
 } from '@/services/record-maintenance'
 import { syncAnnotations } from '@/services/annotations'
+import { syncSessions } from '@/services/session-sync'
 import { syncMemory } from '@/services/memory'
 import { defineStore } from 'pinia'
 import { get, post, type ApiEnvelope } from '@/api/api'
@@ -143,7 +144,7 @@ export const useUserStore = defineStore('user', {
         // Clear locally first: a storage failure must not strand deleted cloud
         // data behind an invalid session with no way to retry the local cleanup.
         await discardLocalRecords(
-          [...cloudRecordKinds, 'reading', 'cache'],
+          [...cloudRecordKinds, 'cache'],
           owner,
         )
         if (owner !== 'guest') {
@@ -253,6 +254,8 @@ export const useUserStore = defineStore('user', {
             syncRecords('star', owner),
             syncRecords('favorite', owner),
             syncAttempts(),
+            syncSessions(owner, 'attempts'),
+            syncSessions(owner, 'reading'),
             syncAnnotations(),
             syncMemory(),
           ])

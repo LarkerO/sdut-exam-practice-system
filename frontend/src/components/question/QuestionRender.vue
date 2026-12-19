@@ -625,6 +625,8 @@ function handleOjGraded(submission: SubmissionDetail) {
   if (practiceRecord) {
     if (!practiceRecord.questions.some((item) => item.pid === question.pid))
       practiceRecord.questions.push(JSON.parse(JSON.stringify(question)))
+    // Record completion without copying the local editor draft into history.
+    practiceRecord.answers[question.pid] = []
     practiceRecord.results[question.pid] = correct
     answeredPids.value.add(question.pid)
     saveRecord()

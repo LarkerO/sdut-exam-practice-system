@@ -7,6 +7,7 @@ export const studyRecordKinds = [
   'wrong',
   'favorite',
   'attempts',
+  'reading',
   'annotations',
   'memory',
 ] as const;

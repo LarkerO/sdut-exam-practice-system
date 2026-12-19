@@ -16,15 +16,29 @@ import { Request } from 'express';
 import { TokenGuard } from '../auth/token.guard';
 import { AuthenticatedUser } from '../auth/token.service';
 import { ApiResponseUtil } from '../common/api.response';
+import { SessionsService, SessionRequest } from './sessions.service';
 import { LearningService, AttemptInput } from './learning.service';
 
 @Controller('learning')
 @UseGuards(TokenGuard)
 export class LearningController {
   constructor(
+    private readonly sessions: SessionsService,
     private readonly learning: LearningService,
     private readonly annotations: AnnotationsService,
   ) {}
+  @Post('sessions')
+  async syncSession(@Req() request: Request, @Body() body: SessionRequest) {
+    return ApiResponseUtil.success(
+      200,
+      await this.sessions.sync(
+        (request.user as AuthenticatedUser).uuid,
+        body,
+        request.get('X-Study-Revision'),
+      ),
+    );
+  }
+
   @Get('annotations')
   async getAnnotations(@Req() request: Request) {
     return ApiResponseUtil.success(

@@ -52,7 +52,7 @@ export class StudyRecordsService {
             [user],
           )
         : [];
-      const tables: Record<StudyRecordKind, string> = {
+      const tables: Record<Exclude<StudyRecordKind, 'reading'>, string> = {
         progress: 'done_questions',
         wrong: 'star_questions',
         favorite: 'star_questions',
@@ -66,10 +66,16 @@ export class StudyRecordsService {
           await manager.query('DELETE FROM memory_states WHERE "user"=$1', [
             user,
           ]);
-        await manager.query(
-          `DELETE FROM ${tables[kind]} WHERE "user"=$1${kind === 'wrong' || kind === 'favorite' ? ' AND folder=$2' : ''}`,
-          kind === 'wrong' || kind === 'favorite' ? [user, kind] : [user],
-        );
+        if (kind === 'attempts' || kind === 'reading')
+          await manager.query(
+            'DELETE FROM study_sessions WHERE "user"=$1 AND kind=$2',
+            [user, kind],
+          );
+        if (kind !== 'reading')
+          await manager.query(
+            `DELETE FROM ${tables[kind]} WHERE "user"=$1${kind === 'wrong' || kind === 'favorite' ? ' AND folder=$2' : ''}`,
+            kind === 'wrong' || kind === 'favorite' ? [user, kind] : [user],
+          );
         await manager.query(
           'INSERT INTO study_record_resets ("user", kind, revision, cleared_at) VALUES ($1,$2,$3,$4) ON CONFLICT ("user", kind) DO UPDATE SET revision=EXCLUDED.revision, cleared_at=EXCLUDED.cleared_at',
           [user, kind, randomUUID(), clearedAt],

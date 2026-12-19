@@ -34,7 +34,7 @@ const items: { key: LocalRecordKind; label: string; description: string }[] = [
   {
     key: 'attempts',
     label: '刷题作答记录',
-    description: '原刷题历史与个人统计',
+    description: '刷题与模拟测试记录、答案、分析和个人统计',
   },
   {
     key: 'memory',

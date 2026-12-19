@@ -25,6 +25,8 @@ const channel =
 channel?.addEventListener('message', () => {
   studyRecordVersion.value++
 })
+export const sessionWriteVersion = ref(0)
+
 export function recordsChanged() {
   studyRecordVersion.value++
   channel?.postMessage('changed')

@@ -127,7 +127,7 @@ const learningDefinitions = [
     page: '统计',
     href: '/stat',
     content:
-      '题目编号、作答时间、正确性、自评；本机另保留作答内容，云端仅保存结果',
+      '题目编号、作答时间、正确性、自评；作答内容另随刷题记录同步',
   },
   {
     category: 'annotations',
@@ -301,6 +301,28 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
       cloudMark('study_rooms'),
       '/peers',
     )
+    add(
+      '云端学习记录',
+      'sessions_attempts',
+      '刷题与模拟测试记录',
+      '跨设备续答和查看分析',
+      '登录并开启自动对齐数据后',
+      '题目快照、题序、作答与草稿（含模拟测试代码）、判题结果、用时与进度',
+      !!cloudMark('sessions_attempts'),
+      cloudMark('sessions_attempts'),
+      '/practice/history',
+    )
+    add(
+      '云端学习记录',
+      'sessions_reading',
+      '背题记录',
+      '跨设备恢复阅读',
+      '登录并开启自动对齐数据后',
+      '科目、筛选、题序、已读题目编号、阅读位置与用时',
+      !!cloudMark('sessions_reading'),
+      cloudMark('sessions_reading'),
+      '/view/history',
+    )
     for (const item of learningDefinitions)
       add(
         '云端学习记录',
@@ -347,7 +369,7 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
     category: 'oj_drafts',
     name: '本机代码草稿',
     purpose: '防止刷新或切题丢失尚未提交的代码，并恢复在途判题轮询',
-    scenario: '在在线判题编辑器中输入代码时（仅存本机浏览器）',
+    scenario: '在判题编辑器中输入代码时（模拟测试的作答另随刷题记录同步）',
     content:
       '按用户、科目、题目、版本与会话隔离的代码草稿与在途提交编号；可在“设置”中独立清除',
     count: `${ojDrafts} 份`,
