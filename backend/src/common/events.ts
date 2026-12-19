@@ -34,6 +34,39 @@ export interface AuthingCredentialAvailableEvent {
   idToken: string;
   expiresAt: number;
 }
+export interface AccountLoggedOutEvent {
+  userUuid: string;
+  tokenHash: string;
+}
+export interface AccountSessionRevokedEvent {
+  userUuid: string;
+  tokenHashes: string[];
+}
+export interface AccountDeletedEvent {
+  userUuid: string;
+}
+export interface StudyRoomPresenceChangedEvent {
+  userUuid: string;
+  memberId: string;
+  roomId: string;
+  previousRoomId?: string;
+  online: boolean;
+  updatedAt: number;
+}
+export interface StudyRoomCatalogChangedEvent {
+  roomId: string;
+  action: 'created' | 'renamed' | 'deleted';
+  updatedAt: number;
+}
+export interface StudyRoomCheerSentEvent {
+  id: string;
+  roomId: string;
+  memberId: string;
+  senderNick: string;
+  senderAvatar: string;
+  sticker: string;
+  createdAt: number;
+}
 export interface OjSubmissionEvent {
   submissionId: string;
 }
@@ -55,6 +88,12 @@ interface ApplicationEvents {
   'recitation.annotated': RecitationAnnotatedEvent;
   'practice.recorded': PracticeRecordedEvent;
   'account.authenticated': AccountAuthenticatedEvent;
+  'account.logged-out': AccountLoggedOutEvent;
+  'account.session-revoked': AccountSessionRevokedEvent;
+  'account.deleted': AccountDeletedEvent;
+  'study-room.presence-changed': StudyRoomPresenceChangedEvent;
+  'study-room.catalog-changed': StudyRoomCatalogChangedEvent;
+  'study-room.cheer-sent': StudyRoomCheerSentEvent;
 }
 
 @Injectable()

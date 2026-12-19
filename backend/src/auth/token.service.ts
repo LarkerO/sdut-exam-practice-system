@@ -1,11 +1,16 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import * as jwt from 'jsonwebtoken';
 import { Token } from '../database/entities/token.entity';
 import { User } from '../database/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
+import { EventBus } from '../common/events';
+
+export function hashAccessToken(accessToken: string): string {
+  return createHash('sha256').update(accessToken).digest('hex');
+}
 
 export interface AuthenticatedUser {
   uuid: string;
@@ -22,6 +27,7 @@ export class TokenService {
     @InjectRepository(Token) private readonly tokens: Repository<Token>,
     @InjectRepository(User) private readonly users: Repository<User>,
     private readonly config: ConfigService,
+    private readonly events: EventBus,
   ) {}
   private credentials(user: User) {
     const access_token_expiry = Date.now() + 3600000;
@@ -43,7 +49,7 @@ export class TokenService {
     };
   }
   async generateTokens(uuid: string) {
-    return this.tokens.manager.transaction(async (manager) => {
+    const result = await this.tokens.manager.transaction(async (manager) => {
       const user = await manager.findOne(User, {
         where: { uuid },
         lock: { mode: 'pessimistic_write' },
@@ -53,18 +59,35 @@ export class TokenService {
         where: { user: uuid },
         order: { access_token_expiry: 'ASC' },
       });
-      if (previous.length >= 5)
-        await manager.remove(Token, previous.slice(0, previous.length - 4));
+      const evictedHashes: string[] = [];
+      if (previous.length >= 5) {
+        const evicted = previous.slice(0, previous.length - 4);
+        evictedHashes.push(
+          ...evicted.map((item) => hashAccessToken(item.access_token)),
+        );
+        await manager.remove(Token, evicted);
+      }
       const credentials = this.credentials(user);
       await manager.save(Token, { user: uuid, ...credentials });
       return {
         access_token: credentials.access_token,
         refresh_token: credentials.refresh_token,
+        evictedHashes,
       };
     });
+    if (result.evictedHashes.length) {
+      await this.events.publish('account.session-revoked', {
+        userUuid: uuid,
+        tokenHashes: result.evictedHashes,
+      });
+    }
+    return {
+      access_token: result.access_token,
+      refresh_token: result.refresh_token,
+    };
   }
   async refreshTokens(refresh_token: string) {
-    return this.tokens.manager.transaction(async (manager) => {
+    const result = await this.tokens.manager.transaction(async (manager) => {
       const token = await manager.findOne(Token, {
         where: { refresh_token },
         lock: { mode: 'pessimistic_write' },
@@ -74,13 +97,24 @@ export class TokenService {
       const user = await manager.findOneBy(User, { uuid: token.user });
       if (!user?.auth_subject)
         throw new UnauthorizedException('Account not available');
+      const previousHash = hashAccessToken(token.access_token);
       const credentials = this.credentials(user);
       await manager.update(Token, token.uuid, credentials);
       return {
+        userUuid: user.uuid,
+        previousHash,
         access_token: credentials.access_token,
         refresh_token: credentials.refresh_token,
       };
     });
+    await this.events.publish('account.session-revoked', {
+      userUuid: result.userUuid,
+      tokenHashes: [result.previousHash],
+    });
+    return {
+      access_token: result.access_token,
+      refresh_token: result.refresh_token,
+    };
   }
   async validateAccessToken(access_token: string): Promise<{
     valid: boolean;

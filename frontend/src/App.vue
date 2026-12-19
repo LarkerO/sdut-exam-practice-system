@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import UApp from '@nuxt/ui/components/App.vue'
 import PageHeader from './components/PageHeader.vue'
 import PageContainer from './components/PageContainer.vue'
@@ -11,13 +12,59 @@ import { startPwa } from '@/services/pwa'
 import { useAuthStore } from '@/stores/auth'
 import { useUserStore } from '@/stores/user'
 import { useQuestionStore } from '@/stores/question'
+import { usePeersStore } from '@/stores/peers'
+import { routePathToActivity } from '@/services/peer-assets'
 import { studyRecordVersion } from '@/services/study-changes'
 
+const route = useRoute()
 const authStore = useAuthStore()
 const embeddedCallback =
   window.self !== window.top && location.pathname === '/auth/callback'
 const userStore = useUserStore()
 const questionStore = useQuestionStore()
+const peersStore = usePeersStore()
+
+const resolveCurrentSubjectLabel = () => {
+  const raw = Number(route.query.subject)
+  if (!Number.isFinite(raw) || raw <= 0) return ''
+  const all = [
+    ...(questionStore.questionInfo.cultural_lesson || []),
+    ...(questionStore.questionInfo.profession_lesson || []),
+  ]
+  const matched = all.find((lesson) => lesson.subject === raw)
+  return matched ? matched.name.replace(/_V\d+$/i, '') : ''
+}
+
+watch(
+  () => [userStore.login.isLogged, Boolean(authStore.token)] as const,
+  ([logged, hasToken]) => {
+    if (logged && hasToken) {
+      void peersStore.syncLoginState(
+        routePathToActivity(route.path),
+        resolveCurrentSubjectLabel(),
+      )
+    } else {
+      peersStore.stopRealtime(false)
+      peersStore.startSummaryPolling()
+    }
+  },
+  { immediate: true },
+)
+
+watch(
+  () => [
+    route.path,
+    route.query.subject,
+    questionStore.questionInfo.cultural_lesson.length,
+    questionStore.questionInfo.profession_lesson.length,
+  ],
+  () => {
+    peersStore.updateRouteContext(
+      routePathToActivity(route.path),
+      resolveCurrentSubjectLabel(),
+    )
+  },
+)
 watch(studyRecordVersion, () => {
   void userStore.updateProgressCount().catch(() => {})
 })
@@ -48,6 +95,8 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   stopPwa?.()
+  peersStore.stopRealtime(false)
+  peersStore.stopSummaryPolling()
   window.removeEventListener('online', sync)
   window.removeEventListener('storage', handleStorage)
   window.clearInterval(syncTimer)

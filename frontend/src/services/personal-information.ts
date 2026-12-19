@@ -279,6 +279,28 @@ export async function loadPersonalInformation(): Promise<InformationSnapshot> {
       cloudMark('settings'),
       '/advanced',
     )
+    add(
+      '账号与云端服务',
+      'peer_profile',
+      '公共自习室状态与头像',
+      '在您主动加入公共自习室后，向同房同学展示头像、预设学习状态及所在房间',
+      '主动加入自习室或修改头像与状态时（默认隐身不公开）',
+      '头像编号、预设状态标签、是否加入自习室、当前房间及更新时间；前往“自习室”查看',
+      !!cloudMark('peer_profile'),
+      cloudMark('peer_profile'),
+      '/peers',
+    )
+    add(
+      '账号与云端服务',
+      'study_rooms',
+      '创建的公共自习室',
+      '记录您命名的公共自习室名称与所属科目，供同学共同加入复习',
+      '主动新建或重命名公共自习室时（无人 30 分钟后自动清理）',
+      '自习室名称、复习科目、创建与活跃时间；前往“自习室”查看',
+      !!cloudMark('study_rooms'),
+      cloudMark('study_rooms'),
+      '/peers',
+    )
     for (const item of learningDefinitions)
       add(
         '云端学习记录',
