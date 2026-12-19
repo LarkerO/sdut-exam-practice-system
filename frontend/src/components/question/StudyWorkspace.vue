@@ -161,6 +161,10 @@ function openLast(session: PracticeSession, review: boolean) {
     saveReadingSession(storageMode.value, session.config)
   }
 }
+function reviewPractice(session: PracticeSession) {
+  closeActive()
+  openLast(session, true)
+}
 function openLastView(session: ViewSession) {
   startVersion++
   reviewing.value = false
@@ -568,7 +572,7 @@ watch(studyRecordVersion, () => {
 <template>
   <QuestionRender
     v-if="mock"
-    :key="mock.id"
+    :key="`review:${mock.id}`"
     :session="mock.config"
     :practice-session="mock"
     :review-only="reviewing"
@@ -584,6 +588,7 @@ watch(studyRecordVersion, () => {
     :key="resumed?.id ?? active.seed"
     :session="active"
     :resume-session="resumed ?? undefined"
+    @review="reviewPractice"
     @back="closeActive"
     @position="position"
   />

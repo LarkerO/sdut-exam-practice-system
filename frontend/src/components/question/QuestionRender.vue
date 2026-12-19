@@ -69,6 +69,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
   back: []
+  review: [session: PracticeSession]
   position: [value: { pid: string; index: number }]
 }>()
 const exam = usePracticeSession(
@@ -715,6 +716,16 @@ watch(
 
 const prevQuestion = () => {
   toQuestionByIndex(currentId.value - 1)
+}
+
+async function reviewPractice() {
+  if (!practiceRecord || disposed || sessionOwner !== studyScope()) return
+  try {
+    await saveRecord()
+    if (!disposed && sessionOwner === studyScope()) emit('review', practiceRecord)
+  } catch {
+    // saveRecord reports the failure and leaves the answers on screen.
+  }
 }
 
 const nextQuestion = () => {
@@ -1501,7 +1512,14 @@ onBeforeUnmount(() => {
           检查
         </UButton>
         <UButton
-          :disabled="nextIndex === 0"
+          v-else-if="showAnswer && nextIndex === 0 && practiceRecord"
+          class="question-answer-action"
+          icon="i-lucide-chart-column"
+          @click="reviewPractice"
+        >
+          查看分析
+        </UButton>
+        <UButton
           @click="nextQuestion"
           v-else-if="showAnswer || examMode"
           color="primary"

@@ -47,6 +47,7 @@ function back() {
         !reviewing && active.mode === 'instant' ? active : undefined
       "
       :review-only="reviewing"
+      @review="open($event, true)"
       @back="back"
     />
     <div
