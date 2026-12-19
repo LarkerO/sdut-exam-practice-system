@@ -43,6 +43,7 @@ const navigationTabs = computed(() =>
     { path: '/test', label: '练习', focus: false },
     { path: '/star', label: '收藏', focus: true },
     { path: '/stat', label: '统计', focus: true },
+    { path: '/peers', label: '自习室', focus: false },
     { path: '/export', label: '导出', focus: false },
     { path: '/faq', label: 'FAQ', focus: false },
     { path: '/advanced', label: '设置', focus: false },

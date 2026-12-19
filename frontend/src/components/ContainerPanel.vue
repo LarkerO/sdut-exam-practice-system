@@ -2,6 +2,7 @@
 import { defineComponent } from 'vue'
 import dayjs from 'dayjs'
 import AnimatedNumber from './statistics/AnimatedNumber.vue'
+import OnlinePeersBadge from './peers/OnlinePeersBadge.vue'
 import {
   sessionStatistics,
   type SessionMetric,
@@ -16,7 +17,7 @@ import { useNotifyStore } from '@/stores/notify'
 
 export default defineComponent({
   name: 'ContainerPanel',
-  components: { AnimatedNumber },
+  components: { AnimatedNumber, OnlinePeersBadge },
   data() {
     return {
       showPanel: false,
@@ -223,6 +224,7 @@ export default defineComponent({
           ></div>
         </div>
       </div>
+      <OnlinePeersBadge />
     </div>
     <div class="container-panel-profile">
       <div
