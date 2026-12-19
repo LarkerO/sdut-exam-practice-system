@@ -70,6 +70,7 @@ export interface MyStudyRoomResponse {
 }
 
 export interface StudyRoomStateResponse {
+  epoch: string
   seq: number
   onlineCount: number
   rooms: StudyRoomSummary[]
@@ -83,6 +84,7 @@ export interface JoinStudyRoomResponse extends StudyRoomStateResponse {
 }
 
 export interface StudyRoomSyncPayload {
+  epoch: string
   seq: number
   onlineCount: number
   roomId: string
@@ -91,6 +93,7 @@ export interface StudyRoomSyncPayload {
 }
 
 export interface StudyRoomReadyPayload {
+  epoch: string
   seq: number
   roomId: string
   onlineCount: number
@@ -256,7 +259,7 @@ export async function sendRoomCheer(
 ): Promise<{ sent: boolean }> {
   const response = await post<ApiEnvelope<{ sent: boolean }>>(
     `/peers/rooms/${encodeURIComponent(roomId)}/cheer`,
-    { sticker },
+    { sticker, clientId: getTabClientId() },
   )
   return response.data.data
 }
@@ -348,6 +351,7 @@ export function createStudyRoomStream(
         signal: controller.signal,
       })
 
+      if (closed) return
       const contentType = response.headers.get('content-type') || ''
       if (!response.ok || !contentType.includes('text/event-stream')) {
         if (contentType.includes('application/json')) {
@@ -355,6 +359,7 @@ export function createStudyRoomStream(
             code?: number
             data?: { type?: string }
           } | null
+          if (closed) return
           const errType = body?.data?.type
           if (errType === 'not_opted_in') {
             handlers.onConnectionChange(false)
@@ -389,7 +394,7 @@ export function createStudyRoomStream(
 
       while (!closed) {
         const { value, done } = await reader.read()
-        if (done) break
+        if (closed || done) break
         buffer += decoder.decode(value, { stream: true })
         const parts = buffer.split(/\r?\n\r?\n/)
         buffer = parts.pop() || ''
@@ -405,8 +410,10 @@ export function createStudyRoomStream(
     } catch {
       // Connection aborted or network interrupted.
     } finally {
-      handlers.onConnectionChange(false)
-      if (!closed) scheduleReconnect()
+      if (!closed) {
+        handlers.onConnectionChange(false)
+        scheduleReconnect()
+      }
     }
   }
 

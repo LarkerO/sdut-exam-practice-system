@@ -40,16 +40,19 @@ export class PeersController {
   @Get('summary')
   async summary(@Res({ passthrough: true }) response: Response) {
     response.setHeader('Cache-Control', 'no-store');
-    const snapshot = await this.presence.collectActiveSnapshot(null);
-    const activeIds = new Set<string>();
-    for (const [id, count] of snapshot.countsByRoom.entries()) {
-      if (count > 0) activeIds.add(id);
-    }
-    const roomCount = await this.rooms.countPublicRooms(activeIds);
-    return ApiResponseUtil.success(200, {
-      onlineCount: snapshot.onlineCount,
-      roomCount,
-    });
+    const [onlineCount, roomCount] = await Promise.all([
+      this.presence.onlineCount(),
+      this.rooms.countPublicRooms(),
+    ]);
+    return ApiResponseUtil.success(200, { onlineCount, roomCount });
+  }
+
+  private async counts() {
+    const [onlineCount, countsByRoom] = await Promise.all([
+      this.presence.onlineCount(),
+      this.rooms.roomIds().then((ids) => this.presence.roomCounts(ids)),
+    ]);
+    return { onlineCount, countsByRoom };
   }
 
   @Get('me')
@@ -62,7 +65,7 @@ export class PeersController {
     const user = request.user as AuthenticatedUser;
     const [self, snapshot] = await Promise.all([
       this.presence.getMyState(user.uuid),
-      this.presence.collectActiveSnapshot(user.uuid),
+      this.counts(),
     ]);
     const rooms = await this.rooms.listRooms(user.uuid, snapshot.countsByRoom);
     return ApiResponseUtil.success(200, {
@@ -80,7 +83,7 @@ export class PeersController {
   ) {
     response.setHeader('Cache-Control', 'no-store');
     const user = request.user as AuthenticatedUser;
-    const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
+    const snapshot = await this.counts();
     const rooms = await this.rooms.listRooms(user.uuid, snapshot.countsByRoom);
     return ApiResponseUtil.success(200, {
       onlineCount: snapshot.onlineCount,
@@ -98,7 +101,7 @@ export class PeersController {
     response.setHeader('Cache-Control', 'no-store');
     const user = request.user as AuthenticatedUser;
     try {
-      const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
+      const snapshot = await this.counts();
       const activeIds = new Set<string>();
       for (const [id, count] of snapshot.countsByRoom.entries()) {
         if (count > 0) activeIds.add(id);
@@ -199,18 +202,22 @@ export class PeersController {
         ? roomId
         : DEFAULT_ROOM_ID;
 
-    const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
+    const [snapshot, members] = await Promise.all([
+      this.counts(),
+      this.presence.roomMembers(user.uuid, targetRoomId),
+    ]);
     const rooms = await this.rooms.listRooms(user.uuid, snapshot.countsByRoom);
     const room =
       rooms.find((item) => item.id === targetRoomId) ||
       rooms.find((item) => item.id === DEFAULT_ROOM_ID)!;
 
     return ApiResponseUtil.success(200, {
+      epoch: this.streamListener.epoch,
       seq: this.streamListener.currentSeq(),
       onlineCount: snapshot.onlineCount,
       rooms,
       room,
-      members: snapshot.membersByRoom.get(room.id) || [],
+      members: room.id === targetRoomId ? members : [],
       cheers: this.streamListener.recentCheers(
         room.id,
         sinceSeq ? Number(sinceSeq) || 0 : 0,
@@ -258,17 +265,21 @@ export class PeersController {
     });
     this.streamListener.updateClientRoom(user.uuid, clientId, roomId);
 
-    const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
+    const [snapshot, members] = await Promise.all([
+      this.counts(),
+      this.presence.roomMembers(user.uuid, roomId),
+    ]);
     const rooms = await this.rooms.listRooms(user.uuid, snapshot.countsByRoom);
     const room = rooms.find((item) => item.id === roomId) || rooms[0];
 
     return ApiResponseUtil.success(200, {
+      epoch: this.streamListener.epoch,
       seq: this.streamListener.currentSeq(),
       self,
       onlineCount: snapshot.onlineCount,
       rooms,
       room,
-      members: snapshot.membersByRoom.get(room.id) || [],
+      members: room.id === roomId ? members : [],
       cheers: this.streamListener.recentCheers(room.id),
     });
   }
@@ -293,19 +304,22 @@ export class PeersController {
       return ApiResponseUtil.error(400, 'invalid_client_id', '会话标识无效');
     }
     const tokenHash = hashAccessToken(this.extractToken(request));
-    const roomId = isValidRoomId(body?.roomId) ? body.roomId : undefined;
-    if (roomId && (await this.rooms.roomExists(roomId))) {
-      await this.rooms.touchRoom(roomId);
-    }
+    const roomId =
+      isValidRoomId(body?.roomId) && (await this.rooms.roomExists(body.roomId))
+        ? body.roomId
+        : DEFAULT_ROOM_ID;
     const self = await this.presence.heartbeat(user.uuid, clientId, tokenHash, {
       roomId,
       activity: body?.activity,
       subjectLabel: body?.subjectLabel,
     });
-    const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
+    if (self.visible) {
+      this.streamListener.updateClientRoom(user.uuid, clientId, self.roomId);
+      await this.rooms.touchRoom(self.roomId);
+    }
     return ApiResponseUtil.success(200, {
       self,
-      onlineCount: snapshot.onlineCount,
+      onlineCount: await this.presence.onlineCount(),
     });
   }
 
@@ -334,10 +348,9 @@ export class PeersController {
     response.setHeader('Cache-Control', 'no-store');
     const user = request.user as AuthenticatedUser;
     const self = await this.presence.optOut(user.uuid);
-    const snapshot = await this.presence.collectActiveSnapshot(user.uuid);
     return ApiResponseUtil.success(200, {
       self,
-      onlineCount: snapshot.onlineCount,
+      onlineCount: await this.presence.onlineCount(),
     });
   }
 
@@ -371,7 +384,7 @@ export class PeersController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
     @Param('roomId') roomId: string,
-    @Body() body: { sticker?: unknown },
+    @Body() body: { sticker?: unknown; clientId?: unknown },
   ) {
     response.setHeader('Cache-Control', 'no-store');
     const user = request.user as AuthenticatedUser;
@@ -379,8 +392,17 @@ export class PeersController {
       if (!isValidRoomId(roomId) || !(await this.rooms.roomExists(roomId))) {
         return ApiResponseUtil.error(404, 'room_not_found', '自习室不存在');
       }
+      const clientId = normalizeClientId(body?.clientId);
+      if (!clientId)
+        return ApiResponseUtil.error(400, 'invalid_client_id', '会话标识无效');
+      await this.presence.sendCheer(
+        user.uuid,
+        roomId,
+        body?.sticker,
+        clientId,
+        hashAccessToken(this.extractToken(request)),
+      );
       await this.rooms.touchRoom(roomId);
-      await this.presence.sendCheer(user.uuid, roomId, body?.sticker);
       return ApiResponseUtil.success(200, { sent: true });
     } catch (error) {
       if (error instanceof PeerPresenceError) {
@@ -434,6 +456,14 @@ export class PeersController {
       ? requestedRoom
       : DEFAULT_ROOM_ID;
 
+    // Room resolution may have raced with an opt-out. Attach synchronously
+    // after the final visibility check so subsequent opt-outs close this stream.
+    if (!(await this.presence.isUserOptedIn(user.uuid))) {
+      response
+        .status(200)
+        .json(ApiResponseUtil.error(403, 'not_opted_in', '已退出公共自习室'));
+      return;
+    }
     const accessToken = this.extractToken(request);
     const tokenHash = hashAccessToken(accessToken);
 
@@ -454,15 +484,14 @@ export class PeersController {
     });
     request.on('close', detach);
 
-    const snapshot = await this.presence
-      .collectActiveSnapshot(user.uuid)
-      .catch(() => null);
+    const onlineCount = await this.presence.onlineCount();
     if (!response.writableEnded && !response.destroyed) {
       response.write(
         `event: ready\ndata: ${JSON.stringify({
+          epoch: this.streamListener.epoch,
           seq: this.streamListener.currentSeq(),
           roomId,
-          onlineCount: snapshot?.onlineCount ?? 0,
+          onlineCount,
         })}\n\n`,
       );
     }

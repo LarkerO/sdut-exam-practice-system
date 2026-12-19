@@ -45,6 +45,7 @@ let activeRouteSubject = ''
 let isPeersPageOpen = false
 let lifecycleBound = false
 let realtimeRunning = false
+let sessionVersion = 0
 
 export const usePeersStore = defineStore('peers', {
   state: () => ({
@@ -56,6 +57,9 @@ export const usePeersStore = defineStore('peers', {
     members: [] as StudyRoomMember[],
     cheers: [] as StudyRoomCheer[],
     lastSeq: 0,
+    epoch: '',
+    leaving: false,
+    visibilityUnknown: false,
     loading: false,
     joining: false,
     savingProfile: false,
@@ -80,6 +84,24 @@ export const usePeersStore = defineStore('peers', {
     },
   },
   actions: {
+    acceptEpoch(epoch: string) {
+      if (epoch === this.epoch) return
+      this.epoch = epoch
+      this.lastSeq = 0
+      this.cheers = []
+    },
+
+    clearPresence() {
+      this.stopRealtime(false)
+      if (this.self) this.self.visible = false
+      this.members = []
+      this.cheers = []
+      this.lastSeq = 0
+      this.epoch = ''
+      this.visibilityUnknown = false
+      this.startSummaryPolling()
+    },
+
     setPeersPageOpen(open: boolean) {
       isPeersPageOpen = open
       if (open && this.isOptedIn && document.visibilityState === 'visible') {
@@ -102,7 +124,11 @@ export const usePeersStore = defineStore('peers', {
       void this.refreshSummary()
       summaryTimer = window.setInterval(() => {
         if (document.visibilityState === 'visible' && !realtimeRunning) {
-          void this.refreshSummary()
+          if (this.visibilityUnknown && useUserStore().readLogin()) {
+            void this.syncLoginState(activeRouteActivity, activeRouteSubject)
+          } else {
+            void this.refreshSummary()
+          }
         }
       }, SUMMARY_POLL_INTERVAL_MS)
     },
@@ -124,22 +150,26 @@ export const usePeersStore = defineStore('peers', {
         this.startSummaryPolling()
         return
       }
+      if (this.leaving) return
+      const version = sessionVersion
       this.loading = true
       try {
         const data = await fetchMyStudyRoomState()
+        if (version !== sessionVersion || this.leaving) return
         this.self = data.self
         this.onlineCount = data.onlineCount
         this.rooms = data.rooms
         this.roomCount = Math.max(1, data.rooms.length)
         this.activeRoomId = data.self.roomId || DEFAULT_ROOM_ID
+        this.visibilityUnknown = false
         this.error = ''
         if (data.self.visible) {
           await this.activateRealtimeSession()
         } else {
-          this.stopRealtime(false)
-          this.startSummaryPolling()
+          this.clearPresence()
         }
       } catch {
+        if (version !== sessionVersion) return
         this.stopRealtime(false)
         this.startSummaryPolling()
       } finally {
@@ -152,9 +182,12 @@ export const usePeersStore = defineStore('peers', {
         await this.refreshSummary()
         return
       }
+      if (this.leaving) return
+      const version = sessionVersion
       this.loading = true
       try {
         const data = await fetchMyStudyRoomState()
+        if (version !== sessionVersion || this.leaving) return
         this.self = data.self
         this.onlineCount = data.onlineCount
         this.rooms = data.rooms
@@ -181,7 +214,8 @@ export const usePeersStore = defineStore('peers', {
 
     // Explicit opt-in / switch room action
     async joinRoom(roomId = DEFAULT_ROOM_ID): Promise<boolean> {
-      if (!useUserStore().readLogin() || this.joining) return false
+      if (!useUserStore().readLogin() || this.joining || this.leaving)
+        return false
       this.joining = true
       try {
         const data = await joinStudyRoom({
@@ -191,6 +225,9 @@ export const usePeersStore = defineStore('peers', {
           subjectLabel: activeRouteSubject,
         })
         this.self = data.self
+        this.visibilityUnknown = false
+        sessionVersion++
+        this.acceptEpoch(data.epoch)
         this.activeRoomId = data.room.id
         this.onlineCount = data.onlineCount
         this.rooms = data.rooms
@@ -210,21 +247,48 @@ export const usePeersStore = defineStore('peers', {
     },
 
     async optOut(): Promise<boolean> {
-      if (!useUserStore().readLogin()) return false
+      if (!useUserStore().readLogin() || this.leaving || this.joining)
+        return false
+      this.leaving = true
       this.stopRealtime(false)
+      const version = sessionVersion
       try {
-        const data = await optOutStudyRoom()
+        let data: Awaited<ReturnType<typeof optOutStudyRoom>>
+        try {
+          data = await optOutStudyRoom()
+        } catch {
+          // The request may have committed even if its response was lost.
+          data = await fetchMyStudyRoomState()
+        }
+        if (version !== sessionVersion || !useUserStore().readLogin())
+          return false
         this.self = data.self
         this.onlineCount = data.onlineCount
-        this.members = []
-        this.cheers = []
-        this.lastSeq = 0
-        this.startSummaryPolling()
+        if (data.self.visible) {
+          this.visibilityUnknown = false
+          await this.activateRealtimeSession()
+          useNotifyStore().addMessage(
+            'failed',
+            '退出失败，当前仍为公开状态，请重试',
+          )
+          return false
+        }
+        this.clearPresence()
         useNotifyStore().addMessage('success', '已退出公共自习室并回到隐身模式')
         return true
       } catch {
-        useNotifyStore().addMessage('failed', '退出自习室失败，请稍后重试')
+        if (version !== sessionVersion) return false
+        this.members = []
+        this.cheers = []
+        this.visibilityUnknown = true
+        this.startSummaryPolling()
+        useNotifyStore().addMessage(
+          'failed',
+          '暂时无法确认是否已隐身，请联网后重试退出',
+        )
         return false
+      } finally {
+        this.leaving = false
       }
     },
 
@@ -301,7 +365,10 @@ export const usePeersStore = defineStore('peers', {
       this.savingProfile = true
       try {
         const data = await updatePeerProfile(patch)
-        this.self = data.self
+        if (this.self) {
+          this.self.avatar = data.self.avatar
+          this.self.mood = data.self.mood
+        }
         useNotifyStore().addMessage('success', '自习室头像与状态已更新')
         return true
       } catch {
@@ -333,7 +400,17 @@ export const usePeersStore = defineStore('peers', {
     async resyncActiveRoomState() {
       if (!this.isOptedIn || !useUserStore().readLogin()) return
       try {
-        const data = await fetchRoomState(this.activeRoomId)
+        const version = sessionVersion
+        const roomId = this.activeRoomId
+        const data = await fetchRoomState(roomId)
+        if (
+          version !== sessionVersion ||
+          roomId !== this.activeRoomId ||
+          !this.isOptedIn
+        )
+          return
+        this.acceptEpoch(data.epoch)
+        if (data.seq < this.lastSeq) return
         this.activeRoomId = data.room.id
         this.onlineCount = data.onlineCount
         this.rooms = data.rooms
@@ -361,6 +438,7 @@ export const usePeersStore = defineStore('peers', {
     },
 
     applyCoalescedSync(payload: StudyRoomSyncPayload) {
+      this.acceptEpoch(payload.epoch)
       if (payload.seq < this.lastSeq) return
       this.lastSeq = payload.seq
       this.onlineCount = payload.onlineCount
@@ -378,17 +456,24 @@ export const usePeersStore = defineStore('peers', {
     async heartbeatNow() {
       if (!this.isOptedIn || !useUserStore().readLogin()) return
       try {
+        const version = sessionVersion
+        const roomId = this.activeRoomId
         const data = await sendPresenceHeartbeat({
           clientId: getTabClientId(),
           roomId: this.activeRoomId,
           activity: activeRouteActivity,
           subjectLabel: activeRouteSubject,
         })
+        if (version !== sessionVersion || roomId !== this.activeRoomId) return
         this.self = data.self
         this.onlineCount = data.onlineCount
         if (!data.self.visible) {
-          this.stopRealtime(false)
-          this.startSummaryPolling()
+          this.clearPresence()
+        } else if (data.self.roomId !== roomId) {
+          this.activeRoomId = data.self.roomId
+          this.members = []
+          this.cheers = []
+          await this.resyncActiveRoomState()
         }
       } catch {
         // Presence heartbeat is best-effort.
@@ -444,8 +529,9 @@ export const usePeersStore = defineStore('peers', {
         onConnectionChange: (connected) => {
           this.streamConnected = connected
         },
-        onReady: () => {
-          // Issue 4 fix: immediately fetch full state on connect & every reconnect
+        onReady: (payload) => {
+          sessionVersion++
+          this.acceptEpoch(payload.epoch)
           void this.resyncActiveRoomState()
         },
         onRoomSync: (payload) => {
@@ -456,13 +542,7 @@ export const usePeersStore = defineStore('peers', {
           this.mergeCheers([cheer])
           this.lastSeq = Math.max(this.lastSeq, cheer.seq)
         },
-        onOptOutDetected: () => {
-          this.stopRealtime(false)
-          if (this.self) this.self.visible = false
-          this.members = []
-          this.cheers = []
-          this.startSummaryPolling()
-        },
+        onOptOutDetected: () => this.clearPresence(),
       })
     },
 
@@ -471,6 +551,7 @@ export const usePeersStore = defineStore('peers', {
         const token = useAuthStore().readToken()
         if (token) sendPresenceLeaveKeepalive(token, getTabClientId())
       }
+      sessionVersion++
       realtimeRunning = false
       stopStream?.()
       stopStream = null

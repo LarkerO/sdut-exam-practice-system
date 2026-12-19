@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Response } from 'express';
 import { TokenService } from '../auth/token.service';
@@ -33,6 +34,7 @@ export class PeerStreamListener implements OnModuleInit, OnModuleDestroy {
   private readonly clients = new Set<ActiveSseClient>();
   private readonly cheersByRoom = new Map<string, StudyRoomCheerDto[]>();
   private readonly unsubscribers: Array<() => void> = [];
+  readonly epoch = randomUUID();
   private seq = 0;
 
   // Coalescing broadcast pool (Issue 1 fix: wait 3.5s, max 6.5s before broadcasting batch snapshot)
@@ -67,12 +69,11 @@ export class PeerStreamListener implements OnModuleInit, OnModuleDestroy {
     this.keepaliveTimer.unref();
 
     this.unsubscribers.push(
-      this.events.subscribe('study-room.presence-changed', async (event) => {
-        if (!event.online) {
-          // If the user explicitly opted out (no longer visible), close their SSE streams
-          const optedIn = await this.presence.isUserOptedIn(event.userUuid);
-          if (!optedIn) this.closeStreamsForUser(event.userUuid);
-        }
+      this.events.subscribe('study-room.opted-out', async ({ userUuid }) => {
+        this.closeStreamsForUser(userUuid);
+        this.scheduleCoalescedBroadcast();
+      }),
+      this.events.subscribe('study-room.presence-changed', async () => {
         this.scheduleCoalescedBroadcast();
       }),
     );
@@ -251,6 +252,7 @@ export class PeerStreamListener implements OnModuleInit, OnModuleDestroy {
           isOwner: Boolean(creatorUuid && creatorUuid === client.userUuid),
         }));
         const chunk = this.formatEvent('room_sync', {
+          epoch: this.epoch,
           seq,
           onlineCount: snapshot.onlineCount,
           roomId: client.roomId,
@@ -266,6 +268,14 @@ export class PeerStreamListener implements OnModuleInit, OnModuleDestroy {
 
   private async runKeepaliveAndRevalidate(): Promise<void> {
     if (!this.clients.size) return;
+
+    const clients = [...this.clients];
+    const visible = await this.presence
+      .visibleUsers(clients.map((c) => c.userUuid))
+      .catch(() => new Set<string>());
+    for (const client of clients) {
+      if (!visible.has(client.userUuid)) this.destroyClient(client);
+    }
 
     // Deduplicate token validation calls per unique accessToken
     const uniqueTokens = new Map<string, string>();

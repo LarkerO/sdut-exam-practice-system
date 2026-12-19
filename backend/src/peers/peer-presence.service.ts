@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { InjectRedis } from '@nestjs-modules/ioredis';
-import Redis from 'ioredis';
+import Redis, { ChainableCommander } from 'ioredis';
 import { randomUUID } from 'node:crypto';
 import { In, Repository } from 'typeorm';
 import { EventBus } from '../common/events';
@@ -39,6 +39,44 @@ interface StoredClientPresence {
 
 const ONLINE_ZSET_KEY = 'peers:online';
 const userClientsKey = (uuid: string) => `peers:clients:${uuid}`;
+
+const roomKey = (id: string) => `peers:room-online:${id}`;
+
+// Recompute the single counted room from this user's live tabs in the same
+// Redis transaction as each mutation. A tab leaving can expose an older tab.
+const REINDEX = `
+local uuid, now, ttl = ARGV[1], tonumber(ARGV[2]), ARGV[3]
+local previous = redis.call('GET', KEYS[3])
+local latest
+local entries = redis.call('HGETALL', KEYS[1])
+for i = 1, #entries, 2 do
+  local ok, tab = pcall(cjson.decode, entries[i+1])
+  if not ok or type(tab) ~= 'table' or (tonumber(tab.expiresAt) or 0) <= now then
+    redis.call('HDEL', KEYS[1], entries[i])
+  else
+    if ARGV[5] ~= '' and tab.roomId == ARGV[5] then
+      tab.roomId = ARGV[6]
+      redis.call('HSET', KEYS[1], entries[i], cjson.encode(tab))
+    end
+    if not latest or tab.lastActiveAt > latest.lastActiveAt then latest = tab end
+  end
+end
+if previous and (not latest or previous ~= latest.roomId) then
+  redis.call('ZREM', ARGV[4] .. previous, uuid)
+end
+if latest then
+  local room = ARGV[4] .. latest.roomId
+  redis.call('SET', KEYS[3], latest.roomId, 'EX', ttl)
+  redis.call('ZADD', KEYS[2], latest.expiresAt, uuid)
+  redis.call('ZREMRANGEBYSCORE', KEYS[2], '-inf', now)
+  redis.call('ZADD', room, latest.expiresAt, uuid)
+  redis.call('ZREMRANGEBYSCORE', room, '-inf', now)
+  redis.call('EXPIRE', room, ttl)
+else
+  redis.call('DEL', KEYS[3])
+  redis.call('ZREM', KEYS[2], uuid)
+end
+`;
 
 export class PeerPresenceError extends Error {
   constructor(
@@ -107,34 +145,74 @@ export class PeerPresenceService {
     }
   }
 
+  private activeClients(
+    rawMap: Record<string, string>,
+    now: number,
+  ): StoredClientPresence[] {
+    const active: StoredClientPresence[] = [];
+    for (const raw of Object.values(rawMap)) {
+      const parsed = this.parseClient(raw);
+      if (parsed && parsed.expiresAt > now) active.push(parsed);
+    }
+    return active;
+  }
+
   private async readActiveClients(
     userUuid: string,
     now = Date.now(),
   ): Promise<StoredClientPresence[]> {
     try {
       const rawMap = await this.redis.hgetall(userClientsKey(userUuid));
-      const active: StoredClientPresence[] = [];
-      const expiredFields: string[] = [];
-      for (const [field, raw] of Object.entries(rawMap)) {
-        const parsed = this.parseClient(raw);
-        if (!parsed || parsed.expiresAt <= now) {
-          expiredFields.push(field);
-        } else {
-          active.push(parsed);
-        }
-      }
-      if (expiredFields.length) {
-        await this.redis
-          .hdel(userClientsKey(userUuid), ...expiredFields)
-          .catch(() => {});
-      }
-      if (!active.length) {
-        await this.redis.zrem(ONLINE_ZSET_KEY, userUuid).catch(() => {});
-      }
-      return active;
+      return this.activeClients(rawMap, now);
     } catch {
       return [];
     }
+  }
+
+  private async commitClients(
+    userUuid: string,
+    transaction: ChainableCommander,
+    deletedRoomId = '',
+  ) {
+    const results = await transaction
+      .eval(
+        REINDEX,
+        3,
+        userClientsKey(userUuid),
+        ONLINE_ZSET_KEY,
+        `peers:counted-room:${userUuid}`,
+        userUuid,
+        Date.now(),
+        PRESENCE_REDIS_TTL_SECONDS,
+        roomKey(''),
+        deletedRoomId,
+        DEFAULT_ROOM_ID,
+      )
+      .exec();
+    const failure = results?.find(([error]) => error);
+    if (failure) throw failure[0];
+  }
+
+  async onlineCount(): Promise<number> {
+    return this.redis
+      .zcount(ONLINE_ZSET_KEY, `(${Date.now()}`, '+inf')
+      .catch(() => 0);
+  }
+
+  async roomCounts(ids: string[]): Promise<Map<string, number>> {
+    const pipeline = this.redis.pipeline();
+    const min = `(${Date.now()}`;
+    for (const id of ids) pipeline.zcount(roomKey(id), min, '+inf');
+    const counts = await pipeline.exec().catch(() => null);
+    return new Map(ids.map((id, i) => [id, Number(counts?.[i]?.[1]) || 0]));
+  }
+
+  async visibleUsers(uuids: string[]): Promise<Set<string>> {
+    const profiles = await this.profiles.find({
+      select: { user: true },
+      where: { user: In([...new Set(uuids)]), visible: true },
+    });
+    return new Set(profiles.map((p) => p.user));
   }
 
   private aggregateClients(clients: StoredClientPresence[]): {
@@ -143,16 +221,13 @@ export class PeerPresenceService {
     subjectLabel: string;
     joinedAt: number;
     lastActiveAt: number;
-    maxExpiresAt: number;
   } | null {
     if (!clients.length) return null;
     let latest = clients[0];
     let earliestJoin = clients[0].joinedAt;
-    let maxExpiresAt = clients[0].expiresAt;
     for (const item of clients) {
       if (item.lastActiveAt > latest.lastActiveAt) latest = item;
       if (item.joinedAt < earliestJoin) earliestJoin = item.joinedAt;
-      if (item.expiresAt > maxExpiresAt) maxExpiresAt = item.expiresAt;
     }
     return {
       roomId: latest.roomId,
@@ -160,13 +235,12 @@ export class PeerPresenceService {
       subjectLabel: latest.subjectLabel,
       joinedAt: earliestJoin,
       lastActiveAt: latest.lastActiveAt,
-      maxExpiresAt,
     };
   }
 
   async getMyState(userUuid: string): Promise<MyStudyRoomStateDto> {
     const [user, profile, clients] = await Promise.all([
-      this.users.findOneBy({ uuid: userUuid }),
+      this.users.findOne({ select: { nick: true }, where: { uuid: userUuid } }),
       this.profiles.findOneBy({ user: userUuid }),
       this.readActiveClients(userUuid),
     ]);
@@ -210,19 +284,15 @@ export class PeerPresenceService {
     const existingProfile = await this.profiles.findOneBy({ user: userUuid });
     const previousVisible = Boolean(existingProfile?.visible);
     const previousRoomId = existingProfile?.current_room_id || DEFAULT_ROOM_ID;
-    const mood: PeerMoodId =
-      existingProfile && isValidMoodId(existingProfile.mood)
-        ? existingProfile.mood
-        : 'focus';
-
-    await this.profiles.save({
-      user: userUuid,
-      avatar: existingProfile?.avatar || '',
-      mood,
-      visible: true,
-      current_room_id: input.roomId,
-      updated_at: now,
-    });
+    await this.profiles.upsert(
+      {
+        user: userUuid,
+        visible: true,
+        current_room_id: input.roomId,
+        updated_at: now,
+      },
+      ['user'],
+    );
 
     const activeClients = await this.readActiveClients(userUuid, now);
     const previousClient = activeClients.find((c) => c.clientId === clientId);
@@ -244,12 +314,13 @@ export class PeerPresenceService {
     };
 
     try {
-      await this.redis
-        .multi()
-        .hset(userClientsKey(userUuid), clientId, JSON.stringify(record))
-        .expire(userClientsKey(userUuid), PRESENCE_REDIS_TTL_SECONDS)
-        .zadd(ONLINE_ZSET_KEY, record.expiresAt, userUuid)
-        .exec();
+      await this.commitClients(
+        userUuid,
+        this.redis
+          .multi()
+          .hset(userClientsKey(userUuid), clientId, JSON.stringify(record))
+          .expire(userClientsKey(userUuid), PRESENCE_REDIS_TTL_SECONDS),
+      );
     } catch (error) {
       this.logger.warn(
         `Failed to record join presence: ${error instanceof Error ? error.message : 'unknown'}`,
@@ -286,12 +357,10 @@ export class PeerPresenceService {
     const now = Date.now();
     const activeClients = await this.readActiveClients(userUuid, now);
     const previousClient = activeClients.find((c) => c.clientId === clientId);
-    const roomId =
-      input.roomId && isValidRoomId(input.roomId)
-        ? input.roomId
-        : isValidRoomId(profile.current_room_id)
-          ? profile.current_room_id
-          : DEFAULT_ROOM_ID;
+    // A heartbeat may renew a joined room or fall back to the hall.
+    // Only an explicit join may move this tab to another custom room.
+    const joinedRoom = previousClient?.roomId ?? profile.current_room_id;
+    const roomId = input.roomId === joinedRoom ? joinedRoom : DEFAULT_ROOM_ID;
     const activity = normalizeActivity(input.activity);
     const subjectLabel = this.sanitizeSubject(input.subjectLabel);
 
@@ -307,17 +376,19 @@ export class PeerPresenceService {
     };
 
     try {
-      await this.redis
-        .multi()
-        .hset(userClientsKey(userUuid), clientId, JSON.stringify(record))
-        .expire(userClientsKey(userUuid), PRESENCE_REDIS_TTL_SECONDS)
-        .zadd(ONLINE_ZSET_KEY, record.expiresAt, userUuid)
-        .exec();
+      await this.commitClients(
+        userUuid,
+        this.redis
+          .multi()
+          .hset(userClientsKey(userUuid), clientId, JSON.stringify(record))
+          .expire(userClientsKey(userUuid), PRESENCE_REDIS_TTL_SECONDS),
+      );
     } catch {
       // Ignore transient Redis error on heartbeat.
     }
 
     const changed =
+      this.aggregateClients(activeClients)?.roomId !== roomId ||
       !previousClient ||
       previousClient.roomId !== roomId ||
       previousClient.activity !== activity ||
@@ -336,53 +407,47 @@ export class PeerPresenceService {
       });
     }
 
-    return this.getMyState(userUuid);
+    const self = await this.getMyState(userUuid);
+    if (!self.visible) {
+      // An opt-out can finish between the profile read and Redis renewal.
+      await this.commitClients(
+        userUuid,
+        this.redis.multi().hdel(userClientsKey(userUuid), clientId),
+      ).catch(() => {});
+      return self;
+    }
+    return { ...self, roomId };
   }
 
   async updateProfile(
     userUuid: string,
     patch: { avatar?: unknown; mood?: unknown },
   ): Promise<MyStudyRoomStateDto> {
-    const existing = await this.profiles.findOneBy({ user: userUuid });
-    let avatar = existing?.avatar || '';
+    const changes: Partial<PeerProfile> = {};
     if (patch.avatar !== undefined) {
       if (patch.avatar === '') {
-        avatar = '';
+        changes.avatar = '';
       } else if (isValidAvatarId(patch.avatar)) {
-        avatar = patch.avatar;
+        changes.avatar = patch.avatar;
       } else {
         throw new PeerPresenceError(400, 'invalid_avatar', '头像编号无效');
       }
     }
 
-    let mood: PeerMoodId =
-      existing && isValidMoodId(existing.mood) ? existing.mood : 'focus';
     if (patch.mood !== undefined) {
       if (isValidMoodId(patch.mood)) {
-        mood = patch.mood;
+        changes.mood = patch.mood;
       } else {
         throw new PeerPresenceError(400, 'invalid_mood', '学习状态标签无效');
       }
     }
 
-    const visible = Boolean(existing?.visible);
-    const currentRoomId =
-      existing && isValidRoomId(existing.current_room_id)
-        ? existing.current_room_id
-        : DEFAULT_ROOM_ID;
     const now = Date.now();
-
-    await this.profiles.save({
-      user: userUuid,
-      avatar,
-      mood,
-      visible,
-      current_room_id: currentRoomId,
-      updated_at: now,
-    });
-
-    // Issue 5 fix: NEVER broadcast profile edits while user is hidden / not joined.
-    if (visible) {
+    await this.profiles.upsert(
+      { user: userUuid, ...changes, updated_at: now },
+      ['user'],
+    );
+    if (await this.isUserOptedIn(userUuid)) {
       const clients = await this.readActiveClients(userUuid, now);
       if (clients.length) {
         const agg = this.aggregateClients(clients)!;
@@ -405,11 +470,13 @@ export class PeerPresenceService {
     const leaving = beforeClients.find((c) => c.clientId === clientId);
     if (!leaving) return;
 
-    await this.redis.hdel(userClientsKey(userUuid), clientId).catch(() => {});
+    await this.commitClients(
+      userUuid,
+      this.redis.multi().hdel(userClientsKey(userUuid), clientId),
+    );
     const remaining = beforeClients.filter((c) => c.clientId !== clientId);
 
     if (!remaining.length) {
-      await this.redis.zrem(ONLINE_ZSET_KEY, userUuid).catch(() => {});
       await this.events.publish('study-room.presence-changed', {
         userUuid,
         memberId: this.memberIdFor(userUuid),
@@ -421,9 +488,7 @@ export class PeerPresenceService {
     }
 
     const agg = this.aggregateClients(remaining)!;
-    await this.redis
-      .zadd(ONLINE_ZSET_KEY, agg.maxExpiresAt, userUuid)
-      .catch(() => {});
+
     if (agg.roomId !== leaving.roomId) {
       await this.events.publish('study-room.presence-changed', {
         userUuid,
@@ -447,13 +512,15 @@ export class PeerPresenceService {
     const toRemove = beforeClients.filter((c) => hashSet.has(c.tokenHash));
     if (!toRemove.length) return;
 
-    await this.redis
-      .hdel(userClientsKey(userUuid), ...toRemove.map((c) => c.clientId))
-      .catch(() => {});
+    await this.commitClients(
+      userUuid,
+      this.redis
+        .multi()
+        .hdel(userClientsKey(userUuid), ...toRemove.map((c) => c.clientId)),
+    );
 
     const remaining = beforeClients.filter((c) => !hashSet.has(c.tokenHash));
     if (!remaining.length) {
-      await this.redis.zrem(ONLINE_ZSET_KEY, userUuid).catch(() => {});
       const prevRooms = [...new Set(toRemove.map((c) => c.roomId))];
       for (const roomId of prevRooms) {
         await this.events.publish('study-room.presence-changed', {
@@ -468,69 +535,35 @@ export class PeerPresenceService {
     }
 
     const agg = this.aggregateClients(remaining)!;
-    await this.redis
-      .zadd(ONLINE_ZSET_KEY, agg.maxExpiresAt, userUuid)
-      .catch(() => {});
+    await this.events.publish('study-room.presence-changed', {
+      userUuid,
+      memberId: this.memberIdFor(userUuid),
+      roomId: agg.roomId,
+      online: true,
+      updatedAt: now,
+    });
   }
 
   async optOut(userUuid: string): Promise<MyStudyRoomStateDto> {
-    const now = Date.now();
-    const existing = await this.profiles.findOneBy({ user: userUuid });
-    const wasVisible = Boolean(existing?.visible);
-    const beforeClients = await this.readActiveClients(userUuid, now);
-    const prevRooms = [
-      ...new Set(
-        beforeClients.length
-          ? beforeClients.map((c) => c.roomId)
-          : [existing?.current_room_id || DEFAULT_ROOM_ID],
-      ),
-    ];
-
-    await this.profiles.save({
-      user: userUuid,
-      avatar: existing?.avatar || '',
-      mood: existing && isValidMoodId(existing.mood) ? existing.mood : 'focus',
-      visible: false,
-      current_room_id:
-        existing && isValidRoomId(existing.current_room_id)
-          ? existing.current_room_id
-          : DEFAULT_ROOM_ID,
-      updated_at: now,
-    });
-
-    await this.redis
-      .multi()
-      .del(userClientsKey(userUuid))
-      .zrem(ONLINE_ZSET_KEY, userUuid)
-      .exec()
-      .catch(() => {});
-
-    // Issue 5 fix: ONLY emit a minimal leave notice if the user was previously visible & online.
-    if (wasVisible && beforeClients.length) {
-      const memberId = this.memberIdFor(userUuid);
-      for (const roomId of prevRooms) {
-        await this.events.publish('study-room.presence-changed', {
-          userUuid,
-          memberId,
-          roomId,
-          online: false,
-          updatedAt: now,
-        });
-      }
-    }
-
+    await this.profiles.update(
+      { user: userUuid },
+      { visible: false, updated_at: Date.now() },
+    );
+    await this.events.publish('study-room.opted-out', { userUuid });
+    await this.commitClients(
+      userUuid,
+      this.redis.multi().del(userClientsKey(userUuid)),
+    ).catch(() => {});
     return this.getMyState(userUuid);
   }
 
   async clearAllPresenceForDeletedUser(userUuid: string): Promise<void> {
     const now = Date.now();
     const beforeClients = await this.readActiveClients(userUuid, now);
-    await this.redis
-      .multi()
-      .del(userClientsKey(userUuid))
-      .zrem(ONLINE_ZSET_KEY, userUuid)
-      .exec()
-      .catch(() => {});
+    await this.commitClients(
+      userUuid,
+      this.redis.multi().del(userClientsKey(userUuid)),
+    ).catch(() => {});
     if (beforeClients.length) {
       const memberId = this.memberIdFor(userUuid);
       for (const roomId of [...new Set(beforeClients.map((c) => c.roomId))]) {
@@ -556,21 +589,12 @@ export class PeerPresenceService {
     }
     for (const userUuid of userUuids) {
       const clients = await this.readActiveClients(userUuid, now);
-      let moved = false;
-      for (const client of clients) {
-        if (client.roomId === deletedRoomId) {
-          client.roomId = DEFAULT_ROOM_ID;
-          moved = true;
-          await this.redis
-            .hset(
-              userClientsKey(userUuid),
-              client.clientId,
-              JSON.stringify(client),
-            )
-            .catch(() => {});
-        }
-      }
-      if (moved) {
+      if (clients.some((client) => client.roomId === deletedRoomId)) {
+        await this.commitClients(
+          userUuid,
+          this.redis.multi(),
+          deletedRoomId,
+        ).catch(() => {});
         await this.events.publish('study-room.presence-changed', {
           userUuid,
           memberId: this.memberIdFor(userUuid),
@@ -587,9 +611,11 @@ export class PeerPresenceService {
     userUuid: string,
     roomId: string,
     sticker: unknown,
+    clientId: string,
+    tokenHash: string,
   ): Promise<void> {
     const [user, profile] = await Promise.all([
-      this.users.findOneBy({ uuid: userUuid }),
+      this.users.findOne({ select: { nick: true }, where: { uuid: userUuid } }),
       this.profiles.findOneBy({ user: userUuid }),
     ]);
     if (!profile?.visible) {
@@ -598,6 +624,17 @@ export class PeerPresenceService {
         'not_opted_in',
         '请先加入公共自习室后再发送加油贴纸',
       );
+    }
+    const clients = await this.readActiveClients(userUuid);
+    if (
+      !clients.some(
+        (c) =>
+          c.clientId === clientId &&
+          c.tokenHash === tokenHash &&
+          c.roomId === roomId,
+      )
+    ) {
+      throw new PeerPresenceError(403, 'not_in_room', '请先加入该自习室');
     }
     if (!isValidStickerId(sticker)) {
       throw new PeerPresenceError(400, 'invalid_sticker', '贴纸类型无效');
@@ -629,7 +666,18 @@ export class PeerPresenceService {
     });
   }
 
-  async collectActiveSnapshot(viewerUuid: string | null): Promise<{
+  async roomMembers(
+    userUuid: string,
+    roomId: string,
+  ): Promise<StudyRoomMemberDto[]> {
+    const snapshot = await this.collectActiveSnapshot(userUuid, roomId);
+    return snapshot.membersByRoom.get(roomId) || [];
+  }
+
+  async collectActiveSnapshot(
+    viewerUuid: string | null,
+    roomId?: string,
+  ): Promise<{
     onlineCount: number;
     countsByRoom: Map<string, number>;
     membersByRoom: Map<string, StudyRoomMemberDto[]>;
@@ -640,12 +688,9 @@ export class PeerPresenceService {
 
     let candidateUuids: string[] = [];
     try {
-      await this.redis.zremrangebyscore(ONLINE_ZSET_KEY, '-inf', now);
-      candidateUuids = await this.redis.zrangebyscore(
-        ONLINE_ZSET_KEY,
-        now,
-        '+inf',
-      );
+      const index = roomId ? roomKey(roomId) : ONLINE_ZSET_KEY;
+      await this.redis.zremrangebyscore(index, '-inf', now);
+      candidateUuids = await this.redis.zrangebyscore(index, `(${now}`, '+inf');
     } catch {
       return { onlineCount: 0, countsByRoom, membersByRoom };
     }
@@ -654,12 +699,18 @@ export class PeerPresenceService {
       return { onlineCount: 0, countsByRoom, membersByRoom };
     }
 
+    const pipeline = this.redis.pipeline();
+    for (const uuid of candidateUuids) pipeline.hgetall(userClientsKey(uuid));
     const [userRows, profileRows, clientLists] = await Promise.all([
-      this.users.findBy({ uuid: In(candidateUuids) }),
-      this.profiles.findBy({ user: In(candidateUuids) }),
-      Promise.all(
-        candidateUuids.map((uuid) => this.readActiveClients(uuid, now)),
-      ),
+      this.users.find({
+        select: { uuid: true, nick: true, auth_subject: true },
+        where: { uuid: In(candidateUuids) },
+      }),
+      this.profiles.find({
+        select: { user: true, visible: true, avatar: true, mood: true },
+        where: { user: In(candidateUuids) },
+      }),
+      pipeline.exec().catch(() => null),
     ]);
 
     const userMap = new Map(
@@ -668,15 +719,16 @@ export class PeerPresenceService {
     const profileMap = new Map(profileRows.map((p) => [p.user, p]));
 
     let onlineCount = 0;
-    const staleUuids: string[] = [];
 
     candidateUuids.forEach((uuid, index) => {
       const user = userMap.get(uuid);
       const profile = profileMap.get(uuid);
-      const clients = clientLists[index];
+      const raw = clientLists?.[index]?.[1] as
+        | Record<string, string>
+        | undefined;
+      const clients = this.activeClients(raw ?? {}, now);
       const agg = this.aggregateClients(clients);
       if (!user || !profile?.visible || !agg) {
-        staleUuids.push(uuid);
         return;
       }
 
@@ -703,10 +755,6 @@ export class PeerPresenceService {
       list.push(member);
       membersByRoom.set(agg.roomId, list);
     });
-
-    if (staleUuids.length) {
-      void this.redis.zrem(ONLINE_ZSET_KEY, ...staleUuids).catch(() => {});
-    }
 
     for (const list of membersByRoom.values()) {
       list.sort((a, b) => {

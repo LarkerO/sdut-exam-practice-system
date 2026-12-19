@@ -45,6 +45,9 @@ export interface AccountSessionRevokedEvent {
 export interface AccountDeletedEvent {
   userUuid: string;
 }
+export interface StudyRoomOptedOutEvent {
+  userUuid: string;
+}
 export interface StudyRoomPresenceChangedEvent {
   userUuid: string;
   memberId: string;
@@ -91,6 +94,7 @@ interface ApplicationEvents {
   'account.logged-out': AccountLoggedOutEvent;
   'account.session-revoked': AccountSessionRevokedEvent;
   'account.deleted': AccountDeletedEvent;
+  'study-room.opted-out': StudyRoomOptedOutEvent;
   'study-room.presence-changed': StudyRoomPresenceChangedEvent;
   'study-room.catalog-changed': StudyRoomCatalogChangedEvent;
   'study-room.cheer-sent': StudyRoomCheerSentEvent;

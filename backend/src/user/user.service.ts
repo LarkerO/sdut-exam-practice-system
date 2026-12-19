@@ -4,6 +4,7 @@ import { Repository, Not, IsNull } from 'typeorm';
 import { User } from '../database/entities/user.entity';
 import { UserSetting } from '../database/entities/user_setting.entity';
 import { OidcIdentity } from '../auth/oidc.service';
+import { DEFAULT_ROOM_ID } from '../peers/peer.constants';
 import { EventBus } from '../common/events';
 import { lockStudyRecords, studyRecordKinds } from '../common/study-revision';
 import { isRegistrationEnabled } from '../config/config';
@@ -119,10 +120,27 @@ export class UserService {
         await manager.query('DELETE FROM "' + table + '" WHERE "user" = $1', [
           uuid,
         ]);
-      await manager.query('DELETE FROM study_rooms WHERE creator = $1', [uuid]);
+      const rooms: { id: string }[] = await manager.query(
+        'DELETE FROM study_rooms WHERE creator = $1 RETURNING id',
+        [uuid],
+      );
+      const roomIds = rooms.map((room) => room.id);
+      if (roomIds.length) {
+        await manager.query(
+          'UPDATE peer_profiles SET current_room_id = $1, updated_at = $2 WHERE current_room_id = ANY($3::varchar[])',
+          [DEFAULT_ROOM_ID, Date.now(), roomIds],
+        );
+      }
       const deleted = (await manager.delete(User, { uuid })).affected > 0;
-      return { deleted, pids: pids.map((item) => item.pid) };
+      return { deleted, roomIds, pids: pids.map((item) => item.pid) };
     });
+    for (const roomId of result.roomIds) {
+      await this.events.publish('study-room.catalog-changed', {
+        roomId,
+        action: 'deleted',
+        updatedAt: Date.now(),
+      });
+    }
     await this.events.publish('study.records-cleared', {
       userUuid: uuid,
       kinds: [...studyRecordKinds],

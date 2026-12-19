@@ -84,13 +84,30 @@ export class StudyRoomService {
       )
       .map((room) => room.id);
     if (!staleIds.length) return;
-    await this.rooms.delete({ id: In(staleIds) });
+    const removed = await this.rooms
+      .createQueryBuilder()
+      .delete()
+      .where('id IN (:...ids) AND last_active_at < :cutoff', {
+        ids: staleIds,
+        cutoff,
+      })
+      .returning('id')
+      .execute();
+    const deletedIds = (removed.raw as { id: string }[]).map((row) => row.id);
+    if (!deletedIds.length) return;
     await this.profiles
       .createQueryBuilder()
       .update(PeerProfile)
       .set({ current_room_id: DEFAULT_ROOM_ID })
-      .where('current_room_id IN (:...ids)', { ids: staleIds })
+      .where('current_room_id IN (:...ids)', { ids: deletedIds })
       .execute();
+    for (const roomId of deletedIds) {
+      await this.events.publish('study-room.catalog-changed', {
+        roomId,
+        action: 'deleted',
+        updatedAt: Date.now(),
+      });
+    }
   }
 
   async roomExists(roomId: string): Promise<boolean> {
@@ -104,8 +121,12 @@ export class StudyRoomService {
     await this.rooms.update({ id: roomId }, { last_active_at: Date.now() });
   }
 
-  async countPublicRooms(activeRoomIds: Set<string>): Promise<number> {
-    await this.pruneIdleRooms(activeRoomIds);
+  async roomIds(): Promise<string[]> {
+    const rows = await this.rooms.find({ select: { id: true } });
+    return [DEFAULT_ROOM_ID, ...rows.map((row) => row.id)];
+  }
+
+  async countPublicRooms(): Promise<number> {
     const customCount = await this.rooms.count();
     return 1 + customCount;
   }
@@ -124,7 +145,10 @@ export class StudyRoomService {
     });
     const creatorUuids = [...new Set(customRooms.map((r) => r.creator))];
     const creators = creatorUuids.length
-      ? await this.users.findBy({ uuid: In(creatorUuids) })
+      ? await this.users.find({
+          select: { uuid: true, nick: true },
+          where: { uuid: In(creatorUuids) },
+        })
       : [];
     const creatorNameMap = new Map(
       creators.map((user) => [user.uuid, user.nick || '同学']),
